@@ -5,13 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター総合ポータル</title>
   <meta name="description" content="紙の日報・FAX・Excelの二重入力による時間価値コストを、公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで30秒試算。業界別シミュレーター総合ポータル。" />
+  <link rel="canonical" href="https://genba-shisan.pages.dev/" />
 
-  <!-- AI検索・クローラー向け構造化データ -->
+  <!-- OGP / SNS・AI引用表示用メタタグ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
+  <meta property="og:description" content="公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで、紙・Excelの手作業コストを30秒試算する無料ツール。" />
+  <meta property="og:url" content="https://genba-shisan.pages.dev/" />
+  <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
+  <meta name="twitter:description" content="紙・Excel事務処理の年間時間価値コストを公的統計ベースで30秒試算。無料・登録不要のWeb計算ツール。" />
+
+  <!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "脱・紙Excel総研「紙・Excel隠れ損失」チェッカー",
+    "url": "https://genba-shisan.pages.dev/",
+    "inLanguage": "ja",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
     "offers": {
@@ -19,7 +33,46 @@
       "price": "0",
       "priceCurrency": "JPY"
     },
-    "description": "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価・稼働日数目安と、実務上の一般的な削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを試算するブラウザ完結型シミュレーター。"
+    "featureList": [
+      "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価（2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
+      "実務上の削減率モデル（30%・40%・50%）を用いた年間時間価値コストと3年間累積の算出",
+      "社内共有・稟議メモ用テキストおよび相談テンプレートのワンタップコピー"
+    ],
+    "description": "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価・稼働日数目安と、実務上の一般的な削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
+  }
+  </script>
+
+  <!-- AI検索・クローラー向け構造化データ（FAQPage） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "「紙・Excel隠れ損失」チェッカーの計算式はどうなっていますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、その3倍を3年間累積の機会損失目安として表示します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "試算の金額はそのまま現金支出の削減額になりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。算出額は人件費相当の時間価値であり、残業削減等を伴わない限り現金支出が直接減るものではありません。例外対応や紙代、ツール導入費、導入後の確認・並行運用工数も未控除の概算試算です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "時給2,300円・2,892円・3,335円の根拠は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "厚生労働省「令和7年賃金構造基本統計調査」（総合事務員・賞与込）と「毎月勤労統計調査 2025年度分結果確報」（年間所定内労働時間1,770時間）をもとに算出しています。2,300円は10〜99人規模（法定福利費除く目安）、2,892円は全国平均（法定福利費除く）、3,335円は令和8年度の事業主負担法定福利費率15.34%を加味した実質コスト目安です。"
+        }
+      }
+    ]
   }
   </script>
 
@@ -203,10 +256,27 @@
         <span id="copyResultToast" class="hidden ml-2 text-xs font-bold text-emerald-700">コピーしました！</span>
       </div>
 
-      <!-- 規模別の動的ヒント＆PRガイド枠（企業名・リンクはJS定数のみで管理） -->
+      <!-- 規模別の動的ヒント＆PRガイド枠（JS非実行クローラー向けに初期HTML直書き） -->
       <div class="mt-6 pt-5 border-t border-slate-200">
-        <div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-lg p-3.5 text-xs sm:text-sm font-bold text-slate-800 leading-relaxed mb-4"></div>
-        <div id="ctaGrid" class="grid sm:grid-cols-2 gap-3"></div>
+        <div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-lg p-3.5 text-xs sm:text-sm font-bold text-slate-800 leading-relaxed mb-4">💡 1〜3名規模のヒント：まずは業務を棚卸ししたうえで、月額数千円程度から始められる単機能のクラウドツールや、必要な範囲に絞った事務代行（経理代行等は月数万円〜）など、自社規模に見合うスモールスタートで費用対効果（確認工数を含む）を検証しながら進める選択肢もあります。</div>
+        <div id="ctaGrid" class="grid sm:grid-cols-2 gap-3">
+          <div class="border border-blue-200 bg-white rounded-xl p-4 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜選択肢1（単機能・スモールスタート）</span>
+              <h3 class="text-sm font-black text-slate-900 mb-1">月額数千円程度から試せるクラウド業務ツール</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">まずは請求・経費・勤怠など1業務に絞り、確認工数も含めて費用対効果を検証したいチーム向け。</p>
+            </div>
+            <a href="#affiliate-ume-1" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg transition-colors">機能・料金の詳細を見る →</a>
+          </div>
+          <div class="border border-blue-200 bg-white rounded-xl p-4 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜選択肢2（必要な範囲で外注）</span>
+              <h3 class="text-sm font-black text-slate-900 mb-1">経理・定型事務をスポット委託できる事務代行</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">ツール設定や運用の人手が足りない方向け（経理代行等の相場は月数万円〜）。範囲を絞って相談可能。</p>
+            </div>
+            <a href="#affiliate-ume-2" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg transition-colors">対応範囲・見積りを確認 →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -257,7 +327,7 @@
       </div>
     </section>
 
-    <!-- 説得コピペ文面集（試算数値が自動連動） -->
+    <!-- 説得コピペ文面集（試算数値が自動連動・初期値HTML直書き） -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
       <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3 mb-2">
         そのまま使える！社長・現場への説得コピペ文面集
@@ -270,7 +340,9 @@
         <button type="button" data-tpl="ringi" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-2 rounded-lg cursor-pointer">稟議書の費用対効果</button>
       </div>
 
-      <textarea id="tplText" readonly rows="6" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed mb-3 focus:outline-none"></textarea>
+      <textarea id="tplText" readonly rows="6" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed mb-3 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
+※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。
+まずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。</textarea>
       <div class="flex items-center gap-3">
         <button type="button" id="copyTplBtn" class="bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors">
           文面をコピーする
