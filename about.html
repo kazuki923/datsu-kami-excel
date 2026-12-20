@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>運営者情報・算出根拠一覧｜脱・紙Excel総研</title>
+  <meta name="description" content="脱・紙Excel総研の運営方針、連絡先、および各シミュレーターで使用している公的統計データ・算出根拠の一覧です。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased flex flex-col min-h-screen">
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
+    ※本サイトにはプロモーション（広告）が含まれます
+  </div>
+  <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <a href="index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors">脱・紙Excel総研</a>
+      <a href="index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
+    </div>
+  </header>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="inline-block bg-blue-50 text-[#1e3a8a] text-xs font-black px-2.5 py-1 rounded mb-2">About Us</div>
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-4 leading-tight">運営者情報・算出根拠一覧</h1>
+      <p class="text-sm text-slate-600 leading-relaxed">当サイト「脱・紙Excel総研」は、中小企業の社長・経理・総務・現場リーダー向けに、紙やFAX、Excelの二重入力といったアナログ業務で発生している「隠れ損失（事務コスト）」を公的統計ベースで可視化する専門メディアです。</p>
+    </section>
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3 mb-4">運営者概要</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <th class="py-3 pr-4 text-left font-black text-slate-700 w-1/3 whitespace-nowrap">サイト名</th>
+              <td class="py-3 text-slate-600">脱・紙Excel総研｜中小企業の隠れ損失シミュレーター</td>
+            </tr>
+            <tr>
+              <th class="py-3 pr-4 text-left font-black text-slate-700 whitespace-nowrap">運営者</th>
+              <td class="py-3 text-slate-600">脱・紙Excel総研 編集部（※公開時に運営者名・屋号等を記載）</td>
+            </tr>
+            <tr>
+              <th class="py-3 pr-4 text-left font-black text-slate-700 whitespace-nowrap">連絡先</th>
+              <td class="py-3 text-slate-600"><a href="mailto:info@example.com" class="text-[#1e3a8a] font-bold underline">info@example.com</a><span class="block text-xs text-slate-400 mt-0.5">（※公開時に実際のメールアドレスまたはGoogleフォームURLへ差し替えてください）</span></td>
+            </tr>
+            <tr>
+              <th class="py-3 pr-4 text-left font-black text-slate-700 whitespace-nowrap">主な掲載内容</th>
+              <td class="py-3 text-slate-600">業界別の事務・日報・経理コスト削減シミュレーター、公的統計データに基づくモデル試算、業務効率化・社内稟議に関する解説情報</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">試算モデルの算出根拠・一次資料出典</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">当サイトの各シミュレーターで初期値として設定している平均時給・稼働日数・業務削減率などは、以下の公的統計および省庁公表の事例集を参考に編集部が算出したモデル値です。</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h3 class="font-black text-slate-900 mb-1">1. 時給目安・月間稼働日数について</h3>
+          <p>厚生労働省「毎月勤労統計調査」および「賃金構造基本統計調査」の現金給与総額・総実労働時間・出勤日数を参考に、業種ごとのモデル時給（税抜・額面ベース）および月20日（年間240日稼働換算）を設定しています。</p>
+        </div>
+        <div>
+          <h3 class="font-black text-slate-900 mb-1">2. 削減率のモデル値について</h3>
+          <p>「紙・FAX・Excel中心（削減目安30%）」「一部アプリ併用（削減目安15%）」などの数値は、国土交通省等の働き方改革モデル事業事例集における個別企業事例を参考に設定した目安値であり、全企業に一律の削減効果を保証するものではありません。</p>
+        </div>
+        <div>
+          <h3 class="font-black text-slate-900 mb-1">3. 主な参照元・一次資料</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li>厚生労働省「毎月勤労統計調査」</li>
+            <li>厚生労働省「賃金構造基本統計調査」</li>
+            <li>国土交通省「国土交通白書」</li>
+            <li>国土交通省「建設業における働き方改革推進のための事例集」</li>
+            <li>中小企業庁「中小企業白書・小規模企業白書」</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="index.html" class="hover:text-white transition-colors">トップ</a>
+        <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+        <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
+        <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
+        <a href="about.html" class="text-white font-bold">運営者情報</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+      </div>
+      <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
+    </div>
+  </footer>
+</body>
+</html>
