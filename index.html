@@ -1,598 +1,650 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター総合ポータル</title>
-<meta name="description" content="紙の日報・FAX・Excelの二重入力による時間価値コストを、公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで30秒試算。業界別シミュレーター総合ポータル。" />
-<link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
-<!-- OGP / SNS・AI引用表示用メタタグ -->
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="ja_JP" />
-<meta property="og:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
-<meta property="og:description" content="公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで、紙・Excelの手作業コストを30秒試算する無料ツール。" />
-<meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
-<meta property="og:site_name" content="脱・紙Excel総研" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
-<meta name="twitter:description" content="紙・Excel事務処理の年間時間価値コストを公的統計ベースで30秒試算。無料・登録不要のWeb計算ツール。" />
-<!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
-<script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "脱・紙Excel総研「紙・Excel隠れ損失」チェッカー",
-"url": "https://datsu-kami-excel.life-calc-tools.workers.dev/",
-"inLanguage": "ja",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web",
-"offers": {
-"@type": "Offer",
-"price": "0",
-"priceCurrency": "JPY"
-},
-"featureList": [
-"公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価（2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
-"実務上の削減率モデル（30%・40%・50%）を用いた年間時間価値コストと3年間累積の算出",
-"社内共有・稟議メモ用テキストおよび相談テンプレートのワンタップコピー"
-],
-"description": "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価・稼働日数目安と、実務上の一般的な削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
-}
-</script>
-<!-- AI検索・クローラー向け構造化データ（FAQPage） -->
-<script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@type": "FAQPage",
-"mainEntity": [
-{
-"@type": "Question",
-"name": "「紙・Excel隠れ損失」チェッカーの計算式はどうなっていますか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、その3倍を3年間累積の機会損失目安として表示します。"
-}
-},
-{
-"@type": "Question",
-"name": "試算の金額はそのまま現金支出の削減額になりますか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "いいえ。算出額は人件費相当の時間価値であり、残業削減等を伴わない限り現金支出が直接減るものではありません。例外対応や紙代、ツール導入費、導入後の確認・並行運用工数も未控除の概算試算です。"
-}
-},
-{
-"@type": "Question",
-"name": "時給2,300円・2,892円・3,335円の根拠は何ですか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "厚生労働省「令和7年賃金構造基本統計調査」（総合事務員・賞与込）と「毎月勤労統計調査 2025年度分結果確報」（年間所定内労働時間1,770時間）をもとに算出しています。2,300円は10〜99人規模（法定福利費除く目安）、2,892円は全国平均（法定福利費除く）、3,335円は令和8年度の事業主負担法定福利費率15.34%を加味した実質コスト目安です。"
-}
-}
-]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-<style>
-body {
-font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-background-color: #f1f5f9;
-}
-.num-tabular { font-variant-numeric: tabular-nums; }
-/* カスタムスライダー /
-input[type="range"].thumb-slider {
--webkit-appearance: none;
-appearance: none;
-width: 100%;
-height: 12px;
-background: #e2e8f0;
-border-radius: 999px;
-outline: none;
-cursor: pointer;
-}
-input[type="range"].thumb-slider::-webkit-slider-thumb {
--webkit-appearance: none;
-appearance: none;
-width: 28px;
-height: 28px;
-border-radius: 50%;
-background: #ffffff;
-border: 6px solid #ea580c;
-box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
-cursor: pointer;
-transition: transform 0.1s ease;
-}
-input[type="range"].thumb-slider::-webkit-slider-thumb:active {
-transform: scale(1.1);
-}
-input[type="range"].thumb-slider::-moz-range-thumb {
-width: 28px;
-height: 28px;
-border-radius: 50%;
-background: #ffffff;
-border: 6px solid #ea580c;
-box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
-cursor: pointer;
-}
-/ details/summary のデフォルトマーカー調整 */
-details > summary {
-list-style: none;
-}
-details > summary::-webkit-details-marker {
-display: none;
-}
-details[open] .accordion-arrow {
-transform: rotate(180deg);
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター総合ポータル</title>
+  <meta name="description" content="紙の日報・FAX・Excelの二重入力による時間価値コストを、公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで30秒試算。業界別シミュレーター総合ポータル。" />
+  <link rel="canonical" href="https://genba-shisan.pages.dev/" />
+
+  <!-- OGP / SNS・AI引用表示用メタタグ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
+  <meta property="og:description" content="公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで、紙・Excelの手作業コストを30秒試算する無料ツール。" />
+  <meta property="og:url" content="https://genba-shisan.pages.dev/" />
+  <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
+  <meta name="twitter:description" content="紙・Excel事務処理の年間時間価値コストを公的統計ベースで30秒試算。無料・登録不要のWeb計算ツール。" />
+
+  <!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "脱・紙Excel総研「紙・Excel隠れ損失」チェッカー",
+    "url": "https://genba-shisan.pages.dev/",
+    "inLanguage": "ja",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "featureList": [
+      "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価（2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
+      "実務上の削減率モデル（30%・40%・50%）を用いた年間時間価値コストと3年間累積の算出",
+      "社内共有・稟議メモ用テキストおよび相談テンプレートのワンタップコピー"
+    ],
+    "description": "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価・稼働日数目安と、実務上の一般的な削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
+  }
+  </script>
+
+  <!-- AI検索・クローラー向け構造化データ（FAQPage） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "「紙・Excel隠れ損失」チェッカーの計算式はどうなっていますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、その3倍を3年間累積の機会損失目安として表示します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "試算の金額はそのまま現金支出の削減額になりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。算出額は人件費相当の時間価値であり、残業削減等を伴わない限り現金支出が直接減るものではありません。例外対応や紙代、ツール導入費、導入後の確認・並行運用工数も未控除の概算試算です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "時給2,300円・2,892円・3,335円の根拠は何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "厚生労働省「令和7年賃金構造基本統計調査」（総合事務員・賞与込）と「毎月勤労統計調査 2025年度分結果確報」（年間所定内労働時間1,770時間）をもとに算出しています。2,300円は10〜99人規模（法定福利費除く目安）、2,892円は全国平均（法定福利費除く）、3,335円は令和8年度の事業主負担法定福利費率15.34%を加味した実質コスト目安です。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+    }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+    /* カスタムスライダー */
+    input[type="range"].thumb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    input[type="range"].thumb-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+    input[type="range"].thumb-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    /* details/summary のデフォルトマーカー調整 */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .accordion-arrow {
+      transform: rotate(180deg);
+    }
+  </style>
 </head>
 <body class="text-slate-900 antialiased flex flex-col min-h-screen">
-<!-- 1. 上部固定PRバー（簡潔に1行表示） -->
-<div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-600 py-1.5 px-3">
-<span class="inline-block border border-slate-400 rounded px-1 py-0 text-[9px] font-black mr-1 bg-white">PR</span>
-当ページのPRガイド枠にはアフィリエイト広告を含みます。
-</div>
-<!-- 2. ヘッダー（サブコピー1行化・余白スッキリ） -->
-<header class="bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white py-8 sm:py-10 px-4 shadow-md">
-<div class="max-w-4xl mx-auto">
-<h1 class="font-black leading-tight tracking-tight mb-2">
-<span class="block text-sm sm:text-base text-blue-200 mb-1">脱・紙Excel総研</span>
-<span class="block text-2xl sm:text-4xl">
-中小企業の<span class="inline-block whitespace-nowrap">「隠れ損失」シミュレーター</span>
-</span>
-</h1>
-<p class="text-xs sm:text-sm text-blue-100 font-medium">
-紙・Excelの手作業コストを、公的統計ベースで30秒試算。
-</p>
-<div class="mt-5 flex flex-wrap gap-2.5">
-<a href="construction/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
-建設業版を開く →
-</a>
-<a href="logistics/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
-運送・物流業版を開く →
-</a>
-<a href="data.html" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
-統計データを見る
-</a>
-</div>
-</div>
-</header>
-<main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
-<!-- 3. 30秒簡易チェッカー -->
-<section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
-<div class="flex items-center gap-2 mb-5">
-<span class="bg-[#1e3a8a] text-white text-[11px] font-black px-2 py-0.5 rounded">30秒試算</span>
-<h2 class="text-base sm:text-lg font-black text-slate-900">全業界共通チェッカー</h2>
-</div>
-<!-- セレクトボックス（選択肢テキスト短縮） -->
-<div class="grid sm:grid-cols-2 gap-3.5 mb-2">
-<div>
-<label for="miniCostMode" class="block text-xs font-black text-slate-700 mb-1">時給基準</label>
-<select id="miniCostMode" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
-<option value="low" selected>2,300円（小規模目安）</option>
-<option value="base">2,892円（全国平均）</option>
-<option value="full">3,335円（福利費15.34%込）</option>
-</select>
-</div>
-<div>
-<label for="miniReduction" class="block text-xs font-black text-slate-700 mb-1">削減率モデル</label>
-<select id="miniReduction" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
-<option value="0.30" selected>30%（標準）</option>
-<option value="0.40">40%（定型化）</option>
-<option value="0.50">50%（定型転記中心）</option>
-</select>
-</div>
-</div>
-<p class="text-[11px] text-slate-400 mb-6">※賞与込・年間1,770時間換算の統計値</p>
-<!-- スライダー2本（大きく見やすく） -->
-<div class="grid sm:grid-cols-2 gap-6 mb-6">
-<div>
-<div class="flex justify-between items-center mb-2.5">
-<label for="miniPeople" class="text-sm font-black text-slate-800">関わる人数</label>
-<span id="miniPeopleVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">3名</span>
-</div>
-<input type="range" id="miniPeople" min="1" max="30" step="1" value="3" class="thumb-slider" />
-<div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
-<span>1名</span>
-<span>30名</span>
-</div>
-</div>
-<div>
-<div class="flex justify-between items-center mb-2.5">
-<label for="miniHours" class="text-sm font-black text-slate-800">1人・1日のムダ時間</label>
-<span id="miniHoursVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">1.5時間</span>
-</div>
-<input type="range" id="miniHours" min="0.5" max="4" step="0.5" value="1.5" class="thumb-slider" />
-<div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
-<span>0.5時間</span>
-<span>4.0時間</span>
-</div>
-</div>
-</div>
-<!-- 試算結果（赤枠・クリーン表示＋免責折りたたみ） -->
-<div class="bg-red-50 border-2 border-[#dc2626] rounded-2xl p-5 sm:p-6 text-center" aria-live="polite">
-<div id="miniFormulaLabel" class="text-[10.5px] sm:text-xs font-black text-[#dc2626] mb-1">
-年間コスト目安<span class="inline-block whitespace-nowrap">（削減率30%・時給2,300円・240日）</span>
-</div>
-<div class="num-tabular text-3xl sm:text-5xl font-black text-[#dc2626] tracking-tight my-1">
-年間 約<span id="miniAnnualMan">74.5</span>万円
-</div>
-<div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
-3年間累積：<span id="miniThreeYearMan" class="num-tabular font-black text-slate-900 underline decoration-2 decoration-[#dc2626]/40">約223.6万円</span>
-</div>
-<!-- 免責・前提の折りたたみ -->
-<details class="mt-4 text-left bg-white/80 border border-red-200 rounded-xl overflow-hidden">
-<summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer hover:bg-white select-none">
-<span>試算の前提・免責事項（タップで開く）</span>
-<svg class="accordion-arrow w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-</svg>
-</summary>
-<div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1.5 leading-relaxed border-t border-red-100">
-<p>※算出額は「人件費相当の時間価値」であり、残業削減等を伴わない限り現金支出が直接減るものではありません。浮いた時間をコア業務へ再配分する指標としてご活用ください。</p>
-<p>※本試算は定常作業の時間換算のみを対象としており、例外対応の差し戻し工数や紙・印刷・郵送費は含みません。一方で、ツール導入に伴う初期・月額費用や、導入後の目視確認・移行期の並行運用にかかる工数も控除していないため、実際の純効果とは異なります。</p>
-</div>
-</details>
-</div>
-<!-- 稟議メモコピー -->
-<div class="mt-3.5 text-center">
-<button type="button" id="copyResultBtn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
-📋 稟議メモ用に試算結果をコピー
-</button>
-<span id="copyResultToast" class="hidden ml-2 text-xs font-bold text-emerald-700">コピーしました！</span>
-</div>
-<!-- 4. 規模別の動的ヒント＆PRガイド枠 -->
-<div class="mt-6 pt-5 border-t border-slate-200">
-<div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-xl p-3 text-xs sm:text-sm font-bold text-slate-800 leading-snug mb-4">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
-<div id="ctaGrid" class="grid sm:grid-cols-2 gap-3">
-<div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
-<div>
-<span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜単機能・スモールスタート</span>
-<h3 class="text-sm font-black text-slate-900 mb-1">クラウド業務ツール</h3>
-<p class="text-xs text-slate-600 mb-3">請求・勤怠など1業務から月数千円で試せます。</p>
-</div>
-<a href="#affiliate-ume-1" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">機能・料金を見る →</a>
-</div>
-<div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
-<div>
-<span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜必要な範囲で外注</span>
-<h3 class="text-sm font-black text-slate-900 mb-1">スポット事務代行</h3>
-<p class="text-xs text-slate-600 mb-3">経理・定型事務を必要な範囲だけ相談できます。</p>
-</div>
-<a href="#affiliate-ume-2" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">見積り・範囲を確認 →</a>
-</div>
-</div>
-</div>
-</section>
-<!-- 5. 業界別シミュレーター一覧（コンパクトグリッド） -->
-<section>
-<h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-3.5">
-業界別シミュレーター
-</h2>
-<div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
-<a href="construction/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div>
-<span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
-<h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">建設業・工務店版</h3>
-<p class="text-xs text-slate-500 mt-1">紙日報・見積の二重入力を20業種で試算</p>
-</div>
-<div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
-</a>
-<a href="logistics/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
-<div>
-<span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
-<h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">運送・物流業版</h3>
-<p class="text-xs text-slate-500 mt-1">紙の配車表・手書き点呼を20業態で試算</p>
-</div>
-<div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
-</a>
-<div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
-<span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
-<h3 class="text-xs sm:text-sm font-black text-slate-800">介護・医療版</h3>
-<p class="text-[11px] text-slate-400 mt-0.5">シフト・申し送り転記</p>
-</div>
-<div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
-<span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
-<h3 class="text-xs sm:text-sm font-black text-slate-800">一般企業・経理版</h3>
-<p class="text-[11px] text-slate-400 mt-0.5">請求書・経費・電帳法</p>
-</div>
-<div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
-<span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
-<h3 class="text-xs sm:text-sm font-black text-slate-800">飲食・小売店版</h3>
-<p class="text-[11px] text-slate-400 mt-0.5">レジ締め・FAX発注</p>
-</div>
-<div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
-<span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
-<h3 class="text-xs sm:text-sm font-black text-slate-800">不動産管理版</h3>
-<p class="text-[11px] text-slate-400 mt-0.5">退去立会い・更新手続き</p>
-</div>
-</div>
-</section>
-<!-- 6. 説得コピペ文面集（試算数値自動連動） -->
-<section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-<h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-1">
-説得コピペ文面集
-</h2>
-<p class="text-xs text-slate-500 mb-3.5">上の試算結果が自動で反映されます。</p>
-<div class="flex flex-wrap gap-2 mb-3">
-<button type="button" data-tpl="boss" class="tpl-tab bg-[#1e3a8a] text-white text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">社長向け</button>
-<button type="button" data-tpl="staff" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
-<button type="button" data-tpl="ringi" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">稟議書用</button>
-</div>
-<textarea id="tplText" readonly rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 leading-relaxed mb-3 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
+
+  <!-- 1. 上部固定PRバー（簡潔に1行表示） -->
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-600 py-1.5 px-3">
+    <span class="inline-block border border-slate-400 rounded px-1 py-0 text-[9px] font-black mr-1 bg-white">PR</span>
+    当ページのPRガイド枠にはアフィリエイト広告を含みます。
+  </div>
+
+  <!-- 2. ヘッダー（サブコピー1行化・余白スッキリ） -->
+  <header class="bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white py-8 sm:py-10 px-4 shadow-md">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="font-black leading-tight tracking-tight mb-2">
+        <span class="block text-sm sm:text-base text-blue-200 mb-1">脱・紙Excel総研</span>
+        <span class="block text-2xl sm:text-4xl">
+          中小企業の<span class="inline-block whitespace-nowrap">「隠れ損失」シミュレーター</span>
+        </span>
+      </h1>
+
+      <p class="text-xs sm:text-sm text-blue-100 font-medium">
+        紙・Excelの手作業コストを、公的統計ベースで30秒試算。
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a href="construction/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
+          建設業版を開く →
+        </a>
+        <a href="logistics/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
+          運送・物流業版を開く →
+        </a>
+        <a href="data.html" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
+          統計データを見る
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- 3. 30秒簡易チェッカー -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="bg-[#1e3a8a] text-white text-[11px] font-black px-2 py-0.5 rounded">30秒試算</span>
+        <h2 class="text-base sm:text-lg font-black text-slate-900">全業界共通チェッカー</h2>
+      </div>
+
+      <!-- セレクトボックス（選択肢テキスト短縮） -->
+      <div class="grid sm:grid-cols-2 gap-3.5 mb-2">
+        <div>
+          <label for="miniCostMode" class="block text-xs font-black text-slate-700 mb-1">時給基準</label>
+          <select id="miniCostMode" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
+            <option value="low" selected>2,300円（小規模目安）</option>
+            <option value="base">2,892円（全国平均）</option>
+            <option value="full">3,335円（福利費15.34%込）</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="miniReduction" class="block text-xs font-black text-slate-700 mb-1">削減率モデル</label>
+          <select id="miniReduction" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
+            <option value="0.30" selected>30%（標準）</option>
+            <option value="0.40">40%（定型化）</option>
+            <option value="0.50">50%（定型転記中心）</option>
+          </select>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400 mb-6">※賞与込・年間1,770時間換算の統計値</p>
+
+      <!-- スライダー2本（大きく見やすく） -->
+      <div class="grid sm:grid-cols-2 gap-6 mb-6">
+        <div>
+          <div class="flex justify-between items-center mb-2.5">
+            <label for="miniPeople" class="text-sm font-black text-slate-800">関わる人数</label>
+            <span id="miniPeopleVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">3名</span>
+          </div>
+          <input type="range" id="miniPeople" min="1" max="30" step="1" value="3" class="thumb-slider" />
+          <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
+            <span>1名</span>
+            <span>30名</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between items-center mb-2.5">
+            <label for="miniHours" class="text-sm font-black text-slate-800">1人・1日のムダ時間</label>
+            <span id="miniHoursVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">1.5時間</span>
+          </div>
+          <input type="range" id="miniHours" min="0.5" max="4" step="0.5" value="1.5" class="thumb-slider" />
+          <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
+            <span>0.5時間</span>
+            <span>4.0時間</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 試算結果（赤枠・クリーン表示＋免責折りたたみ） -->
+      <div class="bg-red-50 border-2 border-[#dc2626] rounded-2xl p-5 sm:p-6 text-center" aria-live="polite">
+        <div id="miniFormulaLabel" class="text-[11px] sm:text-xs font-black text-[#dc2626] mb-1">
+          年間コスト目安（削減率30%・時給2,300円・240日）
+        </div>
+        <div class="num-tabular text-3xl sm:text-5xl font-black text-[#dc2626] tracking-tight my-1">
+          年間 約<span id="miniAnnualMan">74.5</span>万円
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
+          3年間累積：<span id="miniThreeYearMan" class="num-tabular font-black text-slate-900 underline decoration-2 decoration-[#dc2626]/40">約223.6万円</span>
+        </div>
+
+        <!-- 免責・前提の折りたたみ -->
+        <details class="mt-4 text-left bg-white/80 border border-red-200 rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer hover:bg-white select-none">
+            <span>試算の前提・免責事項（クリックで開く）</span>
+            <svg class="accordion-arrow w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </summary>
+          <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1.5 leading-relaxed border-t border-red-100">
+            <p>※算出額は「人件費相当の時間価値」であり、残業削減等を伴わない限り現金支出が直接減るものではありません。浮いた時間をコア業務へ再配分する指標としてご活用ください。</p>
+            <p>※本試算は定常作業の時間換算のみを対象としており、例外対応の差し戻し工数や紙・印刷・郵送費は含みません。一方で、ツール導入に伴う初期・月額費用や、導入後の目視確認・移行期の並行運用にかかる工数も控除していないため、実際の純効果とは異なります。</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- 稟議メモコピー -->
+      <div class="mt-3.5 text-center">
+        <button type="button" id="copyResultBtn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
+          📋 稟議メモ用に試算結果をコピー
+        </button>
+        <span id="copyResultToast" class="hidden ml-2 text-xs font-bold text-emerald-700">コピーしました！</span>
+      </div>
+
+      <!-- 4. 規模別の動的ヒント＆PRガイド枠 -->
+      <div class="mt-6 pt-5 border-t border-slate-200">
+        <div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-xl p-3 text-xs sm:text-sm font-bold text-slate-800 leading-snug mb-4">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
+        <div id="ctaGrid" class="grid sm:grid-cols-2 gap-3">
+          <div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜単機能・スモールスタート</span>
+              <h3 class="text-sm font-black text-slate-900 mb-1">クラウド業務ツール</h3>
+              <p class="text-xs text-slate-600 mb-3">請求・勤怠など1業務から月額数千円程度で試せます。</p>
+            </div>
+            <a href="#affiliate-ume-1" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">機能・料金を見る →</a>
+          </div>
+          <div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">PR｜必要な範囲で外注</span>
+              <h3 class="text-sm font-black text-slate-900 mb-1">スポット事務代行</h3>
+              <p class="text-xs text-slate-600 mb-3">経理・定型事務を必要な範囲だけ相談できます。</p>
+            </div>
+            <a href="#affiliate-ume-2" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">見積り・範囲を確認 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 業界別シミュレーター一覧（コンパクトグリッド） -->
+    <section>
+      <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-3.5">
+        業界別シミュレーター
+      </h2>
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        <a href="construction/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+          <div>
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">建設業・工務店版</h3>
+            <p class="text-xs text-slate-500 mt-1">紙日報・見積の二重入力を20業種で試算</p>
+          </div>
+          <div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
+        </a>
+
+        <a href="logistics/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+          <div>
+            <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">運送・物流業版</h3>
+            <p class="text-xs text-slate-500 mt-1">紙の配車表・手書き点呼を20業態で試算</p>
+          </div>
+          <div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
+        </a>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
+          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
+          <h3 class="text-xs sm:text-sm font-black text-slate-800">介護・医療版</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">シフト・申し送り転記</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
+          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
+          <h3 class="text-xs sm:text-sm font-black text-slate-800">一般企業・経理版</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">請求書・経費・電帳法</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
+          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
+          <h3 class="text-xs sm:text-sm font-black text-slate-800">飲食・小売店版</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">レジ締め・FAX発注</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 opacity-75">
+          <span class="inline-block bg-slate-100 text-slate-500 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">準備中</span>
+          <h3 class="text-xs sm:text-sm font-black text-slate-800">不動産管理版</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">退去立会い・更新手続き</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 説得コピペ文面集（試算数値自動連動） -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-1">
+        説得コピペ文面集
+      </h2>
+      <p class="text-xs text-slate-500 mb-3.5">上の試算結果が自動で反映されます。</p>
+
+      <div class="flex flex-wrap gap-2 mb-3">
+        <button type="button" data-tpl="boss" class="tpl-tab bg-[#1e3a8a] text-white text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">社長向け</button>
+        <button type="button" data-tpl="staff" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
+        <button type="button" data-tpl="ringi" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">稟議書用</button>
+      </div>
+
+      <textarea id="tplText" readonly rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 leading-relaxed mb-3 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
 ※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。
 まずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。</textarea>
-<div class="flex items-center gap-3">
-<button type="button" id="copyTplBtn" class="bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors shadow-sm">
-文面をコピー
-</button>
-<span id="tplToast" class="hidden text-xs font-bold text-emerald-700">コピーしました！</span>
-</div>
-</section>
-<!-- 7. 更新履歴・算出根拠・免責事項（折りたたみでスッキリ格納） -->
-<section class="space-y-3">
-<!-- 解説ガイドバナー（1行） -->
-<a href="guide/" class="flex items-center justify-between bg-white border border-slate-200 hover:border-[#1e3a8a] rounded-xl px-4 py-3 shadow-sm transition-colors">
-<div class="flex items-center gap-2">
-<span class="text-sm">📘</span>
-<span class="text-xs sm:text-sm font-black text-slate-800">稟議・DX解説ガイド（補助金・進め方のコツ）</span>
-</div>
-<span class="text-xs font-black text-[#1e3a8a]">読む →</span>
-</a>
-<!-- 更新履歴（折りたたみ） -->
-<details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-<summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
-<span>更新履歴・お知らせ</span>
-<svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-</svg>
-</summary>
-<div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100">
-<ul class="space-y-1.5">
-<li><span class="font-bold text-slate-400 mr-2">2026.12</span>運送・物流業シミュレーター（20業態対応）をリリースしました。</li>
-<li><span class="font-bold text-slate-400 mr-2">2026.12</span>30秒簡易チェッカーを公的統計監査済みスペックへアップデートしました。</li>
-<li><span class="font-bold text-slate-400 mr-2">2026.12</span>サイト公開・建設業シミュレーター（20業種対応）をリリースしました。</li>
-<li><span class="font-bold text-slate-400 mr-2">2026.12</span>公的統計データ早見表・稟議DX解説ガイド・FAQを追加しました。</li>
-</ul>
-</div>
-</details>
-<!-- 算出根拠・参考資料・免責事項（折りたたみ） -->
-<details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-<summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
-<span>算出根拠・参考資料・免責事項</span>
-<svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-</svg>
-</summary>
-<div class="px-4 pb-4 pt-2 text-[11px] sm:text-xs text-slate-600 space-y-3 leading-relaxed border-t border-slate-100">
-<div class="grid sm:grid-cols-2 gap-3">
-<div>
-<h3 class="font-black text-slate-700 mb-1">計算単価・稼働日数の根拠（公的統計）</h3>
-<ul class="list-disc pl-4 space-y-0.5">
-<li>厚生労働省「令和7年賃金構造基本統計調査」（2026年公表）</li>
-<li>厚生労働省「毎月勤労統計調査 2025（令和7）年度分結果確報」（2026年公表）</li>
-<li>厚生労働省「令和7年・令和8年就労条件総合調査」（2025年・2026年公表）</li>
-<li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率」（2026年）</li>
-</ul>
-</div>
-<div>
-<h3 class="font-black text-slate-700 mb-1">業務課題・改善目安の参考</h3>
-<ul class="list-disc pl-4 space-y-0.5">
-<li>独立行政法人情報処理推進機構（IPA）「DX動向2026」（2026年公表）</li>
-<li>中小企業庁「2026年版 中小企業白書・小規模企業白書の概要」（2026年公表）</li>
-<li>東京商工会議所「中小企業のデジタルシフト・DX実態調査」（2025年公表）</li>
-</ul>
-</div>
-</div>
-<p class="pt-2 border-t border-slate-100">
-<strong class="text-slate-800">免責事項：</strong>本ツールの試算結果は、上記の公的統計に基づく時間単価・稼働日数の目安と、実務上の一般的な削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。各サービスの最新料金・無料トライアル条件・導入サポート範囲は、必ず公式サイトでご確認ください。
-</p>
-</div>
-</details>
-</section>
-</main>
-<!-- フッター（元リンク完全維持） -->
-<footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-<div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-<div class="flex flex-wrap items-center justify-center gap-4">
-<a href="index.html" class="text-white font-bold">トップ</a>
-<a href="construction/" class="hover:text-white transition-colors">建設業</a>
-<a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
-<a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
-<a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
-<a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
-<a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
-<a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
-<a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-</div>
-<p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
-</div>
-</footer>
-<script>
-(function () {
-// ==============================
-// 1. 計算基準マスタ
-// ==============================
-const STATS_DATA = {
-workingDaysPerYear: 240,
-hourlyRates: {
-low:  { rate: 2300, label: "2,300円", desc: "10〜99人規模・賞与込・法定福利費除く目安" },
-base: { rate: 2892, label: "2,892円", desc: "全国平均・賞与込・法定福利費除く" },
-full: { rate: 3335, label: "3,335円", desc: "全国平均・賞与＋法定福利費15.34%込実質コスト" }
-}
-};
-// ==============================
-// 2. PRガイド枠マスタ（テキスト短縮版）
-// ==============================
-const AFFILIATE_ITEMS = [
-// 梅枠：1〜3名規模
-{
-id: "ume_cloud",
-tier: "small",
-rank: "PR｜単機能・スモールスタート",
-title: "クラウド業務ツール",
-desc: "請求・勤怠など1業務から月数千円で試せます。",
-btnText: "機能・料金を見る →",
-url: "#affiliate-ume-1",
-enabled: true
-},
-{
-id: "ume_bpo",
-tier: "small",
-rank: "PR｜必要な範囲で外注",
-title: "スポット事務代行",
-desc: "経理・定型事務を必要な範囲だけ相談できます。",
-btnText: "見積り・範囲を確認 →",
-url: "#affiliate-ume-2",
-enabled: true
-},
-// 竹枠：4〜10名規模
-{
-id: "take_single",
-tier: "medium",
-rank: "PR｜転記・集計の省力化",
-title: "現場・集計クラウドアプリ",
-desc: "Excelの二重入力を軽減。無料期間で操作感を検証。",
-btnText: "無料で試してみる →",
-url: "#affiliate-take-1",
-enabled: true
-},
-{
-id: "take_backoffice",
-tier: "medium",
-rank: "PR｜部門間のデータ連携",
-title: "バックオフィス連携基盤",
-desc: "勤怠・給与・請求をまとめて連携して手作業を削減。",
-btnText: "資料ダウンロード（無料） →",
-url: "#affiliate-take-2",
-enabled: true
-},
-// 松枠：11名以上
-{
-id: "matsu_dx",
-tier: "large",
-rank: "PR｜部門横断の業務標準化",
-title: "ノーコード業務・DX基盤",
-desc: "部門間の分断や属人化を解消する標準化プラットフォーム。",
-btnText: "導入事例・資料を請求 →",
-url: "#affiliate-matsu-1",
-enabled: true
-},
-{
-id: "matsu_consult",
-tier: "large",
-rank: "PR｜棚卸し・伴走支援",
-title: "業務改善コンサル支援",
-desc: "業務の棚卸しから推進体制づくりまでプロに相談。",
-btnText: "無料相談・見積りを依頼 →",
-url: "#affiliate-matsu-2",
-enabled: true
-}
-];
-const DIAGNOSIS_TEXT = {
-small: "💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。",
-medium: "💡 4〜10名規模：二重入力やデータ分断が負担になりやすい規模。連携しやすい環境を無料期間で比較してみましょう。",
-large: "💡 11名以上：属人化の影響が大きい規模です。業務フローの棚卸しや部門横断での標準化が効果的です。"
-};
-const pEl = document.getElementById("miniPeople");
-const hEl = document.getElementById("miniHours");
-const cEl = document.getElementById("miniCostMode");
-const rEl = document.getElementById("miniReduction");
-const tplText = document.getElementById("tplText");
-let currentTplKey = "boss";
-let latestState = { p: 3, h: 1.5, man: "74.5", man3: "223.6", rateObj: STATS_DATA.hourlyRates.low, redPct: 30 };
-function getTplContent(key) {
-const s = latestState;
-if (key === "boss") {
-return ⁠お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約${s.man}万円相当（3年間累積で約${s.man3}万円相当）の規模になる目安が出ました。\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。\nまずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。⁠;
-}
-if (key === "staff") {
-return "いつも現場・事務のご対応ありがとうございます。毎日の手書き日報や転記作業の負担を減らすため、スマホ等で入力しやすい仕組みのテスト導入を検討しています。まずは一部の業務から無理なく試し、確認の手間が増えないかも見ながら進める予定ですので、ご意見があればぜひ教えてください。";
-}
-return ⁠【費用対効果（試算メモ）】\n現状の紙・Excel作業：${s.p}名／1日${s.h.toFixed(1)}時間／年間240日／時給${s.rateObj.label}（${s.rateObj.desc}）／削減率モデル${s.redPct}%\n試算結果：年間 約${s.man}万円相当（3年間累積 約${s.man3}万円相当の時間価値目安）\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。⁠;
-}
-function calcMini() {
-const p = parseInt(pEl.value, 10);
-const h = parseFloat(hEl.value);
-const rateObj = STATS_DATA.hourlyRates[cEl.value];
-const red = parseFloat(rEl.value);
-const redPct = Math.round(red * 100);
-const days = STATS_DATA.workingDaysPerYear;
-document.getElementById("miniPeopleVal").textContent = p + "名";
-document.getElementById("miniHoursVal").textContent = h.toFixed(1) + "時間";
-const annualYen = p * h * days * red * rateObj.rate;
-const man = (annualYen / 10000).toFixed(1);
-const man3 = ((annualYen * 3) / 10000).toFixed(1);
-document.getElementById("miniFormulaLabel").innerHTML =
-⁠年間コスト目安<span class="inline-block whitespace-nowrap">（削減率${redPct}%・時給${rateObj.label}・${days}日）</span>⁠;
-document.getElementById("miniAnnualMan").textContent = man;
-document.getElementById("miniThreeYearMan").textContent = "約" + man3 + "万円";
-// 規模別の動的出し分け
-const tier = p <= 3 ? "small" : (p <= 10 ? "medium" : "large");
-document.getElementById("diagnosisMsg").textContent = DIAGNOSIS_TEXT[tier];
-const items = AFFILIATE_ITEMS.filter(item => item.enabled && item.tier === tier).slice(0, 2);
-document.getElementById("ctaGrid").innerHTML = items.map(item => ⁠<div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between"> <div> <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">${item.rank}</span> <h3 class="text-sm font-black text-slate-900 mb-1">${item.title}</h3> <p class="text-xs text-slate-600 mb-3">${item.desc}</p> </div> <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">${item.btnText}</a> </div>⁠).join("");
-latestState = { p, h, man, man3, rateObj, redPct };
-tplText.value = getTplContent(currentTplKey);
-}
-[pEl, hEl, cEl, rEl].forEach(el => {
-el.addEventListener("input", calcMini);
-el.addEventListener("change", calcMini);
-});
-calcMini();
-// 結果コピーボタン
-document.getElementById("copyResultBtn").addEventListener("click", () => {
-const s = latestState;
-const text =
-⁠【紙・Excel事務コスト試算メモ】\n⁠ +
-⁠条件：${s.p}名 / 1日${s.h.toFixed(1)}時間 / 年間240日 / 時給${s.rateObj.label}（${s.rateObj.desc}） / 削減率モデル${s.redPct}%\n⁠ +
-⁠結果：年間 約${s.man}万円（3年間累積 約${s.man3}万円相当の時間価値目安）\n⁠ +
-⁠※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。⁠;
-copyText(text, document.getElementById("copyResultToast"));
-});
-// テンプレート切替・コピー
-document.querySelectorAll(".tpl-tab").forEach(btn => {
-btn.addEventListener("click", function () {
-document.querySelectorAll(".tpl-tab").forEach(b => {
-b.classList.remove("bg-[#1e3a8a]", "text-white");
-b.classList.add("bg-slate-100", "text-slate-700");
-});
-this.classList.remove("bg-slate-100", "text-slate-700");
-this.classList.add("bg-[#1e3a8a]", "text-white");
-currentTplKey = this.getAttribute("data-tpl");
-tplText.value = getTplContent(currentTplKey);
-});
-});
-document.getElementById("copyTplBtn").addEventListener("click", () => {
-copyText(tplText.value, document.getElementById("tplToast"));
-});
-function copyText(text, toastEl) {
-const showToast = () => {
-toastEl.classList.remove("hidden");
-setTimeout(() => toastEl.classList.add("hidden"), 2500);
-};
-if (navigator.clipboard && window.isSecureContext) {
-navigator.clipboard.writeText(text).then(showToast).catch(() => {
-if (fallbackCopy(text)) showToast();
-});
-} else {
-if (fallbackCopy(text)) showToast();
-}
-}
-function fallbackCopy(text) {
-const tmp = document.createElement("textarea");
-tmp.value = text;
-document.body.appendChild(tmp);
-tmp.select();
-let ok = false;
-try { ok = document.execCommand("copy"); } catch (e) {}
-document.body.removeChild(tmp);
-return ok;
-}
-})();
-</script>
+      <div class="flex items-center gap-3">
+        <button type="button" id="copyTplBtn" class="bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors shadow-sm">
+          文面をコピー
+        </button>
+        <span id="tplToast" class="hidden text-xs font-bold text-emerald-700">コピーしました！</span>
+      </div>
+    </section>
+
+    <!-- 7. 更新履歴・算出根拠・免責事項（折りたたみでスッキリ格納） -->
+    <section class="space-y-3">
+      <!-- 解説ガイドバナー（1行） -->
+      <a href="guide/" class="flex items-center justify-between bg-white border border-slate-200 hover:border-[#1e3a8a] rounded-xl px-4 py-3 shadow-sm transition-colors">
+        <div class="flex items-center gap-2">
+          <span class="text-sm">📘</span>
+          <span class="text-xs sm:text-sm font-black text-slate-800">稟議・DX解説ガイド（補助金・進め方のコツ）</span>
+        </div>
+        <span class="text-xs font-black text-[#1e3a8a]">読む →</span>
+      </a>
+
+      <!-- 更新履歴（折りたたみ） -->
+      <details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+        <summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
+          <span>更新履歴・お知らせ</span>
+          <svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100">
+          <ul class="space-y-1.5">
+            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>運送・物流業シミュレーター（20業態対応）をリリースしました。</li>
+            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>30秒簡易チェッカーを公的統計監査済みスペックへアップデートしました。</li>
+            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>サイト公開・建設業シミュレーター（20業種対応）をリリースしました。</li>
+            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>公的統計データ早見表・稟議DX解説ガイド・FAQを追加しました。</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 算出根拠・参考資料・免責事項（折りたたみ） -->
+      <details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+        <summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
+          <span>算出根拠・参考資料・免責事項</span>
+          <svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </summary>
+        <div class="px-4 pb-4 pt-2 text-[11px] sm:text-xs text-slate-600 space-y-3 leading-relaxed border-t border-slate-100">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <h3 class="font-black text-slate-700 mb-1">計算単価・稼働日数の根拠（公的統計）</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>厚生労働省「令和7年賃金構造基本統計調査」（2026年公表）</li>
+                <li>厚生労働省「毎月勤労統計調査 2025（令和7）年度分結果確報」（2026年公表）</li>
+                <li>厚生労働省「令和7年・令和8年就労条件総合調査」（2025年・2026年公表）</li>
+                <li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率」（2026年）</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-black text-slate-700 mb-1">業務課題・改善目安の参考</h3>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>独立行政法人情報処理推進機構（IPA）「DX動向2026」（2026年公表）</li>
+                <li>中小企業庁「2026年版 中小企業白書・小規模企業白書の概要」（2026年公表）</li>
+                <li>東京商工会議所「中小企業のデジタルシフト・DX実態調査」（2025年公表）</li>
+              </ul>
+            </div>
+          </div>
+          <p class="pt-2 border-t border-slate-100">
+            <strong class="text-slate-800">免責事項：</strong>本ツールの試算結果は、上記の公的統計に基づく時間単価・稼働日数の目安と、実務上の一般的な削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。各サービスの最新料金・無料トライアル条件・導入サポート範囲は、必ず公式サイトでご確認ください。
+          </p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- フッター（元リンク完全維持） -->
+  <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="index.html" class="text-white font-bold">トップ</a>
+        <a href="construction/" class="hover:text-white transition-colors">建設業</a>
+        <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+        <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
+        <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
+        <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+      </div>
+      <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // ==============================
+      // 1. 計算基準マスタ
+      // ==============================
+      const STATS_DATA = {
+        workingDaysPerYear: 240,
+        hourlyRates: {
+          low:  { rate: 2300, label: "2,300円", desc: "10〜99人規模・賞与込・法定福利費除く目安" },
+          base: { rate: 2892, label: "2,892円", desc: "全国平均・賞与込・法定福利費除く" },
+          full: { rate: 3335, label: "3,335円", desc: "全国平均・賞与＋法定福利費15.34%込実質コスト" }
+        }
+      };
+
+      // ==============================
+      // 2. PRガイド枠マスタ（テキスト短縮版）
+      // ==============================
+      const AFFILIATE_ITEMS = [
+        // 梅枠：1〜3名規模
+        {
+          id: "ume_cloud",
+          tier: "small",
+          rank: "PR｜単機能・スモールスタート",
+          title: "クラウド業務ツール",
+          desc: "請求・勤怠など1業務から月額数千円程度で試せます。",
+          btnText: "機能・料金を見る →",
+          url: "#affiliate-ume-1",
+          enabled: true
+        },
+        {
+          id: "ume_bpo",
+          tier: "small",
+          rank: "PR｜必要な範囲で外注",
+          title: "スポット事務代行",
+          desc: "経理・定型事務を必要な範囲だけ相談できます。",
+          btnText: "見積り・範囲を確認 →",
+          url: "#affiliate-ume-2",
+          enabled: true
+        },
+        // 竹枠：4〜10名規模
+        {
+          id: "take_single",
+          tier: "medium",
+          rank: "PR｜転記・集計の省力化",
+          title: "現場・集計クラウドアプリ",
+          desc: "Excelの二重入力を軽減。無料期間で操作感を検証。",
+          btnText: "無料で試してみる →",
+          url: "#affiliate-take-1",
+          enabled: true
+        },
+        {
+          id: "take_backoffice",
+          tier: "medium",
+          rank: "PR｜部門間のデータ連携",
+          title: "バックオフィス連携基盤",
+          desc: "勤怠・給与・請求をまとめて連携して手作業を削減。",
+          btnText: "資料ダウンロード（無料） →",
+          url: "#affiliate-take-2",
+          enabled: true
+        },
+        // 松枠：11名以上
+        {
+          id: "matsu_dx",
+          tier: "large",
+          rank: "PR｜部門横断の業務標準化",
+          title: "ノーコード業務・DX基盤",
+          desc: "部門間の分断や属人化を解消する標準化プラットフォーム。",
+          btnText: "導入事例・資料を請求 →",
+          url: "#affiliate-matsu-1",
+          enabled: true
+        },
+        {
+          id: "matsu_consult",
+          tier: "large",
+          rank: "PR｜棚卸し・伴走支援",
+          title: "業務改善コンサル支援",
+          desc: "業務の棚卸しから推進体制づくりまでプロに相談。",
+          btnText: "無料相談・見積りを依頼 →",
+          url: "#affiliate-matsu-2",
+          enabled: true
+        }
+      ];
+
+      const DIAGNOSIS_TEXT = {
+        small: "💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。",
+        medium: "💡 4〜10名規模：二重入力やデータ分断が負担になりやすい規模。連携しやすい環境を無料期間で比較してみましょう。",
+        large: "💡 11名以上：属人化の影響が大きい規模です。業務フローの棚卸しや部門横断での標準化が効果的です。"
+      };
+
+      const pEl = document.getElementById("miniPeople");
+      const hEl = document.getElementById("miniHours");
+      const cEl = document.getElementById("miniCostMode");
+      const rEl = document.getElementById("miniReduction");
+      const tplText = document.getElementById("tplText");
+      let currentTplKey = "boss";
+      let latestState = { p: 3, h: 1.5, man: "74.5", man3: "223.6", rateObj: STATS_DATA.hourlyRates.low, redPct: 30 };
+
+      function getTplContent(key) {
+        const s = latestState;
+        if (key === "boss") {
+          return `お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約${s.man}万円相当（3年間累積で約${s.man3}万円相当）の規模になる目安が出ました。\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。\nまずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。`;
+        }
+        if (key === "staff") {
+          return "いつも現場・事務のご対応ありがとうございます。毎日の手書き日報や転記作業の負担を減らすため、スマホ等で入力しやすい仕組みのテスト導入を検討しています。まずは一部の業務から無理なく試し、確認の手間が増えないかも見ながら進める予定ですので、ご意見があればぜひ教えてください。";
+        }
+        return `【費用対効果（試算メモ）】\n現状の紙・Excel作業：${s.p}名／1日${s.h.toFixed(1)}時間／年間240日／時給${s.rateObj.label}（${s.rateObj.desc}）／削減率モデル${s.redPct}%\n試算結果：年間 約${s.man}万円相当（3年間累積 約${s.man3}万円相当の時間価値目安）\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。`;
+      }
+
+      function calcMini() {
+        const p = parseInt(pEl.value, 10);
+        const h = parseFloat(hEl.value);
+        const rateObj = STATS_DATA.hourlyRates[cEl.value];
+        const red = parseFloat(rEl.value);
+        const redPct = Math.round(red * 100);
+        const days = STATS_DATA.workingDaysPerYear;
+
+        document.getElementById("miniPeopleVal").textContent = p + "名";
+        document.getElementById("miniHoursVal").textContent = h.toFixed(1) + "時間";
+
+        const annualYen = p * h * days * red * rateObj.rate;
+        const man = (annualYen / 10000).toFixed(1);
+        const man3 = ((annualYen * 3) / 10000).toFixed(1);
+
+        document.getElementById("miniFormulaLabel").textContent =
+          `年間コスト目安（削減率${redPct}%・時給${rateObj.label}・${days}日）`;
+        document.getElementById("miniAnnualMan").textContent = man;
+        document.getElementById("miniThreeYearMan").textContent = "約" + man3 + "万円";
+
+        // 規模別の動的出し分け
+        const tier = p <= 3 ? "small" : (p <= 10 ? "medium" : "large");
+        document.getElementById("diagnosisMsg").textContent = DIAGNOSIS_TEXT[tier];
+
+        const items = AFFILIATE_ITEMS.filter(item => item.enabled && item.tier === tier).slice(0, 2);
+        document.getElementById("ctaGrid").innerHTML = items.map(item => `
+          <div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">${item.rank}</span>
+              <h3 class="text-sm font-black text-slate-900 mb-1">${item.title}</h3>
+              <p class="text-xs text-slate-600 mb-3">${item.desc}</p>
+            </div>
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">${item.btnText}</a>
+          </div>
+        `).join("");
+
+        latestState = { p, h, man, man3, rateObj, redPct };
+        tplText.value = getTplContent(currentTplKey);
+      }
+
+      [pEl, hEl, cEl, rEl].forEach(el => {
+        el.addEventListener("input", calcMini);
+        el.addEventListener("change", calcMini);
+      });
+      calcMini();
+
+      // 結果コピーボタン
+      document.getElementById("copyResultBtn").addEventListener("click", () => {
+        const s = latestState;
+        const text =
+          `【紙・Excel事務コスト試算メモ】\n` +
+          `条件：${s.p}名 / 1日${s.h.toFixed(1)}時間 / 年間240日 / 時給${s.rateObj.label}（${s.rateObj.desc}） / 削減率モデル${s.redPct}%\n` +
+          `結果：年間 約${s.man}万円（3年間累積 約${s.man3}万円相当の時間価値目安）\n` +
+          `※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。`;
+        copyText(text, document.getElementById("copyResultToast"));
+      });
+
+      // テンプレート切替・コピー
+      document.querySelectorAll(".tpl-tab").forEach(btn => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".tpl-tab").forEach(b => {
+            b.classList.remove("bg-[#1e3a8a]", "text-white");
+            b.classList.add("bg-slate-100", "text-slate-700");
+          });
+          this.classList.remove("bg-slate-100", "text-slate-700");
+          this.classList.add("bg-[#1e3a8a]", "text-white");
+          currentTplKey = this.getAttribute("data-tpl");
+          tplText.value = getTplContent(currentTplKey);
+        });
+      });
+
+      document.getElementById("copyTplBtn").addEventListener("click", () => {
+        copyText(tplText.value, document.getElementById("tplToast"));
+      });
+
+      function copyText(text, toastEl) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+        toastEl.classList.remove("hidden");
+        setTimeout(() => toastEl.classList.add("hidden"), 2500);
+      }
+
+      function fallbackCopy(text) {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
+    })();
+  </script>
 </body>
 </html>
