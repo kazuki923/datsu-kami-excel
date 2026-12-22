@@ -1,1145 +1,1276 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>運送・物流業の事務・配車コスト削減シミュレーター｜30秒でムダ損と解決策を診断</title>
-<meta name="description" content="紙の配車表や手書き点呼、乗務日報のExcel転記で毎年いくら損しているか30秒で試算。軽貨物・一般貨物・冷蔵冷凍・幹線輸送など20業態プリセット対応。社長・経理向けのA4稟議印刷やLINE・X共有もワンタップ。" />
-<link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/logistics/" />
-<!-- OGP / Twitter Card -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="運送・物流業の事務・配車コスト削減シミュレーター｜30秒でムダ損と解決策を診断" />
-<meta property="og:description" content="紙の配車表や手書き点呼、乗務日報の転記で毎年いくら損しているか30秒で試算。20業態プリセット対応・A4稟議印刷＆LINE共有ワンタップ。" />
-<meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/logistics/" />
-<meta property="og:site_name" content="脱・紙Excel総研｜運送・物流業版" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="運送・物流業の事務・配車コスト削減シミュレーター" />
-<meta name="twitter:description" content="紙の配車表・手書き点呼・日報転記で毎年いくら損しているか30秒で試算。20業態プリセット対応。" />
-<!-- 構造化データ（JSON-LD：WebApplication / FAQPage） -->
-<script type="application/ld+json">
-{
-"@context": "https://schema.org",
-"@graph": [
-{
-"@type": "WebApplication",
-"name": "運送・物流業の事務・配車コスト削減シミュレーター",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "All",
-"description": "紙の配車表やFAX転記、手書き点呼・乗務日報による年間事務コストの削減余地を30秒で試算できる運送・物流業向けシミュレーター。20業態プリセット対応。",
-"offers": {
-"@type": "Offer",
-"price": "0",
-"priceCurrency": "JPY"
-}
-},
-{
-"@type": "FAQPage",
-"mainEntity": [
-{
-"@type": "Question",
-"name": "2024年問題（残業上限規制）の対策と紙の日報・配車表のデジタル化はどう関係しますか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "ドライバーの運転時間だけでなく、帰社後の手書き日報・点呼記録の記入や、配車担当・事務員によるExcel転記・残業集計が労働時間を圧迫しています。アナログ作業を減らすことで、時間外労働の上限規制遵守と本来の運行管理への時間再配分につながります。"
-}
-},
-{
-"@type": "Question",
-"name": "保有車両5〜10台の小規模な運送会社でもコスト削減できますか？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "高額な基幹システムを導入しなくても、月数千円からの単機能クラウド（勤怠・請求・日報）や、必要な範囲だけ依頼できるオンライン事務代行、法人ETC・ガソリンカードによる精算自動化など、規模に合ったスモールスタートが可能です。"
-}
-},
-{
-"@type": "Question",
-"name": "社長や配車係に業務改善の予算を納得してもらうには？",
-"acceptedAnswer": {
-"@type": "Answer",
-"text": "試算結果画面の「稟議・相談用にA4印刷（PDF）」または「LINEで社長・経理へ送る」機能を使うと、現在の事務作業で削減余地のある年間金額と3年間の累積額を1枚のレポートとして共有できます。"
-}
-}
-]
-}
-]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-<style>
-body {
-font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-background-color: #f1f5f9;
--webkit-tap-highlight-color: transparent;
-}
-.num-tabular {
-font-variant-numeric: tabular-nums;
-}
-input[type="range"].thumb-slider {
--webkit-appearance: none;
-appearance: none;
-width: 100%;
-height: 10px;
-background: #e2e8f0;
-border-radius: 999px;
-outline: none;
-cursor: pointer;
-}
-input[type="range"].thumb-slider::-webkit-slider-thumb {
--webkit-appearance: none;
-appearance: none;
-width: 30px;
-height: 30px;
-border-radius: 50%;
-background: #ffffff;
-border: 6px solid #ea580c;
-box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
-cursor: pointer;
-}
-input[type="range"].thumb-slider::-moz-range-thumb {
-width: 30px;
-height: 30px;
-border-radius: 50%;
-background: #ffffff;
-border: 6px solid #ea580c;
-box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
-cursor: pointer;
-}
-@keyframes fadeSlideUp {
-from { opacity: 0; transform: translateY(14px); }
-to { opacity: 1; transform: translateY(0); }
-}
-.reveal-animate {
-animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes recalcPulse {
-0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
-100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-}
-.recalc-flash {
-animation: recalcPulse 0.55s ease-out;
-}
-.safe-pb {
-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-}
-/* 印刷専用スタイル（A4稟議書・相談レポート出力用） */
-.print-only { display: none; }
-@media print {
-@page { size: A4 portrait; margin: 12mm 14mm; }
-body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5pt !important; }
-.no-print { display: none !important; }
-.print-only { display: block !important; }
-#mainContainer { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-#resultWrapper { display: block !important; margin-top: 0 !important; }
-.print-card-clean { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; break-inside: avoid; }
-.print-danger-card { box-shadow: none !important; border: 2px solid #dc2626 !important; break-inside: avoid; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>運送・物流業の事務・配車コスト削減シミュレーター｜30秒でムダ損と解決策を診断</title>
+  <meta name="description" content="紙の配車表や手書き点呼、乗務日報のExcel転記で毎年いくら損しているか30秒で試算。軽貨物・一般貨物・冷蔵冷凍・幹線輸送など20業態プリセット対応。社長・経理向けのA4稟議印刷やLINE・X共有もワンタップ。" />
+  <link rel="canonical" href="https://example.com/logistics/" />
+
+  <!-- OGP / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="運送・物流業の事務・配車コスト削減シミュレーター｜30秒でムダ損と解決策を診断" />
+  <meta property="og:description" content="紙の配車表や手書き点呼、乗務日報の転記で毎年いくら損しているか30秒で試算。20業態プリセット対応・A4稟議印刷＆LINE共有ワンタップ。" />
+  <meta property="og:url" content="https://example.com/logistics/" />
+  <meta property="og:site_name" content="脱・紙Excel総研｜運送・物流業版" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="運送・物流業の事務・配車コスト削減シミュレーター" />
+  <meta name="twitter:description" content="紙の配車表・手書き点呼・日報転記で毎年いくら損しているか30秒で試算。20業態プリセット対応。" />
+
+  <!-- 構造化データ（JSON-LD：WebApplication / FAQPage） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "運送・物流業の事務・配車コスト削減シミュレーター",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "紙の配車表やFAX転記、手書き点呼・乗務日報による年間事務コストの削減余地を30秒で試算できる運送・物流業向けシミュレーター。20業態プリセット対応。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2024年問題（残業上限規制）の対策と紙の日報・配車表のデジタル化はどう関係しますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ドライバーの運転時間だけでなく、帰社後の手書き日報・点呼記録の記入や、配車担当・事務員によるExcel転記・残業集計が労働時間を圧迫しています。アナログ作業を減らすことで、時間外労働の上限規制遵守と本来の運行管理への時間再配分につながります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "保有車両5〜10台の小規模な運送会社でもコスト削減できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "高額な基幹システムを導入しなくても、月数千円からの単機能クラウド（勤怠・請求・日報）や、必要な範囲だけ依頼できるオンライン事務代行、法人ETC・ガソリンカードによる精算自動化など、規模に合ったスモールスタートが可能です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "社長や配車係に業務改善の予算を納得してもらうには？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "試算結果画面の「稟議・相談用にA4印刷（PDF）」または「LINEで社長・経理へ送る」機能を使うと、現在の事務作業で削減余地のある年間金額と3年間の累積額を1枚のレポートとして共有できます。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].thumb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-animate {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes recalcPulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .recalc-flash {
+      animation: recalcPulse 0.55s ease-out;
+    }
+    .safe-pb {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* 印刷専用スタイル（A4稟議書・相談レポート出力用） */
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 14mm; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5pt !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      #mainContainer { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #resultWrapper { display: block !important; margin-top: 0 !important; }
+      .print-card-clean { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; break-inside: avoid; }
+      .print-danger-card { box-shadow: none !important; border: 2px solid #dc2626 !important; break-inside: avoid; }
+    }
+  </style>
 </head>
 <body class="text-slate-900 antialiased">
-<!-- ファーストビュー最上部：PR表記固定（印刷時は非表示） -->
-<div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
-※本ページにはプロモーション（広告）が含まれます
-</div>
-<!-- 印刷時専用：A4社内稟議・業務改善試算レポートヘッダー -->
-<div class="print-only border-b-2 border-slate-900 pb-3 mb-4">
-<div class="flex items-center justify-between mb-1">
-<span class="inline-block border border-slate-900 px-2 py-0.5 text-[9pt] font-bold">社内検討・業務効率化 試算レポート</span>
-<span id="printDateLabel" class="text-[9pt] text-slate-600">出力日：2026年</span>
-</div>
-<h2 class="text-[16pt] font-black text-slate-900 leading-tight">
-運送・物流業の事務・配車コスト削減シミュレーション結果
-</h2>
-<p id="printConditionSummary" class="text-[9.5pt] font-bold text-slate-700 mt-1.5 bg-slate-100 p-2 rounded">
-試算条件：車両・ドライバー10名 / 配車・事務担当3名 / 日次事務2.0時間 / 月末処理20時間 / 紙・FAX・Excel中心
-</p>
-</div>
-<div id="mainContainer" class="max-w-lg mx-auto px-3.5 pt-3.5 safe-pb">
-<!-- ヘッダー（印刷時は非表示） -->
-<header class="no-print bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white rounded-2xl p-5 mb-3.5 shadow-lg">
-<div class="inline-flex items-center gap-1.5 bg-orange-500 text-white text-[11px] font-black px-2.5 py-1 rounded-full mb-2.5">
-<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-</svg>
-<span class="whitespace-nowrap">運送・物流業の社長・配車係向け｜30秒診断</span>
-</div>
-<h1 id="pageTitle" class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
-運送・物流業の事務・配車コスト削減シミュレーター
-</h1>
-<p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
-紙の配車表・手書き点呼・日報のExcel転記で毎年いくら損している？5つの数字を選ぶだけで「隠れ損失」と「最適な解決策」がすぐ出ます。
-</p>
-</header>
-<!-- コンパクト1行プリセットバー＋代表4クイックチップ -->
-<section id="presetSelectorSection" class="no-print bg-white border border-slate-200 rounded-2xl p-3 mb-3.5 shadow-sm">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-1.5 min-w-0">
-<span class="shrink-0 bg-blue-50 text-[#1e3a8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
-<span id="activePresetName" class="text-xs font-extrabold text-slate-700 truncate">業態・規模から自動セット</span>
-</div>
-<div class="flex items-center gap-1.5 shrink-0">
-<button type="button" id="clearPresetBtn" class="hidden text-[11px] font-bold text-slate-400 hover:text-slate-700 px-1.5 py-1 cursor-pointer">
-解除
-</button>
-<button type="button" id="openPresetDrawerBtn"
-class="bg-slate-100 hover:bg-blue-50 text-[#1e3a8a] border border-slate-200 text-xs font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
-<span>20業態から選ぶ</span>
-<svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-</svg>
-</button>
-</div>
-</div>
-<!-- 代表4パターンのワンタップクイックチップ -->
-<div class="grid grid-cols-4 gap-1.5 mt-2 pt-2 border-t border-slate-100">
-<button type="button" data-quick-preset="kei-kamotsu-solo" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
-軽貨物・個人
-</button>
-<button type="button" data-quick-preset="jiba-ippan" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
-地場・一般貨物
-</button>
-<button type="button" data-quick-preset="reizou-reitou" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
-冷蔵・冷凍
-</button>
-<button type="button" data-quick-preset="kansen-chuken" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
-中堅・幹線輸送
-</button>
-</div>
-<!-- 20業態選択ドロワー（初期非表示） -->
-<div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-slate-200">
-<div class="flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
-<button type="button" data-cat="all" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#1e3a8a] text-white cursor-pointer">
-すべて(20)
-</button>
-<button type="button" data-cat="small" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-軽貨物・小規模
-</button>
-<button type="button" data-cat="special" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-専門貨物・特殊
-</button>
-<button type="button" data-cat="trunk" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-幹線・中堅・倉庫
-</button>
-</div>
-<div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
-</div>
-</section>
-<!-- 入力フォームカード -->
-<section id="inputFormSection" class="no-print bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-5">
-<!-- Q1. 従業員・ドライバー数 -->
-<div class="pb-4 border-b border-slate-100">
-<div class="flex justify-between items-center gap-2 mb-2.5">
-<label for="empRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
-<span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q1</span>
-<span class="whitespace-nowrap">従業員・ドライバー数は？</span>
-</label>
-<span id="empVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">10名</span>
-</div>
-<div class="flex items-center gap-2.5">
-<button type="button" data-step-target="empRange" data-step-delta="-1" aria-label="従業員数を減らす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
-<input type="range" id="empRange" min="1" max="150" step="1" value="10" class="thumb-slider" />
-<button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
-</div>
-<div class="grid grid-cols-4 gap-1.5 mt-2.5">
-<button type="button" data-preset-target="empRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3名</button>
-<button type="button" data-preset-target="empRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10名</button>
-<button type="button" data-preset-target="empRange" data-preset-val="25" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">25名</button>
-<button type="button" data-preset-target="empRange" data-preset-val="100" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">100名</button>
-</div>
-</div>
-<!-- Q2. 配車・点呼・請求をやる人数 -->
-<div class="pb-4 border-b border-slate-100">
-<div class="flex justify-between items-center gap-2 mb-2.5">
-<label for="usersRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
-<span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q2</span>
-<span class="whitespace-nowrap">配車・点呼・請求担当は？</span>
-</label>
-<span id="usersVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">3名</span>
-</div>
-<div class="flex items-center gap-2.5">
-<button type="button" data-step-target="usersRange" data-step-delta="-1" aria-label="担当人数を減らす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
-<input type="range" id="usersRange" min="1" max="99" step="1" value="3" class="thumb-slider" />
-<button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
-</div>
-<div class="grid grid-cols-4 gap-1.5 mt-2.5">
-<button type="button" data-preset-target="usersRange" data-preset-val="1" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">1名</button>
-<button type="button" data-preset-target="usersRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3名</button>
-<button type="button" data-preset-target="usersRange" data-preset-val="5" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">5名</button>
-<button type="button" data-preset-target="usersRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10名</button>
-</div>
-</div>
-<!-- Q3. 1日の日報・点呼・配車事務 -->
-<div class="pb-4 border-b border-slate-100">
-<div class="flex justify-between items-center gap-2 mb-2.5">
-<label for="dailyRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
-<span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q3</span>
-<span class="whitespace-nowrap">1日の日報・点呼・配車事務は？</span>
-</label>
-<span id="dailyVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">2.0時間</span>
-</div>
-<div class="flex items-center gap-2.5">
-<button type="button" data-step-target="dailyRange" data-step-delta="-0.5" aria-label="日常事務時間を減らす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
-<input type="range" id="dailyRange" min="0" max="5" step="0.5" value="2.0" class="thumb-slider" />
-<button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日常事務時間を増やす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
-</div>
-<div class="grid grid-cols-4 gap-1.5 mt-2.5">
-<button type="button" data-preset-target="dailyRange" data-preset-val="0.5" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">0.5時間</button>
-<button type="button" data-preset-target="dailyRange" data-preset-val="1.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">1.0時間</button>
-<button type="button" data-preset-target="dailyRange" data-preset-val="2.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">2.0時間</button>
-<button type="button" data-preset-target="dailyRange" data-preset-val="3.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3.0時間</button>
-</div>
-</div>
-<!-- Q4. 月末の請求・運賃集計・給与計算 -->
-<div class="pb-4 border-b border-slate-100">
-<div class="flex justify-between items-center gap-2 mb-2.5">
-<label for="costHoursRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
-<span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q4</span>
-<span class="whitespace-nowrap">月末の請求・運賃集計は？</span>
-</label>
-<span id="costHoursVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">20時間</span>
-</div>
-<div class="flex items-center gap-2.5">
-<button type="button" data-step-target="costHoursRange" data-step-delta="-2" aria-label="月末処理時間を減らす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
-<input type="range" id="costHoursRange" min="0" max="100" step="2" value="20" class="thumb-slider" />
-<button type="button" data-step-target="costHoursRange" data-step-delta="2" aria-label="月末処理時間を増やす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
-</div>
-<div class="grid grid-cols-4 gap-1.5 mt-2.5">
-<button type="button" data-preset-target="costHoursRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10時間</button>
-<button type="button" data-preset-target="costHoursRange" data-preset-val="20" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">20時間</button>
-<button type="button" data-preset-target="costHoursRange" data-preset-val="40" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">40時間</button>
-<button type="button" data-preset-target="costHoursRange" data-preset-val="60" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">60時間</button>
-</div>
-</div>
-<!-- Q5. 現在の主な管理方法 -->
-<div>
-<span class="flex items-center gap-1.5 text-sm sm:text-base font-black text-slate-800 mb-2.5">
-<span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q5</span>
-<span>現在の主な管理方法は？</span>
-</span>
-<div class="grid grid-cols-2 gap-2.5">
-<button type="button" data-method="paper_excel"
-class="method-btn border-2 border-[#1e3a8a] bg-blue-50 text-[#1e3a8a] rounded-xl py-3.5 px-2 text-center font-black text-xs sm:text-sm cursor-pointer leading-snug">
-<span class="block whitespace-nowrap">紙・FAX・Excel中心</span>
-<span class="inline-block mt-1 text-[11px] font-bold bg-white px-2 py-0.5 rounded-full whitespace-nowrap">削減目安 30%</span>
-</button>
-<button type="button" data-method="partial_app"
-class="method-btn border-2 border-slate-200 bg-white text-slate-600 rounded-xl py-3.5 px-2 text-center font-black text-xs sm:text-sm cursor-pointer leading-snug">
-<span class="block whitespace-nowrap">一部アプリ併用</span>
-<span class="inline-block mt-1 text-[11px] font-bold bg-slate-100 px-2 py-0.5 rounded-full whitespace-nowrap">削減目安 15%</span>
-</button>
-</div>
-</div>
-<!-- 折りたたみ：時給目安・法定福利費 -->
-<details id="advancedSettingsDetails" class="pt-1 text-xs text-slate-600 group">
-<summary class="flex items-center gap-1.5 font-bold text-slate-500 hover:text-slate-800 cursor-pointer select-none py-1.5 list-none">
-<svg class="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-</svg>
-<span>時給目安・法定福利費の微調整（初期値：運送・小規模目安）</span>
-</summary>
-<div class="mt-2.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-<div class="flex justify-between items-center">
-<label for="wageRange" class="font-extrabold text-slate-700">時給目安（税抜・額面ベース）</label>
-<span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#1e3a8a]">2,300円</span>
-</div>
-<div class="flex items-center gap-2.5">
-<button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-300 text-lg font-black text-slate-700 flex items-center justify-center cursor-pointer">−</button>
-<input type="range" id="wageRange" min="1500" max="5000" step="50" value="2300" class="thumb-slider" />
-<button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
-class="step-btn w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-300 text-lg font-black text-slate-700 flex items-center justify-center cursor-pointer">＋</button>
-</div>
-<label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
-<input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#1e3a8a] rounded cursor-pointer" />
-<span class="font-bold text-slate-700 leading-snug">法定福利費（会社負担の社会保険料等：＋15%仮定）を加算する</span>
-</label>
-</div>
-</details>
-<!-- 特大オレンジボタン -->
-<div class="pt-1">
-<button type="button" id="revealBtn"
-class="w-full bg-gradient-to-r from-[#ea580c] to-[#f97316] hover:from-[#c2410c] hover:to-[#ea580c] active:scale-[0.99] text-white font-black text-base sm:text-lg py-4 px-4 rounded-2xl shadow-lg shadow-orange-600/25 flex items-center justify-center gap-2 cursor-pointer">
-<span class="whitespace-nowrap">うちの損失額と解決策を見る</span>
-<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-</svg>
-</button>
-</div>
-</section>
-<!-- 初期状態では非表示：ボタンを押すと展開 -->
-<div id="resultWrapper" class="hidden mt-5 space-y-5 scroll-mt-10">
-<!-- 再試算・条件変更への戻り誘導バー -->
-<div class="no-print bg-blue-50/90 border border-blue-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-<div class="flex items-center gap-1.5 min-w-0">
-<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-<span class="text-[11px] sm:text-xs font-extrabold text-slate-700 truncate">上のスライダーを動かすと自動で再計算されます</span>
-</div>
-<button type="button" id="scrollToInputsBtn"
-class="shrink-0 bg-white hover:bg-blue-100 text-[#1e3a8a] border border-blue-300 text-[11px] font-black px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
-<span>条件を変更する ↑</span>
-</button>
-</div>
-<!-- 損失突きつけ赤字警告カード -->
-<section id="lossResultCard" class="print-danger-card bg-white border-2 border-[#dc2626] rounded-2xl p-4 sm:p-5 shadow-md">
-<div class="bg-red-50/80 rounded-xl p-4 text-center border border-red-200 mb-4">
-<div class="inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-black text-[#dc2626] mb-1.5 whitespace-nowrap">
-<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-</svg>
-<span>今のやり方で削減余地のある事務コスト</span>
-</div>
-<div id="annualLossMain" class="text-[13px] sm:text-base font-extrabold text-slate-700 leading-snug my-1">
-<div class="no-print whitespace-nowrap">紙とExcelで毎年ドブに捨てているコスト：</div>
-<div class="print-only whitespace-nowrap">紙とExcel運用における年間削減余地（試算目安）：</div>
-<div class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1.5">
-<span class="num-tabular whitespace-nowrap text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight">年間 約133.3万円</span>
-<span class="num-tabular whitespace-nowrap text-sm sm:text-lg font-black text-slate-800">（504時間分）</span>
-</div>
-</div>
-<!-- 削減可能割合の視覚プログレスバー -->
-<div class="mt-3 pt-2.5 border-t border-red-200/70 text-left">
-<div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-slate-600 mb-1">
-<span class="whitespace-nowrap">年間事務時間の削減目安</span>
-<span id="reductionRatioLabel" class="text-[#dc2626] whitespace-nowrap">30%（削減可能）</span>
-</div>
-<div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-<div id="reductionBarFill" class="h-full bg-[#dc2626] rounded-full transition-all duration-300" style="width: 30%;"></div>
-</div>
-</div>
-<div class="mt-3.5 bg-[#dc2626] text-white rounded-xl py-2.5 px-3 text-xs sm:text-sm font-black leading-relaxed">
-現状維持の場合、3年間で <span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-base sm:text-lg text-yellow-200 underline decoration-2">約399.9万円</span> の改善余地があります
-</div>
-</div>
-<!-- 4連シェア＆A4稟議印刷ボックス -->
-<div class="no-print bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4">
-<div class="text-center text-xs font-black text-slate-700 mb-3 tracking-wide">
-この試算結果を社内相談・稟議に使う
-</div>
-<div class="space-y-3">
-<!-- ① LINEボタン -->
-<div>
-<a id="lineCopyBtn" href="https://line.me/R/msg/text/" target="_blank" rel="noopener"
-class="w-full bg-gradient-to-r from-[#06c755] to-[#05b34c] hover:from-[#05b34c] hover:to-[#049f43] active:scale-[0.99] text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all no-underline">
-<svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-<path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-</svg>
-<span class="whitespace-nowrap">LINEで社長・経理へ送る</span>
-</a>
-<p class="mt-1 text-[11px] font-bold text-emerald-700 text-center whitespace-nowrap">
-結果をコピーしてそのままLINEが開きます
-</p>
-</div>
-<!-- ② A4印刷ボタン -->
-<div>
-<button type="button" id="printReportBtn"
-class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:from-[#172554] hover:to-[#1d4ed8] active:scale-[0.99] text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-xl shadow-md shadow-blue-900/15 flex items-center justify-center gap-2 cursor-pointer transition-all">
-<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-</svg>
-<span class="whitespace-nowrap">稟議・相談用にA4印刷（PDF）</span>
-</button>
-<p class="mt-1 text-[11px] font-bold text-slate-600 text-center whitespace-nowrap">
-社長の机にそのまま置けるA4一枚レポート出力
-</p>
-</div>
-<!-- ③ URLコピー & ④ X投稿 -->
-<div class="grid grid-cols-2 gap-2 pt-0.5">
-<div class="flex flex-col">
-<button type="button" id="copyUrlBtn"
-class="w-full bg-white hover:bg-sky-50 active:scale-[0.99] text-[#1e3a8a] border border-sky-300 font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
-<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-</svg>
-<span class="whitespace-nowrap">試算URLをコピー</span>
-</button>
-<p class="mt-1 text-[10.5px] font-bold text-slate-500 text-center whitespace-nowrap">
-数字入り画面を共有
-</p>
-</div>
-<div class="flex flex-col">
-<a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"
-class="w-full bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors no-underline">
-<svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
-<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-</svg>
-<span class="whitespace-nowrap">Xで匿名シェア</span>
-</a>
-<p class="mt-1 text-[10.5px] font-bold text-slate-500 text-center whitespace-nowrap">
-社名なしで同業に共有
-</p>
-</div>
-</div>
-</div>
-<div id="copyToast" class="hidden mt-3 bg-slate-900 text-emerald-300 text-xs font-bold rounded-lg py-2.5 px-3 text-center leading-snug">
-コピーしました。そのままLINEに貼り付けて社長・経理へ送れます
-</div>
-</div>
-</section>
-<!-- PR解決策カード -->
-<section class="print-card-clean bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-<div class="flex items-center justify-between mb-3.5">
-<h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 whitespace-nowrap">
-この損失を止める解決策（PR）
-</h2>
-</div>
-<div id="prCardsContainer" class="space-y-3.5"></div>
-</section>
-</div>
-<!-- 印刷時専用フッター根拠表示 -->
-<div class="print-only mt-4 pt-2 border-t border-slate-300 text-[8.5pt] text-slate-600 leading-snug">
-<strong>【試算根拠】</strong>厚生労働省「毎月勤労統計調査」および国土交通省の働き方改革関連モデル値に基づく試算です（月20日・年間240日稼働換算）。実際の削減効果は運用体制により異なります。
-</div>
-<!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
-<section class="no-print mt-5">
-<details class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 group">
-<summary class="flex items-center justify-between gap-2 font-extrabold text-slate-700 cursor-pointer select-none list-none">
-<div class="flex items-center gap-2 min-w-0">
-<span class="shrink-0 bg-blue-50 text-[#1e3a8a] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">相場データ</span>
-<span class="truncate">運送・物流業の20業態別・年間事務コスト試算相場一覧を見る</span>
-</div>
-<svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-</svg>
-</summary>
-<div class="mt-3 pt-2.5 border-t border-slate-200">
-<p class="text-[11px] text-slate-500 font-medium mb-2 leading-relaxed">
-運送・物流業の代表的な20業態・規模における標準的な事務作業時間と年間削減目安です。「この条件で試算」を押すと上のシミュレーターに数値が自動セットされます。
-</p>
-<div id="seoModelListContainer" class="divide-y divide-slate-100"></div>
-</div>
-</details>
-</section>
-<!-- アコーディオン②：よくある質問・計算ロジック・公的統計データ -->
-<section class="no-print mt-3">
-<details class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 group">
-<summary class="flex items-center justify-between font-extrabold text-slate-700 cursor-pointer select-none list-none">
-<span class="whitespace-nowrap">よくある質問・計算ロジック・公的統計データを見る</span>
-<svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-</svg>
-</summary>
-<div class="mt-3 pt-3 border-t border-slate-200 space-y-3 text-[11px] leading-relaxed">
-<div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-2">
-<div class="font-black text-slate-800">【よくある質問（運送・物流業の事務・配車効率化）】</div>
-<div>
-<p class="font-extrabold text-slate-800">Q. 2024年問題（残業上限規制）の対策と紙の日報・配車表のデジタル化はどう関係しますか？</p>
-<p class="text-slate-600 mt-0.5">ドライバーの運転時間だけでなく、帰社後の手書き日報・点呼記録の記入や、配車担当・事務員によるExcel転記・残業集計が労働時間を圧迫しています。アナログ作業を減らすことで、時間外労働の上限規制遵守と本来の運行管理への時間再配分につながります。</p>
-</div>
-<div>
-<p class="font-extrabold text-slate-800">Q. 保有車両5〜10台の小規模な運送会社でもコスト削減できますか？</p>
-<p class="text-slate-600 mt-0.5">高額な基幹システムを導入しなくても、月数千円からの単機能クラウド（勤怠・請求・日報）や、必要な範囲だけ依頼できるオンライン事務代行、法人ETC・ガソリンカードによる精算自動化など、規模に合ったスモールスタートが可能です。</p>
-</div>
-<div>
-<p class="font-extrabold text-slate-800">Q. 社長や配車係に業務改善の予算を納得してもらうには？</p>
-<p class="text-slate-600 mt-0.5">試算結果画面の「稟議・相談用にA4印刷（PDF）」または「LINEで社長・経理へ送る」機能を使うと、現在の事務作業で削減余地のある年間金額と3年間の累積額を1枚のレポートとして共有できます。</p>
-</div>
-</div>
-<p>
-<strong>【算出ロジック（計算式）】</strong>
 
-・月間事務時間 ＝（配車・点呼・請求担当人数 × 1日の事務時間 × 20営業日）＋ 月末処理時間
+  <!-- ファーストビュー最上部：PR表記固定（印刷時は非表示） -->
+  <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
+    ※本ページにはプロモーション（広告）が含まれます
+  </div>
 
-・年間削減可能時間 ＝（月間事務時間 × 12ヶ月）× 削減目安率（紙・Excel中心：30%、一部アプリ併用：15%）
+  <!-- 印刷時専用：A4社内稟議・業務改善試算レポートヘッダー -->
+  <div class="print-only border-b-2 border-slate-900 pb-3 mb-4">
+    <div class="flex items-center justify-between mb-1">
+      <span class="inline-block border border-slate-900 px-2 py-0.5 text-[9pt] font-bold">社内検討・業務効率化 試算レポート</span>
+      <span id="printDateLabel" class="text-[9pt] text-slate-600">出力日：2026年</span>
+    </div>
+    <h2 class="text-[16pt] font-black text-slate-900 leading-tight">
+      運送・物流業の事務・配車コスト削減シミュレーション結果
+    </h2>
+    <p id="printConditionSummary" class="text-[9.5pt] font-bold text-slate-700 mt-1.5 bg-slate-100 p-2 rounded">
+      試算条件：車両・ドライバー10名 / 配車・事務担当3名 / 日次事務2.0時間 / 月末処理20時間 / 紙・FAX・Excel中心
+    </p>
+  </div>
 
-・実質時給 ＝ 額面時給 × 1.15（法定福利費加算ONの場合）
+  <div id="mainContainer" class="max-w-lg mx-auto px-3.5 pt-3.5 safe-pb">
 
-・年間削減目安額 ＝ 年間削減可能時間 × 実質時給（3年間累積額 ＝ 年間額 × 3）
-</p>
-<p>
-<strong>【時給・稼働日数の試算根拠】</strong>
+    <!-- ヘッダー（印刷時は非表示） -->
+    <header class="no-print bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white rounded-2xl p-5 mb-3.5 shadow-lg">
+      <div class="inline-flex items-center gap-1.5 bg-orange-500 text-white text-[11px] font-black px-2.5 py-1 rounded-full mb-2.5">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span class="whitespace-nowrap">運送・物流業の社長・配車係向け｜30秒診断</span>
+      </div>
+      <h1 id="pageTitle" class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
+        運送・物流業の事務・配車コスト削減シミュレーター
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+        紙の配車表・手書き点呼・日報のExcel転記で毎年いくら損している？5つの数字を選ぶだけで「隠れ損失」と「最適な解決策」がすぐ出ます。
+      </p>
+    </header>
 
-初期値の時給目安（2,300円）は、脱・紙Excel総研の小規模・中小企業共通基準（賞与込・年間1,770時間換算の統計値ベース）です。月間稼働日数は月20日（年間240日換算）で算出しています。
-</p>
-<p>
-<strong>【注記】</strong>
+    <!-- コンパクト1行プリセットバー＋代表4クイックチップ -->
+    <section id="presetSelectorSection" class="no-print bg-white border border-slate-200 rounded-2xl p-3 mb-3.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="shrink-0 bg-blue-50 text-[#1e3a8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
+          <span id="activePresetName" class="text-xs font-extrabold text-slate-700 truncate">業態・規模から自動セット</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="clearPresetBtn" class="hidden text-[11px] font-bold text-slate-400 hover:text-slate-700 px-1.5 py-1 cursor-pointer">
+            解除
+          </button>
+          <button type="button" id="openPresetDrawerBtn"
+            class="bg-slate-100 hover:bg-blue-50 text-[#1e3a8a] border border-slate-200 text-xs font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
+            <span>20業態から選ぶ</span>
+            <svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-月給制や固定残業代制を採用している場合、算出される年間損失額（人件費換算額）は直ちに現金支出が減少するものではなく、時間外労働の上限規制遵守や安全管理・配車業務への時間再配分としての機会損失（経済価値）を示します。
-</p>
-</div>
-</details>
-</section>
-</div>
-<!-- 共通フッター（印刷時は非表示） -->
-<footer class="no-print bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8 pb-24">
-<div class="max-w-lg mx-auto flex flex-col items-center gap-3 text-center">
-<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-<a href="../index.html" class="hover:text-white transition-colors">トップ</a>
-<a href="../construction/" class="hover:text-white transition-colors">建設業</a>
-<a href="./" class="text-white font-bold">運送・物流業</a>
-<a href="../data.html" class="hover:text-white transition-colors">統計データ一覧</a>
-<a href="../guide/" class="hover:text-white transition-colors">解説ガイド</a>
-<a href="../faq.html" class="hover:text-white transition-colors">FAQ</a>
-<a href="../contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
-<a href="../about.html" class="hover:text-white transition-colors">運営者情報</a>
-<a href="../privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-</div>
-<p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
-</div>
-</footer>
-<!-- スマホ下部追従ミニバー -->
-<div id="stickyMiniBar" class="no-print fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 px-3.5 py-2.5 shadow-2xl transition-transform duration-300" style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));">
-<div class="max-w-lg mx-auto flex items-center justify-between gap-3">
-<div class="min-w-0">
-<div class="text-[10px] font-bold text-slate-300 leading-none mb-1 whitespace-nowrap">現在の試算（年間ムダ事務コスト）</div>
-<div class="num-tabular text-base sm:text-lg font-black text-amber-400 leading-none whitespace-nowrap">
-約<span id="stickyAnnualLoss">133.3</span>万円<span class="text-xs font-bold text-slate-200 ml-1">/ 年</span>
-</div>
-</div>
-<button type="button" id="stickyRevealBtn"
-class="shrink-0 bg-[#ea580c] hover:bg-[#c2410c] active:scale-95 text-white text-xs sm:text-sm font-black px-3.5 py-2.5 rounded-xl shadow cursor-pointer whitespace-nowrap">
-解決策を見る ↓
-</button>
-</div>
-</div>
-<!-- プレビュー確認用モーダル -->
-<div id="previewModal" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
-<div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
-<div id="previewModalTitle" class="text-base font-black text-[#1e3a8a] mb-2">プレビューリンク確認</div>
-<p id="previewModalBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4"></p>
-<button type="button" id="closeModalBtn" class="w-full bg-[#1e3a8a] text-white font-bold text-sm py-3 rounded-xl cursor-pointer">
-閉じる
-</button>
-</div>
-</div>
-<!-- A4稟議レポート プレビュー兼印刷モーダル -->
-<div id="ringiSheetModal" class="no-print fixed inset-0 bg-slate-900/75 hidden items-center justify-center p-3 z-50">
-<div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl border-2 border-slate-800">
-<div class="flex items-center justify-between border-b-2 border-slate-900 pb-2 mb-3">
-<span class="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded">A4稟議レポート プレビュー</span>
-<span id="ringiModalDate" class="text-[11px] font-bold text-slate-500"></span>
-</div>
-<h3 class="text-base font-black text-slate-900 mb-2">運送・物流業の事務・配車コスト削減シミュレーション</h3>
-<div id="ringiModalCondition" class="bg-slate-100 rounded-lg p-2.5 text-[11px] font-bold text-slate-700 leading-relaxed mb-3"></div>
-<div class="border-2 border-[#dc2626] bg-red-50/60 rounded-xl p-3 text-center mb-3">
-<div class="text-xs font-black text-[#dc2626]">現状で削減余地のある事務コスト（年間目安）</div>
-<div id="ringiModalLoss" class="text-2xl font-black text-[#dc2626] my-1 num-tabular"></div>
-<div id="ringiModalThreeYear" class="text-xs font-black text-slate-800"></div>
-</div>
-<div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
-<div class="text-[10px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200 leading-snug mb-3">
-<strong>【算出根拠】</strong>脱・紙Excel総研 共通基準（時給2,300円・月20日・年間240日稼働換算）に基づくモデル試算。
+      <!-- 代表4パターンのワンタップクイックチップ -->
+      <div class="grid grid-cols-4 gap-1.5 mt-2 pt-2 border-t border-slate-100">
+        <button type="button" data-quick-preset="kei-kamotsu-solo" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
+          軽貨物・個人
+        </button>
+        <button type="button" data-quick-preset="jiba-ippan" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
+          地場・一般貨物
+        </button>
+        <button type="button" data-quick-preset="reizou-reitou" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
+          冷蔵・冷凍
+        </button>
+        <button type="button" data-quick-preset="kansen-chuken" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-600 text-[11px] font-extrabold truncate cursor-pointer border border-slate-200/80">
+          中堅・幹線輸送
+        </button>
+      </div>
 
-※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
-</div>
-<div class="grid grid-cols-2 gap-2">
-<button type="button" id="retryNativePrintBtn" class="bg-[#1e3a8a] text-white font-black text-xs py-3 rounded-xl cursor-pointer">
-印刷ダイアログを開く
-</button>
-<button type="button" id="closeRingiModalBtn" class="bg-slate-200 text-slate-800 font-black text-xs py-3 rounded-xl cursor-pointer">
-閉じる
-</button>
-</div>
-</div>
-</div>
-<script>
-(function () {
-const PUBLIC_STATS = {
-HOURLY_WAGE_BASE: 2300,
-SOCIAL_INSURANCE_RATE: 1.15,
-WORKING_DAYS_PER_MONTH: 20,
-REDUCTION_PAPER_EXCEL: 0.30,
-REDUCTION_PARTIAL_APP: 0.15
-};
-const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤"];
-// 運送・物流業 20業態プリセット
-const INDUSTRY_PRESETS = [
-{ id: "kei-kamotsu-solo", cat: "small", title: "軽貨物・個人事業主", shortDesc: "1名｜夜のレシート整理・請求書", detailDesc: "昼は宅配・スポット配送、帰宅後にExcel請求書とガソリン代レシート整理をしている個人ドライバーモデル。", emp: 1, mgr: 1, daily: 1.0, cost: 12, method: "paper_excel", wage: 2200, soc: false },
-{ id: "takuhai-shitauke", cat: "small", title: "宅配・EC配送下請け", shortDesc: "5名｜委託ドライバー稼働集計", detailDesc: "個建計算や委託ドライバーごとの稼働日報・燃料代控除をExcelで手集計している小規模モデル。", emp: 5, mgr: 2, daily: 1.5, cost: 20, method: "paper_excel", wage: 2250, soc: true },
-{ id: "hikkoshi-small", cat: "small", title: "地域密着の引越し業者", shortDesc: "6名｜電話見積・手書き配車表", detailDesc: "繁忙期に電話・FAXの見積依頼が殺到し、ホワイトボードの配車表が毎日パンクしているモデル。", emp: 6, mgr: 3, daily: 2.0, cost: 18, method: "paper_excel", wage: 2300, soc: true },
-{ id: "charter-spot", cat: "small", title: "スポット・チャーター便", shortDesc: "8名｜FAX案件の転記・運賃確認", detailDesc: "元請けからのFAX配車依頼書をExcelに転記し、高速代・待機料の請求漏れ確認に追われるモデル。", emp: 8, mgr: 3, daily: 2.0, cost: 22, method: "paper_excel", wage: 2300, soc: true },
-{ id: "jiba-ippan", cat: "small", title: "地場・一般貨物運送", shortDesc: "10名｜紙の配車表・手書き点呼", detailDesc: "紙の乗務日報・アルコールチェック記録の保管と、月末の運賃計算・給与集計が属人化しているモデル。", emp: 10, mgr: 3, daily: 2.0, cost: 20, method: "paper_excel", wage: 2300, soc: true },
-{ id: "bike-bin", cat: "small", title: "バイク便・急行便", shortDesc: "7名｜都度精算・手書き受領書", detailDesc: "短距離・多件数の配送伝票を回収して手入力で請求書を作成している小回り配送モデル。", emp: 7, mgr: 2, daily: 1.5, cost: 16, method: "partial_app", wage: 2200, soc: true },
-{ id: "reizou-reitou", cat: "special", title: "冷蔵・冷凍食品輸送", shortDesc: "15名｜温度管理表・荷待ち時間記録", detailDesc: "温度記録紙の回収・保管と、荷待ち・荷役時間の集計に追われる低温物流モデル。", emp: 15, mgr: 4, daily: 2.5, cost: 30, method: "paper_excel", wage: 2400, soc: true },
-{ id: "sanpai-unpan", cat: "special", title: "産廃・廃棄物収集運搬", shortDesc: "12名｜紙マニフェスト・計量伝票", detailDesc: "産業廃棄物の紙マニフェスト照合と、処分場ごとの計量伝票の入力に事務員が疲弊しているモデル。", emp: 12, mgr: 4, daily: 2.5, cost: 28, method: "paper_excel", wage: 2350, soc: true },
-{ id: "tank-lorry", cat: "special", title: "タンクローリー・液体輸送", shortDesc: "18名｜安全点呼・積込/荷卸記録", detailDesc: "危険物・液体輸送の厳格な点呼記録簿と、運行指示書の二重チェックに時間がかかるモデル。", emp: 18, mgr: 5, daily: 2.0, cost: 26, method: "partial_app", wage: 2500, soc: true },
-{ id: "juuryou-seimitsu", cat: "special", title: "重量物・精密機器輸送", shortDesc: "14名｜現調写真・養生・人員手配", detailDesc: "搬入経路の写真整理や協力会社の作業員・クレーン手配表の共有が電話・FAX中心のモデル。", emp: 14, mgr: 4, daily: 2.0, cost: 28, method: "paper_excel", wage: 2550, soc: true },
-{ id: "kenzai-unic", cat: "special", title: "建材・ユニック・平ボディ", shortDesc: "11名｜現場納品伝票・受領印回収", detailDesc: "建設現場からの納品受領書回収が遅れ、月末の請求締め作業が深夜に及ぶモデル。", emp: 11, mgr: 3, daily: 1.5, cost: 24, method: "paper_excel", wage: 2400, soc: true },
-{ id: "kaden-kagu", cat: "special", title: "家具・家電配送設置", shortDesc: "16名｜リサイクル券・設置完了報告", detailDesc: "家電リサイクル券の管理と、設置完了写真・サイン伝票の突き合わせに工数がかかるモデル。", emp: 16, mgr: 5, daily: 2.0, cost: 30, method: "partial_app", wage: 2350, soc: true },
-{ id: "medical-pharma", cat: "special", title: "医薬品・医療機器配送", shortDesc: "12名｜厳格な受渡記録・証憑保管", detailDesc: "受領証憑や温度逸脱チェック記録の整理・監査対応書類の作成が重いモデル。", emp: 12, mgr: 4, daily: 2.0, cost: 26, method: "partial_app", wage: 2500, soc: true },
-{ id: "kansen-chuken", cat: "trunk", title: "中堅・幹線輸送（長距離）", shortDesc: "35名｜2024年問題・残業上限管理", detailDesc: "デジタコはあるが、改善基準告示に基づく拘束時間・残業上限の集計がExcel手作業のモデル。", emp: 35, mgr: 8, daily: 2.5, cost: 45, method: "partial_app", wage: 2450, soc: true },
-{ id: "car-carrier", cat: "trunk", title: "自動車輸送・陸送", shortDesc: "20名｜車両傷チェック・回送伝票", detailDesc: "積込前の傷チェックシートと回送先別の運賃集計を紙ベースで管理しているモデル。", emp: 20, mgr: 5, daily: 2.0, cost: 32, method: "paper_excel", wage: 2400, soc: true },
-{ id: "food-route", cat: "trunk", title: "食品ルート配送・コンビニ", shortDesc: "40名｜多便シフト・点呼混雑", detailDesc: "早朝・深夜の多便シフトで紙の点呼簿と勤怠集計が複雑化し、給与計算ミスが起きやすいモデル。", emp: 40, mgr: 9, daily: 2.5, cost: 50, method: "partial_app", wage: 2300, soc: true },
-{ id: "3pl-warehouse", cat: "trunk", title: "3PL・倉庫保管＋配送", shortDesc: "30名｜入出庫伝票と配車の分断", detailDesc: "倉庫の在庫・ピッキング伝票とトラックの配車表が別管理で、確認電話が絶えないモデル。", emp: 30, mgr: 8, daily: 2.5, cost: 42, method: "partial_app", wage: 2400, soc: true },
-{ id: "harbor-container", cat: "trunk", title: "海上コンテナ・港湾ドレージ", shortDesc: "22名｜搬出票・待機料請求漏れ", detailDesc: "港湾での待機時間記録と搬出・搬入票の整理が手作業で、待機料請求が漏れやすいモデル。", emp: 22, mgr: 6, daily: 2.0, cost: 36, method: "paper_excel", wage: 2500, soc: true },
-{ id: "youkou-partner", cat: "trunk", title: "傭車（協力会社）多数管理", shortDesc: "25名｜協力会社請求書の照合地獄", detailDesc: "数十社の傭車先から届く紙・FAX請求書と自社配車実績の照合に月末1週間が消えるモデル。", emp: 25, mgr: 6, daily: 2.5, cost: 45, method: "paper_excel", wage: 2400, soc: true },
-{ id: "chuken-sogo", cat: "trunk", title: "中堅総合物流企業", shortDesc: "80名｜多拠点の日報・労務集計", detailDesc: "複数営業所から上がる日報・勤怠・高速代データの一元集計で管理部門の残業が常態化しているモデル。", emp: 80, mgr: 16, daily: 2.5, cost: 70, method: "partial_app", wage: 2550, soc: true }
-];
-// PRガイド枠マスター（後から enabled: true & url 差し替えだけで即収益化）
-const SOLUTIONS = [
-{
-id: "backoffice",
-enabled: false, // ← 提携後に true に変更
-minEmployees: 5,
-maxEmployees: 999,
-badgeLabel: "丸投げ・人手不足対策",
-title: "オンライン事務代行・経理アウトソース",
-oneLineDesc: "配車・請求の事務員を新規採用する前に、定型入力や請求書発行・データ整理だけを必要な分だけ外注できます。",
-ctaText: "対応範囲・料金を確認する（PR）",
-defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
-url: "#YOUR_A8_BACKOFFICE_LINK"
-},
-{
-id: "cloud_tool",
-enabled: false, // ← 提携後に true に変更
-minEmployees: 1,
-maxEmployees: 999,
-badgeLabel: "単機能・スモールスタート",
-title: "クラウド勤怠・請求・業務ツール",
-oneLineDesc: "2024年問題対策の勤怠・残業管理や、紙の請求書・FAX受発注の電子化を月額数千円から小さく試せます。",
-ctaText: "機能・料金を見る（PR）",
-defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
-url: "#YOUR_A8_CLOUD_LINK"
-},
-{
-id: "finance_card",
-enabled: false, // ← 提携後に true に変更
-minEmployees: 1,
-maxEmployees: 999,
-badgeLabel: "燃料・高速代の精算＆資金繰り",
-title: "法人ETC・ガソリンカード／資金調達",
-oneLineDesc: "ドライバーのレシート精算の手間を減らし、燃料・高速代の先払いと運賃入金サイトのギャップを改善します。",
-ctaText: "条件・詳細を確認する（PR）",
-defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
-soloNote: "※対象条件（法人・個人事業主可否）は公式サイトでご確認ください。",
-url: "#YOUR_A8_FINANCE_LINK"
-}
-];
-let currentMethod = "paper_excel";
-let isRevealed = false;
-let shareMessage = "";
-let activePresetId = null;
-let currentPresetCategory = "all";
-let isPresetDrawerOpen = false;
-let lastComputedState = null;
-function computeMetrics(emp, mgr, daily, costHours, method, baseWage, includeSocIns) {
-const effectiveWage = includeSocIns
-? Math.round(baseWage * PUBLIC_STATS.SOCIAL_INSURANCE_RATE)
-: baseWage;
-const monthlyAdminHours = (mgr * daily * PUBLIC_STATS.WORKING_DAYS_PER_MONTH) + costHours;
-const annualAdminHours = monthlyAdminHours * 12;
-const reductionRate = (method === "paper_excel")
-? PUBLIC_STATS.REDUCTION_PAPER_EXCEL
-: PUBLIC_STATS.REDUCTION_PARTIAL_APP;
-const createdAnnualHours = Math.round(annualAdminHours * reductionRate);
-const annualLossYen = createdAnnualHours * effectiveWage;
-const threeYearLossYen = annualLossYen * 3;
-return {
-effectiveWage,
-monthlyAdminHours,
-annualAdminHours,
-reductionRate,
-createdAnnualHours,
-annualLossYen,
-threeYearLossYen,
-annualMan: (annualLossYen / 10000).toFixed(1),
-threeYearMan: (threeYearLossYen / 10000).toFixed(1)
-};
-}
-function updateSliderFill(el) {
-if (!el) return;
-const min = parseFloat(el.min);
-const max = parseFloat(el.max);
-const val = parseFloat(el.value);
-const pct = ((val - min) / (max - min)) * 100;
-el.style.background = ⁠linear-gradient(to right, #ea580c 0%, #ea580c ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)⁠;
-}
-function setMethodUI(method) {
-currentMethod = (method === "partial_app") ? "partial_app" : "paper_excel";
-document.querySelectorAll(".method-btn").forEach(b => {
-if (b.getAttribute("data-method") === currentMethod) {
-b.classList.remove("border-slate-200", "bg-white", "text-slate-600");
-b.classList.add("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
-} else {
-b.classList.remove("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
-b.classList.add("border-slate-200", "bg-white", "text-slate-600");
-}
-});
-}
-function applyPresetObject(preset, shouldRevealAndScroll) {
-if (!preset) return;
-activePresetId = preset.id;
-document.getElementById("empRange").value = preset.emp;
-document.getElementById("usersRange").value = preset.mgr;
-document.getElementById("dailyRange").value = preset.daily;
-document.getElementById("costHoursRange").value = preset.cost;
-document.getElementById("wageRange").value = preset.wage;
-document.getElementById("socInsCheck").checked = Boolean(preset.soc);
-setMethodUI(preset.method);
-const labelEl = document.getElementById("activePresetName");
-labelEl.textContent = ⁠${preset.title}（${preset.emp}名）⁠;
-labelEl.classList.remove("text-slate-700");
-labelEl.classList.add("text-[#1e3a8a]");
-document.getElementById("clearPresetBtn").classList.remove("hidden");
-if (isPresetDrawerOpen) togglePresetDrawer(false);
-document.querySelectorAll(".quick-chip-btn").forEach(chip => {
-if (chip.getAttribute("data-quick-preset") === preset.id) {
-chip.classList.remove("bg-slate-50", "text-slate-600", "border-slate-200/80");
-chip.classList.add("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
-} else {
-chip.classList.remove("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
-chip.classList.add("bg-slate-50", "text-slate-600", "border-slate-200/80");
-}
-});
-renderPresetSelectorGrid();
-updateCalculation();
-if (shouldRevealAndScroll) revealResults(true);
-}
-function clearActivePreset() {
-activePresetId = null;
-const labelEl = document.getElementById("activePresetName");
-labelEl.textContent = "業態・規模から自動セット";
-labelEl.classList.remove("text-[#1e3a8a]");
-labelEl.classList.add("text-slate-700");
-document.getElementById("clearPresetBtn").classList.add("hidden");
-document.querySelectorAll(".quick-chip-btn").forEach(chip => {
-chip.classList.remove("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
-chip.classList.add("bg-slate-50", "text-slate-600", "border-slate-200/80");
-});
-renderPresetSelectorGrid();
-updateCalculation();
-}
-function togglePresetDrawer(forceState) {
-isPresetDrawerOpen = (typeof forceState === "boolean") ? forceState : !isPresetDrawerOpen;
-const body = document.getElementById("presetDrawerBody");
-const icon = document.getElementById("presetChevronIcon");
-if (isPresetDrawerOpen) {
-body.classList.remove("hidden");
-icon.classList.add("rotate-180");
-} else {
-body.classList.add("hidden");
-icon.classList.remove("rotate-180");
-}
-}
-function renderPresetSelectorGrid() {
-const grid = document.getElementById("presetCardsGrid");
-if (!grid) return;
-grid.innerHTML = "";
-const filtered = (currentPresetCategory === "all")
-? INDUSTRY_PRESETS
-: INDUSTRY_PRESETS.filter(p => p.cat === currentPresetCategory);
-filtered.forEach(p => {
-const isSelected = (p.id === activePresetId);
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = isSelected
-? "w-full text-left px-3 py-2 rounded-xl border border-[#1e3a8a] bg-blue-50 flex items-center justify-between gap-2 cursor-pointer"
-: "w-full text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/50 hover:border-slate-300 flex items-center justify-between gap-2 cursor-pointer";
-btn.innerHTML = ⁠<div class="min-w-0"> <div class="text-xs font-black text-slate-900 truncate">${p.title}</div> <div class="text-[11px] font-medium text-slate-500 truncate">${p.shortDesc}</div> </div> <span class="shrink-0 text-[10px] font-black ${isSelected ? 'bg-[#1e3a8a] text-white' : 'bg-white text-slate-600 border border-slate-200'} px-2 py-0.5 rounded-md"> ${isSelected ? '選択中' : '反映'} </span>⁠;
-btn.addEventListener("click", () => applyPresetObject(p, false));
-grid.appendChild(btn);
-});
-}
-function renderSeoModelList() {
-const container = document.getElementById("seoModelListContainer");
-if (!container) return;
-container.innerHTML = INDUSTRY_PRESETS.map((p, i) => {
-const m = computeMetrics(p.emp, p.mgr, p.daily, p.cost, p.method, p.wage, p.soc);
-const num = String(i + 1).padStart(2, "0");
-return ⁠<article class="py-2.5 flex items-center justify-between gap-2.5"> <div class="min-w-0"> <div class="flex items-center gap-1.5"> <span class="text-[10px] font-black text-slate-400 num-tabular">${num}.</span> <h3 class="text-xs font-black text-slate-800 truncate">${p.title}（${p.emp}名・担当${p.mgr}名）</h3> </div> <p class="text-[11px] text-slate-500 mt-0.5 leading-snug"> ${p.detailDesc}（日次${p.daily}h・月末${p.cost}h → <span class="text-[#dc2626] font-black">年間削減目安 約${m.annualMan}万円 / ${m.createdAnnualHours}時間</span>） </p> </div> <button type="button" data-load-preset="${p.id}" class="shrink-0 bg-slate-100 hover:bg-[#1e3a8a] hover:text-white text-[#1e3a8a] text-[11px] font-black px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">この条件で試算</button> </article>⁠;
-}).join("");
-container.querySelectorAll("[data-load-preset]").forEach(btn => {
-btn.addEventListener("click", function () {
-const target = INDUSTRY_PRESETS.find(item => item.id === this.getAttribute("data-load-preset"));
-if (target) applyPresetObject(target, true);
-});
-});
-}
-function stepSlider(id, delta) {
-const el = document.getElementById(id);
-if (!el) return;
-const min = parseFloat(el.min);
-const max = parseFloat(el.max);
-const val = parseFloat(el.value);
-el.value = Math.min(max, Math.max(min, Math.round((val + delta) * 10) / 10));
-updateCalculation();
-}
-function setSliderValue(id, value) {
-const el = document.getElementById(id);
-if (!el) return;
-el.value = value;
-updateCalculation();
-}
-function buildShareUrl() {
-try {
-const url = new URL(window.location.href.split("#")[0]);
-url.searchParams.set("emp", document.getElementById("empRange").value);
-url.searchParams.set("mgr", document.getElementById("usersRange").value);
-url.searchParams.set("daily", document.getElementById("dailyRange").value);
-url.searchParams.set("cost", document.getElementById("costHoursRange").value);
-url.searchParams.set("method", currentMethod);
-url.searchParams.set("wage", document.getElementById("wageRange").value);
-url.searchParams.set("soc", document.getElementById("socInsCheck").checked ? "1" : "0");
-if (activePresetId) url.searchParams.set("preset", activePresetId);
-else url.searchParams.delete("preset");
-return url.toString();
-} catch (e) {
-return window.location.href.split("#")[0];
-}
-}
-function applyUrlPresets() {
-try {
-const params = new URLSearchParams(window.location.search);
-if (params.has("preset")) {
-const found = INDUSTRY_PRESETS.find(p => p.id === params.get("preset"));
-if (found) applyPresetObject(found, false);
-}
-if (params.has("emp")) document.getElementById("empRange").value = Math.min(150, Math.max(1, parseInt(params.get("emp"), 10) || 10));
-if (params.has("mgr")) document.getElementById("usersRange").value = Math.min(99, Math.max(1, parseInt(params.get("mgr"), 10) || 3));
-if (params.has("daily")) document.getElementById("dailyRange").value = Math.min(5, Math.max(0, parseFloat(params.get("daily")) || 2.0));
-if (params.has("cost")) document.getElementById("costHoursRange").value = Math.min(100, Math.max(0, parseInt(params.get("cost"), 10) || 20));
-if (params.has("method")) setMethodUI(params.get("method"));
-if (params.has("wage")) document.getElementById("wageRange").value = Math.min(5000, Math.max(1500, parseInt(params.get("wage"), 10) || 2300));
-if (params.has("soc")) document.getElementById("socInsCheck").checked = params.get("soc") !== "0";
-if (params.has("emp") || params.has("preset")) revealResults(false);
-} catch (e) { console.error(e); }
-}
-function revealResults(shouldScroll) {
-updateCalculation();
-const wrapper = document.getElementById("resultWrapper");
-if (!isRevealed) {
-isRevealed = true;
-wrapper.classList.remove("hidden");
-wrapper.classList.add("reveal-animate");
-const btn = document.getElementById("revealBtn");
-btn.innerHTML = ⁠<span class="whitespace-nowrap">下に損失額と解決策を表示中</span><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>⁠;
-btn.classList.remove("from-[#ea580c]", "to-[#f97316]", "hover:from-[#c2410c]", "hover:to-[#ea580c]", "shadow-orange-600/25");
-btn.classList.add("from-[#1e3a8a]", "to-[#1d4ed8]", "shadow-blue-900/20");
-document.getElementById("stickyMiniBar").classList.add("translate-y-full", "pointer-events-none");
-document.getElementById("mainContainer").classList.remove("safe-pb");
-document.getElementById("mainContainer").classList.add("pb-12");
-}
-if (shouldScroll) wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-function copyTextWithFallback(text, feedbackMsg) {
-const toast = document.getElementById("copyToast");
-const showToast = () => {
-if (!toast) return;
-toast.textContent = feedbackMsg;
-toast.classList.remove("hidden");
-setTimeout(() => toast.classList.add("hidden"), 5000);
-};
-const textarea = document.createElement("textarea");
-textarea.value = text;
-textarea.style.position = "fixed";
-textarea.style.opacity = "0";
-document.body.appendChild(textarea);
-textarea.select();
-try { document.execCommand("copy"); showToast(); }
-catch (err) {
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(showToast).catch(() => {});
-}
-}
-document.body.removeChild(textarea);
-}
-function openRingiSheetModal() {
-const now = new Date();
-const dateStr = ⁠${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日⁠;
-document.getElementById("ringiModalDate").textContent = ⁠出力日：${dateStr}⁠;
-document.getElementById("ringiModalCondition").textContent = document.getElementById("printConditionSummary").textContent;
-document.getElementById("ringiModalLoss").textContent = lastComputedState
-? ⁠年間 約${lastComputedState.annualMan}万円（${lastComputedState.createdAnnualHours.toLocaleString("ja-JP")}時間分）⁠ : "";
-document.getElementById("ringiModalThreeYear").textContent = ⁠現状維持の場合、3年間で ${document.getElementById("threeYearLossHighlight").textContent} の改善余地⁠;
-const solWrap = document.getElementById("ringiModalSolutions");
-solWrap.innerHTML = ⁠<div class="font-black text-slate-800 border-l-4 border-[#1e3a8a] pl-2">推奨される業務改善アプローチ（PR）</div>⁠;
-const emp = parseInt(document.getElementById("empRange").value, 10);
-SOLUTIONS.filter(s => emp >= s.minEmployees && emp <= s.maxEmployees).forEach((s, idx) => {
-const div = document.createElement("div");
-div.className = "bg-slate-50 border border-slate-200 rounded-lg p-2";
-div.innerHTML = ⁠<div class="font-black text-[#1e3a8a]">対策${CIRCLED_NUMS[idx] || idx + 1}：${s.title}</div><div class="text-[11px] text-slate-600 mt-0.5">${s.oneLineDesc}</div>⁠;
-solWrap.appendChild(div);
-});
-const modal = document.getElementById("ringiSheetModal");
-modal.classList.remove("hidden");
-modal.classList.add("flex");
-}
-function openPreviewModal(title) {
-document.getElementById("previewModalTitle").textContent = "PR枠・プレビュー確認";
-document.getElementById("previewModalBody").textContent =
-⁠プレビュー確認用のダミー枠です。本番公開時に「${title}」のA8.net等のアフィリエイトリンクを設定し、enabled: true に変更すると公式サイトへ遷移します。⁠;
-const modal = document.getElementById("previewModal");
-modal.classList.remove("hidden");
-modal.classList.add("flex");
-}
-function renderSolutions(emp) {
-const container = document.getElementById("prCardsContainer");
-container.innerHTML = "";
-const visibleItems = SOLUTIONS.filter(item => emp >= item.minEmployees && emp <= item.maxEmployees);
-visibleItems.forEach((item, index) => {
-const numSymbol = CIRCLED_NUMS[index] || ⁠${index + 1}⁠;
-const stepTitle = ⁠対策${numSymbol} ${item.badgeLabel}⁠;
-const card = document.createElement("div");
-card.className = "rounded-2xl p-4 border border-slate-200 bg-slate-50/60";
-const noteText = (item.id === "finance_card" && emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
-const ctaHtml = item.enabled
-? ⁠<a href="${item.url}" target="_blank" rel="nofollow noopener" data-pr-title="${item.title}" class="no-print pr-cta-link flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#ea580c] to-[#f97316] hover:from-[#c2410c] hover:to-[#ea580c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap"> <span>${item.ctaText}</span> <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg> </a>⁠
-: ⁠<button type="button" data-pr-title="${item.title}" class="no-print pr-cta-placeholder flex items-center justify-center gap-1 w-full bg-slate-400 hover:bg-slate-500 text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap cursor-pointer"> <span>案件準備中（あとから1行で有効化）</span> </button>⁠;
-card.innerHTML = ⁠<div class="mb-2"> <span class="bg-[#1e3a8a] inline-block text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-md whitespace-nowrap"> ${stepTitle} </span> </div> <h3 class="text-base sm:text-lg font-black text-slate-900 mb-1.5 leading-snug">${item.title}</h3> <p class="text-xs sm:text-sm font-medium text-slate-600 mb-3.5 leading-relaxed">${item.oneLineDesc}</p> ${ctaHtml} <p class="mt-2 text-[11px] text-slate-500 font-medium leading-snug">${noteText}</p>⁠;
-container.appendChild(card);
-});
-container.querySelectorAll(".pr-cta-link").forEach(link => {
-link.addEventListener("click", function (e) {
-const href = this.getAttribute("href");
-if (href && href.startsWith("#YOUR_A8_")) {
-e.preventDefault();
-openPreviewModal(this.getAttribute("data-pr-title"));
-}
-});
-});
-container.querySelectorAll(".pr-cta-placeholder").forEach(btn => {
-btn.addEventListener("click", function () {
-openPreviewModal(this.getAttribute("data-pr-title"));
-});
-});
-}
-function updateCalculation() {
-const empEl = document.getElementById("empRange");
-const usersEl = document.getElementById("usersRange");
-const dailyEl = document.getElementById("dailyRange");
-const costHoursEl = document.getElementById("costHoursRange");
-const wageEl = document.getElementById("wageRange");
-const emp = parseInt(empEl.value, 10);
-let users = parseInt(usersEl.value, 10);
-if (users > emp) { users = emp; usersEl.value = emp; }
-const daily = parseFloat(dailyEl.value);
-const costHours = parseInt(costHoursEl.value, 10);
-const baseWage = parseInt(wageEl.value, 10);
-const includeSocIns = document.getElementById("socInsCheck").checked;
-[empEl, usersEl, dailyEl, costHoursEl, wageEl].forEach(updateSliderFill);
-document.getElementById("empVal").textContent = ⁠${emp}名⁠;
-document.getElementById("usersVal").textContent = ⁠${users}名⁠;
-document.getElementById("dailyVal").textContent = ⁠${daily.toFixed(1)}時間⁠;
-document.getElementById("costHoursVal").textContent = ⁠${costHours}時間⁠;
-document.getElementById("wageVal").textContent = ⁠${baseWage.toLocaleString("ja-JP")}円⁠;
-const metrics = computeMetrics(emp, users, daily, costHours, currentMethod, baseWage, includeSocIns);
-const methodLead = (currentMethod === "paper_excel") ? "紙とExcel" : "今のやり方";
-const methodLabel = (currentMethod === "paper_excel") ? "紙・FAX・Excel中心" : "一部アプリ併用";
-const pctText = Math.round(metrics.reductionRate * 100);
-lastComputedState = {
-emp, mgr: users, daily, costHours, methodLead, methodLabel,
-annualMan: metrics.annualMan, threeYearMan: metrics.threeYearMan, createdAnnualHours: metrics.createdAnnualHours
-};
-document.getElementById("stickyAnnualLoss").textContent = metrics.annualMan;
-if (isRevealed) {
-const lossCard = document.getElementById("lossResultCard");
-if (lossCard) {
-lossCard.classList.remove("recalc-flash");
-void lossCard.offsetWidth;
-lossCard.classList.add("recalc-flash");
-}
-}
-document.getElementById("annualLossMain").innerHTML = ⁠<div class="no-print whitespace-nowrap">${methodLead}で毎年ドブに捨てているコスト：</div> <div class="print-only whitespace-nowrap">${methodLead}運用における年間削減余地（試算目安）：</div> <div class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1.5"> <span class="num-tabular whitespace-nowrap text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight">年間 約${metrics.annualMan}万円</span> <span class="num-tabular whitespace-nowrap text-sm sm:text-lg font-black text-slate-800">（${metrics.createdAnnualHours.toLocaleString("ja-JP")}時間分）</span> </div>⁠;
-document.getElementById("reductionRatioLabel").textContent = ⁠${pctText}%（削減可能）⁠;
-document.getElementById("reductionBarFill").style.width = ⁠${pctText}%⁠;
-document.getElementById("threeYearLossHighlight").textContent = ⁠約${metrics.threeYearMan}万円⁠;
-const presetObj = activePresetId ? INDUSTRY_PRESETS.find(p => p.id === activePresetId) : null;
-const presetPrefix = presetObj ? ⁠【${presetObj.title}】⁠ : "";
-document.getElementById("printConditionSummary").textContent =
-⁠試算条件：${presetPrefix}従業員・ドライバー${emp}名 / 配車・点呼・請求担当${users}名 / 日次事務${daily.toFixed(1)}時間 / 月末処理${costHours}時間 / ${methodLabel}⁠;
-const shareUrl = buildShareUrl();
-shareMessage = ⁠【運送・物流業 事務コスト削減試算】${methodLead}運用で年間 約${metrics.annualMan}万円（${metrics.createdAnnualHours}時間分）の削減余地がある試算結果になりました。現状維持の場合、3年間で 約${metrics.threeYearMan}万円の改善機会になります。詳細→ ${shareUrl}⁠;
-document.getElementById("lineCopyBtn").href =
-⁠https://line.me/R/msg/text/?${encodeURIComponent(shareMessage)}⁠;
-const tweetText = `うちの会社、{methodLead}の配車・日報事務だけで「年間 約${metrics.annualMan}万円（${metrics.createdAnnualHours}時間分）」もコストをドブに捨ててた計算になった…。放置すると3年で約{metrics.threeYearMan}万円の損失。
+      <!-- 20業態選択ドロワー（初期非表示） -->
+      <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-slate-200">
+        <div class="flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
+          <button type="button" data-cat="all" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#1e3a8a] text-white cursor-pointer">
+            すべて(20)
+          </button>
+          <button type="button" data-cat="small" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            軽貨物・小規模
+          </button>
+          <button type="button" data-cat="special" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            専門貨物・特殊
+          </button>
+          <button type="button" data-cat="trunk" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            幹線・中堅・倉庫
+          </button>
+        </div>
+        <div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- 入力フォームカード -->
+    <section id="inputFormSection" class="no-print bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-5">
+
+      <!-- Q1. 従業員・ドライバー数 -->
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center gap-2 mb-2.5">
+          <label for="empRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q1</span>
+            <span class="whitespace-nowrap">従業員・ドライバー数は？</span>
+          </label>
+          <span id="empVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">10名</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-step-target="empRange" data-step-delta="-1" aria-label="従業員数を減らす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
+          <input type="range" id="empRange" min="1" max="150" step="1" value="10" class="thumb-slider" />
+          <button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+          <button type="button" data-preset-target="empRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="25" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">25名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="100" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">100名</button>
+        </div>
+      </div>
+
+      <!-- Q2. 配車・点呼・請求をやる人数 -->
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center gap-2 mb-2.5">
+          <label for="usersRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q2</span>
+            <span class="whitespace-nowrap">配車・点呼・請求担当は？</span>
+          </label>
+          <span id="usersVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">3名</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-step-target="usersRange" data-step-delta="-1" aria-label="担当人数を減らす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
+          <input type="range" id="usersRange" min="1" max="99" step="1" value="3" class="thumb-slider" />
+          <button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+          <button type="button" data-preset-target="usersRange" data-preset-val="1" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">1名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="5" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">5名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10名</button>
+        </div>
+      </div>
+
+      <!-- Q3. 1日の日報・点呼・配車事務 -->
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center gap-2 mb-2.5">
+          <label for="dailyRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q3</span>
+            <span class="whitespace-nowrap">1日の日報・点呼・配車事務は？</span>
+          </label>
+          <span id="dailyVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">2.0時間</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-step-target="dailyRange" data-step-delta="-0.5" aria-label="日常事務時間を減らす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
+          <input type="range" id="dailyRange" min="0" max="5" step="0.5" value="2.0" class="thumb-slider" />
+          <button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日常事務時間を増やす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+          <button type="button" data-preset-target="dailyRange" data-preset-val="0.5" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">0.5時間</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="1.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">1.0時間</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="2.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">2.0時間</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="3.0" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">3.0時間</button>
+        </div>
+      </div>
+
+      <!-- Q4. 月末の請求・運賃集計・給与計算 -->
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center gap-2 mb-2.5">
+          <label for="costHoursRange" class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-1.5">
+            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q4</span>
+            <span class="whitespace-nowrap">月末の請求・運賃集計は？</span>
+          </label>
+          <span id="costHoursVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">20時間</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-step-target="costHoursRange" data-step-delta="-2" aria-label="月末処理時間を減らす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">−</button>
+          <input type="range" id="costHoursRange" min="0" max="100" step="2" value="20" class="thumb-slider" />
+          <button type="button" data-step-target="costHoursRange" data-step-delta="2" aria-label="月末処理時間を増やす"
+            class="step-btn w-11 h-11 shrink-0 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-xl font-black text-slate-700 flex items-center justify-center select-none cursor-pointer">＋</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+          <button type="button" data-preset-target="costHoursRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">10時間</button>
+          <button type="button" data-preset-target="costHoursRange" data-preset-val="20" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">20時間</button>
+          <button type="button" data-preset-target="costHoursRange" data-preset-val="40" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">40時間</button>
+          <button type="button" data-preset-target="costHoursRange" data-preset-val="60" class="preset-btn py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 active:bg-blue-100 text-slate-600 text-xs font-extrabold cursor-pointer">60時間</button>
+        </div>
+      </div>
+
+      <!-- Q5. 現在の主な管理方法 -->
+      <div>
+        <span class="flex items-center gap-1.5 text-sm sm:text-base font-black text-slate-800 mb-2.5">
+          <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q5</span>
+          <span>現在の主な管理方法は？</span>
+        </span>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-method="paper_excel"
+            class="method-btn border-2 border-[#1e3a8a] bg-blue-50 text-[#1e3a8a] rounded-xl py-3.5 px-2 text-center font-black text-xs sm:text-sm cursor-pointer leading-snug">
+            <span class="block whitespace-nowrap">紙・FAX・Excel中心</span>
+            <span class="inline-block mt-1 text-[11px] font-bold bg-white px-2 py-0.5 rounded-full whitespace-nowrap">削減目安 30%</span>
+          </button>
+          <button type="button" data-method="partial_app"
+            class="method-btn border-2 border-slate-200 bg-white text-slate-600 rounded-xl py-3.5 px-2 text-center font-black text-xs sm:text-sm cursor-pointer leading-snug">
+            <span class="block whitespace-nowrap">一部アプリ併用</span>
+            <span class="inline-block mt-1 text-[11px] font-bold bg-slate-100 px-2 py-0.5 rounded-full whitespace-nowrap">削減目安 15%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 折りたたみ：時給目安・法定福利費 -->
+      <details id="advancedSettingsDetails" class="pt-1 text-xs text-slate-600 group">
+        <summary class="flex items-center gap-1.5 font-bold text-slate-500 hover:text-slate-800 cursor-pointer select-none py-1.5 list-none">
+          <svg class="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+          <span>時給目安・法定福利費の微調整（初期値：運送・小規模目安）</span>
+        </summary>
+        <div class="mt-2.5 p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <label for="wageRange" class="font-extrabold text-slate-700">時給目安（税抜・額面ベース）</label>
+            <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#1e3a8a]">2,300円</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
+              class="step-btn w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-300 text-lg font-black text-slate-700 flex items-center justify-center cursor-pointer">−</button>
+            <input type="range" id="wageRange" min="1500" max="5000" step="50" value="2300" class="thumb-slider" />
+            <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
+              class="step-btn w-11 h-11 shrink-0 rounded-xl bg-white border border-slate-300 text-lg font-black text-slate-700 flex items-center justify-center cursor-pointer">＋</button>
+          </div>
+          <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+            <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#1e3a8a] rounded cursor-pointer" />
+            <span class="font-bold text-slate-700 leading-snug">法定福利費（会社負担の社会保険料等：＋15%仮定）を加算する</span>
+          </label>
+        </div>
+      </details>
+
+      <!-- 特大オレンジボタン -->
+      <div class="pt-1">
+        <button type="button" id="revealBtn"
+          class="w-full bg-gradient-to-r from-[#ea580c] to-[#f97316] hover:from-[#c2410c] hover:to-[#ea580c] active:scale-[0.99] text-white font-black text-base sm:text-lg py-4 px-4 rounded-2xl shadow-lg shadow-orange-600/25 flex items-center justify-center gap-2 cursor-pointer">
+          <span class="whitespace-nowrap">うちの損失額と解決策を見る</span>
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 初期状態では非表示：ボタンを押すと展開 -->
+    <div id="resultWrapper" class="hidden mt-5 space-y-5 scroll-mt-10">
+
+      <!-- 再試算・条件変更への戻り誘導バー -->
+      <div class="no-print bg-blue-50/90 border border-blue-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span class="text-[11px] sm:text-xs font-extrabold text-slate-700 truncate">上のスライダーを動かすと自動で再計算されます</span>
+        </div>
+        <button type="button" id="scrollToInputsBtn"
+          class="shrink-0 bg-white hover:bg-blue-100 text-[#1e3a8a] border border-blue-300 text-[11px] font-black px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
+          <span>条件を変更する ↑</span>
+        </button>
+      </div>
+
+      <!-- 損失突きつけ赤字警告カード -->
+      <section id="lossResultCard" class="print-danger-card bg-white border-2 border-[#dc2626] rounded-2xl p-4 sm:p-5 shadow-md">
+        <div class="bg-red-50/80 rounded-xl p-4 text-center border border-red-200 mb-4">
+          <div class="inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-black text-[#dc2626] mb-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+            <span>今のやり方で削減余地のある事務コスト</span>
+          </div>
+
+          <div id="annualLossMain" class="text-[13px] sm:text-base font-extrabold text-slate-700 leading-snug my-1">
+            <div class="no-print whitespace-nowrap">紙とExcelで毎年ドブに捨てているコスト：</div>
+            <div class="print-only whitespace-nowrap">紙とExcel運用における年間削減余地（試算目安）：</div>
+            <div class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1.5">
+              <span class="num-tabular whitespace-nowrap text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight">年間 約133.3万円</span>
+              <span class="num-tabular whitespace-nowrap text-sm sm:text-lg font-black text-slate-800">（504時間分）</span>
+            </div>
+          </div>
+
+          <!-- 削減可能割合の視覚プログレスバー -->
+          <div class="mt-3 pt-2.5 border-t border-red-200/70 text-left">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-slate-600 mb-1">
+              <span class="whitespace-nowrap">年間事務時間の削減目安</span>
+              <span id="reductionRatioLabel" class="text-[#dc2626] whitespace-nowrap">30%（削減可能）</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="reductionBarFill" class="h-full bg-[#dc2626] rounded-full transition-all duration-300" style="width: 30%;"></div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 bg-[#dc2626] text-white rounded-xl py-2.5 px-3 text-xs sm:text-sm font-black leading-relaxed">
+            現状維持の場合、3年間で <span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-base sm:text-lg text-yellow-200 underline decoration-2">約399.9万円</span> の改善余地があります
+          </div>
+        </div>
+
+        <!-- 4連シェア＆A4稟議印刷ボックス -->
+        <div class="no-print bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4">
+          <div class="text-center text-xs font-black text-slate-700 mb-3 tracking-wide">
+            この試算結果を社内相談・稟議に使う
+          </div>
+
+          <div class="space-y-3">
+            <!-- ① LINEボタン -->
+            <div>
+              <a id="lineCopyBtn" href="https://line.me/R/msg/text/" target="_blank" rel="noopener"
+                class="w-full bg-gradient-to-r from-[#06c755] to-[#05b34c] hover:from-[#05b34c] hover:to-[#049f43] active:scale-[0.99] text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all no-underline">
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                </svg>
+                <span class="whitespace-nowrap">LINEで社長・経理へ送る</span>
+              </a>
+              <p class="mt-1 text-[11px] font-bold text-emerald-700 text-center whitespace-nowrap">
+                結果をコピーしてそのままLINEが開きます
+              </p>
+            </div>
+
+            <!-- ② A4印刷ボタン -->
+            <div>
+              <button type="button" id="printReportBtn"
+                class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:from-[#172554] hover:to-[#1d4ed8] active:scale-[0.99] text-white font-black text-sm sm:text-base py-3.5 px-3 rounded-xl shadow-md shadow-blue-900/15 flex items-center justify-center gap-2 cursor-pointer transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                </svg>
+                <span class="whitespace-nowrap">稟議・相談用にA4印刷（PDF）</span>
+              </button>
+              <p class="mt-1 text-[11px] font-bold text-slate-600 text-center whitespace-nowrap">
+                社長の机にそのまま置けるA4一枚レポート出力
+              </p>
+            </div>
+
+            <!-- ③ URLコピー & ④ X投稿 -->
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <div class="flex flex-col">
+                <button type="button" id="copyUrlBtn"
+                  class="w-full bg-white hover:bg-sky-50 active:scale-[0.99] text-[#1e3a8a] border border-sky-300 font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                  </svg>
+                  <span class="whitespace-nowrap">試算URLをコピー</span>
+                </button>
+                <p class="mt-1 text-[10.5px] font-bold text-slate-500 text-center whitespace-nowrap">
+                  数字入り画面を共有
+                </p>
+              </div>
+
+              <div class="flex flex-col">
+                <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"
+                  class="w-full bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors no-underline">
+                  <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  <span class="whitespace-nowrap">Xで匿名シェア</span>
+                </a>
+                <p class="mt-1 text-[10.5px] font-bold text-slate-500 text-center whitespace-nowrap">
+                  社名なしで同業に共有
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="copyToast" class="hidden mt-3 bg-slate-900 text-emerald-300 text-xs font-bold rounded-lg py-2.5 px-3 text-center leading-snug">
+            コピーしました。そのままLINEに貼り付けて社長・経理へ送れます
+          </div>
+        </div>
+      </section>
+
+      <!-- PR解決策カード -->
+      <section class="print-card-clean bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 whitespace-nowrap">
+            この損失を止める解決策（PR）
+          </h2>
+        </div>
+        <div id="prCardsContainer" class="space-y-3.5"></div>
+      </section>
+
+    </div>
+
+    <!-- 印刷時専用フッター根拠表示 -->
+    <div class="print-only mt-4 pt-2 border-t border-slate-300 text-[8.5pt] text-slate-600 leading-snug">
+      <strong>【試算根拠】</strong>厚生労働省「毎月勤労統計調査」および国土交通省の働き方改革関連モデル値に基づく試算です（月20日・年間240日稼働換算）。実際の削減効果は運用体制により異なります。
+    </div>
+
+    <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
+    <section class="no-print mt-5">
+      <details class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 group">
+        <summary class="flex items-center justify-between gap-2 font-extrabold text-slate-700 cursor-pointer select-none list-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0 bg-blue-50 text-[#1e3a8a] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">相場データ</span>
+            <span class="truncate">運送・物流業の20業態別・年間事務コスト試算相場一覧を見る</span>
+          </div>
+          <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="mt-3 pt-2.5 border-t border-slate-200">
+          <p class="text-[11px] text-slate-500 font-medium mb-2 leading-relaxed">
+            運送・物流業の代表的な20業態・規模における標準的な事務作業時間と年間削減目安です。「この条件で試算」を押すと上のシミュレーターに数値が自動セットされます。
+          </p>
+          <div id="seoModelListContainer" class="divide-y divide-slate-100"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- アコーディオン②：よくある質問・計算ロジック・公的統計データ -->
+    <footer class="no-print mt-3">
+      <details class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 group">
+        <summary class="flex items-center justify-between font-extrabold text-slate-700 cursor-pointer select-none list-none">
+          <span class="whitespace-nowrap">よくある質問・計算ロジック・公的統計データを見る</span>
+          <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-slate-200 space-y-3 text-[11px] leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-2">
+            <div class="font-black text-slate-800">【よくある質問（運送・物流業の事務・配車効率化）】</div>
+            <div>
+              <p class="font-extrabold text-slate-800">Q. 2024年問題（残業上限規制）の対策と紙の日報・配車表のデジタル化はどう関係しますか？</p>
+              <p class="text-slate-600 mt-0.5">ドライバーの運転時間だけでなく、帰社後の手書き日報・点呼記録の記入や、配車担当・事務員によるExcel転記・残業集計が労働時間を圧迫しています。アナログ作業を減らすことで、時間外労働の上限規制遵守と本来の運行管理への時間再配分につながります。</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-slate-800">Q. 保有車両5〜10台の小規模な運送会社でもコスト削減できますか？</p>
+              <p class="text-slate-600 mt-0.5">高額な基幹システムを導入しなくても、月数千円からの単機能クラウド（勤怠・請求・日報）や、必要な範囲だけ依頼できるオンライン事務代行、法人ETC・ガソリンカードによる精算自動化など、規模に合ったスモールスタートが可能です。</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-slate-800">Q. 社長や配車係に業務改善の予算を納得してもらうには？</p>
+              <p class="text-slate-600 mt-0.5">試算結果画面の「稟議・相談用にA4印刷（PDF）」または「LINEで社長・経理へ送る」機能を使うと、現在の事務作業で削減余地のある年間金額と3年間の累積額を1枚のレポートとして共有できます。</p>
+            </div>
+          </div>
+
+          <p>
+            <strong>【算出ロジック（計算式）】</strong><br>
+            ・月間事務時間 ＝（配車・点呼・請求担当人数 × 1日の事務時間 × 20営業日）＋ 月末処理時間<br>
+            ・年間削減可能時間 ＝（月間事務時間 × 12ヶ月）× 削減目安率（紙・Excel中心：30%、一部アプリ併用：15%）<br>
+            ・実質時給 ＝ 額面時給 × 1.15（法定福利費加算ONの場合）<br>
+            ・年間削減目安額 ＝ 年間削減可能時間 × 実質時給（3年間累積額 ＝ 年間額 × 3）
+          </p>
+          <p>
+            <strong>【時給・稼働日数の試算根拠】</strong><br>
+            初期値の時給目安（2,300円）は、脱・紙Excel総研の小規模・中小企業共通基準（賞与込・年間1,770時間換算の統計値ベース）です。月間稼働日数は月20日（年間240日換算）で算出しています。
+          </p>
+          <p>
+            <strong>【注記】</strong><br>
+            月給制や固定残業代制を採用している場合、算出される年間損失額（人件費換算額）は直ちに現金支出が減少するものではなく、時間外労働の上限規制遵守や安全管理・配車業務への時間再配分としての機会損失（経済価値）を示します。
+          </p>
+        </div>
+      </details>
+    </footer>
+
+  </div>
+
+  <!-- スマホ下部追従ミニバー -->
+  <div id="stickyMiniBar" class="no-print fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 px-3.5 py-2.5 shadow-2xl transition-transform duration-300" style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-[10px] font-bold text-slate-300 leading-none mb-1 whitespace-nowrap">現在の試算（年間ムダ事務コスト）</div>
+        <div class="num-tabular text-base sm:text-lg font-black text-amber-400 leading-none whitespace-nowrap">
+          約<span id="stickyAnnualLoss">133.3</span>万円<span class="text-xs font-bold text-slate-200 ml-1">/ 年</span>
+        </div>
+      </div>
+      <button type="button" id="stickyRevealBtn"
+        class="shrink-0 bg-[#ea580c] hover:bg-[#c2410c] active:scale-95 text-white text-xs sm:text-sm font-black px-3.5 py-2.5 rounded-xl shadow cursor-pointer whitespace-nowrap">
+        解決策を見る ↓
+      </button>
+    </div>
+  </div>
+
+  <!-- プレビュー確認用モーダル -->
+  <div id="previewModal" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl">
+      <div id="previewModalTitle" class="text-base font-black text-[#1e3a8a] mb-2">プレビューリンク確認</div>
+      <p id="previewModalBody" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4"></p>
+      <button type="button" id="closeModalBtn" class="w-full bg-[#1e3a8a] text-white font-bold text-sm py-3 rounded-xl cursor-pointer">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <!-- A4稟議レポート プレビュー兼印刷モーダル -->
+  <div id="ringiSheetModal" class="no-print fixed inset-0 bg-slate-900/75 hidden items-center justify-center p-3 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl border-2 border-slate-800">
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2 mb-3">
+        <span class="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded">A4稟議レポート プレビュー</span>
+        <span id="ringiModalDate" class="text-[11px] font-bold text-slate-500"></span>
+      </div>
+      <h3 class="text-base font-black text-slate-900 mb-2">運送・物流業の事務・配車コスト削減シミュレーション</h3>
+      <div id="ringiModalCondition" class="bg-slate-100 rounded-lg p-2.5 text-[11px] font-bold text-slate-700 leading-relaxed mb-3"></div>
+      <div class="border-2 border-[#dc2626] bg-red-50/60 rounded-xl p-3 text-center mb-3">
+        <div class="text-xs font-black text-[#dc2626]">現状で削減余地のある事務コスト（年間目安）</div>
+        <div id="ringiModalLoss" class="text-2xl font-black text-[#dc2626] my-1 num-tabular"></div>
+        <div id="ringiModalThreeYear" class="text-xs font-black text-slate-800"></div>
+      </div>
+      <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
+      <div class="text-[10px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-200 leading-snug mb-3">
+        <strong>【算出根拠】</strong>脱・紙Excel総研 共通基準（時給2,300円・月20日・年間240日稼働換算）に基づくモデル試算。<br>
+        ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="retryNativePrintBtn" class="bg-[#1e3a8a] text-white font-black text-xs py-3 rounded-xl cursor-pointer">
+          印刷ダイアログを開く
+        </button>
+        <button type="button" id="closeRingiModalBtn" class="bg-slate-200 text-slate-800 font-black text-xs py-3 rounded-xl cursor-pointer">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PUBLIC_STATS = {
+        HOURLY_WAGE_BASE: 2300,
+        SOCIAL_INSURANCE_RATE: 1.15,
+        WORKING_DAYS_PER_MONTH: 20,
+        REDUCTION_PAPER_EXCEL: 0.30,
+        REDUCTION_PARTIAL_APP: 0.15
+      };
+
+      const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤"];
+
+      // 運送・物流業 20業態プリセット
+      const INDUSTRY_PRESETS = [
+        { id: "kei-kamotsu-solo", cat: "small", title: "軽貨物・個人事業主", shortDesc: "1名｜夜のレシート整理・請求書", detailDesc: "昼は宅配・スポット配送、帰宅後にExcel請求書とガソリン代レシート整理をしている個人ドライバーモデル。", emp: 1, mgr: 1, daily: 1.0, cost: 12, method: "paper_excel", wage: 2200, soc: false },
+        { id: "takuhai-shitauke", cat: "small", title: "宅配・EC配送下請け", shortDesc: "5名｜委託ドライバー稼働集計", detailDesc: "個建計算や委託ドライバーごとの稼働日報・燃料代控除をExcelで手集計している小規模モデル。", emp: 5, mgr: 2, daily: 1.5, cost: 20, method: "paper_excel", wage: 2250, soc: true },
+        { id: "hikkoshi-small", cat: "small", title: "地域密着の引越し業者", shortDesc: "6名｜電話見積・手書き配車表", detailDesc: "繁忙期に電話・FAXの見積依頼が殺到し、ホワイトボードの配車表が毎日パンクしているモデル。", emp: 6, mgr: 3, daily: 2.0, cost: 18, method: "paper_excel", wage: 2300, soc: true },
+        { id: "charter-spot", cat: "small", title: "スポット・チャーター便", shortDesc: "8名｜FAX案件の転記・運賃確認", detailDesc: "元請けからのFAX配車依頼書をExcelに転記し、高速代・待機料の請求漏れ確認に追われるモデル。", emp: 8, mgr: 3, daily: 2.0, cost: 22, method: "paper_excel", wage: 2300, soc: true },
+        { id: "jiba-ippan", cat: "small", title: "地場・一般貨物運送", shortDesc: "10名｜紙の配車表・手書き点呼", detailDesc: "紙の乗務日報・アルコールチェック記録の保管と、月末の運賃計算・給与集計が属人化しているモデル。", emp: 10, mgr: 3, daily: 2.0, cost: 20, method: "paper_excel", wage: 2300, soc: true },
+        { id: "bike-bin", cat: "small", title: "バイク便・急行便", shortDesc: "7名｜都度精算・手書き受領書", detailDesc: "短距離・多件数の配送伝票を回収して手入力で請求書を作成している小回り配送モデル。", emp: 7, mgr: 2, daily: 1.5, cost: 16, method: "partial_app", wage: 2200, soc: true },
+        { id: "reizou-reitou", cat: "special", title: "冷蔵・冷凍食品輸送", shortDesc: "15名｜温度管理表・荷待ち時間記録", detailDesc: "温度記録紙の回収・保管と、荷待ち・荷役時間の集計に追われる低温物流モデル。", emp: 15, mgr: 4, daily: 2.5, cost: 30, method: "paper_excel", wage: 2400, soc: true },
+        { id: "sanpai-unpan", cat: "special", title: "産廃・廃棄物収集運搬", shortDesc: "12名｜紙マニフェスト・計量伝票", detailDesc: "産業廃棄物の紙マニフェスト照合と、処分場ごとの計量伝票の入力に事務員が疲弊しているモデル。", emp: 12, mgr: 4, daily: 2.5, cost: 28, method: "paper_excel", wage: 2350, soc: true },
+        { id: "tank-lorry", cat: "special", title: "タンクローリー・液体輸送", shortDesc: "18名｜安全点呼・積込/荷卸記録", detailDesc: "危険物・液体輸送の厳格な点呼記録簿と、運行指示書の二重チェックに時間がかかるモデル。", emp: 18, mgr: 5, daily: 2.0, cost: 26, method: "partial_app", wage: 2500, soc: true },
+        { id: "juuryou-seimitsu", cat: "special", title: "重量物・精密機器輸送", shortDesc: "14名｜現調写真・養生・人員手配", detailDesc: "搬入経路の写真整理や協力会社の作業員・クレーン手配表の共有が電話・FAX中心のモデル。", emp: 14, mgr: 4, daily: 2.0, cost: 28, method: "paper_excel", wage: 2550, soc: true },
+        { id: "kenzai-unic", cat: "special", title: "建材・ユニック・平ボディ", shortDesc: "11名｜現場納品伝票・受領印回収", detailDesc: "建設現場からの納品受領書回収が遅れ、月末の請求締め作業が深夜に及ぶモデル。", emp: 11, mgr: 3, daily: 1.5, cost: 24, method: "paper_excel", wage: 2400, soc: true },
+        { id: "kaden-kagu", cat: "special", title: "家具・家電配送設置", shortDesc: "16名｜リサイクル券・設置完了報告", detailDesc: "家電リサイクル券の管理と、設置完了写真・サイン伝票の突き合わせに工数がかかるモデル。", emp: 16, mgr: 5, daily: 2.0, cost: 30, method: "partial_app", wage: 2350, soc: true },
+        { id: "medical-pharma", cat: "special", title: "医薬品・医療機器配送", shortDesc: "12名｜厳格な受渡記録・証憑保管", detailDesc: "受領証憑や温度逸脱チェック記録の整理・監査対応書類の作成が重いモデル。", emp: 12, mgr: 4, daily: 2.0, cost: 26, method: "partial_app", wage: 2500, soc: true },
+        { id: "kansen-chuken", cat: "trunk", title: "中堅・幹線輸送（長距離）", shortDesc: "35名｜2024年問題・残業上限管理", detailDesc: "デジタコはあるが、改善基準告示に基づく拘束時間・残業上限の集計がExcel手作業のモデル。", emp: 35, mgr: 8, daily: 2.5, cost: 45, method: "partial_app", wage: 2450, soc: true },
+        { id: "car-carrier", cat: "trunk", title: "自動車輸送・陸送", shortDesc: "20名｜車両傷チェック・回送伝票", detailDesc: "積込前の傷チェックシートと回送先別の運賃集計を紙ベースで管理しているモデル。", emp: 20, mgr: 5, daily: 2.0, cost: 32, method: "paper_excel", wage: 2400, soc: true },
+        { id: "food-route", cat: "trunk", title: "食品ルート配送・コンビニ", shortDesc: "40名｜多便シフト・点呼混雑", detailDesc: "早朝・深夜の多便シフトで紙の点呼簿と勤怠集計が複雑化し、給与計算ミスが起きやすいモデル。", emp: 40, mgr: 9, daily: 2.5, cost: 50, method: "partial_app", wage: 2300, soc: true },
+        { id: "3pl-warehouse", cat: "trunk", title: "3PL・倉庫保管＋配送", shortDesc: "30名｜入出庫伝票と配車の分断", detailDesc: "倉庫の在庫・ピッキング伝票とトラックの配車表が別管理で、確認電話が絶えないモデル。", emp: 30, mgr: 8, daily: 2.5, cost: 42, method: "partial_app", wage: 2400, soc: true },
+        { id: "harbor-container", cat: "trunk", title: "海上コンテナ・港湾ドレージ", shortDesc: "22名｜搬出票・待機料請求漏れ", detailDesc: "港湾での待機時間記録と搬出・搬入票の整理が手作業で、待機料請求が漏れやすいモデル。", emp: 22, mgr: 6, daily: 2.0, cost: 36, method: "paper_excel", wage: 2500, soc: true },
+        { id: "youkou-partner", cat: "trunk", title: "傭車（協力会社）多数管理", shortDesc: "25名｜協力会社請求書の照合地獄", detailDesc: "数十社の傭車先から届く紙・FAX請求書と自社配車実績の照合に月末1週間が消えるモデル。", emp: 25, mgr: 6, daily: 2.5, cost: 45, method: "paper_excel", wage: 2400, soc: true },
+        { id: "chuken-sogo", cat: "trunk", title: "中堅総合物流企業", shortDesc: "80名｜多拠点の日報・労務集計", detailDesc: "複数営業所から上がる日報・勤怠・高速代データの一元集計で管理部門の残業が常態化しているモデル。", emp: 80, mgr: 16, daily: 2.5, cost: 70, method: "partial_app", wage: 2550, soc: true }
+      ];
+
+      // PRガイド枠マスター（後から enabled: true & url 差し替えだけで即収益化）
+      const SOLUTIONS = [
+        {
+          id: "backoffice",
+          enabled: false, // ← 提携後に true に変更
+          minEmployees: 5,
+          maxEmployees: 999,
+          badgeLabel: "丸投げ・人手不足対策",
+          title: "オンライン事務代行・経理アウトソース",
+          oneLineDesc: "配車・請求の事務員を新規採用する前に、定型入力や請求書発行・データ整理だけを必要な分だけ外注できます。",
+          ctaText: "対応範囲・料金を確認する（PR）",
+          defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
+          url: "#YOUR_A8_BACKOFFICE_LINK"
+        },
+        {
+          id: "cloud_tool",
+          enabled: false, // ← 提携後に true に変更
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "単機能・スモールスタート",
+          title: "クラウド勤怠・請求・業務ツール",
+          oneLineDesc: "2024年問題対策の勤怠・残業管理や、紙の請求書・FAX受発注の電子化を月額数千円から小さく試せます。",
+          ctaText: "機能・料金を見る（PR）",
+          defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
+          url: "#YOUR_A8_CLOUD_LINK"
+        },
+        {
+          id: "finance_card",
+          enabled: false, // ← 提携後に true に変更
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "燃料・高速代の精算＆資金繰り",
+          title: "法人ETC・ガソリンカード／資金調達",
+          oneLineDesc: "ドライバーのレシート精算の手間を減らし、燃料・高速代の先払いと運賃入金サイトのギャップを改善します。",
+          ctaText: "条件・詳細を確認する（PR）",
+          defaultNote: "※案件準備中です。提携後にenabled: trueへ切り替えると有効化されます。",
+          soloNote: "※対象条件（法人・個人事業主可否）は公式サイトでご確認ください。",
+          url: "#YOUR_A8_FINANCE_LINK"
+        }
+      ];
+
+      let currentMethod = "paper_excel";
+      let isRevealed = false;
+      let shareMessage = "";
+      let activePresetId = null;
+      let currentPresetCategory = "all";
+      let isPresetDrawerOpen = false;
+      let lastComputedState = null;
+
+      function computeMetrics(emp, mgr, daily, costHours, method, baseWage, includeSocIns) {
+        const effectiveWage = includeSocIns
+          ? Math.round(baseWage * PUBLIC_STATS.SOCIAL_INSURANCE_RATE)
+          : baseWage;
+        const monthlyAdminHours = (mgr * daily * PUBLIC_STATS.WORKING_DAYS_PER_MONTH) + costHours;
+        const annualAdminHours = monthlyAdminHours * 12;
+        const reductionRate = (method === "paper_excel")
+          ? PUBLIC_STATS.REDUCTION_PAPER_EXCEL
+          : PUBLIC_STATS.REDUCTION_PARTIAL_APP;
+        const createdAnnualHours = Math.round(annualAdminHours * reductionRate);
+        const annualLossYen = createdAnnualHours * effectiveWage;
+        const threeYearLossYen = annualLossYen * 3;
+        return {
+          effectiveWage,
+          monthlyAdminHours,
+          annualAdminHours,
+          reductionRate,
+          createdAnnualHours,
+          annualLossYen,
+          threeYearLossYen,
+          annualMan: (annualLossYen / 10000).toFixed(1),
+          threeYearMan: (threeYearLossYen / 10000).toFixed(1)
+        };
+      }
+
+      function updateSliderFill(el) {
+        if (!el) return;
+        const min = parseFloat(el.min);
+        const max = parseFloat(el.max);
+        const val = parseFloat(el.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        el.style.background = `linear-gradient(to right, #ea580c 0%, #ea580c ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`;
+      }
+
+      function setMethodUI(method) {
+        currentMethod = (method === "partial_app") ? "partial_app" : "paper_excel";
+        document.querySelectorAll(".method-btn").forEach(b => {
+          if (b.getAttribute("data-method") === currentMethod) {
+            b.classList.remove("border-slate-200", "bg-white", "text-slate-600");
+            b.classList.add("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
+          } else {
+            b.classList.remove("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
+            b.classList.add("border-slate-200", "bg-white", "text-slate-600");
+          }
+        });
+      }
+
+      function applyPresetObject(preset, shouldRevealAndScroll) {
+        if (!preset) return;
+        activePresetId = preset.id;
+
+        document.getElementById("empRange").value = preset.emp;
+        document.getElementById("usersRange").value = preset.mgr;
+        document.getElementById("dailyRange").value = preset.daily;
+        document.getElementById("costHoursRange").value = preset.cost;
+        document.getElementById("wageRange").value = preset.wage;
+        document.getElementById("socInsCheck").checked = Boolean(preset.soc);
+        setMethodUI(preset.method);
+
+        const labelEl = document.getElementById("activePresetName");
+        labelEl.textContent = `${preset.title}（${preset.emp}名）`;
+        labelEl.classList.remove("text-slate-700");
+        labelEl.classList.add("text-[#1e3a8a]");
+        document.getElementById("clearPresetBtn").classList.remove("hidden");
+
+        if (isPresetDrawerOpen) togglePresetDrawer(false);
+
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          if (chip.getAttribute("data-quick-preset") === preset.id) {
+            chip.classList.remove("bg-slate-50", "text-slate-600", "border-slate-200/80");
+            chip.classList.add("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
+          } else {
+            chip.classList.remove("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
+            chip.classList.add("bg-slate-50", "text-slate-600", "border-slate-200/80");
+          }
+        });
+
+        renderPresetSelectorGrid();
+        updateCalculation();
+        if (shouldRevealAndScroll) revealResults(true);
+      }
+
+      function clearActivePreset() {
+        activePresetId = null;
+        const labelEl = document.getElementById("activePresetName");
+        labelEl.textContent = "業態・規模から自動セット";
+        labelEl.classList.remove("text-[#1e3a8a]");
+        labelEl.classList.add("text-slate-700");
+        document.getElementById("clearPresetBtn").classList.add("hidden");
+
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          chip.classList.remove("bg-blue-50", "text-[#1e3a8a]", "border-[#1e3a8a]");
+          chip.classList.add("bg-slate-50", "text-slate-600", "border-slate-200/80");
+        });
+
+        renderPresetSelectorGrid();
+        updateCalculation();
+      }
+
+      function togglePresetDrawer(forceState) {
+        isPresetDrawerOpen = (typeof forceState === "boolean") ? forceState : !isPresetDrawerOpen;
+        const body = document.getElementById("presetDrawerBody");
+        const icon = document.getElementById("presetChevronIcon");
+        if (isPresetDrawerOpen) {
+          body.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+        } else {
+          body.classList.add("hidden");
+          icon.classList.remove("rotate-180");
+        }
+      }
+
+      function renderPresetSelectorGrid() {
+        const grid = document.getElementById("presetCardsGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        const filtered = (currentPresetCategory === "all")
+          ? INDUSTRY_PRESETS
+          : INDUSTRY_PRESETS.filter(p => p.cat === currentPresetCategory);
+
+        filtered.forEach(p => {
+          const isSelected = (p.id === activePresetId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSelected
+            ? "w-full text-left px-3 py-2 rounded-xl border border-[#1e3a8a] bg-blue-50 flex items-center justify-between gap-2 cursor-pointer"
+            : "w-full text-left px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/50 hover:border-slate-300 flex items-center justify-between gap-2 cursor-pointer";
+
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-black text-slate-900 truncate">${p.title}</div>
+              <div class="text-[11px] font-medium text-slate-500 truncate">${p.shortDesc}</div>
+            </div>
+            <span class="shrink-0 text-[10px] font-black ${isSelected ? 'bg-[#1e3a8a] text-white' : 'bg-white text-slate-600 border border-slate-200'} px-2 py-0.5 rounded-md">
+              ${isSelected ? '選択中' : '反映'}
+            </span>
+          `;
+          btn.addEventListener("click", () => applyPresetObject(p, false));
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderSeoModelList() {
+        const container = document.getElementById("seoModelListContainer");
+        if (!container) return;
+        container.innerHTML = INDUSTRY_PRESETS.map((p, i) => {
+          const m = computeMetrics(p.emp, p.mgr, p.daily, p.cost, p.method, p.wage, p.soc);
+          const num = String(i + 1).padStart(2, "0");
+          return `
+            <article class="py-2.5 flex items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-black text-slate-400 num-tabular">${num}.</span>
+                  <h3 class="text-xs font-black text-slate-800 truncate">${p.title}（${p.emp}名・担当${p.mgr}名）</h3>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  ${p.detailDesc}（日次${p.daily}h・月末${p.cost}h → <span class="text-[#dc2626] font-black">年間削減目安 約${m.annualMan}万円 / ${m.createdAnnualHours}時間</span>）
+                </p>
+              </div>
+              <button type="button" data-load-preset="${p.id}" class="shrink-0 bg-slate-100 hover:bg-[#1e3a8a] hover:text-white text-[#1e3a8a] text-[11px] font-black px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">この条件で試算</button>
+            </article>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-load-preset]").forEach(btn => {
+          btn.addEventListener("click", function () {
+            const target = INDUSTRY_PRESETS.find(item => item.id === this.getAttribute("data-load-preset"));
+            if (target) applyPresetObject(target, true);
+          });
+        });
+      }
+
+      function stepSlider(id, delta) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const min = parseFloat(el.min);
+        const max = parseFloat(el.max);
+        const val = parseFloat(el.value);
+        el.value = Math.min(max, Math.max(min, Math.round((val + delta) * 10) / 10));
+        updateCalculation();
+      }
+
+      function setSliderValue(id, value) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = value;
+        updateCalculation();
+      }
+
+      function buildShareUrl() {
+        try {
+          const url = new URL(window.location.href.split("#")[0]);
+          url.searchParams.set("emp", document.getElementById("empRange").value);
+          url.searchParams.set("mgr", document.getElementById("usersRange").value);
+          url.searchParams.set("daily", document.getElementById("dailyRange").value);
+          url.searchParams.set("cost", document.getElementById("costHoursRange").value);
+          url.searchParams.set("method", currentMethod);
+          url.searchParams.set("wage", document.getElementById("wageRange").value);
+          url.searchParams.set("soc", document.getElementById("socInsCheck").checked ? "1" : "0");
+          if (activePresetId) url.searchParams.set("preset", activePresetId);
+          else url.searchParams.delete("preset");
+          return url.toString();
+        } catch (e) {
+          return window.location.href.split("#")[0];
+        }
+      }
+
+      function applyUrlPresets() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.has("preset")) {
+            const found = INDUSTRY_PRESETS.find(p => p.id === params.get("preset"));
+            if (found) applyPresetObject(found, false);
+          }
+          if (params.has("emp")) document.getElementById("empRange").value = Math.min(150, Math.max(1, parseInt(params.get("emp"), 10) || 10));
+          if (params.has("mgr")) document.getElementById("usersRange").value = Math.min(99, Math.max(1, parseInt(params.get("mgr"), 10) || 3));
+          if (params.has("daily")) document.getElementById("dailyRange").value = Math.min(5, Math.max(0, parseFloat(params.get("daily")) || 2.0));
+          if (params.has("cost")) document.getElementById("costHoursRange").value = Math.min(100, Math.max(0, parseInt(params.get("cost"), 10) || 20));
+          if (params.has("method")) setMethodUI(params.get("method"));
+          if (params.has("wage")) document.getElementById("wageRange").value = Math.min(5000, Math.max(1500, parseInt(params.get("wage"), 10) || 2300));
+          if (params.has("soc")) document.getElementById("socInsCheck").checked = params.get("soc") !== "0";
+          if (params.has("emp") || params.has("preset")) revealResults(false);
+        } catch (e) { console.error(e); }
+      }
+
+      function revealResults(shouldScroll) {
+        updateCalculation();
+        const wrapper = document.getElementById("resultWrapper");
+        if (!isRevealed) {
+          isRevealed = true;
+          wrapper.classList.remove("hidden");
+          wrapper.classList.add("reveal-animate");
+
+          const btn = document.getElementById("revealBtn");
+          btn.innerHTML = `<span class="whitespace-nowrap">下に損失額と解決策を表示中</span><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          btn.classList.remove("from-[#ea580c]", "to-[#f97316]", "hover:from-[#c2410c]", "hover:to-[#ea580c]", "shadow-orange-600/25");
+          btn.classList.add("from-[#1e3a8a]", "to-[#1d4ed8]", "shadow-blue-900/20");
+
+          document.getElementById("stickyMiniBar").classList.add("translate-y-full", "pointer-events-none");
+          document.getElementById("mainContainer").classList.remove("safe-pb");
+          document.getElementById("mainContainer").classList.add("pb-12");
+        }
+        if (shouldScroll) wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function copyTextWithFallback(text, feedbackMsg) {
+        const toast = document.getElementById("copyToast");
+        const showToast = () => {
+          if (!toast) return;
+          toast.textContent = feedbackMsg;
+          toast.classList.remove("hidden");
+          setTimeout(() => toast.classList.add("hidden"), 5000);
+        };
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try { document.execCommand("copy"); showToast(); }
+        catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showToast).catch(() => {});
+          }
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function openRingiSheetModal() {
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        document.getElementById("ringiModalDate").textContent = `出力日：${dateStr}`;
+        document.getElementById("ringiModalCondition").textContent = document.getElementById("printConditionSummary").textContent;
+        document.getElementById("ringiModalLoss").textContent = lastComputedState
+          ? `年間 約${lastComputedState.annualMan}万円（${lastComputedState.createdAnnualHours.toLocaleString("ja-JP")}時間分）` : "";
+        document.getElementById("ringiModalThreeYear").textContent = `現状維持の場合、3年間で ${document.getElementById("threeYearLossHighlight").textContent} の改善余地`;
+
+        const solWrap = document.getElementById("ringiModalSolutions");
+        solWrap.innerHTML = `<div class="font-black text-slate-800 border-l-4 border-[#1e3a8a] pl-2">推奨される業務改善アプローチ（PR）</div>`;
+        const emp = parseInt(document.getElementById("empRange").value, 10);
+        SOLUTIONS.filter(s => emp >= s.minEmployees && emp <= s.maxEmployees).forEach((s, idx) => {
+          const div = document.createElement("div");
+          div.className = "bg-slate-50 border border-slate-200 rounded-lg p-2";
+          div.innerHTML = `<div class="font-black text-[#1e3a8a]">対策${CIRCLED_NUMS[idx] || idx + 1}：${s.title}</div><div class="text-[11px] text-slate-600 mt-0.5">${s.oneLineDesc}</div>`;
+          solWrap.appendChild(div);
+        });
+
+        const modal = document.getElementById("ringiSheetModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function openPreviewModal(title) {
+        document.getElementById("previewModalTitle").textContent = "PR枠・プレビュー確認";
+        document.getElementById("previewModalBody").textContent =
+          `プレビュー確認用のダミー枠です。本番公開時に「${title}」のA8.net等のアフィリエイトリンクを設定し、enabled: true に変更すると公式サイトへ遷移します。`;
+        const modal = document.getElementById("previewModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function renderSolutions(emp) {
+        const container = document.getElementById("prCardsContainer");
+        container.innerHTML = "";
+        const visibleItems = SOLUTIONS.filter(item => emp >= item.minEmployees && emp <= item.maxEmployees);
+
+        visibleItems.forEach((item, index) => {
+          const numSymbol = CIRCLED_NUMS[index] || `${index + 1}`;
+          const stepTitle = `対策${numSymbol} ${item.badgeLabel}`;
+          const card = document.createElement("div");
+          card.className = "rounded-2xl p-4 border border-slate-200 bg-slate-50/60";
+          const noteText = (item.id === "finance_card" && emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
+
+          const ctaHtml = item.enabled
+            ? `<a href="${item.url}" target="_blank" rel="nofollow noopener" data-pr-title="${item.title}"
+                 class="no-print pr-cta-link flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#ea580c] to-[#f97316] hover:from-[#c2410c] hover:to-[#ea580c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap">
+                 <span>${item.ctaText}</span>
+                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+               </a>`
+            : `<button type="button" data-pr-title="${item.title}"
+                 class="no-print pr-cta-placeholder flex items-center justify-center gap-1 w-full bg-slate-400 hover:bg-slate-500 text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap cursor-pointer">
+                 <span>案件準備中（あとから1行で有効化）</span>
+               </button>`;
+
+          card.innerHTML = `
+            <div class="mb-2">
+              <span class="bg-[#1e3a8a] inline-block text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-md whitespace-nowrap">
+                ${stepTitle}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 mb-1.5 leading-snug">${item.title}</h3>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 mb-3.5 leading-relaxed">${item.oneLineDesc}</p>
+            ${ctaHtml}
+            <p class="mt-2 text-[11px] text-slate-500 font-medium leading-snug">${noteText}</p>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll(".pr-cta-link").forEach(link => {
+          link.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (href && href.startsWith("#YOUR_A8_")) {
+              e.preventDefault();
+              openPreviewModal(this.getAttribute("data-pr-title"));
+            }
+          });
+        });
+        container.querySelectorAll(".pr-cta-placeholder").forEach(btn => {
+          btn.addEventListener("click", function () {
+            openPreviewModal(this.getAttribute("data-pr-title"));
+          });
+        });
+      }
+
+      function updateCalculation() {
+        const empEl = document.getElementById("empRange");
+        const usersEl = document.getElementById("usersRange");
+        const dailyEl = document.getElementById("dailyRange");
+        const costHoursEl = document.getElementById("costHoursRange");
+        const wageEl = document.getElementById("wageRange");
+
+        const emp = parseInt(empEl.value, 10);
+        let users = parseInt(usersEl.value, 10);
+        if (users > emp) { users = emp; usersEl.value = emp; }
+
+        const daily = parseFloat(dailyEl.value);
+        const costHours = parseInt(costHoursEl.value, 10);
+        const baseWage = parseInt(wageEl.value, 10);
+        const includeSocIns = document.getElementById("socInsCheck").checked;
+
+        [empEl, usersEl, dailyEl, costHoursEl, wageEl].forEach(updateSliderFill);
+
+        document.getElementById("empVal").textContent = `${emp}名`;
+        document.getElementById("usersVal").textContent = `${users}名`;
+        document.getElementById("dailyVal").textContent = `${daily.toFixed(1)}時間`;
+        document.getElementById("costHoursVal").textContent = `${costHours}時間`;
+        document.getElementById("wageVal").textContent = `${baseWage.toLocaleString("ja-JP")}円`;
+
+        const metrics = computeMetrics(emp, users, daily, costHours, currentMethod, baseWage, includeSocIns);
+        const methodLead = (currentMethod === "paper_excel") ? "紙とExcel" : "今のやり方";
+        const methodLabel = (currentMethod === "paper_excel") ? "紙・FAX・Excel中心" : "一部アプリ併用";
+        const pctText = Math.round(metrics.reductionRate * 100);
+
+        lastComputedState = {
+          emp, mgr: users, daily, costHours, methodLead, methodLabel,
+          annualMan: metrics.annualMan, threeYearMan: metrics.threeYearMan, createdAnnualHours: metrics.createdAnnualHours
+        };
+
+        document.getElementById("stickyAnnualLoss").textContent = metrics.annualMan;
+
+        if (isRevealed) {
+          const lossCard = document.getElementById("lossResultCard");
+          if (lossCard) {
+            lossCard.classList.remove("recalc-flash");
+            void lossCard.offsetWidth;
+            lossCard.classList.add("recalc-flash");
+          }
+        }
+
+        document.getElementById("annualLossMain").innerHTML = `
+          <div class="no-print whitespace-nowrap">${methodLead}で毎年ドブに捨てているコスト：</div>
+          <div class="print-only whitespace-nowrap">${methodLead}運用における年間削減余地（試算目安）：</div>
+          <div class="mt-1.5 flex flex-wrap items-baseline justify-center gap-x-1.5">
+            <span class="num-tabular whitespace-nowrap text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight">年間 約${metrics.annualMan}万円</span>
+            <span class="num-tabular whitespace-nowrap text-sm sm:text-lg font-black text-slate-800">（${metrics.createdAnnualHours.toLocaleString("ja-JP")}時間分）</span>
+          </div>
+        `;
+        document.getElementById("reductionRatioLabel").textContent = `${pctText}%（削減可能）`;
+        document.getElementById("reductionBarFill").style.width = `${pctText}%`;
+        document.getElementById("threeYearLossHighlight").textContent = `約${metrics.threeYearMan}万円`;
+
+        const presetObj = activePresetId ? INDUSTRY_PRESETS.find(p => p.id === activePresetId) : null;
+        const presetPrefix = presetObj ? `【${presetObj.title}】` : "";
+        document.getElementById("printConditionSummary").textContent =
+          `試算条件：${presetPrefix}従業員・ドライバー${emp}名 / 配車・点呼・請求担当${users}名 / 日次事務${daily.toFixed(1)}時間 / 月末処理${costHours}時間 / ${methodLabel}`;
+
+        const shareUrl = buildShareUrl();
+        shareMessage = `【運送・物流業 事務コスト削減試算】${methodLead}運用で年間 約${metrics.annualMan}万円（${metrics.createdAnnualHours}時間分）の削減余地がある試算結果になりました。現状維持の場合、3年間で 約${metrics.threeYearMan}万円の改善機会になります。詳細→ ${shareUrl}`;
+
+        document.getElementById("lineCopyBtn").href =
+          `https://line.me/R/msg/text/?${encodeURIComponent(shareMessage)}`;
+
+        const tweetText = `うちの会社、${methodLead}の配車・日報事務だけで「年間 約${metrics.annualMan}万円（${metrics.createdAnnualHours}時間分）」もコストをドブに捨ててた計算になった…。放置すると3年で約${metrics.threeYearMan}万円の損失。
+
 運送・物流業の事務・配車コスト削減シミュレーター
 #運送業 #物流 #2024年問題 #配車
-￼
-￼
-￼{encodeURIComponent(tweetText)}`;
-renderSolutions(emp);
-}
-function init() {
-renderPresetSelectorGrid();
-renderSeoModelList();
-applyUrlPresets();
-document.getElementById("openPresetDrawerBtn").addEventListener("click", () => togglePresetDrawer());
-document.querySelectorAll(".cat-tab-btn").forEach(btn => {
-btn.addEventListener("click", function () {
-currentPresetCategory = this.getAttribute("data-cat");
-document.querySelectorAll(".cat-tab-btn").forEach(b => {
-b.classList.remove("bg-[#1e3a8a]", "text-white");
-b.classList.add("bg-slate-100", "text-slate-700");
-});
-this.classList.remove("bg-slate-100", "text-slate-700");
-this.classList.add("bg-[#1e3a8a]", "text-white");
-renderPresetSelectorGrid();
-});
-});
-document.querySelectorAll(".quick-chip-btn").forEach(chip => {
-chip.addEventListener("click", function () {
-const found = INDUSTRY_PRESETS.find(p => p.id === this.getAttribute("data-quick-preset"));
-if (found) applyPresetObject(found, false);
-});
-});
-document.getElementById("clearPresetBtn").addEventListener("click", clearActivePreset);
-["empRange", "usersRange", "dailyRange", "costHoursRange", "wageRange", "socInsCheck"].forEach(id => {
-const el = document.getElementById(id);
-if (el) {
-el.addEventListener("input", updateCalculation);
-el.addEventListener("change", updateCalculation);
-}
-});
-document.querySelectorAll(".step-btn").forEach(btn => {
-btn.addEventListener("click", function () {
-stepSlider(this.getAttribute("data-step-target"), parseFloat(this.getAttribute("data-step-delta")));
-});
-});
-document.querySelectorAll(".preset-btn").forEach(btn => {
-btn.addEventListener("click", function () {
-setSliderValue(this.getAttribute("data-preset-target"), parseFloat(this.getAttribute("data-preset-val")));
-});
-});
-document.querySelectorAll(".method-btn").forEach(btn => {
-btn.addEventListener("click", function () {
-setMethodUI(this.getAttribute("data-method"));
-updateCalculation();
-});
-});
-document.getElementById("revealBtn").addEventListener("click", () => revealResults(true));
-document.getElementById("stickyRevealBtn").addEventListener("click", () => revealResults(true));
-document.getElementById("scrollToInputsBtn").addEventListener("click", () => {
-const target = document.getElementById("presetSelectorSection") || document.getElementById("inputFormSection");
-if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-document.getElementById("lineCopyBtn").addEventListener("click", () => {
-copyTextWithFallback(shareMessage, "コピーしました。そのままLINEに貼り付けて社長・経理へ送れます");
-});
-document.getElementById("printReportBtn").addEventListener("click", () => {
-const now = new Date();
-document.getElementById("printDateLabel").textContent = ⁠出力日：${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日⁠;
-openRingiSheetModal();
-try { window.print(); } catch (e) { console.error(e); }
-});
-document.getElementById("copyUrlBtn").addEventListener("click", () => {
-copyTextWithFallback(buildShareUrl(), "試算結果のURLをコピーしました。メールやChatworkにそのまま貼れます");
-});
-document.getElementById("closeModalBtn").addEventListener("click", () => {
-const m = document.getElementById("previewModal");
-m.classList.add("hidden"); m.classList.remove("flex");
-});
-document.getElementById("closeRingiModalBtn").addEventListener("click", () => {
-const m = document.getElementById("ringiSheetModal");
-m.classList.add("hidden"); m.classList.remove("flex");
-});
-document.getElementById("retryNativePrintBtn").addEventListener("click", () => {
-try { window.print(); } catch (e) {}
-});
-updateCalculation();
-}
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-else init();
-})();
-</script>
+${shareUrl}`;
+        document.getElementById("shareXBtn").href =
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+
+        renderSolutions(emp);
+      }
+
+      function init() {
+        renderPresetSelectorGrid();
+        renderSeoModelList();
+        applyUrlPresets();
+
+        document.getElementById("openPresetDrawerBtn").addEventListener("click", () => togglePresetDrawer());
+
+        document.querySelectorAll(".cat-tab-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            currentPresetCategory = this.getAttribute("data-cat");
+            document.querySelectorAll(".cat-tab-btn").forEach(b => {
+              b.classList.remove("bg-[#1e3a8a]", "text-white");
+              b.classList.add("bg-slate-100", "text-slate-700");
+            });
+            this.classList.remove("bg-slate-100", "text-slate-700");
+            this.classList.add("bg-[#1e3a8a]", "text-white");
+            renderPresetSelectorGrid();
+          });
+        });
+
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          chip.addEventListener("click", function () {
+            const found = INDUSTRY_PRESETS.find(p => p.id === this.getAttribute("data-quick-preset"));
+            if (found) applyPresetObject(found, false);
+          });
+        });
+
+        document.getElementById("clearPresetBtn").addEventListener("click", clearActivePreset);
+
+        ["empRange", "usersRange", "dailyRange", "costHoursRange", "wageRange", "socInsCheck"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", updateCalculation);
+            el.addEventListener("change", updateCalculation);
+          }
+        });
+
+        document.querySelectorAll(".step-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            stepSlider(this.getAttribute("data-step-target"), parseFloat(this.getAttribute("data-step-delta")));
+          });
+        });
+
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            setSliderValue(this.getAttribute("data-preset-target"), parseFloat(this.getAttribute("data-preset-val")));
+          });
+        });
+
+        document.querySelectorAll(".method-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            setMethodUI(this.getAttribute("data-method"));
+            updateCalculation();
+          });
+        });
+
+        document.getElementById("revealBtn").addEventListener("click", () => revealResults(true));
+        document.getElementById("stickyRevealBtn").addEventListener("click", () => revealResults(true));
+        document.getElementById("scrollToInputsBtn").addEventListener("click", () => {
+          const target = document.getElementById("presetSelectorSection") || document.getElementById("inputFormSection");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("lineCopyBtn").addEventListener("click", () => {
+          copyTextWithFallback(shareMessage, "コピーしました。そのままLINEに貼り付けて社長・経理へ送れます");
+        });
+        document.getElementById("printReportBtn").addEventListener("click", () => {
+          const now = new Date();
+          document.getElementById("printDateLabel").textContent = `出力日：${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+          openRingiSheetModal();
+          try { window.print(); } catch (e) { console.error(e); }
+        });
+        document.getElementById("copyUrlBtn").addEventListener("click", () => {
+          copyTextWithFallback(buildShareUrl(), "試算結果のURLをコピーしました。メールやChatworkにそのまま貼れます");
+        });
+        document.getElementById("closeModalBtn").addEventListener("click", () => {
+          const m = document.getElementById("previewModal");
+          m.classList.add("hidden"); m.classList.remove("flex");
+        });
+        document.getElementById("closeRingiModalBtn").addEventListener("click", () => {
+          const m = document.getElementById("ringiSheetModal");
+          m.classList.add("hidden"); m.classList.remove("flex");
+        });
+        document.getElementById("retryNativePrintBtn").addEventListener("click", () => {
+          try { window.print(); } catch (e) {}
+        });
+
+        updateCalculation();
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
 </body>
 </html>
