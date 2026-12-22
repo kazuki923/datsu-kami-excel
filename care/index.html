@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>介護・医療のシフト・記録転記コスト削減シミュレーター（仮版）｜脱・紙Excel総研</title>
+  <meta name="description" content="紙のシフト表、申し送りノート、介護記録・レセプト前のExcel転記にかかる年間時間価値コストを30秒で試算する介護・医療向けシミュレーター（仮公開・β版）。" />
+  <link rel="canonical" href="https://genba-shisan.pages.dev/care/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="介護・医療のシフト・記録転記コスト削減シミュレーター（仮版）｜脱・紙Excel総研" />
+  <meta property="og:description" content="紙シフト・申し送り転記・レセプト準備の手作業コストを30秒試算。無料・登録不要のブラウザ完結型ツール。" />
+  <meta property="og:url" content="https://genba-shisan.pages.dev/care/" />
+  <meta property="og:site_name" content="脱・紙Excel総研" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+    input[type="range"].thumb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .accordion-arrow { transform: rotate(180deg); }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 14mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased flex flex-col min-h-screen">
+
+  <div class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-600 py-1.5 px-3">
+    <span class="inline-block bg-amber-100 text-amber-800 border border-amber-300 rounded px-1.5 py-0 text-[9px] font-black mr-1">β版（仮）</span>
+    本ページは仮公開中のモデル試算ツールです。内容は今後更新予定です。
+  </div>
+
+  <div class="max-w-lg w-full mx-auto px-3.5 pt-4 pb-8 flex-1">
+    <header class="no-print bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white rounded-2xl p-5 mb-4 shadow-lg">
+      <div class="flex flex-wrap items-center gap-2 mb-2.5">
+        <a href="../index.html" class="text-[11px] font-bold text-blue-100 hover:text-white underline">← 総合ポータルへ</a>
+        <span class="inline-flex items-center bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">介護・医療版｜β版</span>
+      </div>
+      <h1 class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
+        介護・医療のシフト・記録転記コスト削減シミュレーター
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+        紙シフト・申し送りノート・レセプト前のExcel転記にかかる年間時間価値を30秒で試算します。
+      </p>
+    </header>
+
+    <!-- クイックプリセット -->
+    <section class="no-print bg-white border border-slate-200 rounded-2xl p-3.5 mb-4 shadow-sm">
+      <div class="text-[11px] font-black text-slate-600 mb-2">業態モデルから自動セット</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button type="button" data-preset="clinic" class="preset-chip py-2 px-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 text-[11px] font-extrabold border border-slate-200 cursor-pointer">クリニック</button>
+        <button type="button" data-preset="dayservice" class="preset-chip py-2 px-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 text-[11px] font-extrabold border border-slate-200 cursor-pointer">デイサービス</button>
+        <button type="button" data-preset="homecare" class="preset-chip py-2 px-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 text-[11px] font-extrabold border border-slate-200 cursor-pointer">訪問介護・看護</button>
+        <button type="button" data-preset="facility" class="preset-chip py-2 px-2 rounded-lg bg-slate-50 hover:bg-blue-50 text-slate-700 text-[11px] font-extrabold border border-slate-200 cursor-pointer">介護施設（中規模）</button>
+      </div>
+    </section>
+
+    <!-- 入力フォーム -->
+    <section class="no-print bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-5">
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center mb-2">
+          <label for="usersRange" class="text-sm font-black text-slate-800">Q1. シフト・記録転記に関わる人数</label>
+          <span id="usersVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">4名</span>
+        </div>
+        <input type="range" id="usersRange" min="1" max="50" step="1" value="4" class="thumb-slider" />
+      </div>
+
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center mb-2">
+          <label for="dailyRange" class="text-sm font-black text-slate-800">Q2. 1人・1日の申し送り／転記時間</label>
+          <span id="dailyVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">1.0時間</span>
+        </div>
+        <input type="range" id="dailyRange" min="0" max="4" step="0.5" value="1.0" class="thumb-slider" />
+      </div>
+
+      <div class="pb-4 border-b border-slate-100">
+        <div class="flex justify-between items-center mb-2">
+          <label for="monthEndRange" class="text-sm font-black text-slate-800">Q3. 月末のシフト調整・レセプト集計</label>
+          <span id="monthEndVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">20時間</span>
+        </div>
+        <input type="range" id="monthEndRange" min="0" max="100" step="2" value="20" class="thumb-slider" />
+      </div>
+
+      <div>
+        <div class="text-sm font-black text-slate-800 mb-2">Q4. 現在の主な管理方法</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-method="paper" class="method-btn border-2 border-[#1e3a8a] bg-blue-50 text-[#1e3a8a] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer">
+            <span class="block">紙・FAX・Excel中心</span>
+            <span class="inline-block mt-1 text-[11px] font-bold bg-white px-2 py-0.5 rounded-full">削減目安 25%</span>
+          </button>
+          <button type="button" data-method="partial" class="method-btn border-2 border-slate-200 bg-white text-slate-600 rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer">
+            <span class="block">一部ソフト併用</span>
+            <span class="inline-block mt-1 text-[11px] font-bold bg-slate-100 px-2 py-0.5 rounded-full">削減目安 15%</span>
+          </button>
+        </div>
+      </div>
+
+      <details class="pt-1 text-xs text-slate-600 border-t border-slate-100">
+        <summary class="flex items-center justify-between font-bold text-slate-500 hover:text-slate-800 cursor-pointer py-1.5">
+          <span>時給目安・法定福利費の微調整（初期値：2,050円）</span>
+          <svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="mt-2 p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+          <div class="flex justify-between items-center">
+            <label for="wageRange" class="font-extrabold text-slate-700">時給目安（額面ベース）</label>
+            <span id="wageVal" class="num-tabular text-base font-black text-[#1e3a8a]">2,050円</span>
+          </div>
+          <input type="range" id="wageRange" min="1200" max="4500" step="50" value="2050" class="thumb-slider" />
+          <label class="flex items-start gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="socInsCheck" checked class="w-4 h-4 mt-0.5 accent-[#1e3a8a] rounded cursor-pointer" />
+            <span class="font-bold text-slate-700 leading-snug">法定福利費（＋15.34%目安）を加算する</span>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <!-- 試算結果 -->
+    <section class="mt-4 bg-white border-2 border-[#dc2626] rounded-2xl p-4 sm:p-5 shadow-md" aria-live="polite">
+      <div class="bg-red-50/80 rounded-xl p-4 text-center border border-red-200">
+        <div id="resultFormulaLabel" class="text-[11px] font-black text-[#dc2626] mb-1">年間削減余地の目安（削減率25%・月20日換算）</div>
+        <div class="num-tabular text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight my-1">
+          年間 約<span id="annualMan">70.9</span>万円
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-slate-700">
+          （年間 <span id="annualHours" class="num-tabular font-black">300</span>時間相当）
+        </div>
+        <div class="mt-3 bg-[#dc2626] text-white rounded-xl py-2.5 px-3 text-xs sm:text-sm font-black">
+          3年間累積：<span id="threeYearMan" class="num-tabular text-yellow-200 underline decoration-2">約212.8万円</span> の改善余地目安
+        </div>
+      </div>
+
+      <div class="no-print mt-3.5 flex flex-wrap justify-center gap-2">
+        <button type="button" id="copyMemoBtn" class="bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
+          📋 相談・稟議メモをコピー
+        </button>
+        <button type="button" onclick="window.print()" class="bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
+          🖨 A4印刷 / PDF保存
+        </button>
+      </div>
+      <div id="copyToast" class="hidden mt-2 text-center text-xs font-bold text-emerald-700">コピーしました！</div>
+
+      <details class="mt-4 text-left bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer">
+          <span>試算の前提・免責事項（仮版）</span>
+          <svg class="accordion-arrow w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </summary>
+        <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1 leading-relaxed border-t border-slate-200">
+          <p>・初期値（時給2,050円・月20日稼働・削減目安15〜25%）は当サイト「統計データ一覧」のモデル値をもとにした仮設定です。</p>
+          <p>・算出額は人件費相当の時間価値であり、現金支出が直接減るものではありません。ツール導入費・移行工数等は未控除の概算です。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 解決策（準備中） -->
+    <section class="no-print mt-4 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <h2 class="text-sm sm:text-base font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-2">おすすめの改善手段（準備中）</h2>
+      <p class="text-xs text-slate-600 leading-relaxed mb-3">
+        介護・医療向けの記録ソフト・シフト管理クラウド・レセプト支援サービスの比較情報は現在整備中です。公開までしばらくお待ちください。
+      </p>
+      <a href="../contact.html" class="inline-block text-xs font-black text-[#1e3a8a] underline hover:text-[#ea580c]">
+        追加してほしい試算項目・業態のリクエストはこちら →
+      </a>
+    </section>
+
+    <!-- サイト内ナビゲーションフッター -->
+    <footer class="no-print mt-5">
+      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-slate-400 text-xs rounded-2xl px-4 py-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5">
+          <a href="../index.html" class="hover:text-white transition-colors">トップ</a>
+          <a href="../construction/" class="hover:text-white transition-colors">建設業</a>
+          <a href="../logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+          <a href="../care/" class="text-white font-bold" aria-current="page">介護・医療</a>
+          <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+          <a href="../retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+          <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a>
+          <a href="../data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+          <a href="../faq.html" class="hover:text-white transition-colors">FAQ</a>
+          <a href="../contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
+          <a href="../about.html" class="hover:text-white transition-colors">運営者情報</a>
+          <a href="../privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+        </div>
+        <p class="text-slate-500 text-center mt-3 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const WORKING_DAYS = 20;
+      const SOC_RATE = 1.1534;
+      const REDUCTION = { paper: 0.25, partial: 0.15 };
+      const PRESETS = {
+        clinic:     { users: 3, daily: 1.0, monthEnd: 16, method: "paper",   wage: 2100 },
+        dayservice: { users: 4, daily: 1.0, monthEnd: 20, method: "paper",   wage: 2050 },
+        homecare:   { users: 6, daily: 1.5, monthEnd: 28, method: "paper",   wage: 2050 },
+        facility:   { users: 12, daily: 1.5, monthEnd: 48, method: "partial", wage: 2050 }
+      };
+
+      let currentMethod = "paper";
+      let latestMemo = "";
+
+      const usersEl = document.getElementById("usersRange");
+      const dailyEl = document.getElementById("dailyRange");
+      const monthEndEl = document.getElementById("monthEndRange");
+      const wageEl = document.getElementById("wageRange");
+      const socEl = document.getElementById("socInsCheck");
+
+      function updateMethodUI() {
+        document.querySelectorAll(".method-btn").forEach(btn => {
+          const active = btn.dataset.method === currentMethod;
+          btn.classList.toggle("border-[#1e3a8a]", active);
+          btn.classList.toggle("bg-blue-50", active);
+          btn.classList.toggle("text-[#1e3a8a]", active);
+          btn.classList.toggle("border-slate-200", !active);
+          btn.classList.toggle("bg-white", !active);
+          btn.classList.toggle("text-slate-600", !active);
+        });
+      }
+
+      function calc() {
+        const users = parseInt(usersEl.value, 10);
+        const daily = parseFloat(dailyEl.value);
+        const monthEnd = parseInt(monthEndEl.value, 10);
+        const wage = parseInt(wageEl.value, 10);
+        const includeSoc = socEl.checked;
+        const rate = REDUCTION[currentMethod];
+        const ratePct = Math.round(rate * 100);
+
+        document.getElementById("usersVal").textContent = users + "名";
+        document.getElementById("dailyVal").textContent = daily.toFixed(1) + "時間";
+        document.getElementById("monthEndVal").textContent = monthEnd + "時間";
+        document.getElementById("wageVal").textContent = wage.toLocaleString() + "円";
+
+        const monthlyHours = users * daily * WORKING_DAYS + monthEnd;
+        const annualSavedHours = monthlyHours * 12 * rate;
+        const effectiveWage = includeSoc ? wage * SOC_RATE : wage;
+        const annualYen = annualSavedHours * effectiveWage;
+        const man = (annualYen / 10000).toFixed(1);
+        const man3 = ((annualYen * 3) / 10000).toFixed(1);
+        const hrs = Math.round(annualSavedHours).toLocaleString();
+
+        document.getElementById("resultFormulaLabel").textContent =
+          `年間削減余地の目安（削減率${ratePct}%・月${WORKING_DAYS}日換算）`;
+        document.getElementById("annualMan").textContent = man;
+        document.getElementById("annualHours").textContent = hrs;
+        document.getElementById("threeYearMan").textContent = `約${man3}万円`;
+
+        latestMemo =
+          `【介護・医療 事務コスト試算メモ（β版）】\n` +
+          `条件：担当${users}名 / 日次${daily.toFixed(1)}h / 月末${monthEnd}h / 月${WORKING_DAYS}日 / 時給${wage.toLocaleString()}円（福利費${includeSoc ? "込" : "別"}） / 削減目安${ratePct}%\n` +
+          `結果：年間 約${man}万円（約${hrs}時間分）／3年間累積 約${man3}万円相当の時間価値目安\n` +
+          `※現金支出が直接減るものではなく、導入費・移行工数は未控除の概算試算です。`;
+      }
+
+      document.querySelectorAll(".preset-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          usersEl.value = p.users;
+          dailyEl.value = p.daily;
+          monthEndEl.value = p.monthEnd;
+          wageEl.value = p.wage;
+          currentMethod = p.method;
+          updateMethodUI();
+          calc();
+        });
+      });
+
+      document.querySelectorAll(".method-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentMethod = btn.dataset.method;
+          updateMethodUI();
+          calc();
+        });
+      });
+
+      [usersEl, dailyEl, monthEndEl, wageEl, socEl].forEach(el => {
+        el.addEventListener("input", calc);
+        el.addEventListener("change", calc);
+      });
+
+      document.getElementById("copyMemoBtn").addEventListener("click", () => {
+        const toast = document.getElementById("copyToast");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(latestMemo).catch(() => {});
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = latestMemo;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(tmp);
+        }
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>
