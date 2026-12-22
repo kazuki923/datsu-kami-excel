@@ -1,0 +1,38 @@
+# 脱・紙Excel総研
+
+> 中小企業の紙の日報・FAX・Excel二重入力による「隠れ損失（時間価値コスト）」を、公的統計に基づく目安単価・稼働日数とモデル削減率で試算できる無料ブラウザ完結型シミュレーター総合ポータル。
+
+本番URL: https://datsu-kami-excel.life-calc-tools.workers.dev/
+
+## 主要ページ
+
+- [トップページ（総合ポータル）](https://datsu-kami-excel.life-calc-tools.workers.dev/)
+- [建設業の事務・日報コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/construction/)
+  - 一人親方・工務店・電気設備・土木など20業種プリセット対応
+  - A4稟議レポート印刷・LINE/X共有対応
+- [運送・物流業の事務・配車コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/logistics/)
+  - 軽貨物・一般貨物・冷蔵冷凍・幹線輸送など20業態プリセット対応
+- [統計データ・試算前提一覧](https://datsu-kami-excel.life-calc-tools.workers.dev/data.html)
+- [稟議・DX解説ガイド（仮版）](https://datsu-kami-excel.life-calc-tools.workers.dev/guide/)
+- [よくある質問（FAQ）](https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html)
+
+## その他の業界シミュレーター（仮公開・β版）
+
+- [一般企業・経理](https://datsu-kami-excel.life-calc-tools.workers.dev/accounting/)
+- [介護・医療](https://datsu-kami-excel.life-calc-tools.workers.dev/care/)
+- [不動産管理](https://datsu-kami-excel.life-calc-tools.workers.dev/realestate/)
+- [飲食・小売店](https://datsu-kami-excel.life-calc-tools.workers.dev/retail/)
+
+## 運営・ポリシー
+
+- [運営者情報](https://datsu-kami-excel.life-calc-tools.workers.dev/about.html)
+- [お問い合わせ](https://datsu-kami-excel.life-calc-tools.workers.dev/contact.html)
+- [プライバシーポリシー](https://datsu-kami-excel.life-calc-tools.workers.dev/privacy.html)
+
+## 建設業シミュレーターの試算根拠・出典
+
+- 平均時給の初期値（2,450円・税抜額面目安）：厚生労働省「毎月勤労統計調査（令和8年10月分速報・建設業・就業形態計）」の現金給与総額（396,436円）÷ 総実労働時間（161.7時間）に基づく編集部試算値（公的公表の公式時給ではありません）
+- 月間稼働日数（20日・年間240日換算）：同調査における建設業の実出勤日数（月19.6〜19.9日）を踏まえた目安
+- 法定福利費：会社負担の社会保険料等として＋15%を加算（ON/OFF切替可能）
+- 削減率モデル値：紙・FAX・Excel中心 30%、一部アプリ併用 15%（国土交通省「働き方改革の実現に向けた効率的な建設工事の促進事業に係るモデル事業事例集」等の個別企業事例を参考にしたモデル値）
+- 注意事項：月給制・固定残業代制における試算額は、直ちに給与支払額の現金減少となるものではなく、時間再配分としての経済価値（機会損失）を示します
