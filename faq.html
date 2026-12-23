@@ -6,12 +6,53 @@
   <title>よくある質問・ツールの使い方｜脱・紙Excel総研</title>
   <meta name="description" content="脱・紙Excel総研の各シミュレーターの試算ロジック、入力データの安全性、社内稟議やA4印刷の使い方に関するよくある質問（FAQ）です。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:title" content="よくある質問・ツールの使い方｜脱・紙Excel総研" />
   <meta property="og:description" content="試算ロジック、入力データの安全性、A4印刷・共有手順に関するよくある質問。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="よくある質問・ツールの使い方｜脱・紙Excel総研" />
+  <meta name="twitter:description" content="試算ロジック、入力データの安全性、A4印刷・共有手順に関するよくある質問。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "入力した自社の数字は外部に送信・保存されませんか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ、一切送信されません。ブラウザ内（JavaScript）でのみ計算処理を行います。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "試算結果の数字はどれくらい正確ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」や国税庁「民間給与実態統計調査」等の公的統計をもとにしたモデル試算値です。詳細設定から自社の時給目安や法定福利費加算を微調整できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "スマホで試算して、会社のパソコンでA4印刷する方法は？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "建設業版・運送・物流業版の結果画面にある「試算URLをコピー」から数字入りURLをメールやチャットで自分宛てに送り、パソコンで開いてA4印刷ボタンを押してください（β版各業種も条件入りA4印刷・PDF保存に対応しています）。"
+        }
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,8 +63,8 @@
   <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">※本サイトにはプロモーション（広告）が含まれます</div>
   <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <a href="index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200">脱・紙Excel総研</a>
-      <a href="index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
+      <a href="./" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200">脱・紙Excel総研</a>
+      <a href="./" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
@@ -45,28 +86,36 @@
           <span>Q. 試算結果の数字はどれくらい正確ですか？</span>
           <span class="text-[#1e3a8a] text-lg font-black group-open:rotate-45 transition-transform">＋</span>
         </summary>
-        <p class="text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-200 pt-3">厚生労働省「毎月勤労統計調査」等の公的統計をもとにしたモデル試算値です。詳細設定から自社の時給目安に微調整できます。</p>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-200 pt-3">厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」や国税庁「民間給与実態統計調査」等の公的統計をもとにしたモデル試算値です。詳細設定から自社の時給目安や法定福利費加算（+15.34%）を微調整できます。</p>
       </details>
       <details class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 group">
         <summary class="font-black text-slate-900 text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-2">
           <span>Q. スマホで試算して、会社のパソコンでA4印刷する方法は？</span>
           <span class="text-[#1e3a8a] text-lg font-black group-open:rotate-45 transition-transform">＋</span>
         </summary>
-        <p class="text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-200 pt-3">建設業版・運送・物流業版の結果画面にある「試算URLをコピー」から数字入りURLをメールやチャットで自分宛てに送り、パソコンで開いてA4印刷ボタンを押してください（β版各業種もA4印刷・PDF保存に対応しています）。</p>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-200 pt-3">建設業版・運送・物流業版の結果画面にある「試算URLをコピー」から数字入りURLをメールやチャットで自分宛てに送り、パソコンで開いてA4印刷ボタンを押してください（β版各業種も条件入りA4印刷・PDF保存に対応しています）。</p>
       </details>
     </section>
   </main>
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="index.html" class="hover:text-white">トップ</a>
-        <a href="data.html" class="hover:text-white">統計データ一覧</a>
-        <a href="guide/" class="hover:text-white">解説ガイド</a>
-        <a href="faq.html" class="text-white font-bold">FAQ</a>
-        <a href="contact.html" class="hover:text-white">お問い合わせ</a>
-        <a href="about.html" class="hover:text-white">運営者情報</a>
-        <a href="privacy.html" class="hover:text-white">プライバシーポリシー</a>
-      </div>
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="./" class="hover:text-white transition-colors">トップ</a>
+        <a href="construction/" class="hover:text-white transition-colors">建設業</a>
+        <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+        <a href="care/" class="hover:text-white transition-colors">介護・医療</a>
+        <a href="accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+        <a href="retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+        <a href="realestate/" class="hover:text-white transition-colors">不動産管理</a>
+        <a href="overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
+        <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+        <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
+        <a href="faq.html" class="text-white font-bold" aria-current="page">FAQ</a>
+        <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
+        <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+      </nav>
       <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
     </div>
   </footer>

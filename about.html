@@ -6,12 +6,20 @@
   <title>運営者情報・算出根拠一覧｜脱・紙Excel総研</title>
   <meta name="description" content="脱・紙Excel総研の運営方針、連絡先、および各シミュレーターで使用している公的統計データ・算出根拠の一覧です。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/about.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:title" content="運営者情報・算出根拠一覧｜脱・紙Excel総研" />
   <meta property="og:description" content="中小企業DX・試算ツールラボ 運営事務局の運営方針、連絡先、公的統計データ・算出根拠一覧。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/about.html" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="運営者情報・算出根拠一覧｜脱・紙Excel総研" />
+  <meta name="twitter:description" content="中小企業DX・試算ツールラボ 運営事務局の運営方針と公的統計・算出根拠一覧。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,8 +37,8 @@
   </div>
   <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <a href="index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors">脱・紙Excel総研</a>
-      <a href="index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
+      <a href="./" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors">脱・紙Excel総研</a>
+      <a href="./" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
@@ -54,7 +62,7 @@
             </tr>
             <tr>
               <th class="py-3 pr-4 text-left font-black text-slate-700 whitespace-nowrap">連絡先</th>
-              <td class="py-3 text-slate-600"><a href="mailto:info@example.com" class="text-[#1e3a8a] font-bold underline">info@example.com</a><span class="block text-xs text-slate-400 mt-0.5">（※公開時に実際のメールアドレスまたはGoogleフォームURLへ差し替えてください）</span></td>
+              <td class="py-3 text-slate-600"><a href="contact.html" class="text-[#1e3a8a] font-bold underline">お問い合わせページ</a>（専用フォーム準備中）</td>
             </tr>
             <tr>
               <th class="py-3 pr-4 text-left font-black text-slate-700 whitespace-nowrap">主な掲載内容</th>
@@ -65,41 +73,50 @@
       </div>
     </section>
     <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">試算モデルの算出根拠・一次資料出典</h2>
-      <p class="text-sm text-slate-600 leading-relaxed">当サイトの各シミュレーターで初期値として設定している平均時給・稼働日数・業務削減率などは、以下の公的統計および省庁公表の事例集を参考に編集部が算出したモデル値です。</p>
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">試算モデルの算出根拠・透明性ポリシー・一次資料出典</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">当サイトは特定ベンダー・特定製品に依存せず、公的統計を業界別デフォルト値・参考ベンチマークとして内蔵したブラウザ完結型の試算ポータルです。公的統計に存在する値と、実務モデル値として扱っている項目を明確に区別しています。</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
         <div>
-          <h3 class="font-black text-slate-900 mb-1">1. 時給目安・月間稼働日数について</h3>
-          <p>厚生労働省「毎月勤労統計調査」および「賃金構造基本統計調査」の現金給与総額・総実労働時間・出勤日数を参考に、業種ごとのモデル時給（税抜・額面ベース）および月20日（年間240日稼働換算）を設定しています。</p>
+          <h3 class="font-black text-slate-900 mb-1">1. 時給目安・法定福利費率・稼働日数について</h3>
+          <p>厚生労働省「賃金構造基本統計調査」（令和6年・令和7年・3年平均：全産業一般労働者所定内時給2,027円）、「毎月勤労統計調査」（令和6年分・2025年度分・2026年10月分速報：全産業パート時給1,482円）、および国税庁「令和7年分民間給与実態統計調査」を参考にモデル時給を設定しています。会社負担の法定福利費は全シミュレーター共通で <strong>+15.34%</strong>（ON/OFF切替可）としています。なお「業種別の法定福利費込み時給」は公的統計が存在しないため、モデル換算値として明示しています。</p>
         </div>
         <div>
-          <h3 class="font-black text-slate-900 mb-1">2. 削減率のモデル値について</h3>
-          <p>「紙・FAX・Excel中心（削減目安30%）」「一部アプリ併用（削減目安15%）」などの数値は、国土交通省等の働き方改革モデル事業事例集における個別企業事例を参考に設定した目安値であり、全企業に一律の削減効果を保証するものではありません。</p>
+          <h3 class="font-black text-slate-900 mb-1">2. 削減率モデル値と3シナリオ（保守的50%換算）の採用理由</h3>
+          <p>「アナログ業務の平均時間」「デジタル化による業界平均削減率」は公的統計が存在しないため、省庁事例集等を参考にしたモデル値（15〜30%等）としています。月給制では時間削減が直ちに現金支出減とならない点、自動化後も確認・例外処理工数やデータ整備（全工数の30〜40%を占める場合あり）・並行運用負荷が残る点を踏まえ、<strong>保守的（生産性換算率50%）／標準／楽観（125%）の3シナリオ</strong>を併記しています。</p>
         </div>
         <div>
           <h3 class="font-black text-slate-900 mb-1">3. 主な参照元・一次資料</h3>
           <ul class="list-disc pl-5 space-y-1 text-slate-600">
-            <li>厚生労働省「毎月勤労統計調査」</li>
-            <li>厚生労働省「賃金構造基本統計調査」</li>
-            <li>国土交通省「国土交通白書」</li>
-            <li>国土交通省「建設業における働き方改革推進のための事例集」</li>
-            <li>中小企業庁「中小企業白書・小規模企業白書」</li>
+            <li>国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）：<a href="https://www.nta.go.jp/information/release/kokuzeicho/2026/minkan_2026/pdf/01.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline">PDF</a></li>
+            <li>厚生労働省「毎月勤労統計調査 令和6年分結果確報」：<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24cr/dl/pdf24cr.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline">PDF</a>（および2025年度分・2026年10月分速報・2022年データ）</li>
+            <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」</li>
+            <li>厚生労働省「介護サービス事業における生産性向上に資するガイドライン 改訂版」</li>
+            <li>国土交通省「国土交通白書（令和5年度データ）」「トラック輸送状況の実態調査（令和6年度）」「働き方改革モデル事業事例集」</li>
           </ul>
+          <p class="mt-2">詳細な数値と3つの整合性リスクについては <a href="data.html" class="text-[#1e3a8a] font-bold underline">業界別・公的統計データ早見表</a> をご覧ください。</p>
         </div>
       </div>
     </section>
   </main>
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="index.html" class="hover:text-white transition-colors">トップ</a>
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="./" class="hover:text-white transition-colors">トップ</a>
+        <a href="construction/" class="hover:text-white transition-colors">建設業</a>
+        <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+        <a href="care/" class="hover:text-white transition-colors">介護・医療</a>
+        <a href="accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+        <a href="retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+        <a href="realestate/" class="hover:text-white transition-colors">不動産管理</a>
+        <a href="overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
         <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
         <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
         <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
         <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
-        <a href="about.html" class="text-white font-bold">運営者情報</a>
+        <a href="about.html" class="text-white font-bold" aria-current="page">運営者情報</a>
         <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-      </div>
+      </nav>
       <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
     </div>
   </footer>

@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>業界別・公的統計データ早見表｜試算前提・出典一覧｜脱・紙Excel総研</title>
-  <meta name="description" content="各シミュレーターで使用している時給・稼働日数・法定福利費率（15.34%）の基準と、厚生労働省・国税庁等の公的統計データ、および実務モデル値として扱っている項目の区別を一覧化したページです。" />
+  <title>業界別・公的統計データ早見表｜試算前提・費用相場・リスク注記｜脱・紙Excel総研</title>
+  <meta name="description" content="各シミュレーターで使用している時給・稼働日数・法定福利費率（15.34%）の基準と、厚生労働省・国税庁・国交省の公的統計データ、導入アプローチ別費用相場、試算上の整合性リスクを一覧化したページです。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/data.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="業界別・公的統計データ早見表｜試算前提・出典一覧｜脱・紙Excel総研" />
-  <meta property="og:description" content="厚労省・国税庁等の公的統計に基づく業界別ベンチマークと、シミュレーターの算出前提・導入アプローチ別費用相場の一覧。" />
+  <meta property="og:title" content="業界別・公的統計データ早見表｜試算前提・費用相場・リスク注記｜脱・紙Excel総研" />
+  <meta property="og:description" content="厚労省・国税庁・国交省の公的統計に基づく業界別マスタデータ、システム導入費用相場、および試算上の注意リスク一覧。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/data.html" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="業界別・公的統計データ早見表｜脱・紙Excel総研" />
+  <meta name="twitter:description" content="厚労省・国税庁・国交省の公的統計に基づく業界別マスタデータと導入アプローチ別費用相場の一覧。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,8 +36,8 @@
 
   <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
     <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-      <a href="index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200">脱・紙Excel総研</a>
-      <a href="index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
+      <a href="./" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200">脱・紙Excel総研</a>
+      <a href="./" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
 
@@ -40,12 +46,12 @@
     <!-- タイトル -->
     <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
       <div class="inline-block bg-blue-50 text-[#1e3a8a] text-xs font-black px-2.5 py-1 rounded mb-2">Data Library</div>
-      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">業界別・公的統計データ早見表（試算前提・出典一覧）</h1>
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">業界別・公的統計データ早見表（試算前提・費用相場・リスク注記）</h1>
       <p class="text-sm text-slate-600 leading-relaxed">
-        当サイトの各シミュレーターで初期値として採用している時給目安・稼働日数・法定福利費率（<strong>+15.34%</strong>）と、参照している公的統計の参考値を整理した一覧です。
+        当サイトは特定ベンダー・特定製品に依存せず、公的統計（厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」、国土交通省「国土交通白書」等）を業界別デフォルト値・参考ベンチマークとして内蔵したブラウザ完結型シミュレーターです。
       </p>
       <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
-        <strong>透明性に関する注記：</strong>「業種別の法定福利費込み時給」「アナログ業務（紙・FAX・Excel等）の平均時間」「デジタル化による業界平均削減率」は公的統計として公表されていないため、当サイトでは<strong>実務モデル値（保守的50%／標準／楽観125%の3シナリオ）</strong>として扱っています。
+        <strong>透明性に関する注記：</strong>「法定福利費込みの時給・人件費」「各業界におけるアナログ業務（紙・Excel・FAX等）の平均時間」「システム導入による業界平均削減率・削減時間」については<strong>公的統計としての数値が存在しない</strong>ため、当サイトでは<strong>実務モデル値（保守的50%換算／標準／楽観125%目安の3シナリオ）</strong>として明示・分離して扱っています。
       </div>
     </section>
 
@@ -89,7 +95,7 @@
               <td class="p-3 text-slate-600">受発注FAX・生産日報・在庫Excel</td>
               <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
             </tr>
-            <tr>
+            <tr class="bg-slate-50/70">
               <td class="p-3 font-black text-[#1e3a8a]"><a href="care/" class="hover:underline">介護・医療（β）</a></td>
               <td class="p-3 num-tabular font-bold">2,050円</td>
               <td class="p-3 num-tabular">20日</td>
@@ -97,7 +103,7 @@
               <td class="p-3 text-slate-600">紙シフト・申し送り転記・レセプト</td>
               <td class="p-3 font-black text-[#dc2626]">15〜25%</td>
             </tr>
-            <tr class="bg-slate-50/70">
+            <tr>
               <td class="p-3 font-black text-[#1e3a8a]"><a href="retail/" class="hover:underline">飲食店・小売（β）</a></td>
               <td class="p-3 num-tabular font-bold">1,650円</td>
               <td class="p-3 num-tabular">22日</td>
@@ -105,7 +111,7 @@
               <td class="p-3 text-slate-600">レジ締め手計算・FAX発注・紙シフト</td>
               <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
             </tr>
-            <tr>
+            <tr class="bg-slate-50/70">
               <td class="p-3 font-black text-[#1e3a8a]"><a href="accounting/" class="hover:underline">一般企業・経理（β）</a></td>
               <td class="p-3 num-tabular font-bold">2,300円</td>
               <td class="p-3 num-tabular">20日</td>
@@ -113,7 +119,7 @@
               <td class="p-3 text-slate-600">紙請求書・経費精算・ハンコ回覧</td>
               <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
             </tr>
-            <tr class="bg-slate-50/70">
+            <tr>
               <td class="p-3 font-black text-[#1e3a8a]"><a href="realestate/" class="hover:underline">不動産管理（β）</a></td>
               <td class="p-3 num-tabular font-bold">2,300円</td>
               <td class="p-3 num-tabular">20日</td>
@@ -125,106 +131,204 @@
         </table>
       </div>
       <p class="text-[11px] text-slate-500 leading-relaxed">
-        ※全産業の参考ベンチマーク：一般労働者の所定内時給 <strong>2,027円</strong>（厚労省「賃金構造基本統計調査」3年平均・月額329.8千円）、全産業パート時給 <strong>1,482円</strong>（厚労省「毎月勤労統計調査 2026年10月分速報」）。非正規比率の高い業種では、各シミュレーターの微調整欄から時給を切り替えてご試算ください。
+        ※全産業の公的ベンチマーク：一般労働者の所定内時給 <strong>2,027円</strong>（厚労省「賃金構造基本統計調査」2023〜2025年3年平均・月額329.8千円）、全産業パート時給 <strong>1,482円</strong>（厚労省「毎月勤労統計調査 2026年10月分速報」）。非正規比率の高い業種や小規模企業では、各シミュレーターの時給微調整から1タップで切り替えて試算してください。
       </p>
     </section>
 
-    <!-- 2. 公的統計の業界別ベンチマーク -->
+    <!-- 2. 公的統計の業界別マスタデータ -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
-      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">2. 公的統計の業界別参考データ（賃金・労働時間）</h2>
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">2. 業界別・公的統計マスタデータ（賃金・労働時間・参考事例）</h2>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        下表のうち「時給（業種別・法定福利費込み）」「月間総労働時間」「アナログ業務の平均時間」「デジタル化による業界平均削減率」は公的統計が存在しないため、公的統計の確認値と個別事例・民間調べの参考値を明確に分けて記載しています。
+      </p>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[680px] text-xs sm:text-sm border-collapse">
+        <table class="w-full min-w-[780px] text-xs border-collapse">
           <thead>
             <tr class="bg-slate-800 text-white text-left">
-              <th class="p-3 rounded-tl-lg font-black">業界</th>
-              <th class="p-3 font-black">所定内給与月額<br><span class="text-[10px] font-normal">（令6賃金構造）</span></th>
-              <th class="p-3 font-black">平均年収<br><span class="text-[10px] font-normal">（令7民間給与）</span></th>
-              <th class="p-3 font-black">月平均残業<br><span class="text-[10px] font-normal">（所定外・令6毎勤）</span></th>
-              <th class="p-3 rounded-tr-lg font-black">年間総労働時間<br><span class="text-[10px] font-normal">（参考値）</span></th>
+              <th class="p-3 rounded-tl-lg font-black w-[15%]">対象業界</th>
+              <th class="p-3 font-black w-[29%]">所定内月額・平均年収<br><span class="text-[10px] font-normal">（法定福利費込み時給は公的統計なし）</span></th>
+              <th class="p-3 font-black w-[24%]">月平均残業・労働時間<br><span class="text-[10px] font-normal">（令6毎勤・年間総労働等）</span></th>
+              <th class="p-3 rounded-tr-lg font-black w-[32%]">アナログ業務時間・削減率<br><span class="text-[10px] font-normal">（公的統計なし／※括弧内は参考事例）</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-200 bg-white">
+          <tbody class="divide-y divide-slate-200 bg-white align-top">
             <tr>
-              <td class="p-3 font-black">建設業</td>
-              <td class="p-3 num-tabular">352.6千円</td>
-              <td class="p-3 num-tabular">590.3万円<span class="block text-[10px] text-slate-500">賞与87万円</span></td>
-              <td class="p-3 num-tabular">14.0時間</td>
-              <td class="p-3 num-tabular">2,021時間</td>
+              <td class="p-3 font-black text-slate-900">① 建設・工務店</td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>所定内月額：</strong>352.6千円（令6賃金構造）</div>
+                <div><strong>平均年収：</strong>590.3万円（賞与87万円・令7民間給与）／約592万円（令7賃金構造）</div>
+                <div class="text-[11px] text-slate-500">・10〜99人規模 約495万円（1,000人以上 約854万円）<br>・生産労働者 432万円／建築技術者 約679万円・土木作業 約435万円</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>月平均残業：</strong>14.0時間（所定外・令6毎勤）</div>
+                <div><strong>年間総労働：</strong>2,021時間（毎勤2022年）／2,018時間（令5国交白書）</div>
+                <div class="text-[11px] text-slate-500">※月間総労働時間は公的統計データなし</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※参考試算例：事務作業1件11分×月60件＝月11時間／転記8分/件の省略で正味月6時間削減</div>
+              </td>
             </tr>
             <tr class="bg-slate-50/70">
-              <td class="p-3 font-black">運輸業・郵便業</td>
-              <td class="p-3 num-tabular">304.7千円</td>
-              <td class="p-3 num-tabular">482.5万円<span class="block text-[10px] text-slate-500">賞与60万円</span></td>
-              <td class="p-3 num-tabular">19.8時間</td>
-              <td class="p-3 num-tabular">2,130時間</td>
+              <td class="p-3 font-black text-slate-900">② 物流・運送<br><span class="text-[10px] font-normal text-slate-500">（運輸業，郵便業）</span></td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>所定内月額：</strong>304.7千円（令6賃金構造）</div>
+                <div><strong>平均年収：</strong>482.5万円（賞与60万円・令7民間給与）／約506万円（令7賃金構造）</div>
+                <div class="text-[11px] text-slate-500">・ドライバー年収：大型485万円、中小型438万円</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>月平均残業：</strong>19.8時間（所定外・令6毎勤）／賃金統計ベース超過労働 月23時間</div>
+                <div><strong>年間総労働：</strong>2,130時間（大型2,544h・中小型2,508h）</div>
+                <div class="text-[11px] text-slate-500">・1運行平均拘束時間：11時間46分（令6トラック実態調査）</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※参考事例：バス事業者で年間4万件以上の転記・確認作業を削減</div>
+              </td>
             </tr>
             <tr>
-              <td class="p-3 font-black">製造業（参考）</td>
-              <td class="p-3 num-tabular">318.6千円</td>
-              <td class="p-3 num-tabular">573.0万円<span class="block text-[10px] text-slate-500">賞与112万円</span></td>
-              <td class="p-3 num-tabular">13.0時間</td>
-              <td class="p-3 num-tabular">1,972時間</td>
+              <td class="p-3 font-black text-slate-900">③ 製造・町工場<br><span class="text-[10px] font-normal text-slate-500">（製造業）</span></td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>所定内月額：</strong>318.6千円（令6賃金構造）</div>
+                <div><strong>平均年収：</strong>573.0万円（賞与112万円・令7民間給与）／約554万円（令7賃金構造）</div>
+                <div class="text-[11px] text-slate-500">・10〜99人規模 約427万円（賞与比重が大きい業界）</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>月平均残業：</strong>13.0時間（所定外・令6毎勤）</div>
+                <div><strong>年間総労働：</strong>1,972時間（参考値）</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※参考事例：受発注デジタル化で事務2名の残業月20時間削減／RPAで月100時間削減／AI導入で営業事務6人計月180時間削減</div>
+              </td>
             </tr>
             <tr class="bg-slate-50/70">
-              <td class="p-3 font-black">医療・福祉</td>
-              <td class="p-3 num-tabular">306.4千円</td>
-              <td class="p-3 num-tabular">424.0万円<span class="block text-[10px] text-slate-500">賞与53万円</span></td>
-              <td class="p-3 num-tabular">6.0時間</td>
-              <td class="p-3 num-tabular">1,873時間</td>
+              <td class="p-3 font-black text-slate-900">④ 医療・介護・福祉</td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>所定内月額：</strong>306.4千円（令6賃金構造）</div>
+                <div><strong>平均年収：</strong>424.0万円（賞与53万円・令7民間給与）／約479万円（令7賃金構造）</div>
+                <div class="text-[11px] text-slate-500">・10〜99人規模 約422万円／介護職員 約388万円（賞与込月収31.4万円）／看護師 約525万円<br>・パート月収：134,914円（2026年10月速報）</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>月平均残業：</strong>6.0時間（所定外・令6毎勤）</div>
+                <div><strong>年間総労働：</strong>1,873時間（参考値）</div>
+                <div class="text-[11px] text-slate-500">・病院常勤医の週労働時間：41.4〜49.2時間</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※厚労省ガイドライン個別事例：書類作成430分→130分、記録・資料作成約40%短縮、介護記録月1.2h・報告書月14.4h削減、外部連絡（1回5.2分）約8割削減／民間事例で年間残業85%削減</div>
+              </td>
             </tr>
             <tr>
-              <td class="p-3 font-black">宿泊業・飲食サービス業</td>
-              <td class="p-3 num-tabular">269.5千円</td>
-              <td class="p-3 num-tabular">275.8万円<span class="block text-[10px] text-slate-500">賞与17万円</span></td>
-              <td class="p-3 num-tabular">4.9時間</td>
-              <td class="p-3 num-tabular">2,022時間</td>
+              <td class="p-3 font-black text-slate-900">⑤ 飲食・小売<br><span class="text-[10px] font-normal text-slate-500">（宿泊・飲食／卸売・小売）</span></td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>宿泊・飲食：</strong>所定内269.5千円／年収275.8万円（賞与17万円・民間給与）・約403万円（賃金構造・10〜99人約360万円）／パート月収86,550円</div>
+                <div><strong>卸売・小売：</strong>所定内343.6千円／年収413万円（賞与58万円・民間給与）・約562万円（賃金構造・10〜99人約468万円）／パート月収114,632円</div>
+                <div class="text-[11px] text-slate-500">・非正規比率：宿泊・飲食 75.0%、卸売・小売 50.3%（パート約45%）</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>宿泊・飲食：</strong>月残業4.9時間（令6毎勤）／年間総労働2,022時間</div>
+                <div><strong>卸売・小売：</strong>月残業データなし／年間総労働1,951時間</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※参考事例：従業員8名の小売業で棚卸し工数半減／スーパー試算モデルで共通作業20,000時間の2割（4,000時間/年）削減</div>
+              </td>
             </tr>
             <tr class="bg-slate-50/70">
-              <td class="p-3 font-black">卸売業・小売業</td>
-              <td class="p-3 num-tabular">343.6千円</td>
-              <td class="p-3 num-tabular">413万円<span class="block text-[10px] text-slate-500">賞与58万円</span></td>
-              <td class="p-3 text-slate-400 text-xs">データなし</td>
-              <td class="p-3 num-tabular">1,951時間</td>
-            </tr>
-            <tr>
-              <td class="p-3 font-black">全産業計（参考）</td>
-              <td class="p-3 num-tabular">329.8千円</td>
-              <td class="p-3 text-slate-400 text-xs">―</td>
-              <td class="p-3 num-tabular">10.0時間</td>
-              <td class="p-3 text-slate-400 text-xs">―</td>
+              <td class="p-3 font-black text-slate-900">⑥ バックオフィス共通<br><span class="text-[10px] font-normal text-slate-500">（士業・事務／専門技術）</span></td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>会計事務年収目安：</strong>約512万円</div>
+                <div><strong>学術研究・専門技術：</strong>所定内401.8千円／年収約714万円（10〜99人約566万円）／国税庁区分567.9万円</div>
+                <div class="text-[11px] text-slate-500">・全産業一般労働者の所定内時給：<strong>2,027円</strong>（月額329.8千円）<br>・全産業パート時給：<strong>1,482円</strong>（2026年10月速報）</div>
+              </td>
+              <td class="p-3 num-tabular space-y-1">
+                <div><strong>士業・事務単体：</strong>データなし</div>
+                <div><strong>参考（全産業計）：</strong>月平均残業 10.0時間（令6毎勤）</div>
+                <div class="text-[11px] text-slate-500">・学術研究の年間総労働：1,927時間</div>
+              </td>
+              <td class="p-3 text-slate-600 space-y-1">
+                <div><strong class="text-slate-800">公的統計：</strong>データなし</div>
+                <div class="text-[11px]">※民間調べ・記事参考：転記作業平均1.5時間/日、ペーパーレス印刷・保管・検索計月16時間／業務工数30〜50%・残業20〜40%・人的ミス約70%削減、AI一次対応約4割短縮</div>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="text-[11px] text-slate-600 leading-relaxed space-y-1">
-        <p>※企業規模・雇用形態により年収・時給は大きく異なります（例：建設業10〜99人規模の年収は約495万円、非正規比率は宿泊・飲食75.0%、卸売・小売50.3%）。</p>
-        <p>※2024年4月から建設業（原則月45h/年360h・例外年720h）・自動車運転業務（年960h）・医師に時間外労働上限規制が適用され、2023年4月からは中小企業の月60時間超の残業割増率が1.50倍以上に引き上げられています。</p>
-      </div>
     </section>
 
     <!-- 3. 導入アプローチ別の費用相場 -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-3">
-      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">3. 導入アプローチ別の費用相場（中小企業向け一般レンジ）</h2>
-      <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
-        <li><strong>既製クラウドサービス（汎用SaaS）：</strong>初期 0〜10万円程度／月額 300〜3,000円/人程度（設定代行込みで初期0〜30万円程度）</li>
-        <li><strong>ノーコード・ローコード構築／小規模Webアプリ化：</strong>初期 10〜80万円程度／保守・クラウド実費 月数千円〜5万円程度</li>
-        <li><strong>パッケージ＋カスタマイズ／小〜中規模開発：</strong>初期 50〜300万円（中規模 300〜1,000万円）／保守 年10〜20%程度</li>
-        <li><strong>基幹システム（ERP）・フルスクラッチ開発：</strong>初期 100〜1,000万円程度（大規模は1,000万〜2,000万円超）／保守 月5〜30万円程度</li>
-      </ul>
-      <p class="text-[11px] text-slate-500 leading-relaxed">
-        ※上記は特定サービスに依存しない一般相場です。見積書に表れにくいデータ移行・社内教育・並行運用の工数や、初年度割引後の2年目以降のランニングコスト変動も考慮して比較してください。
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">3. システム導入アプローチ別の費用相場（中小企業向け一般レンジ）</h2>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        特定企業名・製品名に依存しない、中小企業向けクラウド業務システム一般の導入アプローチ別レンジです。
       </p>
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+          <h3 class="font-black text-[#1e3a8a]">① 既製クラウドサービス（汎用SaaS）</h3>
+          <p class="text-slate-700"><strong>初期：</strong>0〜10万円程度（設定代行込み0〜30万円、勤怠系10〜50万円、グループウェア無料〜30万円）</p>
+          <p class="text-slate-700"><strong>月額：</strong>約300〜3,000円/人（勤怠500〜3,000円/人、グループウェア300〜2,000円/人、ノーコード型800〜3,000円/人、会計1,000円〜5万円程度）</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+          <h3 class="font-black text-[#1e3a8a]">② ノーコード／ローコード・小規模Webアプリ化</h3>
+          <p class="text-slate-700"><strong>初期：</strong>10〜80万円程度（自動化ミニツール15〜50万円、業務Webアプリ初期版30万円〜、既存Excelアプリ化数十万円前後〜）</p>
+          <p class="text-slate-700"><strong>月額（保守・実費）：</strong>数千円〜5万円程度（サーバー実費数千円〜1万円、外注保守込み月1〜5万円）</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+          <h3 class="font-black text-[#1e3a8a]">③ パッケージ改修／小〜中規模業務システム開発</h3>
+          <p class="text-slate-700"><strong>初期：</strong>50〜300万円（中規模300〜1,000万円／取引中央値 約184万円・最多価格帯100〜299万円）。DX目安：小規模デジタイゼーション50〜200万円、中小デジタライゼーション100〜1,000万円</p>
+          <p class="text-slate-700"><strong>保守・運用：</strong>開発費の年10〜20%程度（または初期費用の年5〜15%程度）</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+          <h3 class="font-black text-[#1e3a8a]">④ 基幹システム（ERP）・フルスクラッチ開発</h3>
+          <p class="text-slate-700"><strong>初期：</strong>基幹システム100〜1,000万円程度／フルスクラッチ200〜500万円以上（大規模1,000万〜2,000万円超）</p>
+          <p class="text-slate-700"><strong>保守・運用：</strong>基幹月5〜30万円程度／フルスクラッチ月数万〜数十万円程度</p>
+        </div>
+      </div>
+      <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+        <strong class="text-[#1e3a8a]">見落とされやすい追加コスト（隠れコスト）：</strong>見積書に表れにくいデータ移行（表記ゆれ・重複整理は全工数の30〜40%を占める場合があります）、要件整理、社内マニュアル整備・教育、定着支援・並行運用の社内工数、および初年度割引終了後の2年目以降のランニングコスト増も考慮して比較してください。
+      </div>
     </section>
 
-    <!-- 4. 主な出典・一次資料 -->
+    <!-- 4. シミュレーター設計の整合性チェック・3つの注意リスク -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#dc2626] pl-3">4. 試算結果を読む際の3つの注意リスク（整合性ポリシー）</h2>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-black text-slate-900 mb-1">① 統計の「平均値」と中小企業の現場実態の乖離</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li><strong>パート・非正規混在による過小評価：</strong>厚労省「毎月勤労統計調査」や国税庁「民間給与実態統計調査」（正社員559万円 vs 正社員以外210万円）は非正規を含みます。非正規比率が高い業界（宿泊・飲食75.0%、卸売・小売50.3%）で正社員とパートを同一時給換算すると試算が大きく歪みます。</li>
+            <li><strong>企業規模・職種による格差：</strong>1,000人以上と10〜99人では年収に約200万〜360万円の差があり（例：建設業1,000人以上約854万円 vs 10〜99人約495万円）、職種でも大きく異なります（例：建築技術者約679万円 vs 土木作業約435万円）。</li>
+            <li><strong>賞与比重と法定福利費：</strong>賞与比重（製造業112万円 vs 宿泊・飲食17万円）や、額面統計に会社負担の法定福利費（+15.34%目安）を含めるか否かで実質単価が変わります。</li>
+          </ul>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-black text-slate-900 mb-1">② 2024年問題・法改正による過去統計の陳腐化と業界特殊要因</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li><strong>時間外労働上限規制・割増率改正：</strong>2024年4月から建設業（原則月45h/年360h・例外年720h）・自動車運転業務（年960h）・医師に上限規制が適用され、2023年4月からは中小企業の月60時間超の残業割増率が1.50倍以上に引き上げられました。2022〜2023年時点の労働時間データは規制後の実態と乖離する可能性があります。</li>
+            <li><strong>業界固有の労働構造：</strong>運輸業の「荷待ち・荷役・拘束時間（改善基準告示）」、医師の「宿日直許可」、飲食・小売や医療・福祉の「シフト制（所定外時間が短く出やすい構造）」では、単純な「残業削減×時給」モデルだけでは実態を捉えきれません。</li>
+          </ul>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 class="font-black text-slate-900 mb-1">③ 「削減時間 × 時給 ＝ 現金削減額」という過剰見積もりリスク</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li><strong>時間価値 ≠ 現金便益：</strong>月給制・固定残業代制では作業時間を削減しても直ちに給与支払額（固定費）が減るわけではなく、多くはコア業務への時間再配分となります。そのため当サイトでは<strong>保守的（生産性換算率50%）／標準／楽観（125%）の3シナリオ</strong>を併記しています。</li>
+            <li><strong>確認・例外工数と初期負荷：</strong>AI-OCRや自動化導入後も誤読確認・例外処理工数（例：月2時間増・1件2分）が残り、導入初期はデータ整備（全工数の30〜40%を占める場合あり）や教育・二重運用で負荷が一時的に増えるため、単月回収や100%削減を前提にしない計画が重要です。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 主な出典・一次資料 -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-3">
-      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">4. 主な出典・一次資料</h2>
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">5. 主な出典・一次資料</h2>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
         <li>国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）：<a href="https://www.nta.go.jp/information/release/kokuzeicho/2026/minkan_2026/pdf/01.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline break-all">PDF（nta.go.jp）</a></li>
         <li>厚生労働省「毎月勤労統計調査 令和6年分結果確報」：<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24cr/dl/pdf24cr.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline break-all">PDF（mhlw.go.jp）</a></li>
-        <li>厚生労働省「毎月勤労統計調査 2025年度分結果確報」「2026年10月分結果速報」</li>
-        <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」</li>
-        <li>国土交通省「国土交通白書」「トラック輸送状況の実態調査（令和6年度）」「働き方改革モデル事業事例集」</li>
+        <li>厚生労働省「毎月勤労統計調査 2025年度分結果確報」「2026年10月分結果速報」「2022年データ」</li>
+        <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」（2023〜2025年3年平均含む）</li>
+        <li>厚生労働省「介護サービス事業における生産性向上に資するガイドライン 改訂版」</li>
+        <li>国土交通省「国土交通白書（令和5年度データ）」「トラック輸送状況の実態調査（令和6年度）」「働き方改革モデル事業事例集」</li>
         <li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率」（事業主負担法定福利費率 15.34% の根拠）</li>
       </ul>
     </section>
@@ -232,18 +336,24 @@
   </main>
 
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <a href="index.html" class="hover:text-white">トップ</a>
-        <a href="construction/" class="hover:text-white">建設業</a>
-        <a href="logistics/" class="hover:text-white">運送・物流業</a>
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="./" class="hover:text-white transition-colors">トップ</a>
+        <a href="construction/" class="hover:text-white transition-colors">建設業</a>
+        <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+        <a href="care/" class="hover:text-white transition-colors">介護・医療</a>
+        <a href="accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+        <a href="retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+        <a href="realestate/" class="hover:text-white transition-colors">不動産管理</a>
+        <a href="overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
         <a href="data.html" class="text-white font-bold" aria-current="page">統計データ一覧</a>
-        <a href="guide/" class="hover:text-white">解説ガイド</a>
-        <a href="faq.html" class="hover:text-white">FAQ</a>
-        <a href="contact.html" class="hover:text-white">お問い合わせ</a>
-        <a href="about.html" class="hover:text-white">運営者情報</a>
-        <a href="privacy.html" class="hover:text-white">プライバシーポリシー</a>
-      </div>
+        <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
+        <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
+        <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
+        <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+      </nav>
       <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
     </div>
   </footer>

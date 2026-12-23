@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>稟議・DX解説ガイド（仮版）｜補助金・進め方のコツ｜脱・紙Excel総研</title>
-  <meta name="description" content="紙・FAX・Excel業務のデジタル化に向けて、社内稟議の通し方、現場に定着させる進め方のコツ、補助金活用の基本ポイントをわかりやすくまとめた仮公開ガイドです。" />
+  <title>稟議・DX解説ガイド（β版）｜補助金・進め方のコツ｜脱・紙Excel総研</title>
+  <meta name="description" content="紙・FAX・Excel業務のデジタル化に向けて、社内稟議の通し方、現場に定着させる進め方のコツ、補助金活用の基本ポイントをわかりやすくまとめた解説ガイド（β版）です。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/guide/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="稟議・DX解説ガイド（仮版）｜補助金・進め方のコツ｜脱・紙Excel総研" />
-  <meta property="og:description" content="中小企業向けの社内稟議の通し方、小さく始めるDXのコツ、補助金活用の基本ポイントをまとめたガイドページ（β版）。" />
+  <meta property="og:title" content="稟議・DX解説ガイド（β版）｜補助金・進め方のコツ｜脱・紙Excel総研" />
+  <meta property="og:description" content="中小企業向けの社内稟議の通し方、導入アプローチ別費用相場、小さく始めるDXのコツ、補助金活用の基本ポイントをまとめたガイドページ（β版）。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/guide/" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="稟議・DX解説ガイド（β版）｜脱・紙Excel総研" />
+  <meta name="twitter:description" content="中小企業向けの社内稟議の通し方、導入アプローチ別費用相場、DXの進め方を解説。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,8 +40,8 @@
 
   <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-      <a href="../index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors">脱・紙Excel総研</a>
-      <a href="../index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
+      <a href="../" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors">脱・紙Excel総研</a>
+      <a href="../" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
 
@@ -58,9 +64,10 @@
       <h2 class="text-xs font-black text-slate-500 uppercase tracking-wider mb-2.5">このページの目次</h2>
       <ol class="space-y-1.5 text-sm font-bold text-[#1e3a8a]">
         <li><a href="#ringi" class="hover:underline">1. 社内稟議を通すための3ステップ</a></li>
-        <li><a href="#tips" class="hover:underline">2. 現場に定着させるDXの進め方</a></li>
-        <li><a href="#subsidy" class="hover:underline">3. 活用を検討したい補助金・支援制度</a></li>
-        <li><a href="#simulators" class="hover:underline">4. まずは自社の数字を試算する（業界別）</a></li>
+        <li><a href="#cost" class="hover:underline">2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</a></li>
+        <li><a href="#tips" class="hover:underline">3. 現場に定着させるDXの進め方</a></li>
+        <li><a href="#subsidy" class="hover:underline">4. 活用を検討したい補助金・支援制度</a></li>
+        <li><a href="#simulators" class="hover:underline">5. まずは自社の数字を試算する（業界別）</a></li>
       </ol>
     </nav>
 
@@ -69,23 +76,40 @@
       <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">1. 社内稟議を通すための3ステップ</h2>
       <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h3 class="font-black text-slate-900 mb-1">STEP 1｜「感覚」ではなく「時間と金額の目安」で共有する</h3>
-          <p>「毎日大変だから導入したい」だけでは優先度が伝わりにくくなります。関わる人数・1日の作業時間・月末処理時間を整理し、年間あたりの時間価値目安として可視化するのが近道です。</p>
+          <h3 class="font-black text-slate-900 mb-1">STEP 1｜「感覚」ではなく「時間と金額の3シナリオ」で共有する</h3>
+          <p>「毎日大変だから導入したい」だけでは優先度が伝わりにくくなります。関わる人数・1日の作業時間・月末処理時間を整理し、単一値ではなく<strong>保守的（生産性換算率50%）／標準／楽観</strong>のレンジで共有すると、過剰見積もりを疑われにくくなります。</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
           <h3 class="font-black text-slate-900 mb-1">STEP 2｜「現金削減」と「時間再配分」を混同しない</h3>
-          <p>月給制の場合、作業時間が減っても即座に現金支出が減るわけではありません。稟議書では「残業抑制」「請求漏れ・ミス防止」「本来の営業・現場管理への時間再配分」といった現実的な期待効果として説明すると信頼されやすくなります。</p>
+          <p>月給制・固定残業代制の場合、作業時間が減っても即座に現金支出（固定費）が減るわけではありません。稟議書では「60時間超残業（1.50倍）の抑制」「上限規制の遵守」「請求漏れ・ミス防止」「本来の営業・現場管理への時間再配分」といった現実的な期待効果として説明するのが効果的です。</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h3 class="font-black text-slate-900 mb-1">STEP 3｜いきなり全社契約せず、比較・無料検証から提案する</h3>
-          <p>最初は「全社導入の決裁」ではなく「1〜2業務での無料トライアル・資料比較の許可」を取る方が通りやすくなります。移行時の並行運用や確認工数も含めて小さく検証しましょう。</p>
+          <h3 class="font-black text-slate-900 mb-1">STEP 3｜確認・例外工数と初期負荷を含め、小さく比較検証する</h3>
+          <p>AI-OCRや自動化ツールを入れても誤読確認・例外処理（例：月2時間増・1件2分）は残り、導入初期はデータ移行・整備（全工数の30〜40%を占める場合あり）や二重運用で負荷が一時的に増えます。単月回収や100%削減を前提にせず、まずは「1〜2業務での無料トライアル・資料比較の許可」から取りましょう。</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. 現場に定着させるコツ -->
+    <!-- 2. 導入アプローチ別の費用相場 -->
+    <section id="cost" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        特定製品に依存しない、中小企業向けクラウド業務システム一般の費用レンジです。保守的シナリオの年間改善余地と見合う投資規模から選ぶのが鉄則です。
+      </p>
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li><strong class="text-slate-900">既製クラウドSaaS（勤怠・会計・グループウェア等）：</strong>初期 0〜10万円程度（設定代行込み0〜30万円）／月額 約300〜3,000円/人（会計系は1,000円〜5万円程度）</li>
+        <li><strong class="text-slate-900">ノーコード／ローコード構築・小規模Webアプリ化：</strong>初期 10〜80万円程度（自動化ミニツール15〜50万円、業務Webアプリ初期版30万円〜）／月額（保守・実費）数千円〜5万円程度</li>
+        <li><strong class="text-slate-900">パッケージ＋カスタマイズ／小〜中規模開発：</strong>初期 50〜300万円（中規模300〜1,000万円、取引データ中央値 約184万円・最多価格帯100〜299万円）／保守 開発費の年10〜20%程度</li>
+        <li><strong class="text-slate-900">基幹システム（ERP）・フルスクラッチ開発：</strong>基幹 初期100〜1,000万円・月5〜30万円／フルスクラッチ 初期200〜500万円以上（大規模1,000万〜2,000万円超）・保守 月数万〜数十万円</li>
+      </ul>
+      <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed">
+        <strong class="text-[#1e3a8a]">見積書に出にくい隠れコストに注意：</strong>表記ゆれ・重複整理を含むデータ移行、要件整理、社内マニュアル整備・教育、定着支援・並行運用の社内工数、さらに初年度割引終了後の2年目以降のランニングコスト増も事前に見積もっておきましょう。
+      </div>
+    </section>
+
+    <!-- 3. 現場に定着させるコツ -->
     <section id="tips" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">2. 現場に定着させるDXの進め方</h2>
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">3. 現場に定着させるDXの進め方</h2>
       <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5">
         <li><strong class="text-slate-900">一番面倒な「転記・集計」1つだけに絞る：</strong>最初から日報・見積・請求・勤怠をまとめて入れ替えようとすると現場が混乱します。最も負担が大きい1業務から着手します。</li>
         <li><strong class="text-slate-900">スマホで完結するか・入力項目が少ないかを見る：</strong>現場スタッフにとって操作が複雑なツールは使われなくなりがちです。無料期間中に「実際に使う人」に触ってもらいましょう。</li>
@@ -94,15 +118,15 @@
       </ul>
     </section>
 
-    <!-- 3. 補助金・支援制度 -->
+    <!-- 4. 補助金・支援制度 -->
     <section id="subsidy" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">3. 活用を検討したい補助金・支援制度</h2>
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">4. 活用を検討したい補助金・支援制度</h2>
       <p class="text-sm text-slate-600 leading-relaxed">
         ITツール導入の初期費用負担を抑える手段として、国や自治体の補助金・助成金が活用できる場合があります。代表例として以下のような制度があります。
       </p>
       <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <h3 class="font-black text-slate-900 mb-1">IT導入補助金（デジタル化支援系）</h3>
+          <h3 class="font-black text-slate-900 mb-1">IT導入補助金（デジタル化・AI導入支援系）</h3>
           <p class="text-slate-600 leading-relaxed">会計・受発注・決済・労務などのITツール導入費用の一部が補助対象となる代表的な制度です。対象ツールや導入枠の条件を確認しましょう。</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
@@ -115,37 +139,45 @@
       </div>
     </section>
 
-    <!-- 4. 業界別シミュレーターへの導線 -->
+    <!-- 5. 業界別シミュレーターへの導線 -->
     <section id="simulators" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">4. まずは自社の数字を試算する</h2>
+      <h2 class="text-lg sm:text-xl font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">5. まずは自社の数字を試算する</h2>
       <p class="text-sm text-slate-600 leading-relaxed">
         稟議のたたき台づくりには、業界別シミュレーターの試算結果メモやA4印刷レポートをご活用ください。
       </p>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-black">
         <a href="../construction/" class="block text-center bg-blue-50 hover:bg-[#1e3a8a] text-[#1e3a8a] hover:text-white border border-blue-200 rounded-xl py-3 px-2 transition-colors">建設業・工務店版</a>
         <a href="../logistics/" class="block text-center bg-blue-50 hover:bg-[#1e3a8a] text-[#1e3a8a] hover:text-white border border-blue-200 rounded-xl py-3 px-2 transition-colors">運送・物流業版</a>
+        <a href="../manufacturing/" class="block text-center bg-slate-50 hover:bg-[#1e3a8a] text-slate-800 hover:text-white border border-slate-200 rounded-xl py-3 px-2 transition-colors">製造・町工場版（β）</a>
         <a href="../care/" class="block text-center bg-slate-50 hover:bg-[#1e3a8a] text-slate-800 hover:text-white border border-slate-200 rounded-xl py-3 px-2 transition-colors">介護・医療版（β）</a>
         <a href="../accounting/" class="block text-center bg-slate-50 hover:bg-[#1e3a8a] text-slate-800 hover:text-white border border-slate-200 rounded-xl py-3 px-2 transition-colors">一般企業・経理版（β）</a>
         <a href="../retail/" class="block text-center bg-slate-50 hover:bg-[#1e3a8a] text-slate-800 hover:text-white border border-slate-200 rounded-xl py-3 px-2 transition-colors">飲食・小売店版（β）</a>
         <a href="../realestate/" class="block text-center bg-slate-50 hover:bg-[#1e3a8a] text-slate-800 hover:text-white border border-slate-200 rounded-xl py-3 px-2 transition-colors">不動産管理版（β）</a>
+        <a href="../overtime/" class="block text-center bg-orange-50 hover:bg-[#ea580c] text-[#ea580c] hover:text-white border border-orange-200 rounded-xl py-3 px-2 transition-colors">残業1.5倍計算機</a>
       </div>
     </section>
 
   </main>
 
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <a href="../index.html" class="hover:text-white transition-colors">トップ</a>
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="../" class="hover:text-white transition-colors">トップ</a>
         <a href="../construction/" class="hover:text-white transition-colors">建設業</a>
         <a href="../logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+        <a href="../care/" class="hover:text-white transition-colors">介護・医療</a>
+        <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+        <a href="../retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+        <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a>
+        <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
         <a href="../data.html" class="hover:text-white transition-colors">統計データ一覧</a>
         <a href="../guide/" class="text-white font-bold" aria-current="page">解説ガイド</a>
         <a href="../faq.html" class="hover:text-white transition-colors">FAQ</a>
         <a href="../contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
         <a href="../about.html" class="hover:text-white transition-colors">運営者情報</a>
         <a href="../privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-      </div>
+      </nav>
       <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
     </div>
   </footer>

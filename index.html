@@ -6,6 +6,7 @@
   <title>脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター総合ポータル</title>
   <meta name="description" content="紙の日報・FAX・Excelの二重入力による時間価値コストを、公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで30秒試算。業界別シミュレーター総合ポータル。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <!-- OGP / SNS・AI引用表示用メタタグ -->
   <meta property="og:type" content="website" />
@@ -14,9 +15,11 @@
   <meta property="og:description" content="公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで、紙・Excelの手作業コストを30秒試算する無料ツール。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
   <meta name="twitter:description" content="紙・Excel事務処理の年間時間価値コストを公的統計ベースで30秒試算。無料・登録不要のWeb計算ツール。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
 
   <!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
   <script type="application/ld+json">
@@ -39,11 +42,11 @@
       "url": "https://datsu-kami-excel.life-calc-tools.workers.dev/about.html"
     },
     "featureList": [
-      "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価（2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
-      "実務上の削減率モデル（30%・40%・50%）を用いた年間時間価値コストと3年間累積の算出",
-      "社内共有・稟議メモ用テキストおよび相談テンプレートのワンタップコピー"
+      "公的統計（賃金構造基本統計調査・毎月勤労統計調査等）に基づく時間単価（1,482円・2,027円・2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
+      "実務上の削減率モデル（30%・40%・50%）および3シナリオ（保守的50%換算・標準・楽観125%）による年間時間価値コストと3年間累積の算出",
+      "特定ベンダーに依存しない導入アプローチ別の適正投資レンジ自動判定と社内稟議メモのワンタップコピー"
     ],
-    "description": "公的統計（賃金構造基本統計調査・就労条件総合調査等）に基づく時間単価・稼働日数目安と、実務上の一般的な削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
+    "description": "特定製品に依存せず、公的統計（賃金構造基本統計調査・毎月勤労統計調査・民間給与実態統計調査等）に基づく時間単価・稼働日数目安と実務上の削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
   }
   </script>
 
@@ -58,7 +61,7 @@
         "name": "「紙・Excel隠れ損失」チェッカーの計算式はどうなっていますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、その3倍を3年間累積の機会損失目安として表示します。"
+          "text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（1,482円 / 2,027円 / 2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、保守的（生産性換算率50%）・標準・楽観（125%）の3シナリオと3年間累積目安を表示します。"
         }
       },
       {
@@ -66,15 +69,15 @@
         "name": "試算の金額はそのまま現金支出の削減額になりますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "いいえ。算出額は人件費相当の時間価値であり、残業削減等を伴わない限り現金支出が直接減るものではありません。例外対応や紙代、ツール導入費、導入後の確認・並行運用工数も未控除の概算試算です。"
+          "text": "いいえ。算出額は人件費相当の時間価値であり、残業削減等を伴わない限り現金支出（固定費）が直接減るものではありません。誤読確認・例外処理工数やデータ整備・移行期の並行運用負荷、ツール導入費も未控除の概算試算のため、保守的（50%換算）を含めた3シナリオでご判断ください。"
         }
       },
       {
         "@type": "Question",
-        "name": "時給2,300円・2,892円・3,335円の根拠は何ですか？",
+        "name": "時給1,482円・2,027円・2,300円・2,892円・3,335円の根拠は何ですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "厚生労働省「令和7年賃金構造基本統計調査」（総合事務員・賞与込）と「毎月勤労統計調査 2025年度分結果確報」（年間所定内労働時間1,770時間）をもとに算出しています。2,300円は10〜99人規模（法定福利費除く目安）、2,892円は全国平均（法定福利費除く）、3,335円は令和8年度の事業主負担法定福利費率15.34%を加味した実質コスト目安です。"
+          "text": "1,482円は厚労省「毎月勤労統計調査 2026年10月分速報」の全産業パート時給、2,027円は厚労省「賃金構造基本統計調査」3年平均の全産業一般労働者の所定内時給（月額329.8千円）です。2,300円（10〜99人規模目安）・2,892円（全国平均・賞与込）・3,335円（事業主負担法定福利費15.34%込）は厚労省「令和7年賃金構造基本統計調査」および「毎月勤労統計調査 2025年度分結果確報」（年間1,770時間換算）をもとに算出しています。"
         }
       }
     ]
@@ -140,10 +143,9 @@
 </head>
 <body class="text-slate-900 antialiased flex flex-col min-h-screen">
 
-  <!-- 1. 上部固定PRバー（簡潔に1行表示） -->
-  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-600 py-1.5 px-3">
-    <span class="inline-block border border-slate-400 rounded px-1 py-0 text-[9px] font-black mr-1 bg-white">PR</span>
-    当ページのPRガイド枠にはアフィリエイト広告を含みます。
+  <!-- 1. 上部固定PRバー（全ページ統一表記） -->
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
+    ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
   <!-- 2. ヘッダー（サブコピー1行化・余白スッキリ） -->
@@ -188,6 +190,8 @@
         <div>
           <label for="miniCostMode" class="block text-xs font-black text-slate-700 mb-1">時給基準</label>
           <select id="miniCostMode" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
+            <option value="part">1,482円（全産業パート時給）</option>
+            <option value="std">2,027円（一般労働者・所定内）</option>
             <option value="low" selected>2,300円（小規模目安）</option>
             <option value="base">2,892円（全国平均）</option>
             <option value="full">3,335円（福利費15.34%込）</option>
@@ -203,7 +207,7 @@
           </select>
         </div>
       </div>
-      <p class="text-[11px] text-slate-400 mb-6">※賞与込・年間1,770時間換算の統計値</p>
+      <p class="text-[11px] text-slate-400 mb-6">※公的統計ベンチマーク（パート1,482円／一般所定内2,027円／賞与込1,770h換算）から選択可</p>
 
       <!-- スライダー2本（大きく見やすく） -->
       <div class="grid sm:grid-cols-2 gap-6 mb-6">
@@ -263,7 +267,7 @@
         <!-- 適正投資レンジ（自動判定・1行） -->
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left">
           <span class="text-[11px] font-bold text-slate-500">適正投資目安</span>
-          <span id="miniBudgetBadge" class="text-xs font-black text-[#1e3a8a]">既製SaaS（年1.1〜10.8万円）</span>
+          <span id="miniBudgetBadge" class="text-xs font-black text-[#1e3a8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
         </div>
 
         <!-- 免責・前提の折りたたみ -->
@@ -275,8 +279,9 @@
             </svg>
           </summary>
           <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1.5 leading-relaxed border-t border-red-100">
-            <p>※算出額は「人件費相当の時間価値」であり、残業削減等を伴わない限り現金支出が直接減るものではありません。浮いた時間をコア業務へ再配分する指標としてご活用ください。</p>
-            <p>※本試算は定常作業の時間換算のみを対象としており、例外対応の差し戻し工数や紙・印刷・郵送費は含みません。一方で、ツール導入に伴う初期・月額費用や、導入後の目視確認・移行期の並行運用にかかる工数も控除していないため、実際の純効果とは異なります。</p>
+            <p>※算出額は「人件費相当の時間価値」であり、残業削減等を伴わない限り現金支出（固定費）が直接減るものではありません。空いた時間をコア業務へ再配分する指標（保守的＝生産性換算率50%）としてご活用ください。</p>
+            <p>※公的統計に「アナログ業務の平均時間」「業界平均削減率」は存在しないため、モデル値として扱っています。AI-OCR・自動化後も誤読確認・例外処理工数（例：月2時間増や1件2分）が残り、導入初期はデータ移行・整備（全工数の30〜40%を占める場合あり）や教育・並行運用で一時的に負荷が増えるため、ツール費用を含めた現実的な投資計画をご検討ください。</p>
+            <p>※パート比率の高い業種（宿泊・飲食75.0%、卸売・小売50.3%）や企業規模（10〜99人 vs 1,000人以上）により実質時給は大きく異なります。時給基準を自社の雇用形態に合わせて切り替えて試算してください。</p>
           </div>
         </details>
       </div>
@@ -447,23 +452,23 @@
             <div>
               <h3 class="font-black text-slate-700 mb-1">計算単価・稼働日数の根拠（公的統計）</h3>
               <ul class="list-disc pl-4 space-y-0.5">
-                <li>厚生労働省「令和7年賃金構造基本統計調査」（2026年公表）</li>
-                <li>厚生労働省「毎月勤労統計調査 2025（令和7）年度分結果確報」（2026年公表）</li>
-                <li>厚生労働省「令和7年・令和8年就労条件総合調査」（2025年・2026年公表）</li>
-                <li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率」（2026年）</li>
+                <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」（3年平均含む）</li>
+                <li>厚生労働省「毎月勤労統計調査 令和6年分結果確報／2025年度分結果確報／2026年10月分速報」</li>
+                <li>国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）</li>
+                <li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率（+15.34%）」</li>
               </ul>
             </div>
             <div>
-              <h3 class="font-black text-slate-700 mb-1">業務課題・改善目安の参考</h3>
+              <h3 class="font-black text-slate-700 mb-1">業務課題・改善目安の参考・設計方針</h3>
               <ul class="list-disc pl-4 space-y-0.5">
-                <li>独立行政法人情報処理推進機構（IPA）「DX動向2026」（2026年公表）</li>
-                <li>中小企業庁「2026年版 中小企業白書・小規模企業白書の概要」（2026年公表）</li>
-                <li>東京商工会議所「中小企業のデジタルシフト・DX実態調査」（2025年公表）</li>
+                <li>国土交通省「国土交通白書」「トラック輸送状況の実態調査（令和6年度）」</li>
+                <li>厚生労働省「介護サービス事業における生産性向上に資するガイドライン 改訂版」</li>
+                <li>特定ベンダーに依存しない中立設計（アナログ業務時間・削減率は公的統計が存在しないためモデル値として明示）</li>
               </ul>
             </div>
           </div>
           <p class="pt-2 border-t border-slate-100">
-            <strong class="text-slate-800">免責事項：</strong>本ツールの試算結果は、上記の公的統計に基づく時間単価・稼働日数の目安と、実務上の一般的な削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。各サービスの最新料金・無料トライアル条件・導入サポート範囲は、必ず公式サイトでご確認ください。
+            <strong class="text-slate-800">免責事項：</strong>本ツールの試算結果は、公的統計に基づく時間単価目安と実務上の削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。企業規模（1,000人以上と10〜99人で200〜360万円の年収差）や雇用形態（正社員559万円 vs 非正規210万円）による乖離にご注意ください。詳細は <a href="data.html" class="text-[#1e3a8a] font-bold underline">統計データ・試算前提一覧</a> をご確認ください。
           </p>
         </div>
       </details>
@@ -471,20 +476,26 @@
 
   </main>
 
-  <!-- フッター（元リンク完全維持） -->
+  <!-- フッター（全ページ統一15リンク） -->
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="index.html" class="text-white font-bold">トップ</a>
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a href="./" class="text-white font-bold" aria-current="page">トップ</a>
         <a href="construction/" class="hover:text-white transition-colors">建設業</a>
         <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+        <a href="manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+        <a href="care/" class="hover:text-white transition-colors">介護・医療</a>
+        <a href="accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
+        <a href="retail/" class="hover:text-white transition-colors">飲食・小売店</a>
+        <a href="realestate/" class="hover:text-white transition-colors">不動産管理</a>
+        <a href="overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
         <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
         <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
         <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
         <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
         <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
         <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
-      </div>
+      </nav>
       <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
     </div>
   </footer>
@@ -497,6 +508,8 @@
       const STATS_DATA = {
         workingDaysPerYear: 240,
         hourlyRates: {
+          part: { rate: 1482, label: "1,482円", desc: "全産業パート時給（毎勤統計2026年10月速報）" },
+          std:  { rate: 2027, label: "2,027円", desc: "全産業一般労働者・所定内時給（賃金構造3年平均）" },
           low:  { rate: 2300, label: "2,300円", desc: "10〜99人規模・賞与込・法定福利費除く目安" },
           base: { rate: 2892, label: "2,892円", desc: "全国平均・賞与込・法定福利費除く" },
           full: { rate: 3335, label: "3,335円", desc: "全国平均・賞与＋法定福利費15.34%込実質コスト" }
@@ -515,7 +528,7 @@
           title: "クラウド業務ツール",
           desc: "請求・勤怠など1業務から月額数千円程度で試せます。",
           btnText: "機能・料金を見る →",
-          url: "#affiliate-ume-1",
+          url: "",
           enabled: false
         },
         {
@@ -525,7 +538,7 @@
           title: "スポット事務代行",
           desc: "経理・定型事務を必要な範囲だけ相談できます。",
           btnText: "見積り・範囲を確認 →",
-          url: "#affiliate-ume-2",
+          url: "",
           enabled: false
         },
         // 竹枠：4〜10名規模
@@ -536,7 +549,7 @@
           title: "現場・集計クラウドアプリ",
           desc: "Excelの二重入力を軽減。無料期間で操作感を検証。",
           btnText: "無料で試してみる →",
-          url: "#affiliate-take-1",
+          url: "",
           enabled: false
         },
         {
@@ -546,7 +559,7 @@
           title: "バックオフィス連携基盤",
           desc: "勤怠・給与・請求をまとめて連携して手作業を削減。",
           btnText: "資料ダウンロード（無料） →",
-          url: "#affiliate-take-2",
+          url: "",
           enabled: false
         },
         // 松枠：11名以上
@@ -557,7 +570,7 @@
           title: "ノーコード業務・DX基盤",
           desc: "部門間の分断や属人化を解消する標準化プラットフォーム。",
           btnText: "導入事例・資料を請求 →",
-          url: "#affiliate-matsu-1",
+          url: "",
           enabled: false
         },
         {
@@ -567,7 +580,7 @@
           title: "業務改善コンサル支援",
           desc: "業務の棚卸しから推進体制づくりまでプロに相談。",
           btnText: "無料相談・見積りを依頼 →",
-          url: "#affiliate-matsu-2",
+          url: "",
           enabled: false
         }
       ];

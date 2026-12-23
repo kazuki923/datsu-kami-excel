@@ -3,16 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>介護・医療のシフト・記録転記コスト削減シミュレーター（仮版）｜脱・紙Excel総研</title>
+  <title>介護・医療のシフト・記録転記コスト削減シミュレーター（β版）｜脱・紙Excel総研</title>
   <meta name="description" content="紙のシフト表、申し送りノート、介護記録・レセプト前のExcel転記にかかる年間時間価値コストを30秒で試算する介護・医療向けシミュレーター（仮公開・β版）。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/care/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="介護・医療のシフト・記録転記コスト削減シミュレーター（仮版）｜脱・紙Excel総研" />
+  <meta property="og:title" content="介護・医療のシフト・記録転記コスト削減シミュレーター（β版）｜脱・紙Excel総研" />
   <meta property="og:description" content="紙シフト・申し送り転記・レセプト準備の手作業コストを30秒試算。無料・登録不要のブラウザ完結型ツール。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/care/" />
   <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="介護・医療のシフト・記録転記コスト削減シミュレーター（β版）｜脱・紙Excel総研" />
+  <meta name="twitter:description" content="紙のシフト表、申し送りノート、介護記録・レセプト前のExcel転記にかかる年間時間価値コストを30秒で試算する介護・医療向けシミュレーター（仮公開・β版）。" />
+  <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "介護・医療のシフト・記録転記コスト削減シミュレーター（β版）",
+  "url": "https://datsu-kami-excel.life-calc-tools.workers.dev/care/",
+  "inLanguage": "ja",
+  "dateModified": "2026-12-23",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "description": "紙のシフト表、申し送りノート、介護記録・レセプト前のExcel転記にかかる年間時間価値コストを30秒で試算する介護・医療向けシミュレーター（仮公開・β版）。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,10 +83,13 @@
     details > summary { list-style: none; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] .accordion-arrow { transform: rotate(180deg); }
+    .print-only { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 12mm 14mm; }
-      body { background: #ffffff !important; color: #0f172a !important; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5pt !important; }
       .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
     }
   </style>
 </head>
@@ -72,10 +100,10 @@
     本ページは仮公開中のモデル試算ツールです。内容は今後更新予定です。
   </div>
 
-  <div class="max-w-lg w-full mx-auto px-3.5 pt-4 pb-8 flex-1">
+  <div class="print-container max-w-lg w-full mx-auto px-3.5 pt-4 pb-8 flex-1">
     <header class="no-print bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white rounded-2xl p-5 mb-4 shadow-lg">
       <div class="flex flex-wrap items-center gap-2 mb-2.5">
-        <a href="../index.html" class="text-[11px] font-bold text-blue-100 hover:text-white underline">← 総合ポータルへ</a>
+        <a href="../" class="text-[11px] font-bold text-blue-100 hover:text-white underline">← 総合ポータルへ</a>
         <span class="inline-flex items-center bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">介護・医療版｜β版</span>
       </div>
       <h1 class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
@@ -86,6 +114,17 @@
       </p>
     </header>
 
+    <!-- 印刷時専用：A4試算レポートヘッダー -->
+    <div class="print-only border-b-2 border-slate-900 pb-3 mb-4">
+      <div class="flex items-center justify-between mb-1">
+        <span class="inline-block border border-slate-900 px-2 py-0.5 text-[9pt] font-bold">社内検討・業務効率化 試算レポート（β版）</span>
+        <span id="printDateLabel" class="text-[9pt] text-slate-600">出力日：2026年</span>
+      </div>
+      <div class="text-[15pt] font-black text-slate-900 leading-tight">介護・医療のシフト・記録転記コスト削減シミュレーター</div>
+      <p id="printConditionSummary" class="text-[9.5pt] font-bold text-slate-700 mt-1.5 bg-slate-100 p-2 rounded"></p>
+    </div>
+
+    <main>
     <!-- クイックプリセット -->
     <section class="no-print bg-white border border-slate-200 rounded-2xl p-3.5 mb-4 shadow-sm">
       <div class="text-[11px] font-black text-slate-600 mb-2">業態モデルから自動セット</div>
@@ -210,14 +249,18 @@
 
       <details class="mt-4 text-left bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
         <summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer">
-          <span>試算の前提・免責事項（仮版）</span>
+          <span>試算の前提・免責事項（β版）</span>
           <svg class="accordion-arrow w-3.5 h-3.5 text-slate-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1 leading-relaxed border-t border-slate-200">
-          <p>・初期値（時給2,050円・月20日稼働・削減目安15〜25%）は当サイト「統計データ一覧」のモデル値をもとにした仮設定です。</p>
-          <p>・算出額は人件費相当の時間価値であり、現金支出が直接減るものではありません。ツール導入費・移行工数等は未控除の概算です。</p>
+        <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1.5 leading-relaxed border-t border-slate-200">
+          <p>・初期値（時給2,050円・法定福利費+15.34%・月20日稼働・削減目安15〜25%）は実務モデル値による仮設定です（公的統計に「業種別の法定福利費込み時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。</p>
+          <p>・公的統計参考値（医療・介護・福祉）：所定内給与月額306.4千円（令6賃金構造）、平均年収424.0万円・賞与53万円（令7民間給与）／約479万円（令7賃金構造：10〜99人約422万円、介護職員約388万円［賞与込月収31.4万円］、看護師約525万円）、パート月収134,914円（2026年10月速報）、月平均残業6.0時間（令6毎勤）、年間総労働時間1,873時間、病院常勤医の週労働41.4〜49.2時間。</p>
+          <p>・シフト制中心の現場では所定外時間が短く出やすく、医師は宿日直許可の有無で労働時間算入が変わります。また算出額は時間価値であり現金支出が直接減るものではなく、誤読確認・例外工数やデータ整備初期負荷（全工数の30〜40%を占める場合あり）を含め保守的（生産性換算率50%）目安と併せてご判断ください。</p>
         </div>
       </details>
+      <div class="print-only mt-4 pt-2 border-t border-slate-300 text-[8.5pt] text-slate-600 leading-snug">
+        <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」等の公的統計参考値とモデル削減率に基づく試算です（法定福利費+15.34%目安）。算出額は人件費相当の時間価値であり現金支出が直接減るものではありません。確認・例外処理工数や導入初期のデータ整備・並行運用負荷を踏まえ、保守的（50%換算）目安と併せてご検討ください。
+      </div>
     </section>
 
     <!-- 解決策（準備中） -->
@@ -230,19 +273,23 @@
         追加してほしい試算項目・業態のリクエストはこちら →
       </a>
     </section>
+    </main>
 
     <!-- サイト内ナビゲーションフッター -->
     <footer class="no-print mt-5">
       <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-slate-400 text-xs rounded-2xl px-4 py-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5">
-          <a href="../index.html" class="hover:text-white transition-colors">トップ</a>
+          <a href="../" class="hover:text-white transition-colors">トップ</a>
           <a href="../construction/" class="hover:text-white transition-colors">建設業</a>
           <a href="../logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+          <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
           <a href="../care/" class="text-white font-bold" aria-current="page">介護・医療</a>
           <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
           <a href="../retail/" class="hover:text-white transition-colors">飲食・小売店</a>
           <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a>
+          <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
           <a href="../data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+          <a href="../guide/" class="hover:text-white transition-colors">解説ガイド</a>
           <a href="../faq.html" class="hover:text-white transition-colors">FAQ</a>
           <a href="../contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
           <a href="../about.html" class="hover:text-white transition-colors">運営者情報</a>
@@ -329,12 +376,24 @@
         document.getElementById("scenarioStandard").textContent = `約${man}万円`;
         document.getElementById("scenarioOptimistic").textContent = `約${optMan}万円`;
         document.getElementById("budgetBadge").textContent = budgetText;
+        const now = new Date();
+        const pdEl = document.getElementById("printDateLabel");
+        if (pdEl) pdEl.textContent = `出力日：${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        const pcEl = document.getElementById("printConditionSummary");
+        if (pcEl) pcEl.textContent = `試算条件：担当${users}名 / 日次${daily.toFixed(1)}時間 / 月末${monthEnd}時間 / 月${WORKING_DAYS}日稼働 / 時給${wage.toLocaleString()}円（法定福利費${includeSoc ? "+15.34%込" : "別"}） / 削減目安${ratePct}%`;
 
         latestMemo =
           `【介護・医療 事務コスト試算メモ（β版）】\n` +
           `条件：担当${users}名 / 日次${daily.toFixed(1)}h / 月末${monthEnd}h / 月${WORKING_DAYS}日 / 時給${wage.toLocaleString()}円（福利費${includeSoc ? "込" : "別"}） / 削減目安${ratePct}%\n` +
           `結果：年間 約${man}万円（保守的目安 約${consMan}万円／約${hrs}時間分）／3年間累積 約${man3}万円相当の時間価値目安\n` +
           `※現金支出が直接減るものではなく、導入費・移行工数は未控除の概算試算です。`;
+      }
+
+      function clearPresetHighlight() {
+        document.querySelectorAll(".preset-chip").forEach(b => {
+          b.classList.remove("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
+          b.classList.add("border-slate-200", "bg-slate-50", "text-slate-700");
+        });
       }
 
       document.querySelectorAll(".preset-chip").forEach(btn => {
@@ -345,6 +404,9 @@
           monthEndEl.value = p.monthEnd;
           wageEl.value = p.wage;
           currentMethod = p.method;
+          clearPresetHighlight();
+          btn.classList.remove("border-slate-200", "bg-slate-50", "text-slate-700");
+          btn.classList.add("border-[#1e3a8a]", "bg-blue-50", "text-[#1e3a8a]");
           updateMethodUI();
           calc();
         });
@@ -359,21 +421,25 @@
       });
 
       [usersEl, dailyEl, monthEndEl, wageEl, socEl].forEach(el => {
-        el.addEventListener("input", calc);
-        el.addEventListener("change", calc);
+        el.addEventListener("input", () => { clearPresetHighlight(); calc(); });
+        el.addEventListener("change", () => { clearPresetHighlight(); calc(); });
       });
+
+      function fallbackCopy(val) {
+        const tmp = document.createElement("textarea");
+        tmp.value = val;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
 
       document.getElementById("copyMemoBtn").addEventListener("click", () => {
         const toast = document.getElementById("copyToast");
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(latestMemo).catch(() => {});
+          navigator.clipboard.writeText(latestMemo).catch(() => fallbackCopy(latestMemo));
         } else {
-          const tmp = document.createElement("textarea");
-          tmp.value = latestMemo;
-          document.body.appendChild(tmp);
-          tmp.select();
-          try { document.execCommand("copy"); } catch (e) {}
-          document.body.removeChild(tmp);
+          fallbackCopy(latestMemo);
         }
         toast.classList.remove("hidden");
         setTimeout(() => toast.classList.add("hidden"), 2500);
