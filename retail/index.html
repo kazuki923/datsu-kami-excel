@@ -147,7 +147,13 @@
             <label for="wageRange" class="font-extrabold text-slate-700">時給目安（額面ベース）</label>
             <span id="wageVal" class="num-tabular text-base font-black text-[#1e3a8a]">1,650円</span>
           </div>
-          <input type="range" id="wageRange" min="1100" max="4000" step="50" value="1650" class="thumb-slider" />
+          <input type="range" id="wageRange" min="1100" max="4000" step="1" value="1650" class="thumb-slider" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">パート目安 1,482円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1650;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">飲食・小売目安 1,650円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">一般労働者所定内 2,027円</button>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">※1,482円＝全産業パート時給（毎勤統計2026年10月速報）／2,027円＝全産業一般労働者の所定内時給</p>
           <label class="flex items-start gap-2 cursor-pointer select-none">
             <input type="checkbox" id="socInsCheck" checked class="w-4 h-4 mt-0.5 accent-[#1e3a8a] rounded cursor-pointer" />
             <span class="font-bold text-slate-700 leading-snug">法定福利費（＋15.34%目安）を加算する</span>

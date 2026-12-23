@@ -147,7 +147,13 @@
             <label for="wageRange" class="font-extrabold text-slate-700">時給目安（額面ベース）</label>
             <span id="wageVal" class="num-tabular text-base font-black text-[#1e3a8a]">2,050円</span>
           </div>
-          <input type="range" id="wageRange" min="1200" max="4500" step="50" value="2050" class="thumb-slider" />
+          <input type="range" id="wageRange" min="1200" max="4500" step="1" value="2050" class="thumb-slider" />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">パート目安 1,482円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2050;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">介護目安 2,050円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">全国平均 2,892円</button>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">※1,482円＝全産業パート時給（厚労省「毎月勤労統計調査 2026年10月分速報」）</p>
           <label class="flex items-start gap-2 cursor-pointer select-none">
             <input type="checkbox" id="socInsCheck" checked class="w-4 h-4 mt-0.5 accent-[#1e3a8a] rounded cursor-pointer" />
             <span class="font-bold text-slate-700 leading-snug">法定福利費（＋15.34%目安）を加算する</span>

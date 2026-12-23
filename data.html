@@ -3,55 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>業界別・公的統計データ早見表｜脱・紙Excel総研</title>
+  <title>業界別・公的統計データ早見表｜試算前提・出典一覧｜脱・紙Excel総研</title>
+  <meta name="description" content="各シミュレーターで使用している時給・稼働日数・法定福利費率（15.34%）の基準と、厚生労働省・国税庁等の公的統計データ、および実務モデル値として扱っている項目の区別を一覧化したページです。" />
+  <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/data.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="業界別・公的統計データ早見表｜試算前提・出典一覧｜脱・紙Excel総研" />
+  <meta property="og:description" content="厚労省・国税庁等の公的統計に基づく業界別ベンチマークと、シミュレーターの算出前提・導入アプローチ別費用相場の一覧。" />
+  <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/data.html" />
+  <meta property="og:site_name" content="脱・紙Excel総研" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-  <style>body{font-family:'Inter','Noto Sans JP',sans-serif;background-color:#f1f5f9;}.num-tabular{font-variant-numeric:tabular-nums;}</style>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: #f1f5f9; }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+  </style>
 </head>
 <body class="text-slate-900 antialiased flex flex-col min-h-screen">
-  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">※本サイトにはプロモーション（広告）が含まれます</div>
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
+    ※本サイトにはプロモーション（広告）が含まれます
+  </div>
+
   <header class="bg-[#0f172a] text-white py-4 px-4 shadow-md">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
       <a href="index.html" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200">脱・紙Excel総研</a>
       <a href="index.html" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 space-y-6">
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- タイトル -->
     <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
       <div class="inline-block bg-blue-50 text-[#1e3a8a] text-xs font-black px-2.5 py-1 rounded mb-2">Data Library</div>
-      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">業界別・公的統計データ早見表</h1>
-      <p class="text-sm text-slate-600 leading-relaxed">各シミュレーターで初期値として採用しているモデル時給目安・稼働日数・主なアナログ業務ロス要因の一覧です。</p>
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">業界別・公的統計データ早見表（試算前提・出典一覧）</h1>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        当サイトの各シミュレーターで初期値として採用している時給目安・稼働日数・法定福利費率（<strong>+15.34%</strong>）と、参照している公的統計の参考値を整理した一覧です。
+      </p>
+      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+        <strong>透明性に関する注記：</strong>「業種別の法定福利費込み時給」「アナログ業務（紙・FAX・Excel等）の平均時間」「デジタル化による業界平均削減率」は公的統計として公表されていないため、当サイトでは<strong>実務モデル値（保守的50%／標準／楽観125%の3シナリオ）</strong>として扱っています。
+      </div>
     </section>
+
+    <!-- 1. シミュレーター採用初期値テーブル -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">1. シミュレーター採用初期値（モデル設定）</h2>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[520px] text-xs sm:text-sm border-collapse">
+        <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="bg-slate-900 text-white text-left">
               <th class="p-3 rounded-tl-lg font-black">業界</th>
-              <th class="p-3 font-black">モデル時給目安</th>
-              <th class="p-3 font-black">月間稼働日数</th>
+              <th class="p-3 font-black">初期時給目安</th>
+              <th class="p-3 font-black">月間稼働</th>
+              <th class="p-3 font-black">法定福利費</th>
               <th class="p-3 font-black">主なロス要因</th>
               <th class="p-3 rounded-tr-lg font-black">削減目安</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 bg-white">
-            <tr><td class="p-3 font-black text-[#1e3a8a]">建設業</td><td class="p-3 num-tabular font-bold">2,450円</td><td class="p-3 num-tabular">20日</td><td class="p-3 text-slate-600">紙日報・Excel見積・安全書類二重入力</td><td class="p-3 font-black text-[#dc2626]">15〜30%</td></tr>
-            <tr class="bg-slate-50/70"><td class="p-3 font-black text-[#1e3a8a]">運送・物流業</td><td class="p-3 num-tabular font-bold">2,150円</td><td class="p-3 num-tabular">20日</td><td class="p-3 text-slate-600">紙配車表・手書き点呼・請求照合</td><td class="p-3 font-black text-[#dc2626]">15〜30%</td></tr>
-            <tr><td class="p-3 font-black text-[#1e3a8a]">介護・医療</td><td class="p-3 num-tabular font-bold">2,050円</td><td class="p-3 num-tabular">20日</td><td class="p-3 text-slate-600">紙シフト・申し送り転記・レセプト</td><td class="p-3 font-black text-[#dc2626]">15〜25%</td></tr>
-            <tr class="bg-slate-50/70"><td class="p-3 font-black text-[#1e3a8a]">飲食店・小売</td><td class="p-3 num-tabular font-bold">1,650円</td><td class="p-3 num-tabular">22日</td><td class="p-3 text-slate-600">レジ締め手計算・FAX発注・紙シフト</td><td class="p-3 font-black text-[#dc2626]">15〜30%</td></tr>
-            <tr><td class="p-3 font-black text-[#1e3a8a]">一般中小企業</td><td class="p-3 num-tabular font-bold">2,300円</td><td class="p-3 num-tabular">20日</td><td class="p-3 text-slate-600">紙請求書・経費精算・ハンコ回覧</td><td class="p-3 font-black text-[#dc2626]">15〜30%</td></tr>
+            <tr>
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="construction/" class="hover:underline">建設業</a></td>
+              <td class="p-3 num-tabular font-bold">2,450円</td>
+              <td class="p-3 num-tabular">20日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">紙日報・Excel見積・安全書類二重入力</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="logistics/" class="hover:underline">運送・物流業</a></td>
+              <td class="p-3 num-tabular font-bold">2,300円</td>
+              <td class="p-3 num-tabular">20日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">紙配車表・手書き点呼・請求照合</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="care/" class="hover:underline">介護・医療（β）</a></td>
+              <td class="p-3 num-tabular font-bold">2,050円</td>
+              <td class="p-3 num-tabular">20日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">紙シフト・申し送り転記・レセプト</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜25%</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="retail/" class="hover:underline">飲食店・小売（β）</a></td>
+              <td class="p-3 num-tabular font-bold">1,650円</td>
+              <td class="p-3 num-tabular">22日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">レジ締め手計算・FAX発注・紙シフト</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="accounting/" class="hover:underline">一般企業・経理（β）</a></td>
+              <td class="p-3 num-tabular font-bold">2,300円</td>
+              <td class="p-3 num-tabular">20日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">紙請求書・経費精算・ハンコ回覧</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black text-[#1e3a8a]"><a href="realestate/" class="hover:underline">不動産管理（β）</a></td>
+              <td class="p-3 num-tabular font-bold">2,300円</td>
+              <td class="p-3 num-tabular">20日</td>
+              <td class="p-3 num-tabular">15.34%</td>
+              <td class="p-3 text-slate-600">退去立会い・更新手続き・送金計算</td>
+              <td class="p-3 font-black text-[#dc2626]">15〜30%</td>
+            </tr>
           </tbody>
         </table>
       </div>
+      <p class="text-[11px] text-slate-500 leading-relaxed">
+        ※全産業の参考ベンチマーク：一般労働者の所定内時給 <strong>2,027円</strong>（厚労省「賃金構造基本統計調査」3年平均・月額329.8千円）、全産業パート時給 <strong>1,482円</strong>（厚労省「毎月勤労統計調査 2026年10月分速報」）。非正規比率の高い業種では、各シミュレーターの微調整欄から時給を切り替えてご試算ください。
+      </p>
     </section>
+
+    <!-- 2. 公的統計の業界別ベンチマーク -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">2. 公的統計の業界別参考データ（賃金・労働時間）</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[680px] text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-800 text-white text-left">
+              <th class="p-3 rounded-tl-lg font-black">業界</th>
+              <th class="p-3 font-black">所定内給与月額<br><span class="text-[10px] font-normal">（令6賃金構造）</span></th>
+              <th class="p-3 font-black">平均年収<br><span class="text-[10px] font-normal">（令7民間給与）</span></th>
+              <th class="p-3 font-black">月平均残業<br><span class="text-[10px] font-normal">（所定外・令6毎勤）</span></th>
+              <th class="p-3 rounded-tr-lg font-black">年間総労働時間<br><span class="text-[10px] font-normal">（参考値）</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="p-3 font-black">建設業</td>
+              <td class="p-3 num-tabular">352.6千円</td>
+              <td class="p-3 num-tabular">590.3万円<span class="block text-[10px] text-slate-500">賞与87万円</span></td>
+              <td class="p-3 num-tabular">14.0時間</td>
+              <td class="p-3 num-tabular">2,021時間</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black">運輸業・郵便業</td>
+              <td class="p-3 num-tabular">304.7千円</td>
+              <td class="p-3 num-tabular">482.5万円<span class="block text-[10px] text-slate-500">賞与60万円</span></td>
+              <td class="p-3 num-tabular">19.8時間</td>
+              <td class="p-3 num-tabular">2,130時間</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-black">製造業（参考）</td>
+              <td class="p-3 num-tabular">318.6千円</td>
+              <td class="p-3 num-tabular">573.0万円<span class="block text-[10px] text-slate-500">賞与112万円</span></td>
+              <td class="p-3 num-tabular">13.0時間</td>
+              <td class="p-3 num-tabular">1,972時間</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black">医療・福祉</td>
+              <td class="p-3 num-tabular">306.4千円</td>
+              <td class="p-3 num-tabular">424.0万円<span class="block text-[10px] text-slate-500">賞与53万円</span></td>
+              <td class="p-3 num-tabular">6.0時間</td>
+              <td class="p-3 num-tabular">1,873時間</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-black">宿泊業・飲食サービス業</td>
+              <td class="p-3 num-tabular">269.5千円</td>
+              <td class="p-3 num-tabular">275.8万円<span class="block text-[10px] text-slate-500">賞与17万円</span></td>
+              <td class="p-3 num-tabular">4.9時間</td>
+              <td class="p-3 num-tabular">2,022時間</td>
+            </tr>
+            <tr class="bg-slate-50/70">
+              <td class="p-3 font-black">卸売業・小売業</td>
+              <td class="p-3 num-tabular">343.6千円</td>
+              <td class="p-3 num-tabular">413万円<span class="block text-[10px] text-slate-500">賞与58万円</span></td>
+              <td class="p-3 text-slate-400 text-xs">データなし</td>
+              <td class="p-3 num-tabular">1,951時間</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-black">全産業計（参考）</td>
+              <td class="p-3 num-tabular">329.8千円</td>
+              <td class="p-3 text-slate-400 text-xs">―</td>
+              <td class="p-3 num-tabular">10.0時間</td>
+              <td class="p-3 text-slate-400 text-xs">―</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-[11px] text-slate-600 leading-relaxed space-y-1">
+        <p>※企業規模・雇用形態により年収・時給は大きく異なります（例：建設業10〜99人規模の年収は約495万円、非正規比率は宿泊・飲食75.0%、卸売・小売50.3%）。</p>
+        <p>※2024年4月から建設業（原則月45h/年360h・例外年720h）・自動車運転業務（年960h）・医師に時間外労働上限規制が適用され、2023年4月からは中小企業の月60時間超の残業割増率が1.50倍以上に引き上げられています。</p>
+      </div>
+    </section>
+
+    <!-- 3. 導入アプローチ別の費用相場 -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-3">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">3. 導入アプローチ別の費用相場（中小企業向け一般レンジ）</h2>
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li><strong>既製クラウドサービス（汎用SaaS）：</strong>初期 0〜10万円程度／月額 300〜3,000円/人程度（設定代行込みで初期0〜30万円程度）</li>
+        <li><strong>ノーコード・ローコード構築／小規模Webアプリ化：</strong>初期 10〜80万円程度／保守・クラウド実費 月数千円〜5万円程度</li>
+        <li><strong>パッケージ＋カスタマイズ／小〜中規模開発：</strong>初期 50〜300万円（中規模 300〜1,000万円）／保守 年10〜20%程度</li>
+        <li><strong>基幹システム（ERP）・フルスクラッチ開発：</strong>初期 100〜1,000万円程度（大規模は1,000万〜2,000万円超）／保守 月5〜30万円程度</li>
+      </ul>
+      <p class="text-[11px] text-slate-500 leading-relaxed">
+        ※上記は特定サービスに依存しない一般相場です。見積書に表れにくいデータ移行・社内教育・並行運用の工数や、初年度割引後の2年目以降のランニングコスト変動も考慮して比較してください。
+      </p>
+    </section>
+
+    <!-- 4. 主な出典・一次資料 -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-3">
+      <h2 class="text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-3">4. 主な出典・一次資料</h2>
+      <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+        <li>国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）：<a href="https://www.nta.go.jp/information/release/kokuzeicho/2026/minkan_2026/pdf/01.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline break-all">PDF（nta.go.jp）</a></li>
+        <li>厚生労働省「毎月勤労統計調査 令和6年分結果確報」：<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24cr/dl/pdf24cr.pdf" target="_blank" rel="noopener" class="text-[#1e3a8a] underline break-all">PDF（mhlw.go.jp）</a></li>
+        <li>厚生労働省「毎月勤労統計調査 2025年度分結果確報」「2026年10月分結果速報」</li>
+        <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」</li>
+        <li>国土交通省「国土交通白書」「トラック輸送状況の実態調査（令和6年度）」「働き方改革モデル事業事例集」</li>
+        <li>全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率」（事業主負担法定福利費率 15.34% の根拠）</li>
+      </ul>
+    </section>
+
   </main>
+
   <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
-    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center justify-center gap-4">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <a href="index.html" class="hover:text-white">トップ</a>
-        <a href="data.html" class="text-white font-bold">統計データ一覧</a>
+        <a href="construction/" class="hover:text-white">建設業</a>
+        <a href="logistics/" class="hover:text-white">運送・物流業</a>
+        <a href="data.html" class="text-white font-bold" aria-current="page">統計データ一覧</a>
         <a href="guide/" class="hover:text-white">解説ガイド</a>
         <a href="faq.html" class="hover:text-white">FAQ</a>
         <a href="contact.html" class="hover:text-white">お問い合わせ</a>
