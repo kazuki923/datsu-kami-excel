@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>残業60時間超・割増1.5倍コスト計算機｜脱・紙Excel総研</title>
+  <meta name="description" content="中小企業の月60時間超の残業割増1.50倍（2023年4月改正）による年間の現金支出を、3つのスライダーで10秒試算する無料計算ツール。" />
+  <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/overtime/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="残業60時間超・割増1.5倍コスト計算機｜脱・紙Excel総研" />
+  <meta property="og:description" content="月60時間超の残業代（1.50倍）が年間いくらの現金支出になるか3スライダーで10秒試算。" />
+  <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/overtime/" />
+  <meta property="og:site_name" content="脱・紙Excel総研" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+    input[type="range"].thumb-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].thumb-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #ea580c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased flex flex-col min-h-screen">
+
+  <div class="max-w-lg w-full mx-auto px-3.5 pt-5 pb-8 flex-1">
+    <header class="bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white rounded-2xl p-5 mb-4 shadow-lg">
+      <a href="../index.html" class="inline-block text-[11px] font-bold text-blue-100 hover:text-white underline mb-2">← トップへ</a>
+      <h1 class="text-xl sm:text-2xl font-black leading-snug tracking-tight">
+        残業60時間超・割増1.5倍コスト計算機
+      </h1>
+      <p class="text-xs text-blue-100 mt-1">3つ動かすだけで、年間の現金支出がすぐ分かります。</p>
+    </header>
+
+    <!-- 3スライダー -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-5">
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label for="peopleRange" class="text-sm font-black text-slate-800">対象人数</label>
+          <span id="peopleVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">3名</span>
+        </div>
+        <input type="range" id="peopleRange" min="1" max="50" step="1" value="3" class="thumb-slider" />
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label for="hoursRange" class="text-sm font-black text-slate-800">1人の月間残業</label>
+          <span id="hoursVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">70時間</span>
+        </div>
+        <input type="range" id="hoursRange" min="0" max="100" step="5" value="70" class="thumb-slider" />
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label for="wageRange" class="text-sm font-black text-slate-800">基礎時給</label>
+          <span id="wageVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">2,027円</span>
+        </div>
+        <input type="range" id="wageRange" min="1200" max="4000" step="1" value="2027" class="thumb-slider" />
+        <div class="flex gap-1.5 mt-2">
+          <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">一般労働者 2,027円</button>
+          <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2.5 py-1 rounded bg-slate-50 border border-slate-200 hover:bg-blue-50 text-[10px] font-bold text-slate-700 cursor-pointer">小規模目安 2,300円</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果 -->
+    <section class="mt-4 bg-white border-2 border-[#dc2626] rounded-2xl p-4 sm:p-5 shadow-md text-center" aria-live="polite">
+      <div class="bg-red-50/80 rounded-xl p-4 border border-red-200">
+        <div class="text-[11px] font-black text-[#dc2626]">年間の残業代（合計目安）</div>
+        <div class="num-tabular text-3xl sm:text-4xl font-black text-[#dc2626] tracking-tight my-1">
+          約<span id="totalMan">656.7</span>万円
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+          <div class="bg-white rounded-lg border border-slate-200 py-2 px-1">
+            <div class="text-[10px] font-bold text-slate-500">60hまで（1.25倍）</div>
+            <div id="under60Man" class="num-tabular text-sm font-black text-slate-800 mt-0.5">約547.3万円</div>
+          </div>
+          <div class="bg-red-100/70 rounded-lg border border-red-300 py-2 px-1">
+            <div class="text-[10px] font-bold text-[#dc2626]">60h超（1.50倍）</div>
+            <div id="over60Man" class="num-tabular text-sm font-black text-[#dc2626] mt-0.5">約109.5万円</div>
+          </div>
+        </div>
+        <div id="extraNotice" class="mt-2.5 text-[11px] font-bold text-slate-700">
+          1.5倍の上乗せ分（＋25%差額）：年間 <span id="extraMan" class="num-tabular text-[#dc2626] font-black">約18.2万円</span>
+        </div>
+      </div>
+
+      <p class="mt-2.5 text-[10px] text-slate-400">※2023年4月〜 中小企業も月60時間超は割増率1.50倍以上（法定福利費は別途）</p>
+
+      <button type="button" id="copyBtn" class="mt-3 bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors">
+        📋 試算メモをコピー
+      </button>
+      <div id="copyToast" class="hidden mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</div>
+    </section>
+
+    <footer class="mt-6">
+      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-slate-400 text-xs rounded-2xl px-4 py-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5">
+          <a href="../index.html" class="hover:text-white transition-colors">トップ</a>
+          <a href="../construction/" class="hover:text-white transition-colors">建設業</a>
+          <a href="../logistics/" class="hover:text-white transition-colors">運送・物流業</a>
+          <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
+          <a href="../overtime/" class="text-white font-bold" aria-current="page">残業1.5倍計算機</a>
+          <a href="../data.html" class="hover:text-white transition-colors">統計データ一覧</a>
+          <a href="../about.html" class="hover:text-white transition-colors">運営者情報</a>
+          <a href="../privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+        </div>
+        <p class="text-slate-500 text-center mt-3 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pEl = document.getElementById("peopleRange");
+      const hEl = document.getElementById("hoursRange");
+      const wEl = document.getElementById("wageRange");
+      let memo = "";
+
+      function calc() {
+        const p = parseInt(pEl.value, 10);
+        const h = parseInt(hEl.value, 10);
+        const w = parseInt(wEl.value, 10);
+
+        document.getElementById("peopleVal").textContent = p + "名";
+        document.getElementById("hoursVal").textContent = h + "時間";
+        document.getElementById("wageVal").textContent = w.toLocaleString() + "円";
+
+        const underH = Math.min(h, 60);
+        const overH = Math.max(h - 60, 0);
+
+        const underYen = p * underH * w * 1.25 * 12;
+        const overYen = p * overH * w * 1.50 * 12;
+        const totalYen = underYen + overYen;
+        const extraYen = p * overH * w * 0.25 * 12;
+
+        const totalMan = (totalYen / 10000).toFixed(1);
+        const underMan = (underYen / 10000).toFixed(1);
+        const overMan = (overYen / 10000).toFixed(1);
+        const extraMan = (extraYen / 10000).toFixed(1);
+
+        document.getElementById("totalMan").textContent = totalMan;
+        document.getElementById("under60Man").textContent = `約${underMan}万円`;
+        document.getElementById("over60Man").textContent = `約${overMan}万円`;
+        document.getElementById("extraMan").textContent = `約${extraMan}万円`;
+        document.getElementById("extraNotice").classList.toggle("hidden", overH === 0);
+
+        memo = `【残業60h超・1.5倍コスト試算】${p}名／月${h}h／基礎時給${w.toLocaleString()}円 → 年間合計 約${totalMan}万円（うち60h超分 約${overMan}万円・上乗せ差額 約${extraMan}万円）`;
+      }
+
+      [pEl, hEl, wEl].forEach(el => {
+        el.addEventListener("input", calc);
+        el.addEventListener("change", calc);
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        const toast = document.getElementById("copyToast");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(memo).catch(() => {});
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = memo;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(tmp);
+        }
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>

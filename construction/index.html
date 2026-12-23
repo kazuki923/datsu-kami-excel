@@ -500,20 +500,13 @@
               <div id="scenarioOptimistic" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約177.5万円</div>
             </div>
           </div>
-          <p class="mt-1.5 text-[10px] text-slate-500 leading-snug text-left">
-            ※保守的は「確認・例外工数の残存」や「時間価値≠現金削減（生産性換算率50%）」を織り込んだ控えめ目安です。
-          </p>
+          <p class="mt-1.5 text-[10px] text-slate-400">※保守的＝確認工数等を見込んだ50%換算目安</p>
         </div>
 
-        <!-- 導入アプローチ別の費用相場・投資目安比較 -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-left">
-          <div class="text-[11px] font-black text-slate-800 mb-1.5">この試算額と比べる導入アプローチ別の費用相場</div>
-          <ul class="space-y-1 text-[11px] text-slate-700 leading-snug">
-            <li>・<strong>既製クラウドSaaS</strong>：初期0〜10万円／月額300〜3,000円/人（<span id="saasAnnualRange" class="num-tabular font-black text-[#1e3a8a]">担当3名で年1.1〜10.8万円目安</span>）</li>
-            <li>・<strong>ノーコード・小規模アプリ化</strong>：初期10〜80万円／保守月1〜5万円目安</li>
-            <li>・<strong>パッケージ改修・小〜中規模開発</strong>：初期50〜300万円／保守年10〜20%目安</li>
-          </ul>
-          <p class="mt-1.5 text-[10px] text-slate-500 leading-snug">※データ移行・教育・並行運用の社内工数および初年度割引後の料金変動は別途考慮が必要です。</p>
+        <!-- 適正投資レンジ（自動判定・1行） -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 mb-4 text-left">
+          <span class="text-[11px] font-bold text-slate-500">適正投資目安</span>
+          <span id="budgetBadge" class="text-xs font-black text-[#1e3a8a]">既製SaaS／ノーコード（初期10〜80万）</span>
         </div>
 
         <!-- 4連シェア＆A4稟議印刷ボックス -->
@@ -1424,7 +1417,15 @@
         document.getElementById("scenarioOptimistic").textContent = `約${optMan}万円`;
         const saasMinMan = ((users * 300 * 12) / 10000).toFixed(1);
         const saasMaxMan = ((users * 3000 * 12) / 10000).toFixed(1);
-        document.getElementById("saasAnnualRange").textContent = `担当${users}名で年${saasMinMan}〜${saasMaxMan}万円目安`;
+        const consManNum = (stdYen * 0.5) / 10000;
+        const budgetText = consManNum < 30
+          ? `既製SaaS（年${saasMinMan}〜${saasMaxMan}万円目安）`
+          : consManNum < 100
+            ? `既製SaaS／ノーコード（初期10〜80万円）`
+            : consManNum < 300
+              ? `ノーコード／小〜中規模開発（初期50〜300万円）`
+              : `小〜中規模開発／基幹連携`;
+        document.getElementById("budgetBadge").textContent = budgetText;
 
         const presetObj = activePresetId ? INDUSTRY_PRESETS.find(p => p.id === activePresetId) : null;
         const presetPrefix = presetObj ? `【${presetObj.title}】` : "";

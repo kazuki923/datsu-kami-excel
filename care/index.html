@@ -190,16 +190,12 @@
             <div id="scenarioOptimistic" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約88.7万円</div>
           </div>
         </div>
-        <p class="mt-1.5 text-[10px] text-slate-500 leading-snug text-left">※保守的は「確認・例外工数の残存」や「時間価値≠現金削減（生産性換算率50%）」を織り込んだ控えめ目安です。</p>
+        <p class="mt-1.5 text-[10px] text-slate-400">※保守的＝確認工数等を見込んだ50%換算目安</p>
       </div>
 
-      <div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-3 text-left">
-        <div class="text-[11px] font-black text-slate-800 mb-1">導入アプローチ別の費用相場目安</div>
-        <p class="text-[11px] text-slate-700 leading-relaxed">
-          既製クラウドSaaS：初期0〜10万円／月額300〜3,000円/人（<span id="saasAnnualRange" class="num-tabular font-black text-[#1e3a8a]">担当4名で年1.4〜14.4万円目安</span>）<br />
-          ノーコード構築：初期10〜80万円＋保守月1〜5万円／小〜中規模開発：初期50〜300万円
-        </p>
-        <p class="mt-1 text-[10px] text-slate-500">※シフト制のため残業時間だけでなく業務再配分の観点でご検討ください。移行・教育の社内工数は別途発生します。</p>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left">
+        <span class="text-[11px] font-bold text-slate-500">適正投資目安</span>
+        <span id="budgetBadge" class="text-xs font-black text-[#1e3a8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
       </div>
 
       <div class="no-print mt-3.5 flex flex-wrap justify-center gap-2">
@@ -314,6 +310,14 @@
         const optMan = ((annualYen * 1.25) / 10000).toFixed(1);
         const saasMinMan = ((users * 300 * 12) / 10000).toFixed(1);
         const saasMaxMan = ((users * 3000 * 12) / 10000).toFixed(1);
+        const consManNum = (annualYen * 0.5) / 10000;
+        const budgetText = consManNum < 30
+          ? `既製SaaS（年${saasMinMan}〜${saasMaxMan}万円目安）`
+          : consManNum < 100
+            ? `既製SaaS／ノーコード（初期10〜80万円）`
+            : consManNum < 300
+              ? `ノーコード／小〜中規模開発（初期50〜300万円）`
+              : `小〜中規模開発／基幹連携`;
         const hrs = Math.round(annualSavedHours).toLocaleString();
 
         document.getElementById("resultFormulaLabel").textContent =
@@ -324,7 +328,7 @@
         document.getElementById("scenarioConservative").textContent = `約${consMan}万円`;
         document.getElementById("scenarioStandard").textContent = `約${man}万円`;
         document.getElementById("scenarioOptimistic").textContent = `約${optMan}万円`;
-        document.getElementById("saasAnnualRange").textContent = `担当${users}名で年${saasMinMan}〜${saasMaxMan}万円目安`;
+        document.getElementById("budgetBadge").textContent = budgetText;
 
         latestMemo =
           `【介護・医療 事務コスト試算メモ（β版）】\n` +
