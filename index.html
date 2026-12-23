@@ -243,6 +243,34 @@
           3年間累積：<span id="miniThreeYearMan" class="num-tabular font-black text-slate-900 underline decoration-2 decoration-[#dc2626]/40">約223.6万円</span>
         </div>
 
+        <!-- 3シナリオ表示（保守的・標準・楽観） -->
+        <div class="mt-3.5 pt-3 border-t border-red-200/70 grid grid-cols-3 gap-1.5 text-center">
+          <div class="bg-white/90 border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-[10px] font-bold text-slate-500">保守的（50%換算）</div>
+            <div id="miniConsMan" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約37.3万円</div>
+          </div>
+          <div class="bg-red-100/70 border border-red-300 rounded-lg py-2 px-1">
+            <div class="text-[10px] font-bold text-[#dc2626]">標準（試算値）</div>
+            <div id="miniStdMan" class="num-tabular text-xs sm:text-sm font-black text-[#dc2626] mt-0.5">約74.5万円</div>
+          </div>
+          <div class="bg-white/90 border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-[10px] font-bold text-slate-500">楽観（125%目安）</div>
+            <div id="miniOptMan" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約93.2万円</div>
+          </div>
+        </div>
+        <p class="mt-1.5 text-[10px] text-slate-500 leading-snug text-left">
+          ※保守的は「確認・例外工数の残存」や「時間価値≠現金削減（生産性換算率50%）」を織り込んだ控えめ目安です。
+        </p>
+
+        <!-- 導入アプローチ別の費用相場比較 -->
+        <div class="mt-3 text-left bg-white/80 border border-slate-200 rounded-xl p-3">
+          <div class="text-[11px] font-black text-slate-800 mb-1">導入アプローチ別の費用相場目安</div>
+          <p class="text-[11px] text-slate-700 leading-relaxed">
+            既製クラウドSaaS：初期0〜10万円／月額300〜3,000円/人（<span id="miniSaasRange" class="num-tabular font-black text-[#1e3a8a]">3名で年1.1〜10.8万円目安</span>）<br />
+            ノーコード構築：初期10〜80万円＋保守月1〜5万円／小〜中規模開発：初期50〜300万円
+          </p>
+        </div>
+
         <!-- 免責・前提の折りたたみ -->
         <details class="mt-4 text-left bg-white/80 border border-red-200 rounded-xl overflow-hidden">
           <summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer hover:bg-white select-none">
@@ -582,11 +610,19 @@
         const annualYen = p * h * days * red * rateObj.rate;
         const man = (annualYen / 10000).toFixed(1);
         const man3 = ((annualYen * 3) / 10000).toFixed(1);
+        const consMan = ((annualYen * 0.5) / 10000).toFixed(1);
+        const optMan = ((annualYen * 1.25) / 10000).toFixed(1);
+        const saasMinMan = ((p * 300 * 12) / 10000).toFixed(1);
+        const saasMaxMan = ((p * 3000 * 12) / 10000).toFixed(1);
 
         document.getElementById("miniFormulaLabel").textContent =
           `年間コスト目安（削減率${redPct}%・時給${rateObj.label}・${days}日）`;
         document.getElementById("miniAnnualMan").textContent = man;
         document.getElementById("miniThreeYearMan").textContent = "約" + man3 + "万円";
+        document.getElementById("miniConsMan").textContent = "約" + consMan + "万円";
+        document.getElementById("miniStdMan").textContent = "約" + man + "万円";
+        document.getElementById("miniOptMan").textContent = "約" + optMan + "万円";
+        document.getElementById("miniSaasRange").textContent = `${p}名で年${saasMinMan}〜${saasMaxMan}万円目安`;
 
         // 規模別の動的出し分け
         const tier = p <= 3 ? "small" : (p <= 10 ? "medium" : "large");
@@ -604,7 +640,7 @@
           </div>
         `).join("");
 
-        latestState = { p, h, man, man3, rateObj, redPct };
+        latestState = { p, h, man, man3, consMan, rateObj, redPct };
         tplText.value = getTplContent(currentTplKey);
       }
 
@@ -620,7 +656,7 @@
         const text =
           `【紙・Excel事務コスト試算メモ】\n` +
           `条件：${s.p}名 / 1日${s.h.toFixed(1)}時間 / 年間240日 / 時給${s.rateObj.label}（${s.rateObj.desc}） / 削減率モデル${s.redPct}%\n` +
-          `結果：年間 約${s.man}万円（3年間累積 約${s.man3}万円相当の時間価値目安）\n` +
+          `結果：年間 約${s.man}万円（保守的目安 約${s.consMan}万円／3年間累積 約${s.man3}万円相当の時間価値目安）\n` +
           `※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。`;
         copyText(text, document.getElementById("copyResultToast"));
       });
