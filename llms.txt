@@ -18,6 +18,7 @@
 
 ## その他の業界シミュレーター（仮公開・β版）
 
+- [製造・町工場](https://datsu-kami-excel.life-calc-tools.workers.dev/manufacturing/)
 - [一般企業・経理](https://datsu-kami-excel.life-calc-tools.workers.dev/accounting/)
 - [介護・医療](https://datsu-kami-excel.life-calc-tools.workers.dev/care/)
 - [不動産管理](https://datsu-kami-excel.life-calc-tools.workers.dev/realestate/)
