@@ -18,13 +18,18 @@
 - [稟議・DX解説ガイド（β版）](https://datsu-kami-excel.life-calc-tools.workers.dev/guide/)
 - [よくある質問（FAQ）](https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html)
 
-## その他の業界シミュレーター（仮公開・β版）
+## 各業界別シミュレーター（各20業態プリセット・A4印刷・URL共有対応）
 
-- [製造・町工場](https://datsu-kami-excel.life-calc-tools.workers.dev/manufacturing/)
-- [介護・医療](https://datsu-kami-excel.life-calc-tools.workers.dev/care/)
-- [一般企業・経理](https://datsu-kami-excel.life-calc-tools.workers.dev/accounting/)
-- [不動産管理](https://datsu-kami-excel.life-calc-tools.workers.dev/realestate/)
-- [飲食・小売店](https://datsu-kami-excel.life-calc-tools.workers.dev/retail/)
+- [製造・町工場の受発注FAX・生産日報コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/manufacturing/)
+  - 町工場・板金・食品製造・中堅工場など20業態プリセット対応
+- [介護・医療のシフト・記録転記コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/care/)
+  - クリニック・訪問介護・デイサービス・特養など20業態プリセット対応
+- [一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/accounting/)
+  - ひとり社長・士業事務所・中堅企業など20業態プリセット対応
+- [不動産管理の退去立会い・更新手続きコスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/realestate/)
+  - 賃貸管理・駐車場・ビルPM・売買仲介など20業態プリセット対応
+- [飲食・小売店のレジ締め・シフト・FAX発注コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/retail/)
+  - 個人カフェ・居酒屋・小売・サロン・多店舗本部など20業態プリセット対応
 
 ## 運営・ポリシー
 
