@@ -14,6 +14,8 @@
   - 軽貨物・一般貨物・冷蔵冷凍・幹線輸送など20業態プリセット対応
 - [残業60時間超・割増1.5倍コスト計算機](https://datsu-kami-excel.life-calc-tools.workers.dev/overtime/)
   - 中小企業60h超1.50倍割増（2023年4月〜）・労基法上限規制アラート・法定福利費+15.34%切替対応
+- [放置アナログ＆二重管理「隠れ出血」シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/analog-bleed-check/)
+  - 放置アナログ作業の年間損失額・二重管理リスク・シャドーAI誘発リスクを30秒で可視化
 - [統計データ・試算前提・費用相場・リスク一覧](https://datsu-kami-excel.life-calc-tools.workers.dev/data.html)
 - [稟議・DX解説ガイド（β版）](https://datsu-kami-excel.life-calc-tools.workers.dev/guide/)
 - [よくある質問（FAQ）](https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html)

@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>放置アナログ＆二重管理「隠れ出血」シミュレーター｜脱・紙Excel総研</title>
+  <meta name="description" content="あなたの職場で静かに蒸発している時間・現金と、シャドーAI誘発リスクを30秒で可視化。登録不要・ブラウザ完結で概算試算します。">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-navy: #0f1e36;
+      --bg-navy-light: #1a2e4c;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-mid: #cbd5e1;
+      --accent-navy: #1e3a5f;
+      --accent-blue: #2563eb;
+      --accent-blue-soft: #eff6ff;
+      --status-normal-bg: #e2e8f0;
+      --status-normal-text: #1e293b;
+      --status-normal-border: #cbd5e1;
+      --status-amber-bg: #fef3c7;
+      --status-amber-text: #92400e;
+      --status-amber-border: #f59e0b;
+      --status-amber-card-bg: #fffbeb;
+      --status-red-bg: #fee2e2;
+      --status-red-text: #991b1b;
+      --status-red-border: #ef4444;
+      --status-red-card-bg: #fef2f2;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-sticky: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-light) 100%);
+      color: #ffffff;
+      padding: 28px 18px 24px;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .header-title {
+      margin: 0 0 10px;
+      font-size: clamp(21px, 5.2vw, 28px);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .header-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .header-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Sticky Result Dashboard */
+    .sticky-dashboard {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-navy);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-sticky);
+      padding: 12px 16px;
+      transition: background-color 0.25s ease;
+    }
+
+    .sticky-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .sticky-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .sticky-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .status-badge.is-normal {
+      background-color: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+    }
+
+    .status-badge.is-amber {
+      background-color: var(--status-amber-bg);
+      color: var(--status-amber-text);
+      border: 1px solid var(--status-amber-border);
+    }
+
+    .status-badge.is-red {
+      background-color: var(--status-red-bg);
+      color: var(--status-red-text);
+      border: 1px solid var(--status-red-border);
+    }
+
+    .sticky-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .metric-block {
+      min-width: 0;
+    }
+
+    .metric-caption {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .metric-value-cost {
+      font-size: clamp(24px, 6.2vw, 32px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-value-cost .unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-left: 2px;
+    }
+
+    .metric-value-time {
+      font-size: clamp(18px, 4.5vw, 22px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value-time .unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .metric-days {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-navy);
+      background-color: #eef2f6;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Slider Controls */
+    .param-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .param-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .param-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .param-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .param-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .param-output {
+      flex-shrink: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-navy);
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+      min-width: 92px;
+      text-align: right;
+    }
+
+    .range-wrap {
+      padding: 6px 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-navy);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-navy);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Radio Group */
+    .radio-group-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 10px 8px;
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border-mid);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-card.is-selected {
+      background-color: var(--accent-blue-soft);
+      border-color: var(--accent-navy);
+      color: var(--bg-navy);
+      box-shadow: inset 0 0 0 1px var(--accent-navy);
+    }
+
+    /* Distortion Checkboxes */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 15px;
+      min-height: 56px;
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .check-card:hover {
+      border-color: var(--border-mid);
+    }
+
+    .check-card.is-checked {
+      background-color: #f0f5ff;
+      border-color: var(--accent-navy);
+    }
+
+    .check-card input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check-box-visual {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 2px solid var(--border-mid);
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-card.is-checked .check-box-visual {
+      background-color: var(--bg-navy);
+      border-color: var(--bg-navy);
+    }
+
+    .check-box-visual svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.15s ease;
+    }
+
+    .check-card.is-checked .check-box-visual svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Diagnosis & Warning Cards */
+    .warnings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .warning-card {
+      border-radius: var(--radius-md);
+      padding: 16px 16px 16px 18px;
+      border: 1px solid;
+      border-left-width: 5px;
+    }
+
+    .warning-card.is-red {
+      background-color: var(--status-red-card-bg);
+      border-color: #fecaca;
+      border-left-color: var(--status-red-border);
+      color: #7f1d1d;
+    }
+
+    .warning-card.is-amber {
+      background-color: var(--status-amber-card-bg);
+      border-color: #fde68a;
+      border-left-color: var(--status-amber-border);
+      color: #78350f;
+    }
+
+    .warning-card.is-slate {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-light);
+      border-left-color: var(--accent-navy);
+      color: var(--text-primary);
+    }
+
+    .warning-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .warning-card.is-red .warning-tag {
+      background-color: var(--status-red-bg);
+      color: var(--status-red-text);
+    }
+
+    .warning-card.is-amber .warning-tag {
+      background-color: var(--status-amber-bg);
+      color: var(--status-amber-text);
+    }
+
+    .warning-card.is-slate .warning-tag {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .warning-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .real-conversion-banner {
+      background-color: #f0f4f8;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bg-navy);
+      line-height: 1.55;
+    }
+
+    .ten-year-note {
+      margin: 14px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dc2626;
+      line-height: 1.55;
+    }
+
+    .calc-formula-note {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-subtle);
+      border-radius: 8px;
+      border: 1px dashed var(--border-mid);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Share & Copy */
+    .share-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .share-preview {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-copy,
+    .btn-x-post {
+      width: 100%;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 12px 10px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+
+    .btn-copy {
+      background-color: #ffffff;
+      color: var(--bg-navy);
+      border: 2px solid var(--bg-navy);
+    }
+
+    .btn-copy:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-copy:active,
+    .btn-x-post:active {
+      transform: scale(0.99);
+    }
+
+    .btn-x-post {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 2px solid #0f172a;
+    }
+
+    .btn-x-post:hover {
+      background-color: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* Dynamic CTA */
+    .cta-card {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, #172e4f 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+
+    .cta-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+
+    .cta-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 18px;
+      background-color: #ffffff;
+      color: var(--bg-navy);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #f8fafc;
+    }
+
+    .cta-button:active {
+      transform: scale(0.99);
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--bg-navy);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .site-header {
+        padding: 36px 24px 30px;
+      }
+      .sticky-dashboard {
+        padding: 14px 24px;
+      }
+      .main-container {
+        padding: 28px 24px 56px;
+      }
+      .section-card {
+        padding: 28px 26px;
+      }
+      .cta-card {
+        padding: 28px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="margin-bottom: 12px;">
+        <a href="../" style="color: #93c5fd; text-decoration: none; font-size: 12px; font-weight: 600;">← 脱・紙Excel総研 トップへ戻る</a>
+      </div>
+      <div class="header-badge">登録不要・30秒で診断</div>
+      <h1 class="header-title">放置アナログ＆二重管理「隠れ出血」シミュレーター</h1>
+      <p class="header-subtitle">あなたの職場で静かに蒸発している時間・現金と、シャドーAI誘発リスクを30秒で可視化</p>
+      <div class="header-trust">
+        <span>✓ ブラウザ完結</span>
+        <span>✓ 企業名・個人情報収集なし</span>
+        <span>✓ サーバー送信なし</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="sticky-dashboard" aria-live="polite" aria-label="診断結果サマリー">
+    <div class="sticky-inner">
+      <div class="sticky-top-row">
+        <span class="sticky-label">現在の推定「隠れ出血」</span>
+        <span id="statusBadge" class="status-badge is-normal">まだ間に合う：紙の予備軍</span>
+      </div>
+      <div class="sticky-metrics">
+        <div class="metric-block">
+          <div class="metric-caption">年間損失額</div>
+          <div class="metric-value-cost"><span id="lossAmountDisplay">32</span><span class="unit">万円 / 年</span></div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-caption">年間損失時間</div>
+          <div class="metric-value-time"><span id="lossHoursDisplay">160</span><span class="unit">時間 / 年</span></div>
+          <span class="metric-days" id="lossDaysDisplay">丸20営業日分</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-container">
+
+    <!-- Section A: Basic Parameters -->
+    <section class="section-card" aria-labelledby="section-a-title">
+      <div class="section-header">
+        <span class="section-eyebrow">STEP 1</span>
+        <h2 id="section-a-title" class="section-title">基本パラメータ</h2>
+        <p class="section-desc">スライダーを動かして、職場の現状に近い数値を設定してください。</p>
+      </div>
+
+      <div class="param-list">
+        <!-- 対象人数 -->
+        <div class="param-item">
+          <div class="param-top">
+            <label for="peopleRange" class="param-label">
+              対象人数
+              <span class="param-sub">アナログ作業に関わる担当者数</span>
+            </label>
+            <output id="peopleOutput" for="peopleRange" class="param-output">1人</output>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="peopleRange" min="1" max="50" step="1" value="1">
+            <div class="range-ticks">
+              <span>1人</span>
+              <span>25人</span>
+              <span>50人</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1日あたりのアナログ作業時間 -->
+        <div class="param-item">
+          <div class="param-top">
+            <label for="minutesRange" class="param-label">
+              1日あたりのアナログ作業時間
+              <span class="param-sub">宛名書き・手入力・紙処理・転記など</span>
+            </label>
+            <output id="minutesOutput" for="minutesRange" class="param-output">40分</output>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="minutesRange" min="10" max="180" step="10" value="40">
+            <div class="range-ticks">
+              <span>10分</span>
+              <span>90分</span>
+              <span>180分</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 想定時給 -->
+        <div class="param-item">
+          <div class="param-top">
+            <label for="wageRange" class="param-label">
+              想定時給
+              <span class="param-sub">担当者の時間あたり人件費</span>
+            </label>
+            <output id="wageOutput" for="wageRange" class="param-output">2,000円</output>
+          </div>
+          <div class="range-wrap">
+            <input type="range" id="wageRange" min="1200" max="4000" step="100" value="2000">
+            <div class="range-ticks">
+              <span>1,200円</span>
+              <span>2,600円</span>
+              <span>4,000円</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 月間請求書発行枚数 -->
+        <div class="param-item">
+          <span class="radio-group-label" id="invoiceLabel">月間請求書発行枚数</span>
+          <div class="radio-grid" role="radiogroup" aria-labelledby="invoiceLabel">
+            <label class="radio-card is-selected">
+              <input type="radio" name="invoiceVolume" value="<=50" checked>
+              <span>50枚以下</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="invoiceVolume" value="51-300">
+              <span>51〜300枚</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="invoiceVolume" value="301+">
+              <span>301枚以上</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section B: Distortion Check -->
+    <section class="section-card" aria-labelledby="section-b-title">
+      <div class="section-header">
+        <span class="section-eyebrow">STEP 2</span>
+        <h2 id="section-b-title" class="section-title">現場の歪みチェック</h2>
+        <p class="section-desc">当てはまる項目をタップしてください（複数選択可）。</p>
+      </div>
+
+      <div class="check-list">
+        <label class="check-card" id="cardDoubleMgmt">
+          <input type="checkbox" id="chkDoubleMgmt">
+          <span class="check-box-visual" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="check-text">請求管理ツールやDXツールは入れているが、紙の印刷・郵送も残っている（二重管理）</span>
+        </label>
+
+        <label class="check-card" id="cardPersonDep">
+          <input type="checkbox" id="chkPersonDep">
+          <span class="check-box-visual" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="check-text">「その人しか分からない」属人化している業務がある</span>
+        </label>
+
+        <label class="check-card" id="cardNoAi">
+          <input type="checkbox" id="chkNoAi">
+          <span class="check-box-visual" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="check-text">会社支給の生成AIがなく、利用ルールも曖昧である</span>
+        </label>
+
+        <label class="check-card" id="cardPastErrors">
+          <input type="checkbox" id="chkPastErrors">
+          <span class="check-box-visual" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <span class="check-text">過去半年以内に、手作業によるミス・手戻り・残業があった</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Diagnosis & Warnings -->
+    <section class="section-card" aria-labelledby="section-diag-title">
+      <div class="section-header">
+        <span class="section-eyebrow">DIAGNOSIS</span>
+        <h2 id="section-diag-title" class="section-title">診断結果・リスク分析</h2>
+      </div>
+
+      <div id="realConversionBanner" class="real-conversion-banner" aria-live="polite"></div>
+
+      <div id="warningsContainer" class="warnings-stack"></div>
+
+      <p id="tenYearNote" class="ten-year-note" aria-live="polite"></p>
+
+      <div class="calc-formula-note">
+        <strong>試算ロジック：</strong>
+        年間損失時間 = (1日あたり作業分 ÷ 60) × 20営業日 × 12ヶ月 × 対象人数 ／ 営業日換算 = 年間損失時間 ÷ 8時間 ／ 年間損失額 = 年間損失時間 × 想定時給
+      </div>
+    </section>
+
+    <!-- Share & Copy -->
+    <section class="section-card" aria-labelledby="section-share-title">
+      <div class="section-header">
+        <span class="section-eyebrow">SHARE</span>
+        <h2 id="section-share-title" class="section-title">診断結果をシェア・メモする</h2>
+      </div>
+
+      <div class="share-box">
+        <div id="sharePreview" class="share-preview" aria-live="polite"></div>
+        <div class="share-actions">
+          <button type="button" id="copyBtn" class="btn-copy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>結果をコピー</span>
+          </button>
+          <a id="xPostBtn" class="btn-x-post" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>Xでポストする</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic CTA -->
+    <section class="cta-card" aria-labelledby="ctaTitle">
+      <span class="cta-eyebrow" id="ctaEyebrow">RECOMMENDED NEXT STEP</span>
+      <h2 id="ctaTitle" class="cta-title">紙と手作業の悪循環を断ち切る</h2>
+      <p id="ctaDesc" class="cta-desc">まずは定型的な手入力・転記から自動化し、本来業務の時間を確保しましょう。</p>
+      <a href="#" id="ctaButton" class="cta-button">まずはExcel・手入力から脱出する『業務自動化（RPA）資料』を見る</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>本シミュレーターは記事内の公開調査データに基づく概算試算ツールです。特定の法務・税務・セキュリティ判断を行うものではありません。</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">診断結果をクリップボードにコピーしました</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const els = {
+        peopleRange: document.getElementById('peopleRange'),
+        minutesRange: document.getElementById('minutesRange'),
+        wageRange: document.getElementById('wageRange'),
+        peopleOutput: document.getElementById('peopleOutput'),
+        minutesOutput: document.getElementById('minutesOutput'),
+        wageOutput: document.getElementById('wageOutput'),
+        invoiceRadios: document.querySelectorAll('input[name="invoiceVolume"]'),
+        chkDoubleMgmt: document.getElementById('chkDoubleMgmt'),
+        chkPersonDep: document.getElementById('chkPersonDep'),
+        chkNoAi: document.getElementById('chkNoAi'),
+        chkPastErrors: document.getElementById('chkPastErrors'),
+        lossAmountDisplay: document.getElementById('lossAmountDisplay'),
+        lossHoursDisplay: document.getElementById('lossHoursDisplay'),
+        lossDaysDisplay: document.getElementById('lossDaysDisplay'),
+        statusBadge: document.getElementById('statusBadge'),
+        realConversionBanner: document.getElementById('realConversionBanner'),
+        warningsContainer: document.getElementById('warningsContainer'),
+        tenYearNote: document.getElementById('tenYearNote'),
+        sharePreview: document.getElementById('sharePreview'),
+        copyBtn: document.getElementById('copyBtn'),
+        xPostBtn: document.getElementById('xPostBtn'),
+        ctaEyebrow: document.getElementById('ctaEyebrow'),
+        ctaTitle: document.getElementById('ctaTitle'),
+        ctaDesc: document.getElementById('ctaDesc'),
+        ctaButton: document.getElementById('ctaButton'),
+        toast: document.getElementById('toast')
+      };
+
+      let currentShareText = '';
+      let toastTimer = null;
+
+      function formatNumber(num) {
+        return Math.round(num * 10) / 10;
+      }
+
+      function formatCurrencyMan(yen) {
+        const man = yen / 10000;
+        const rounded = Math.round(man * 10) / 10;
+        return Number.isInteger(rounded) ? rounded.toLocaleString('ja-JP') : rounded.toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      }
+
+      function updateSliderTrack(input) {
+        const min = Number(input.min);
+        const max = Number(input.max);
+        const val = Number(input.value);
+        const percent = ((val - min) / (max - min)) * 100;
+        input.style.background = `linear-gradient(to right, #0f1e36 0%, #0f1e36 ${percent}%, #e2e8f0 ${percent}%, #e2e8f0 100%)`;
+      }
+
+      function getSelectedInvoiceVolume() {
+        for (const radio of els.invoiceRadios) {
+          if (radio.checked) return radio.value;
+        }
+        return '<=50';
+      }
+
+      function syncSelectionVisuals() {
+        els.invoiceRadios.forEach((radio) => {
+          radio.closest('.radio-card').classList.toggle('is-selected', radio.checked);
+        });
+        [els.chkDoubleMgmt, els.chkPersonDep, els.chkNoAi, els.chkPastErrors].forEach((chk) => {
+          chk.closest('.check-card').classList.toggle('is-checked', chk.checked);
+        });
+      }
+
+      function calculateAndRender() {
+        const people = Number(els.peopleRange.value);
+        const minutes = Number(els.minutesRange.value);
+        const wage = Number(els.wageRange.value);
+        const invoiceVolume = getSelectedInvoiceVolume();
+
+        const isDoubleMgmt = els.chkDoubleMgmt.checked;
+        const isPersonDep = els.chkPersonDep.checked;
+        const isNoAi = els.chkNoAi.checked;
+        const isPastErrors = els.chkPastErrors.checked;
+
+        // Update input displays
+        els.peopleOutput.textContent = `${people}人`;
+        els.minutesOutput.textContent = `${minutes}分`;
+        els.wageOutput.textContent = `${wage.toLocaleString('ja-JP')}円`;
+
+        updateSliderTrack(els.peopleRange);
+        updateSliderTrack(els.minutesRange);
+        updateSliderTrack(els.wageRange);
+        syncSelectionVisuals();
+
+        // Formulas
+        const annualHoursRaw = (minutes / 60) * 20 * 12 * people;
+        const annualDaysRaw = annualHoursRaw / 8;
+        const annualCostRaw = annualHoursRaw * wage;
+
+        const annualHours = formatNumber(annualHoursRaw);
+        const annualDays = formatNumber(annualDaysRaw);
+        const annualCostMan = formatCurrencyMan(annualCostRaw);
+
+        els.lossAmountDisplay.textContent = annualCostMan;
+        els.lossHoursDisplay.textContent = annualHours.toLocaleString('ja-JP');
+        els.lossDaysDisplay.textContent = `丸${annualDays.toLocaleString('ja-JP')}営業日分`;
+
+        // Status determination
+        const hasDoubleRisk = isDoubleMgmt || invoiceVolume === '301+';
+        const hasShadowAiRisk = isNoAi;
+
+        let statusText = 'まだ間に合う：紙の予備軍';
+        let statusClass = 'is-normal';
+
+        if (hasShadowAiRisk) {
+          statusText = '禁じ手前夜：シャドーAI培養器';
+          statusClass = 'is-red';
+        } else if (hasDoubleRisk) {
+          statusText = '最新蛇口の古い水道管（二重管理）';
+          statusClass = 'is-amber';
+        }
+
+        els.statusBadge.textContent = statusText;
+        els.statusBadge.className = `status-badge ${statusClass}`;
+
+        // Real-world conversion
+        let realConversionText = '';
+        if (annualCostRaw < 300000) {
+          const count = Math.max(1, Math.round(annualCostRaw / 5000));
+          realConversionText = `年間で「飲み会約${count}回分」をドブに捨てている計算です。`;
+        } else if (annualCostRaw < 1000000) {
+          const count = Math.max(2, Math.round(annualCostRaw / 150000));
+          realConversionText = `年間で「最新スマホ約${count}台分」をドブに捨てている計算です。`;
+        } else if (annualCostRaw <= 3000000) {
+          const count = Math.max(1, Math.round(annualCostRaw / 1500000));
+          realConversionText = `年間で「軽自動車約${count}台分」をドブに捨てている計算です。`;
+        } else {
+          const count = Math.max(1, Math.round(annualCostRaw / 4000000));
+          realConversionText = `年間で「社員${count}人分の年収相当」をドブに捨てている計算です。`;
+        }
+        els.realConversionBanner.textContent = realConversionText;
+
+        // 10-year cumulative loss
+        const tenYearCostMan = formatCurrencyMan(annualCostRaw * 10);
+        els.tenYearNote.textContent = `※このまま10年放置すると、累計 ${tenYearCostMan}万円 が蒸発します`;
+
+        // Render warning cards
+        const warnings = [];
+
+        if (hasShadowAiRisk) {
+          warnings.push({
+            type: 'is-red',
+            tag: '危険：禁じ手前夜・シャドーAI誘発リスク',
+            body: 'シャドーAI誘発リスク：アナログ業務が残る職場の社員は、残らない職場の約2倍（58.5%）が会社支給外のツール・AIを個人的に使いたいと考えた経験があります。'
+          });
+        }
+
+        if (hasDoubleRisk) {
+          warnings.push({
+            type: 'is-amber',
+            tag: '要注意：最新蛇口の古い水道管リスク',
+            body: 'デジタルと紙の二重管理リスク：調査ではツール導入済みの34.2%が負担増と回答し、月間301枚以上の企業の52.7%で印刷・封入・投函の手作業が残っています。'
+          });
+        }
+
+        if (isPersonDep) {
+          warnings.push({
+            type: 'is-amber',
+            tag: '業務停止リスク',
+            body: '属人化・停止リスク：バックオフィス従事者の87.2%が属人化を指摘しており、担当者不在時には75.0%の職場で企業活動に影響が出ます。'
+          });
+        }
+
+        if (isPastErrors) {
+          warnings.push({
+            type: 'is-slate',
+            tag: '現場の消耗・悪循環',
+            body: '手戻り・業務圧迫リスク：調査ではアナログ業務が多い職場の63.9%でミスや手戻りが発生し、60.2%が本来業務を圧迫されていると回答しています。'
+          });
+        }
+
+        if (warnings.length === 0) {
+          warnings.push({
+            type: 'is-slate',
+            tag: '概算診断サマリー',
+            body: `現在の条件では年間${annualCostMan}万円（${annualHours.toLocaleString('ja-JP')}時間）のアナログ作業コストが発生しています。中小企業の77.2%でアナログ業務が残存しており、放置すると2040年の事務職余剰・専門人材不足の波に直面しやすくなります。`
+          });
+        }
+
+        els.warningsContainer.innerHTML = warnings.map((w) => `
+          <div class="warning-card ${w.type}">
+            <span class="warning-tag">${w.tag}</span>
+            <p class="warning-body">${w.body}</p>
+          </div>
+        `).join('');
+
+        // Share template & X Intent
+        currentShareText = `【隠れ出血診断】わが社で静かに蒸発しているアナログ放置コストは年間${annualCostMan}万円（${annualHours.toLocaleString('ja-JP')}時間／丸${annualDays.toLocaleString('ja-JP')}営業日分）でした。判定：［${statusText}］（10年放置で${tenYearCostMan}万円…） #脱紙Excel`;
+        els.sharePreview.textContent = currentShareText;
+        els.xPostBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(currentShareText)}`;
+
+        // Dynamic CTA
+        if (hasDoubleRisk) {
+          els.ctaEyebrow.textContent = '二重管理アラートへの処方箋';
+          els.ctaTitle.textContent = '「画面と紙の往復」をゼロにする';
+          els.ctaDesc.textContent = '請求書の発行から送付・控え保存までを完全に電子化し、印刷・封入・郵送の手作業を根本からなくしましょう。';
+          els.ctaButton.textContent = '紙とPDFの二重管理を断ち切る『電子請求書サービス』を比較する';
+        } else if (hasShadowAiRisk) {
+          els.ctaEyebrow.textContent = 'シャドーAIリスクへの処方箋';
+          els.ctaTitle.textContent = '安全な業務効率化環境を会社から提供する';
+          els.ctaDesc.textContent = '個人の無料AIへの社外秘データ入力を防ぐには、情報漏洩対策済みの法人向けセキュアAI環境とルール整備が不可欠です。';
+          els.ctaButton.textContent = '社員の個人AI利用を防ぐ『法人向けセキュアAI環境』を見る';
+        } else {
+          els.ctaEyebrow.textContent = annualCostRaw > 1000000 ? '年間100万円超のコスト削減へ' : 'おすすめの一歩';
+          els.ctaTitle.textContent = '手入力・転記・集計から抜け出す';
+          els.ctaDesc.textContent = 'データの手入力や転記（35.8%）、手作業の集計（30.8%）を自動化し、時間と現金の「隠れ出血」を止めましょう。';
+          els.ctaButton.textContent = 'まずはExcel・手入力から脱出する『業務自動化（RPA）資料』を見る';
+        }
+      }
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      async function copyShareText() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(currentShareText);
+          } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = currentShareText;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+          }
+          showToast('診断結果をクリップボードにコピーしました');
+        } catch (err) {
+          showToast('コピーに失敗しました。テキストを選択してコピーしてください');
+        }
+      }
+
+      // Event listeners
+      [els.peopleRange, els.minutesRange, els.wageRange].forEach((el) => {
+        el.addEventListener('input', calculateAndRender);
+      });
+
+      els.invoiceRadios.forEach((el) => {
+        el.addEventListener('change', calculateAndRender);
+      });
+
+      [els.chkDoubleMgmt, els.chkPersonDep, els.chkNoAi, els.chkPastErrors].forEach((el) => {
+        el.addEventListener('change', calculateAndRender);
+      });
+
+      els.copyBtn.addEventListener('click', copyShareText);
+
+      // Initial render
+      calculateAndRender();
+    })();
+  </script>
+</body>
+</html>
