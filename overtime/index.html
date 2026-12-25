@@ -119,11 +119,12 @@
 
         <div>
           <div class="flex justify-between items-center mb-2">
-            <label for="hoursRange" class="text-sm font-black text-slate-800">1人の月間残業</label>
+            <label for="hoursRange" class="text-sm font-black text-slate-800">1人の月間残業（合計）</label>
             <span id="hoursVal" class="num-tabular text-lg font-black text-[#1e3a8a] bg-blue-50 px-2.5 py-0.5 rounded-lg">70時間</span>
           </div>
           <input type="range" id="hoursRange" min="0" max="100" step="5" value="70" class="thumb-slider" />
-          <p class="mt-1.5 text-[10px] text-slate-500">※参考（令6毎勤・月平均残業）：全産業10.0h／建設14.0h／運輸19.8h／製造13.0h／医療福祉6.0h</p>
+          <p class="mt-1.5 text-[10px] font-bold text-[#1e3a8a]">※60時間までは1.25倍、61時間目以降（60h超）が1.50倍で計算されます。</p>
+          <p class="mt-1 text-[10px] text-slate-500">※参考（令6毎勤・月平均残業）：全産業10.0h／建設14.0h／運輸19.8h／製造13.0h／医療福祉6.0h</p>
         </div>
 
         <div>
@@ -156,8 +157,8 @@
               <div class="text-[10px] font-bold text-slate-500">60hまで（1.25倍）</div>
               <div id="under60Man" class="num-tabular text-sm font-black text-slate-800 mt-0.5">約547.3万円</div>
             </div>
-            <div class="bg-red-100/70 rounded-lg border border-red-300 py-2 px-1">
-              <div class="text-[10px] font-bold text-[#dc2626]">60h超（1.50倍）</div>
+            <div id="over60Box" class="bg-red-100/70 rounded-lg border border-red-300 py-2 px-1">
+              <div id="over60Label" class="text-[10px] font-bold text-[#dc2626]">60h超（1.50倍）</div>
               <div id="over60Man" class="num-tabular text-sm font-black text-[#dc2626] mt-0.5">約109.5万円</div>
             </div>
           </div>
@@ -264,7 +265,20 @@
           `年間の残業代（現金支出目安・法定福利費${includeSoc ? "15.34%込" : "別"}）`;
         document.getElementById("totalMan").textContent = totalMan;
         document.getElementById("under60Man").textContent = `約${underMan}万円`;
-        document.getElementById("over60Man").textContent = `約${overMan}万円`;
+        const over60Box = document.getElementById("over60Box");
+        const over60Label = document.getElementById("over60Label");
+        const over60ManEl = document.getElementById("over60Man");
+        if (overH === 0) {
+          over60Box.className = "bg-slate-50 rounded-lg border border-slate-200 py-2 px-1";
+          over60Label.className = "text-[10px] font-bold text-slate-400";
+          over60ManEl.className = "text-xs font-bold text-slate-400 mt-1";
+          over60ManEl.textContent = "該当なし（60h以下）";
+        } else {
+          over60Box.className = "bg-red-100/70 rounded-lg border border-red-300 py-2 px-1";
+          over60Label.className = "text-[10px] font-bold text-[#dc2626]";
+          over60ManEl.className = "num-tabular text-sm font-black text-[#dc2626] mt-0.5";
+          over60ManEl.textContent = `約${overMan}万円`;
+        }
         document.getElementById("extraMan").textContent = `約${extraMan}万円`;
         document.getElementById("extraNotice").classList.toggle("hidden", overH === 0);
 
