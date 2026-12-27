@@ -94,20 +94,21 @@
   </div>
 
   <div class="mh-sim-shell w-full mx-auto px-3.5 sm:px-6 pt-5 pb-8 flex-1">
-    <header class="bg-[#2c5f8a] text-white rounded-2xl p-5 mb-4 shadow-lg">
+    <header class="bg-[#2c5f8a] text-white rounded-2xl p-5 mb-5 shadow-lg">
       <div class="flex items-center justify-between gap-2 mb-2">
+        <a href="../" class="inline-flex items-baseline gap-1.5 text-white hover:text-blue-200 transition-colors">
+          <span class="text-xs font-black">モヤほどく</span>
+          <span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span>
+        </a>
         <a href="../" class="inline-block text-[11px] font-bold text-blue-100 hover:text-white underline">← トップへ</a>
-        <span class="inline-block bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-black px-2.5 py-0.5 rounded-full">作成中（簡易β版）</span>
       </div>
       <h1 class="text-xl sm:text-2xl font-black leading-snug tracking-tight">
         残業60時間超・割増1.5倍コスト計算機
       </h1>
-      <p class="text-xs text-blue-100 mt-1">3つ動かすだけで、年間の現金支出目安と上限規制リスクが分かります。</p>
+      <p class="text-xs sm:text-sm text-blue-100 mt-1.5 leading-relaxed">
+        「早く帰りたい現場」と「人件費が重い経営」のすれ違いをほどく。60h超の現金支出を、仕組みを変える投資の目安に。
+      </p>
     </header>
-
-    <div class="mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-4 py-2.5 text-xs font-bold leading-relaxed">
-      🚧 本計算機は現在<strong>作成中（簡易β版）</strong>です。基本的な概算試算はご利用いただけますが、機能や解説を順次拡充予定です。
-    </div>
 
     <main class="mh-sim-grid">
       <!-- 3スライダー -->
@@ -185,7 +186,7 @@
             年間 約<span id="extraMan">18.2</span>万円
           </div>
           <p id="extraSubNote" class="text-[11px] font-bold text-[#5c564f]">
-            月60h以内に抑えられればゼロにできる追加負担です
+            残業を責めるのではなく「手作業や確認待ちを減らす仕組み」に回せる現金目安です
           </p>
         </div>
 
@@ -209,7 +210,7 @@
 
         <div>
           <button type="button" id="copyBtn" class="mh-tap-target w-full sm:w-auto bg-[#c8643c] hover:bg-[#b05430] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors">
-            📋 試算メモをコピー
+            📋 相談・共有用メモをコピー
           </button>
           <div id="copyToast" class="hidden mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</div>
         </div>
@@ -229,6 +230,31 @@
         </details>
       </section>
     </main>
+
+    <!-- 両側の視点メモ（モヤほどく共通の翻訳ブロック） -->
+    <section class="mt-8 pt-6 border-t border-[#ddd4c4] space-y-4">
+      <div>
+        <span class="text-[11px] font-black tracking-wider text-[#7a736b] uppercase">PERSPECTIVE</span>
+        <h2 class="text-base sm:text-lg font-black text-[#1f1d1a] mt-0.5">残業が減らないとき、双方に見えている景色が違います</h2>
+      </div>
+      <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-4 text-left">
+        <div class="bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-2xl p-5">
+          <div class="text-sm font-black text-[#2c5f8a] mb-1.5">経営者から見たこの数字</div>
+          <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
+            60h超の1.5倍は確実に通帳から現金が減る負担です。現場に「気合いで早く帰れ」と求めるより、この上乗せ分を仕組みづくりに回す方が合理的です。
+          </p>
+        </div>
+        <div class="bg-[#faf3eb] border-l-4 border-[#c8643c] rounded-r-2xl p-5">
+          <div class="text-sm font-black text-[#9c5132] mb-1.5">現場が帰れない事情</div>
+          <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
+            早く帰りたいのは現場も同じです。ただ、紙の転記・二重入力・確認待ちがある限り、個人の努力だけでは60時間を切れません。
+          </p>
+        </div>
+      </div>
+      <div class="text-right pt-1">
+        <a href="../" class="text-xs font-bold text-[#2c5f8a] hover:underline">手作業・転記のムダを30秒で試算する（トップへ） →</a>
+      </div>
+    </section>
 
     <footer class="mt-6">
       <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#8a8279] text-xs rounded-2xl px-4 py-5 shadow-sm">
@@ -331,7 +357,7 @@
           extraCardLabel.className = "text-xs font-black text-[#c8643c]";
           extraMainVal.className = "num-tabular text-3xl sm:text-4xl font-black text-[#c8643c] tracking-tight my-1";
           extraMainVal.innerHTML = `年間 約<span id="extraMan">${extraMan}</span>万円`;
-          extraSubNote.textContent = "月60h以内に抑えられればゼロにできる追加負担です";
+          extraSubNote.textContent = "残業を責めるのではなく「手作業や確認待ちを減らす仕組み」に回せる現金目安です";
         }
 
         // 状態バー＆ゾーン判定の更新
@@ -350,16 +376,18 @@
           zoneHint.innerHTML = `あと<span class="text-amber-700 font-black">${h - 45}時間</span>減らすと原則上限（45h）内に収まります（月45h超は年6回・年720hまで）。`;
         } else {
           zoneBadge.className = "text-[11px] font-black px-2 py-0.5 rounded bg-red-100 text-[#c8643c]";
-          zoneBadge.textContent = h >= 100 ? "違法水準・1.5倍（100h〜）" : "60h超（1.5倍・危険水準）";
+          zoneBadge.textContent = h >= 100 ? "60h超（1.5倍・上限超過）" : "60h超（1.5倍・見直しライン）";
           const limitNote = h >= 100
-            ? "単月100h上限超過の違法水準です。"
+            ? "単月100h上限超過の水準です。"
             : annualH > 960
               ? `年${annualH}hは自動車運転上限(960h)も超過。`
               : `年${annualH}hは一般・建設の年上限(720h)超過。`;
           zoneHint.innerHTML = `あと<span class="text-[#c8643c] font-black">${h - 60}時間</span>減らすと1.5倍割増を回避できます（${limitNote}）。`;
         }
 
-        memo = `【残業60h超・1.5倍コスト試算】${p}名／月${h}h／基礎時給${w.toLocaleString()}円（福利費${includeSoc ? "15.34%込" : "別"}） → 年間合計 約${totalMan}万円（うち60h超分 約${overMan}万円・上乗せ差額 約${extraMan}万円）`;
+        memo = overH > 0
+          ? `【残業構造の見直しメモ】${p}名／月${h}h／基礎時給${w.toLocaleString()}円（福利費${includeSoc ? "15.34%込" : "別"}） → 年間の残業代 約${totalMan}万円（うち60h超の上乗せ差額 約${extraMan}万円）。個人の頑張りではなく、手作業・確認待ちの仕組みを見直す原資として相談させてください。`
+          : `【残業状況メモ】${p}名／月${h}h／基礎時給${w.toLocaleString()}円（福利費${includeSoc ? "15.34%込" : "別"}） → 年間の残業代 約${totalMan}万円（60h以下のため1.5倍上乗せなし）。`;
       }
 
       [pEl, hEl, wEl, socEl].forEach(el => {
