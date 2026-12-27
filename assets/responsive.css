@@ -1,5 +1,5 @@
 /* ==========================================================================
-   モヤほどく（moyahodoku.com）共通レスポンシブスタイル
+   モヤほどく（moyahodoku.com）共通レスポンシブ＆視認性スタイル
    Breakpoints:
      - Mobile : <= 767px
      - Tablet : 768px - 959px
@@ -13,7 +13,64 @@ body {
   max-width: 100%;
 }
 
-/* 2. 共通コンテナ幅 */
+body {
+  background-color: #f3efe6 !important;
+  color: #1f1d1a !important;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. 視認性・コントラスト底上げ（ベージュ同系色のボヤけ解消） */
+.bg-\[\#fdfcf9\] {
+  background-color: #ffffff !important;
+}
+
+.border-\[\#e4ded2\],
+.border-\[\#e4ded2\]\/90,
+.border-\[\#e4ded2\]\/80,
+.border-\[\#d8cfc0\],
+.border-\[\#d6cfc2\] {
+  border-color: #cfc7b8 !important;
+}
+
+.text-\[\#2f2c29\] {
+  color: #1f1d1a !important;
+}
+
+.text-\[\#4a4540\] {
+  color: #2c2925 !important;
+}
+
+.text-\[\#5c564f\] {
+  color: #3f3b36 !important;
+}
+
+.text-\[\#6b655e\],
+.text-\[\#7a736b\],
+.text-\[\#8a8279\] {
+  color: #524d46 !important;
+}
+
+/* 極小文字（10px/11px）を読みやすい最小サイズへ引き上げ */
+.text-\[10px\] {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.text-\[11px\] {
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+
+/* カードの輪郭を明確化 */
+section.rounded-2xl,
+a.rounded-2xl,
+details.rounded-xl {
+  box-shadow: 0 2px 10px rgba(31, 29, 26, 0.045);
+}
+
+/* 3. 共通コンテナ幅 */
 .mh-sim-shell {
   width: 100%;
   margin-inline: auto;
@@ -31,7 +88,7 @@ body {
   }
 }
 
-/* 3. シミュレーター2カラムレイアウト（PC 960px以上：左入力・右sticky結果） */
+/* 4. シミュレーター2カラムレイアウト（PC 960px以上：左入力・右sticky結果） */
 .mh-sim-grid {
   display: flex;
   flex-direction: column;
@@ -47,7 +104,7 @@ body {
   .mh-sim-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 1.5rem;
+    gap: 1.75rem;
     align-items: start;
   }
 
@@ -67,7 +124,7 @@ body {
   }
 }
 
-/* 4. PC向け2〜3列グリッド（縦長抑制） */
+/* 5. PC向け2〜3列グリッド（縦長抑制） */
 @media (min-width: 960px) {
   .mh-grid-2-pc {
     display: grid !important;
@@ -84,18 +141,18 @@ body {
   .mh-model-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
+    gap: 0.875rem !important;
   }
 
   .mh-model-grid > article {
-    border: 1px solid #e4ded2 !important;
+    border: 1px solid #cfc7b8 !important;
     border-radius: 0.75rem;
-    padding: 0.875rem !important;
-    background-color: #f7f5f0;
+    padding: 1rem !important;
+    background-color: #faf8f4;
   }
 }
 
-/* 5. スマホ向け最適化（767px以下） */
+/* 6. スマホ向け最適化（767px以下） */
 @media (max-width: 767px) {
   /* タブ・短いリンク列は窮屈に折り返さず横スワイプ */
   .mh-swipe-row {
@@ -142,7 +199,8 @@ body {
   }
 
   /* 長い見出しやラベルの強制nowrap解除（横はみ出し防止） */
-  .mh-wrap-mobile {
+  .mh-wrap-mobile,
+  #annualLossMain .no-print {
     white-space: normal !important;
   }
 
@@ -159,8 +217,12 @@ body {
   }
 }
 
-/* 6. 印刷時（A4稟議レポート）は常に1カラム・sticky解除 */
+/* 7. 印刷時（A4稟議レポート）は常に1カラム・sticky解除 */
 @media print {
+  body {
+    background-color: #ffffff !important;
+  }
+
   .mh-sim-shell {
     max-width: 100% !important;
     padding: 0 !important;

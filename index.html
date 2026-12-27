@@ -327,71 +327,71 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- 両側の視点メモ（翻訳ブロック） -->
-      <div class="mt-6 bg-[#f7f5f0] border border-[#e4ded2] rounded-2xl p-4 sm:p-6">
-        <div class="flex flex-wrap items-center gap-2 mb-3.5">
-          <span class="bg-[#2f2c29] text-[#f7f5f0] text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
-          <h3 class="text-xs sm:text-sm font-black text-[#2f2c29]">同じ数字でも、立場によって見えている景色が違います</h3>
+    <!-- 両側の視点メモ（翻訳ブロック） -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="bg-[#1f1d1a] text-white text-xs font-black px-2.5 py-0.5 rounded">両側の視点メモ</span>
+        <h2 class="text-sm sm:text-base font-black text-[#1f1d1a]">同じ数字でも、立場によって見えている景色が違います</h2>
+      </div>
+      <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-4 text-left">
+        <div class="bg-[#eef4f8] border border-[#b9cde0] rounded-2xl p-5 sm:p-6">
+          <div class="text-sm font-black text-[#2c5f8a] mb-2">経営者から見たこの数字</div>
+          <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
+            今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
+          </p>
         </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3.5 text-left">
-          <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-4 sm:p-5">
-            <div class="text-xs font-black text-[#2c5f8a] mb-1.5">経営者から見たこの数字</div>
-            <p class="text-[11px] sm:text-xs text-[#4a4540] leading-relaxed">
-              今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
-            </p>
-          </div>
-          <div class="bg-[#f5efe6] border border-[#e2d6c3] rounded-xl p-4 sm:p-5">
-            <div class="text-xs font-black text-[#9c5132] mb-1.5">現場が外せない事情</div>
-            <p class="text-[11px] sm:text-xs text-[#4a4540] leading-relaxed">
-              紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
-            </p>
-          </div>
+        <div class="bg-[#faf3eb] border border-[#dec8ae] rounded-2xl p-5 sm:p-6">
+          <div class="text-sm font-black text-[#9c5132] mb-2">現場が外せない事情</div>
+          <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
+            紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 規模別の動的ヒント＆モヤモヤが晴れたあとの3つの選択肢 -->
+    <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-5 sm:p-7 space-y-6">
+      <div id="diagnosisMsg" class="bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-xl p-4 text-xs sm:text-sm font-bold text-[#1f1d1a] leading-relaxed">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
+
+      <!-- 試算結果に応じた具体的な次のアクション -->
+      <div id="nextActionBox">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-black text-[#1f1d1a]">規模・課題別のおすすめの始め方</h2>
+          <span id="nextActionBadge" class="text-xs font-bold text-[#2c5f8a] bg-[#eef3f7] px-3 py-0.5 rounded-full">1〜3名規模向け</span>
+        </div>
+        <div id="nextActionLinks" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-left">
+          <a href="guide/" class="block bg-[#faf8f4] hover:bg-[#efeae0] border border-[#cfc7b8] rounded-xl p-4 transition-colors">
+            <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1">1. 無料トライアル前の整理ガイドを見る →</div>
+            <p class="text-xs text-[#3f3b36]">小規模でも失敗しない「1業務だけ試す」手順を確認</p>
+          </a>
+          <a href="#industry-tools" class="block bg-[#faf8f4] hover:bg-[#efeae0] border border-[#cfc7b8] rounded-xl p-4 transition-colors">
+            <div class="text-xs sm:text-sm font-black text-[#c8643c] mb-1">2. 自社に近い業界別ツールで詳しく試算 →</div>
+            <p class="text-xs text-[#3f3b36]">業種ごとの業務フローに合わせて適正投資額をチェック</p>
+          </a>
         </div>
       </div>
 
-      <!-- 4. 規模別の動的ヒント＆モヤモヤが晴れたあとの3つの選択肢 -->
-      <div class="mt-7 pt-6 border-t border-[#e4ded2]">
-        <div id="diagnosisMsg" class="bg-[#eef3f7] border-l-4 border-[#2c5f8a] rounded-r-xl p-3.5 text-xs sm:text-sm font-bold text-[#2f2c29] leading-snug mb-5">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
-
-        <!-- 試算結果に応じた具体的な次のアクション -->
-        <div id="nextActionBox" class="mb-5 bg-[#fdfcf9] border border-[#d6cfc2] rounded-2xl p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs sm:text-sm font-black text-[#2f2c29]">規模・課題別のおすすめの始め方</span>
-            <span id="nextActionBadge" class="text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-full">1〜3名規模向け</span>
+      <div id="ctaGrid" class="pt-5 border-t border-[#e4ded2]">
+        <p class="text-sm sm:text-base font-black text-[#1f1d1a] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
+        <p class="text-xs sm:text-sm text-[#524d46] mb-4">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
+        <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3.5 text-left">
+          <div class="bg-[#faf8f4] border border-[#cfc7b8] rounded-xl p-4">
+            <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1.5">① 社内ルール・テンプレで見直す</div>
+            <p class="text-xs text-[#3f3b36] leading-relaxed">まずは書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
           </div>
-          <div id="nextActionLinks" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-2.5 text-left">
-            <a href="guide/" class="block bg-[#f7f5f0] hover:bg-[#efeae0] border border-[#e4ded2] rounded-xl p-3.5 transition-colors">
-              <div class="text-xs font-black text-[#2c5f8a] mb-0.5">1. 無料トライアル前の整理ガイドを見る →</div>
-              <p class="text-[11px] text-[#5c564f]">小規模でも失敗しない「1業務だけ試す」手順を確認</p>
-            </a>
-            <a href="#industry-tools" class="block bg-[#f7f5f0] hover:bg-[#efeae0] border border-[#e4ded2] rounded-xl p-3.5 transition-colors">
-              <div class="text-xs font-black text-[#c8643c] mb-0.5">2. 自社に近い業界別ツールで詳しく試算 →</div>
-              <p class="text-[11px] text-[#5c564f]">業種ごとの業務フローに合わせて適正投資額をチェック</p>
-            </a>
+          <div class="bg-[#faf8f4] border border-[#cfc7b8] rounded-xl p-4">
+            <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1.5">② 単機能ツールで小さく試す</div>
+            <p class="text-xs text-[#3f3b36] leading-relaxed">いきなり全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
+          </div>
+          <div class="bg-[#faf8f4] border border-[#cfc7b8] rounded-xl p-4">
+            <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1.5">③ 専門家にスポットで相談する</div>
+            <p class="text-xs text-[#3f3b36] leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しや優先順位づけだけ相談するのも手です。</p>
           </div>
         </div>
-
-        <div id="ctaGrid" class="border border-[#e4ded2] bg-[#f7f5f0] rounded-2xl p-4 sm:p-6">
-          <p class="text-xs sm:text-sm font-black text-[#2f2c29] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
-          <p class="text-[11px] sm:text-xs text-[#6b655e] mb-4">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
-          <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3 text-left">
-            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
-              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">① 社内ルール・テンプレで見直す</div>
-              <p class="text-[11px] text-[#5c564f] leading-relaxed">まずは書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
-            </div>
-            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
-              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">② 単機能ツールで小さく試す</div>
-              <p class="text-[11px] text-[#5c564f] leading-relaxed">いきなり全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
-            </div>
-            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
-              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">③ 専門家にスポットで相談する</div>
-              <p class="text-[11px] text-[#5c564f] leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しや優先順位づけだけ相談するのも手です。</p>
-            </div>
-          </div>
-          <div class="mt-3.5 text-right">
-            <a href="guide/" class="text-xs font-bold text-[#2c5f8a] hover:underline">進め方の整理には「稟議・DX解説ガイド」も参考に →</a>
-          </div>
+        <div class="mt-4 text-right">
+          <a href="guide/" class="text-xs sm:text-sm font-bold text-[#2c5f8a] hover:underline">進め方の整理には「稟議・DX解説ガイド」も参考に →</a>
         </div>
       </div>
     </section>
