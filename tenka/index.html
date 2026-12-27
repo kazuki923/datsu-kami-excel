@@ -171,12 +171,19 @@
 
     .header-nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      font-size: 12px;
+      gap: 6px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #4a4540;
-      overflow-x: auto;
+    }
+
+    @media (min-width: 640px) {
+      .header-nav {
+        gap: 14px;
+        font-size: 12px;
+      }
     }
 
     .header-nav a {
@@ -512,14 +519,22 @@
       background: var(--bg-page);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 10px;
       cursor: pointer;
       text-align: center;
       line-height: 1.3;
+      white-space: nowrap;
       transition: all 0.15s ease;
+    }
+
+    @media (min-width: 480px) {
+      .tab-btn {
+        font-size: 12px;
+        padding: 9px 6px;
+      }
     }
 
     .tab-btn.is-active {
@@ -658,6 +673,11 @@
     .choice-card:hover {
       border-color: var(--accent-green);
       transform: translateY(-1px);
+    }
+
+    .choice-card.is-placeholder:hover {
+      border-color: var(--border-light);
+      transform: none;
     }
 
     .choice-num {
@@ -822,7 +842,7 @@
         内閣官房・公正取引委員会「労務費転嫁指針（2026年1月改正）」および取適法第5条第2項第4号（協議に応じない一方的な代金決定の禁止）準拠・公表資料ベース試算
       </div>
 
-      <h1 class="hero-title">全業種対応｜価格転嫁・利益防衛シミュレーター</h1>
+      <h1 class="hero-title">全業種対応｜<span style="display:inline-block;">価格転嫁・利益防衛</span><span style="display:inline-block;">シミュレーター</span></h1>
       <p class="hero-sub">
         仕入・外注・光熱費・労務費の上昇に対して、利益を守るために「何％の値上げが必要か」と「取引先・社内にそのまま送れる共有メモ」を30秒で自動作成します。
       </p>
@@ -993,22 +1013,22 @@
             <span class="choice-link">共有メモへ戻る ↑</span>
           </a>
 
-          <a href="../accounting/" class="choice-card">
+          <div class="choice-card is-placeholder">
             <div>
               <span class="choice-num">選択肢 2</span>
               <h3 class="choice-heading">原価管理・請求・見積ツールで見直す</h3>
               <p class="choice-desc">取引先ごとの粗利や見積・請求の抜け漏れを可視化し、適正単価の根拠と事務負担の削減を同時に進めます。</p>
             </div>
-            <span class="choice-link">経理・請求シミュレーターを見る →</span>
-          </a>
+            <span class="choice-link" style="color: var(--text-muted);">ガイド準備中</span>
+          </div>
 
-          <a href="../contact.html" class="choice-card">
+          <a href="https://kakakutenka.smrj.go.jp/support-info.html" target="_blank" rel="noopener noreferrer" class="choice-card">
             <div>
               <span class="choice-num">選択肢 3</span>
               <h3 class="choice-heading">専門家・公的窓口・資金繰り相談</h3>
               <p class="choice-desc">個別取引の適法性や交渉の進め方は、公正取引委員会・中小企業庁・下請かけこみ寺・よろず支援拠点等の専門窓口へご相談ください。</p>
             </div>
-            <span class="choice-link">相談・お問い合わせ案内へ →</span>
+            <span class="choice-link">公的相談窓口案内を見る ↗</span>
           </a>
         </div>
       </section>
