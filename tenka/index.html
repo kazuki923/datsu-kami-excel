@@ -612,8 +612,40 @@
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--accent-green);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+    }
+
+    details.acc-box > summary.acc-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    details.acc-box > summary.acc-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .acc-arrow {
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    details.acc-box[open] .acc-arrow {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      padding: 0 16px 15px;
     }
 
     .basis-title {
@@ -716,7 +748,6 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
       font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.7;
@@ -988,16 +1019,21 @@
         </section>
       </div>
 
-      <!-- 中段：この試算の前提・公的根拠（3行以内） -->
+      <!-- 中段：この試算の前提・公的根拠（折りたたみ） -->
       <section class="section-block" aria-labelledby="basis-heading">
-        <div class="basis-box">
-          <h2 id="basis-heading" class="basis-title">この試算の前提・公的根拠（公表資料ベース）</h2>
-          <ul class="basis-list">
-            <li><strong>価格転嫁率の現在地：</strong>中小企業庁「価格交渉促進月間（2026年3月）フォローアップ調査」の全体平均は <strong>54.2%</strong>（原材料費55.7%・労務費50.0%・エネルギー費48.9%）。</li>
-            <li><strong>公的指針と2026年法改正：</strong>内閣官房・公取委「労務費転嫁指針（2026年1月改正）」および取適法（第5条第2項第4号）により、協議に応じない一方的な代金決定（据え置き含む）は禁止されています。</li>
-            <li><strong>交渉時の根拠ルール：</strong>自社の決算書や利益率など内部資料の過度な開示は避け、最低賃金の上昇率や春闘妥結額等の<strong>公表資料</strong>を根拠に協議し、交渉記録を双方で保管することが推奨されています。</li>
-          </ul>
-        </div>
+        <details class="acc-box basis-box">
+          <summary id="basis-heading" class="acc-summary">
+            <span>この試算の前提・公的根拠（公表資料ベース）</span>
+            <span class="acc-arrow" aria-hidden="true">▼</span>
+          </summary>
+          <div class="acc-body">
+            <ul class="basis-list">
+              <li><strong>価格転嫁率の現在地：</strong>中小企業庁「価格交渉促進月間（2026年3月）フォローアップ調査」の全体平均は <strong>54.2%</strong>（原材料費55.7%・労務費50.0%・エネルギー費48.9%）。</li>
+              <li><strong>公的指針と2026年法改正：</strong>内閣官房・公取委「労務費転嫁指針（2026年1月改正）」および取適法（第5条第2項第4号）により、協議に応じない一方的な代金決定（据え置き含む）は禁止されています。</li>
+              <li><strong>交渉時の根拠ルール：</strong>自社の決算書や利益率など内部資料の過度な開示は避け、最低賃金の上昇率や春闘妥結額等の<strong>公表資料</strong>を根拠に協議し、交渉記録を双方で保管することが推奨されています。</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <!-- 下段：次に取る3つの選択肢 -->
@@ -1033,21 +1069,29 @@
         </div>
       </section>
 
-      <!-- 算出根拠・免責 -->
+      <!-- 算出根拠・免責（折りたたみ） -->
       <section class="section-block" aria-labelledby="formula-heading">
-        <div class="formula-box">
-          <h2 id="formula-heading">算出根拠（計算式）とご注意</h2>
-          <ul>
-            <li><strong>コスト増加額（全体）：</strong> <code>売上高 × (1 - 粗利率) × コスト上昇率</code></li>
-            <li><strong>現状の年間利益減少額（未転嫁分）：</strong> <code>コスト増加額 × (1 - 現状の価格転嫁率)</code></li>
-            <li><strong>利益額を守る必要値上げ率（下限）：</strong> <code>未転嫁コスト増加額 ÷ 売上高</code></li>
-            <li><strong>利益率も維持する必要値上げ率（上限）：</strong> <code>コスト上昇率 × (1 - 現状の価格転嫁率)</code>（原価増に伴う粗利率維持水準の未転嫁分）</li>
-            <li><strong>注文数減少の許容ライン：</strong> <code>下限必要値上げ率 ÷ (粗利率［限界利益率目安］ + 下限必要値上げ率)</code></li>
-          </ul>
-          <p class="disclaimer-text">
-            ※本試算は統計・公的資料に基づく概算目安であり、法的拘束力を持つものではありません。具体的な行為が独占禁止法・取適法違反となるかは法の規定に照らして個別の事案ごとに判断され、最終的な代金の額は委託事業者と中小受託事業者との協議により定められます。取引条件の具体的な交渉方法や法律の判断については、専門の窓口（公正取引委員会・中小企業庁・下請かけこみ寺・よろず支援拠点等）や弁護士にご相談ください。
-          </p>
-        </div>
+        <details class="acc-box formula-box">
+          <summary id="formula-heading" class="acc-summary">
+            <span>算出根拠（計算式）とご注意</span>
+            <span class="acc-arrow" aria-hidden="true">▼</span>
+          </summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>コスト増加額（全体）：</strong> <code>売上高 × (1 - 粗利率) × コスト上昇率</code></li>
+              <li><strong>現状の年間利益減少額（未転嫁分）：</strong> <code>コスト増加額 × (1 - 現状の価格転嫁率)</code></li>
+              <li><strong>利益額を守る必要値上げ率（下限）：</strong> <code>未転嫁コスト増加額 ÷ 売上高</code></li>
+              <li><strong>利益率も維持する必要値上げ率（上限）：</strong> <code>コスト上昇率 × (1 - 現状の価格転嫁率)</code>（原価増に伴う粗利率維持水準の未転嫁分）</li>
+              <li><strong>注文数減少の許容ライン：</strong> <code>下限必要値上げ率 ÷ (粗利率［限界利益率目安］ + 下限必要値上げ率)</code></li>
+            </ul>
+            <p class="disclaimer-text">
+              ※本試算は統計・公的資料に基づく概算目安であり、法的拘束力を持つものではありません。具体的な行為が独占禁止法・取適法違反となるかは法の規定に照らして個別の事案ごとに判断され、最終的な代金の額は委託事業者と中小受託事業者との協議により定められます。取引条件の具体的な交渉方法や法律の判断については、専門の窓口（公正取引委員会・中小企業庁・下請かけこみ寺・よろず支援拠点等）や弁護士にご相談ください。
+            </p>
+          </div>
+        </details>
+        <p style="margin: 8px 2px 0; font-size: 11px; color: var(--text-muted); text-align: center;">
+          ※本試算は統計・公的資料に基づく概算目安であり、法的拘束力を持つものではありません。
+        </p>
       </section>
 
     </div>
