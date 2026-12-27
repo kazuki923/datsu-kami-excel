@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>二重管理・手作業の「見えないロス」診断｜モヤほどく（moyahodoku.com）</title>
-  <meta name="description" content="紙や二重管理にかかっている時間・コストと、現場の負担ポイントを30秒で可視化。登録不要・ブラウザ完結で概算試算します。">
+  <title>請求書の宛名書き・紙発送「見えないロス」診断｜モヤほどく（moyahodoku.com）</title>
+  <meta name="description" content="請求書の宛名書き・印刷・三つ折り・封入・郵送にかかる時間とコストを30秒で可視化。登録不要・ブラウザ完結で年間の見えないロスを試算します。">
   <link rel="canonical" href="https://moyahodoku.com/analog-bleed-check/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="二重管理・手作業の「見えないロス」診断｜モヤほどく（moyahodoku.com）" />
-  <meta property="og:description" content="紙や二重管理にかかっている時間・コストと、現場の負担ポイントを30秒で可視化。登録不要・ブラウザ完結で概算試算します。" />
+  <meta property="og:title" content="請求書の宛名書き・紙発送「見えないロス」診断｜モヤほどく（moyahodoku.com）" />
+  <meta property="og:description" content="請求書の宛名書き・印刷・封入・郵送にかかる時間とコストを30秒で可視化。登録不要・ブラウザ完結で概算試算します。" />
   <meta property="og:url" content="https://moyahodoku.com/analog-bleed-check/" />
   <meta property="og:site_name" content="モヤほどく" />
   <meta property="og:image" content="https://moyahodoku.com/ogp.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="二重管理・手作業の「見えないロス」診断｜モヤほどく（moyahodoku.com）" />
-  <meta name="twitter:description" content="紙や手作業にかかる年間時間価値・二重管理の負担ポイントを30秒で可視化する無料計算ツール。" />
+  <meta name="twitter:title" content="請求書の宛名書き・紙発送「見えないロス」診断｜モヤほどく（moyahodoku.com）" />
+  <meta name="twitter:description" content="請求書の宛名書き・封入・郵送にかかる年間時間価値と実費を30秒で可視化する無料計算ツール。" />
   <meta name="twitter:image" content="https://moyahodoku.com/ogp.png" />
 
   <script type="application/ld+json">
@@ -26,7 +26,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "二重管理・手作業の「見えないロス」診断",
+        "name": "請求書の宛名書き・紙発送「見えないロス」診断",
         "url": "https://moyahodoku.com/analog-bleed-check/",
         "inLanguage": "ja",
         "applicationCategory": "BusinessApplication",
@@ -41,13 +41,13 @@
           "name": "モヤほどく 運営事務局",
           "url": "https://moyahodoku.com/about.html"
         },
-        "description": "紙・Excel・FAX・二重入力などの手作業による年間時間価値と、現場の負担ポイントを30秒で可視化するブラウザ完結型シミュレーター。"
+        "description": "請求書の宛名書き・印刷・三つ折り・封入・郵送にかかる年間時間価値と郵送実費を30秒で可視化するブラウザ完結型シミュレーター。"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
-          { "@type": "ListItem", "position": 2, "name": "見えないロス診断", "item": "https://moyahodoku.com/analog-bleed-check/" }
+          { "@type": "ListItem", "position": 2, "name": "請求書・宛名書きロス診断", "item": "https://moyahodoku.com/analog-bleed-check/" }
         ]
       }
     ]
@@ -172,7 +172,7 @@
       color: #ffffff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: var(--shadow-sticky);
-      padding: 12px 16px;
+      padding: 10px 16px;
       transition: background-color 0.25s ease;
     }
 
@@ -183,28 +183,31 @@
 
     .sticky-top-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 4px 8px;
+      margin-bottom: 4px;
     }
 
     .sticky-label {
       font-size: 11px;
       font-weight: 600;
-      color: #94a3b8;
-      letter-spacing: 0.04em;
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
+      max-width: 100%;
       transition: all 0.2s ease;
     }
 
@@ -791,13 +794,39 @@
 
     /* Footer */
     .site-footer {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 16px 40px;
+      background-color: #2f2c29;
+      color: #c7c0b6;
+      padding: 28px 16px;
       text-align: center;
       font-size: 12px;
-      color: var(--text-muted);
       line-height: 1.7;
+      margin-top: 24px;
+    }
+    .site-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .site-footer a {
+      color: #c7c0b6;
+      text-decoration: none;
+    }
+    .site-footer a:hover {
+      color: #ffffff;
+    }
+    .site-footer-nav {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #45403b;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .site-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
     }
 
     /* Toast */
@@ -926,8 +955,8 @@
         <a href="../" style="color: #ffffff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; padding: 5px 10px; text-decoration: none; font-size: 11px; font-weight: 700; white-space: nowrap;">← トップへ戻る</a>
       </div>
       <div class="header-badge">登録不要・30秒で診断</div>
-      <h1 class="header-title">二重管理・手作業の「見えないロス」診断</h1>
-      <p class="header-subtitle">紙や二重管理にかかっている時間・コストと、現場の負担ポイントを30秒で可視化</p>
+      <h1 class="header-title">請求書の宛名書き・紙発送<span style="display: inline-block;">「見えないロス」診断</span></h1>
+      <p class="header-subtitle">宛名書き・印刷・三つ折り・封入・切手貼り・郵送にかかる時間とコストを30秒で可視化</p>
       <div class="header-trust">
         <span>✓ ブラウザ完結</span>
         <span>✓ 企業名・個人情報収集なし</span>
@@ -939,18 +968,18 @@
   <section class="sticky-dashboard" aria-live="polite" aria-label="診断結果サマリー">
     <div class="sticky-inner">
       <div class="sticky-top-row">
-        <span class="sticky-label">現在の推定「見えないロス」</span>
-        <span id="statusBadge" class="status-badge is-normal">見直しの余地あり（紙・手作業が中心）</span>
+        <span class="sticky-label">請求書発送の見えないロス</span>
+        <span id="statusBadge" class="status-badge is-normal">見直しの余地あり（手作業中心）</span>
       </div>
       <div class="sticky-metrics">
         <div class="metric-block">
-          <div class="metric-caption">年間損失額</div>
-          <div class="metric-value-cost"><span id="lossAmountDisplay">32</span><span class="unit">万円 / 年</span></div>
+          <div class="metric-caption">年間コスト目安（時間＋実費）</div>
+          <div class="metric-value-cost"><span id="lossAmountDisplay">18.4</span><span class="unit">万円 / 年</span></div>
         </div>
         <div class="metric-block">
-          <div class="metric-caption">年間損失時間</div>
-          <div class="metric-value-time"><span id="lossHoursDisplay">160</span><span class="unit">時間 / 年</span></div>
-          <span class="metric-days" id="lossDaysDisplay">丸20営業日分</span>
+          <div class="metric-caption">年間作業時間</div>
+          <div class="metric-value-time"><span id="lossHoursDisplay">50</span><span class="unit">時間 / 年</span></div>
+          <span class="metric-days" id="lossDaysDisplay">丸6.3営業日分</span>
         </div>
       </div>
     </div>
@@ -963,45 +992,45 @@
     <section class="section-card" aria-labelledby="section-a-title">
       <div class="section-header">
         <span class="section-eyebrow">STEP 1</span>
-        <h2 id="section-a-title" class="section-title">基本パラメータ</h2>
-        <p class="section-desc">スライダーを動かして、職場の現状に近い数値を設定してください。</p>
+        <h2 id="section-a-title" class="section-title">請求書の発行・発送条件</h2>
+        <p class="section-desc">スライダーを動かして、毎月の紙請求書の枚数と手間に近い数値を設定してください。</p>
       </div>
 
       <div class="param-list">
-        <!-- 対象人数 -->
+        <!-- 月の紙請求書枚数 -->
         <div class="param-item">
           <div class="param-top">
-            <label for="peopleRange" class="param-label">
-              対象人数
-              <span class="param-sub">アナログ作業に関わる担当者数</span>
+            <label for="invoiceCountRange" class="param-label">
+              月の紙請求書 発行枚数
+              <span class="param-sub">印刷・封入・郵送している枚数</span>
             </label>
-            <output id="peopleOutput" for="peopleRange" class="param-output">1人</output>
+            <output id="invoiceCountOutput" for="invoiceCountRange" class="param-output">50枚/月</output>
           </div>
           <div class="range-wrap">
-            <input type="range" id="peopleRange" min="1" max="50" step="1" value="1">
+            <input type="range" id="invoiceCountRange" min="10" max="500" step="10" value="50">
             <div class="range-ticks">
-              <span>1人</span>
-              <span>25人</span>
-              <span>50人</span>
+              <span>10枚</span>
+              <span>250枚</span>
+              <span>500枚</span>
             </div>
           </div>
         </div>
 
-        <!-- 1日あたりのアナログ作業時間 -->
+        <!-- 1通あたりの手作業時間 -->
         <div class="param-item">
           <div class="param-top">
-            <label for="minutesRange" class="param-label">
-              1日あたりのアナログ作業時間
-              <span class="param-sub">宛名書き・手入力・紙処理・転記など</span>
+            <label for="minutesPerInvoiceRange" class="param-label">
+              1通あたりの手作業時間
+              <span class="param-sub">宛名書き・印刷・折り・封入・切手・投函など</span>
             </label>
-            <output id="minutesOutput" for="minutesRange" class="param-output">40分</output>
+            <output id="minutesPerInvoiceOutput" for="minutesPerInvoiceRange" class="param-output">5分/通</output>
           </div>
           <div class="range-wrap">
-            <input type="range" id="minutesRange" min="10" max="180" step="10" value="40">
+            <input type="range" id="minutesPerInvoiceRange" min="2" max="20" step="1" value="5">
             <div class="range-ticks">
+              <span>2分</span>
               <span>10分</span>
-              <span>90分</span>
-              <span>180分</span>
+              <span>20分</span>
             </div>
           </div>
         </div>
@@ -1010,8 +1039,8 @@
         <div class="param-item">
           <div class="param-top">
             <label for="wageRange" class="param-label">
-              想定時給
-              <span class="param-sub">担当者の時間あたり人件費</span>
+              担当者の想定時給
+              <span class="param-sub">時間あたりの人件費目安</span>
             </label>
             <output id="wageOutput" for="wageRange" class="param-output">2,000円</output>
           </div>
@@ -1025,21 +1054,21 @@
           </div>
         </div>
 
-        <!-- 月間請求書発行枚数 -->
+        <!-- 宛名書き・郵送のやり方 -->
         <div class="param-item">
-          <span class="radio-group-label" id="invoiceLabel">月間請求書発行枚数</span>
-          <div class="radio-grid" role="radiogroup" aria-labelledby="invoiceLabel">
+          <span class="radio-group-label" id="mailingLabel">宛名書き・郵送のやり方</span>
+          <div class="radio-grid" role="radiogroup" aria-labelledby="mailingLabel">
             <label class="radio-card is-selected">
-              <input type="radio" name="invoiceVolume" value="<=50" checked>
-              <span>50枚以下</span>
+              <input type="radio" name="mailingMethod" value="hand" checked>
+              <span>手書き宛名＋切手郵送</span>
             </label>
             <label class="radio-card">
-              <input type="radio" name="invoiceVolume" value="51-300">
-              <span>51〜300枚</span>
+              <input type="radio" name="mailingMethod" value="label">
+              <span>宛名ラベル印刷＋郵送</span>
             </label>
             <label class="radio-card">
-              <input type="radio" name="invoiceVolume" value="301+">
-              <span>301枚以上</span>
+              <input type="radio" name="mailingMethod" value="double">
+              <span>ソフト作成後に印刷・郵送</span>
             </label>
           </div>
         </div>
@@ -1050,7 +1079,7 @@
     <section class="section-card" aria-labelledby="section-b-title">
       <div class="section-header">
         <span class="section-eyebrow">STEP 2</span>
-        <h2 id="section-b-title" class="section-title">現場の歪みチェック</h2>
+        <h2 id="section-b-title" class="section-title">宛名書き・紙発送あるあるチェック</h2>
         <p class="section-desc">当てはまる項目をタップしてください（複数選択可）。</p>
       </div>
 
@@ -1060,7 +1089,7 @@
           <span class="check-box-visual" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </span>
-          <span class="check-text">請求管理ツールやDXツールは入れているが、紙の印刷・郵送も残っている（二重管理）</span>
+          <span class="check-text">会計ソフトやExcelで作ったあと、印刷・宛名書きして郵送している（二重管理）</span>
         </label>
 
         <label class="check-card" id="cardPersonDep">
@@ -1068,23 +1097,23 @@
           <span class="check-box-visual" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </span>
-          <span class="check-text">「その人しか分からない」属人化している業務がある</span>
+          <span class="check-text">取引先の宛名や送付ルール（控え同封・部署指定など）が担当者まかせになっている</span>
         </label>
 
-        <label class="check-card" id="cardNoAi">
-          <input type="checkbox" id="chkNoAi">
+        <label class="check-card" id="cardAddressError">
+          <input type="checkbox" id="chkAddressError">
           <span class="check-box-visual" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </span>
-          <span class="check-text">会社支給の生成AIがなく、利用ルールも曖昧である</span>
+          <span class="check-text">宛名間違い・封入ミス・金額ミスで送り直したことがある（手戻り）</span>
         </label>
 
-        <label class="check-card" id="cardPastErrors">
-          <input type="checkbox" id="chkPastErrors">
+        <label class="check-card" id="cardMonthEnd">
+          <input type="checkbox" id="chkMonthEnd">
           <span class="check-box-visual" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </span>
-          <span class="check-text">過去半年以内に、手作業によるミス・手戻り・残業があった</span>
+          <span class="check-text">月末・月初に発送作業のため残業や郵便局への往復が発生している</span>
         </label>
       </div>
     </section>
@@ -1107,7 +1136,7 @@
       <details class="calc-formula-note">
         <summary><span>試算ロジック・算出前提を見る</span><span>▾</span></summary>
         <div class="formula-body">
-          年間損失時間 = (1日あたり作業分 ÷ 60) × 20営業日 × 12ヶ月 × 対象人数 ／ 営業日換算 = 年間損失時間 ÷ 8時間 ／ 年間損失額 = 年間損失時間 × 想定時給
+          年間作業時間 = (月の発行枚数 × 1通あたり作業分 ÷ 60) × 12ヶ月 ／ 営業日換算 = 年間作業時間 ÷ 8時間 ／ 年間人件費目安 = 年間作業時間 × 想定時給 ／ 年間郵送実費目安 = 月の発行枚数 × 12ヶ月 × 1通あたり140円（切手110円＋封筒・用紙代約30円、ラベル印刷時は130円）
         </div>
       </details>
     </section>
@@ -1142,22 +1171,25 @@
     <!-- Dynamic CTA -->
     <section class="cta-card" aria-labelledby="ctaTitle">
       <span class="cta-eyebrow" id="ctaEyebrow">RECOMMENDED NEXT STEP</span>
-      <h2 id="ctaTitle" class="cta-title">紙と手作業の負担を軽くする</h2>
-      <p id="ctaDesc" class="cta-desc">まずは定型的な手入力・転記から見直し、本来業務に使える時間を確保しましょう。</p>
-      <a href="../guide/" id="ctaButton" class="cta-button">まずは「稟議・DX解説ガイド」で進め方を整理する →</a>
-      <a href="../cases/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">他の会社の改善例（モデルケース集）を見る →</a>
+      <h2 id="ctaTitle" class="cta-title">宛名書きと紙発送の負担を軽くする</h2>
+      <p id="ctaDesc" class="cta-desc">まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。</p>
+      <a href="../accounting/" id="ctaButton" class="cta-button">「一般企業・経理版」でさらに詳しく試算する →</a>
+      <a href="../guide/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">失敗しない小さく試す手順（解説ガイド）を見る →</a>
     </section>
     </div><!-- /.mh-bleed-right -->
 
   </main>
 
   <footer class="site-footer">
-    <p>本シミュレーターは記事内の公開調査データに基づく概算試算ツールです。特定の法務・税務・セキュリティ判断を行うものではありません。</p>
-    <nav aria-label="フッターナビゲーション" style="margin-top: 14px; line-height: 2;">
-      <div><strong>業種別：</strong> <a href="../">トップ</a> / <a href="../construction/">建設業</a> / <a href="../logistics/">運送・物流</a> / <a href="../manufacturing/">製造・町工場</a> / <a href="../care/">介護・医療</a> / <a href="../accounting/">一般企業・経理</a> / <a href="../retail/">飲食・小売</a> / <a href="../realestate/">不動産管理</a></div>
-      <div><strong>診断：</strong> <a href="../analog-bleed-check/" aria-current="page"><strong>見えないロス診断</strong></a> / <a href="../overtime/">残業1.5倍計算機</a></div>
-      <div><strong>案内：</strong> <a href="../cases/">モデルケース集</a> / <a href="../guide/">解説ガイド</a> / <a href="../data.html">統計データ一覧</a> / <a href="../faq.html">FAQ</a> / <a href="../contact.html">お問い合わせ</a> / <a href="../about.html">運営者情報</a> / <a href="../privacy.html">プライバシーポリシー</a></div>
-    </nav>
+    <div class="site-footer-inner">
+      <p style="margin: 0; font-size: 11px; color: #9c948b;">本シミュレーターは公開調査データ・郵便料金等に基づく概算試算ツールです。特定の法務・税務・セキュリティ判断を行うものではありません。</p>
+      <nav aria-label="フッターナビゲーション" class="site-footer-nav">
+        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">業種別：</span><a href="../">トップ</a><a href="../construction/">建設業</a><a href="../logistics/">運送・物流</a><a href="../manufacturing/">製造・町工場</a><a href="../care/">介護・医療</a><a href="../accounting/">一般企業・経理</a><a href="../retail/">飲食・小売</a><a href="../realestate/">不動産管理</a></div>
+        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">診断：</span><a href="../analog-bleed-check/" aria-current="page" style="color: #ffffff; font-weight: 700;">請求書・宛名書きロス診断</a><a href="../overtime/">残業1.5倍計算機</a></div>
+        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">案内：</span><a href="../cases/">モデルケース集</a><a href="../guide/">解説ガイド</a><a href="../data.html">統計データ一覧</a><a href="../faq.html">FAQ</a><a href="../contact.html">お問い合わせ</a><a href="../about.html">運営者情報</a><a href="../privacy.html">プライバシーポリシー</a></div>
+      </nav>
+      <p style="margin: 12px 0 0; font-size: 11px; color: #8c847b;">© moyahodoku.com</p>
+    </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite">診断結果をクリップボードにコピーしました</div>
@@ -1167,17 +1199,17 @@
       'use strict';
 
       const els = {
-        peopleRange: document.getElementById('peopleRange'),
-        minutesRange: document.getElementById('minutesRange'),
+        invoiceCountRange: document.getElementById('invoiceCountRange'),
+        minutesPerInvoiceRange: document.getElementById('minutesPerInvoiceRange'),
         wageRange: document.getElementById('wageRange'),
-        peopleOutput: document.getElementById('peopleOutput'),
-        minutesOutput: document.getElementById('minutesOutput'),
+        invoiceCountOutput: document.getElementById('invoiceCountOutput'),
+        minutesPerInvoiceOutput: document.getElementById('minutesPerInvoiceOutput'),
         wageOutput: document.getElementById('wageOutput'),
-        invoiceRadios: document.querySelectorAll('input[name="invoiceVolume"]'),
+        mailingRadios: document.querySelectorAll('input[name="mailingMethod"]'),
         chkDoubleMgmt: document.getElementById('chkDoubleMgmt'),
         chkPersonDep: document.getElementById('chkPersonDep'),
-        chkNoAi: document.getElementById('chkNoAi'),
-        chkPastErrors: document.getElementById('chkPastErrors'),
+        chkAddressError: document.getElementById('chkAddressError'),
+        chkMonthEnd: document.getElementById('chkMonthEnd'),
         lossAmountDisplay: document.getElementById('lossAmountDisplay'),
         lossHoursDisplay: document.getElementById('lossHoursDisplay'),
         lossDaysDisplay: document.getElementById('lossDaysDisplay'),
@@ -1216,68 +1248,71 @@
         input.style.background = `linear-gradient(to right, #0f1e36 0%, #0f1e36 ${percent}%, #e2e8f0 ${percent}%, #e2e8f0 100%)`;
       }
 
-      function getSelectedInvoiceVolume() {
-        for (const radio of els.invoiceRadios) {
+      function getSelectedMailingMethod() {
+        for (const radio of els.mailingRadios) {
           if (radio.checked) return radio.value;
         }
-        return '<=50';
+        return 'hand';
       }
 
       function syncSelectionVisuals() {
-        els.invoiceRadios.forEach((radio) => {
+        els.mailingRadios.forEach((radio) => {
           radio.closest('.radio-card').classList.toggle('is-selected', radio.checked);
         });
-        [els.chkDoubleMgmt, els.chkPersonDep, els.chkNoAi, els.chkPastErrors].forEach((chk) => {
+        [els.chkDoubleMgmt, els.chkPersonDep, els.chkAddressError, els.chkMonthEnd].forEach((chk) => {
           chk.closest('.check-card').classList.toggle('is-checked', chk.checked);
         });
       }
 
       function calculateAndRender() {
-        const people = Number(els.peopleRange.value);
-        const minutes = Number(els.minutesRange.value);
+        const monthlyCount = Number(els.invoiceCountRange.value);
+        const minutesPerInvoice = Number(els.minutesPerInvoiceRange.value);
         const wage = Number(els.wageRange.value);
-        const invoiceVolume = getSelectedInvoiceVolume();
+        const mailingMethod = getSelectedMailingMethod();
 
-        const isDoubleMgmt = els.chkDoubleMgmt.checked;
+        const isDoubleMgmt = els.chkDoubleMgmt.checked || mailingMethod === 'double';
         const isPersonDep = els.chkPersonDep.checked;
-        const isNoAi = els.chkNoAi.checked;
-        const isPastErrors = els.chkPastErrors.checked;
+        const isAddressError = els.chkAddressError.checked;
+        const isMonthEnd = els.chkMonthEnd.checked;
 
         // Update input displays
-        els.peopleOutput.textContent = `${people}人`;
-        els.minutesOutput.textContent = `${minutes}分`;
+        els.invoiceCountOutput.textContent = `${monthlyCount}枚/月`;
+        els.minutesPerInvoiceOutput.textContent = `${minutesPerInvoice}分/通`;
         els.wageOutput.textContent = `${wage.toLocaleString('ja-JP')}円`;
 
-        updateSliderTrack(els.peopleRange);
-        updateSliderTrack(els.minutesRange);
+        updateSliderTrack(els.invoiceCountRange);
+        updateSliderTrack(els.minutesPerInvoiceRange);
         updateSliderTrack(els.wageRange);
         syncSelectionVisuals();
 
         // Formulas
-        const annualHoursRaw = (minutes / 60) * 20 * 12 * people;
+        const annualCount = monthlyCount * 12;
+        const annualHoursRaw = (monthlyCount * minutesPerInvoice / 60) * 12;
         const annualDaysRaw = annualHoursRaw / 8;
-        const annualCostRaw = annualHoursRaw * wage;
+        const annualLaborCostRaw = annualHoursRaw * wage;
+        const unitPostCost = mailingMethod === 'label' ? 130 : 140; // 切手110円 + 封筒・紙代目安
+        const annualPostCostRaw = annualCount * unitPostCost;
+        const annualTotalCostRaw = annualLaborCostRaw + annualPostCostRaw;
 
         const annualHours = formatNumber(annualHoursRaw);
         const annualDays = formatNumber(annualDaysRaw);
-        const annualCostMan = formatCurrencyMan(annualCostRaw);
+        const annualTotalMan = formatCurrencyMan(annualTotalCostRaw);
+        const annualLaborMan = formatCurrencyMan(annualLaborCostRaw);
+        const annualPostMan = formatCurrencyMan(annualPostCostRaw);
 
-        els.lossAmountDisplay.textContent = annualCostMan;
+        els.lossAmountDisplay.textContent = annualTotalMan;
         els.lossHoursDisplay.textContent = annualHours.toLocaleString('ja-JP');
         els.lossDaysDisplay.textContent = `丸${annualDays.toLocaleString('ja-JP')}営業日分`;
 
         // Status determination
-        const hasDoubleRisk = isDoubleMgmt || invoiceVolume === '301+';
-        const hasShadowAiRisk = isNoAi;
-
-        let statusText = '見直しの余地あり（紙・手作業が中心）';
+        let statusText = '見直しの余地あり（手作業中心）';
         let statusClass = 'is-normal';
 
-        if (hasShadowAiRisk) {
-          statusText = 'AI利用ルール未整備（自己流利用が広がりやすい状態）';
+        if (isAddressError || monthlyCount >= 200) {
+          statusText = '発送負荷が高め（ミス・残業注意）';
           statusClass = 'is-red';
-        } else if (hasDoubleRisk) {
-          statusText = '画面と紙の二重管理（確認・転記が増えやすい状態）';
+        } else if (isDoubleMgmt || mailingMethod === 'hand') {
+          statusText = '紙発送の負担あり（Web切替余地）';
           statusClass = 'is-amber';
         }
 
@@ -1285,58 +1320,70 @@
         els.statusBadge.className = `status-badge ${statusClass}`;
 
         // Real-world conversion
-        let realConversionText = '';
-        if (annualCostRaw < 300000) {
-          const count = Math.max(1, Math.round(annualCostRaw / 5000));
-          realConversionText = `年間で「飲み会約${count}回分」にあたる時間が、手作業や転記にかかっている目安です。`;
-        } else if (annualCostRaw < 1000000) {
-          const count = Math.max(2, Math.round(annualCostRaw / 150000));
-          realConversionText = `年間で「最新スマホ約${count}台分」にあたる時間が、手作業や転記にかかっている目安です。`;
-        } else if (annualCostRaw <= 3000000) {
-          const count = Math.max(1, Math.round(annualCostRaw / 1500000));
-          realConversionText = `年間で「軽自動車約${count}台分」にあたる時間が、手作業や転記にかかっている目安です。`;
+        let metaphor = '';
+        if (annualTotalCostRaw < 150000) {
+          const count = Math.max(1, Math.round(annualTotalCostRaw / 35000));
+          metaphor = `高機能モニター約${count}台分`;
+        } else if (annualTotalCostRaw < 300000) {
+          const count = Math.max(1, Math.round(annualTotalCostRaw / 150000));
+          metaphor = `業務用ノートPC約${count}台分`;
+        } else if (annualTotalCostRaw < 1000000) {
+          const count = Math.max(2, Math.round(annualTotalCostRaw / 150000));
+          metaphor = `最新スマホ約${count}台分`;
+        } else if (annualTotalCostRaw <= 3000000) {
+          const count = Math.max(1, Math.round(annualTotalCostRaw / 1500000));
+          metaphor = `軽自動車約${count}台分`;
         } else {
-          const count = Math.max(1, Math.round(annualCostRaw / 4000000));
-          realConversionText = `年間で「社員${count}人分の年収相当」にあたる時間が、手作業や転記にかかっている目安です。`;
+          const count = Math.max(1, Math.round(annualTotalCostRaw / 4000000));
+          metaphor = `社員${count}人分の年収相当`;
         }
-        els.realConversionBanner.textContent = realConversionText;
+        els.realConversionBanner.textContent =
+          `年間で「${metaphor}」（うち時間価値 約${annualLaborMan}万円＋切手・封筒代 約${annualPostMan}万円）が請求書の紙発送にかかっている目安です。`;
 
         // 10-year cumulative loss
-        const tenYearCostMan = formatCurrencyMan(annualCostRaw * 10);
-        els.tenYearNote.textContent = `※今のやり方が10年続くと、累計 ${tenYearCostMan}万円相当 の時間がかかる目安になります`;
+        const tenYearCostMan = formatCurrencyMan(annualTotalCostRaw * 10);
+        els.tenYearNote.textContent = `※今のやり方が10年続くと、累計 ${tenYearCostMan}万円相当 の時間と実費がかかる目安になります`;
 
         // Render warning cards
         const warnings = [];
 
-        if (hasShadowAiRisk) {
+        if (mailingMethod === 'hand') {
           warnings.push({
-            type: 'is-red',
-            tag: '注意ポイント：支給外AI・ツールの利用リスク',
-            body: 'シャドーAIへの配慮：アナログ業務が残る職場の社員は、残らない職場の約2倍（58.5%）が会社支給外のツール・AIを個人的に使いたいと考えた経験があります。ルールづくりとセットで進めると安心です。'
+            type: 'is-amber',
+            tag: '手書き宛名・切手貼りの負担',
+            body: `月${monthlyCount}通（年間${annualCount.toLocaleString('ja-JP')}通）の宛名書きや封入・切手貼りは、1件数分でも積み上がると年間${annualHours.toLocaleString('ja-JP')}時間（丸${annualDays.toLocaleString('ja-JP')}営業日分）になります。`
           });
         }
 
-        if (hasDoubleRisk) {
+        if (isDoubleMgmt) {
           warnings.push({
             type: 'is-amber',
-            tag: '注意ポイント：画面と紙の二重管理',
-            body: 'デジタルと紙の二重管理：調査ではツール導入済みの34.2%が負担増と回答し、月間301枚以上の企業の52.7%で印刷・封入・投函の手作業が残っています。'
+            tag: '画面と紙の二重管理',
+            body: '会計ソフトやExcelで請求書を作っているのに「紙で印刷→折り→宛名書き→郵送」を続けると、画面と紙の二重作業になり、PDF送付やWeb発行に切り替えた場合の削減余地が大きくなります。'
+          });
+        }
+
+        if (isAddressError) {
+          warnings.push({
+            type: 'is-red',
+            tag: '宛名・封入ミスの手戻りリスク',
+            body: '手作業の封入や宛名書きは、送付先間違いや入れ違いが起きやすい工程です。再発行・お詫び連絡・再郵送の手間に加え、取引先からの信用にも影響します。'
           });
         }
 
         if (isPersonDep) {
           warnings.push({
             type: 'is-amber',
-            tag: '引き継ぎ・属人化の注意点',
-            body: '属人化への配慮：バックオフィス従事者の87.2%が属人化を指摘しており、担当者不在時には75.0%の職場で業務に影響が出やすい傾向があります。'
+            tag: '担当者まかせ（属人化）のリスク',
+            body: '「この取引先は控えが必要」「部署名まで手書きする」といった細かいルールが特定の担当者まかせだと、急な休みや引き継ぎのときに請求漏れ・遅延が起きやすくなります。'
           });
         }
 
-        if (isPastErrors) {
+        if (isMonthEnd) {
           warnings.push({
             type: 'is-slate',
-            tag: '手戻り・現場の負担',
-            body: '手戻り・業務圧迫の傾向：調査ではアナログ業務が多い職場の63.9%でミスや手戻りが発生し、60.2%が本来業務を圧迫されていると回答しています。'
+            tag: '月末・月初の残業と外出ロス',
+            body: '月末・月初に請求書発送のため残業したり、郵便局へ持ち込んだりする時間は、本来のお客さま対応や営業・経理チェックの時間を圧迫する原因になります。'
           });
         }
 
@@ -1344,7 +1391,7 @@
           warnings.push({
             type: 'is-slate',
             tag: '概算診断サマリー',
-            body: `現在の条件では年間${annualCostMan}万円（${annualHours.toLocaleString('ja-JP')}時間）相当の手作業コストがかかっている目安です。中小企業の77.2%で紙や手作業が残っており、早めに整理しておくと今後の人手不足にも対応しやすくなります。`
+            body: `月${monthlyCount}枚の紙請求書発送で、年間${annualTotalMan}万円（作業${annualHours.toLocaleString('ja-JP')}時間＋切手・封筒代${annualPostMan}万円）の目安です。まずは送付先が多い取引先からPDFメール送付などを打診するだけでも負担が大きく減ります。`
           });
         }
 
@@ -1356,28 +1403,26 @@
         `).join('');
 
         // Share template & X Intent
-        currentShareText = `【見えないロス診断】職場の紙・二重管理で積み上がっている見えないロスは年間${annualCostMan}万円（${annualHours.toLocaleString('ja-JP')}時間／丸${annualDays.toLocaleString('ja-JP')}営業日分）でした。判定：［${statusText}］ #モヤほどく`;
+        currentShareText = `【請求書の宛名書き・紙発送ロス診断】月${monthlyCount}枚の紙請求書で積み上がっているロスは年間${annualTotalMan}万円（作業${annualHours.toLocaleString('ja-JP')}時間＋郵送実費${annualPostMan}万円）でした。 #モヤほどく`;
         els.sharePreview.textContent = currentShareText;
         els.xPostBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(currentShareText)}`;
 
         // Dynamic CTA
-        els.ctaButton.href = '../guide/';
-        if (hasDoubleRisk) {
+        if (isAddressError || monthlyCount >= 150) {
+          els.ctaEyebrow.textContent = 'ミスと月末残業を減らす一歩';
+          els.ctaTitle.textContent = 'まずは「送付件数の多い取引先」からWeb化する';
+          els.ctaDesc.textContent = 'すべての取引先を一度に変える必要はありません。「メールやPDFでもOKな先」から切り替えるだけで、宛名書きと封入の手間が一気に軽くなります。';
+        } else if (isDoubleMgmt) {
           els.ctaEyebrow.textContent = '二重管理をなくすヒント';
-          els.ctaTitle.textContent = '「画面と紙の往復」を減らす';
-          els.ctaDesc.textContent = '請求書や日報の発行から保存までを一本化し、印刷・封入・転記の手作業を少しずつ減らしましょう。';
-          els.ctaButton.textContent = '失敗しない小さく試す手順を「解説ガイド」で見る →';
-        } else if (hasShadowAiRisk) {
-          els.ctaEyebrow.textContent = 'シャドーAI対策のヒント';
-          els.ctaTitle.textContent = '安心して使える環境を整える';
-          els.ctaDesc.textContent = '個人の無料AIへの入力を防ぐには、現場がラクになるツールと運用ルールの整備が近道です。';
-          els.ctaButton.textContent = '導入・ルール整理の進め方を「解説ガイド」で見る →';
+          els.ctaTitle.textContent = 'ソフトで作ったら、そのままWeb・メールで送る';
+          els.ctaDesc.textContent = 'せっかくソフトやExcelで作った請求書を印刷して郵送し直す手間を見直し、画面からそのまま送れる形へ寄せましょう。';
         } else {
-          els.ctaEyebrow.textContent = annualCostRaw > 1000000 ? '年間100万円超の効率化余地' : 'おすすめの一歩';
-          els.ctaTitle.textContent = '手入力・転記・集計を軽くする';
-          els.ctaDesc.textContent = 'データの手入力や転記（35.8%）、手作業の集計（30.8%）を見直し、手作業による「見えないロス」を減らしましょう。';
-          els.ctaButton.textContent = 'まずは「稟議・DX解説ガイド」で進め方を整理する →';
+          els.ctaEyebrow.textContent = 'RECOMMENDED NEXT STEP';
+          els.ctaTitle.textContent = '宛名書きと紙発送の負担を軽くする';
+          els.ctaDesc.textContent = 'まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。';
         }
+        els.ctaButton.href = '../accounting/';
+        els.ctaButton.textContent = '「一般企業・経理版」でさらに詳しく試算する →';
       }
 
       function showToast(message) {
@@ -1411,15 +1456,15 @@
       }
 
       // Event listeners
-      [els.peopleRange, els.minutesRange, els.wageRange].forEach((el) => {
+      [els.invoiceCountRange, els.minutesPerInvoiceRange, els.wageRange].forEach((el) => {
         el.addEventListener('input', calculateAndRender);
       });
 
-      els.invoiceRadios.forEach((el) => {
+      els.mailingRadios.forEach((el) => {
         el.addEventListener('change', calculateAndRender);
       });
 
-      [els.chkDoubleMgmt, els.chkPersonDep, els.chkNoAi, els.chkPastErrors].forEach((el) => {
+      [els.chkDoubleMgmt, els.chkPersonDep, els.chkAddressError, els.chkMonthEnd].forEach((el) => {
         el.addEventListener('change', calculateAndRender);
       });
 
