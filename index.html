@@ -89,9 +89,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
+    html, body {
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f1f5f9;
+      background-color: #f7f5f0;
+      color: #2f2c29;
+    }
+    .hero-grid-bg {
+      background-color: #f1ede4;
+      background-image:
+        linear-gradient(to right, rgba(44, 95, 138, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44, 95, 138, 0.065) 1px, transparent 1px);
+      background-size: 20px 20px;
     }
     .num-tabular { font-variant-numeric: tabular-nums; }
     /* カスタムスライダー */
@@ -99,8 +110,8 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 12px;
-      background: #e2e8f0;
+      height: 10px;
+      background: #e4ded2;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -108,12 +119,12 @@
     input[type="range"].thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 6px solid #ea580c;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      background: #fdfcf9;
+      border: 6px solid #c8643c;
+      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.2);
       cursor: pointer;
       transition: transform 0.1s ease;
     }
@@ -121,12 +132,12 @@
       transform: scale(1.1);
     }
     input[type="range"].thumb-slider::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 6px solid #ea580c;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      background: #fdfcf9;
+      border: 6px solid #c8643c;
+      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.2);
       cursor: pointer;
     }
     /* details/summary のデフォルトマーカー調整 */
@@ -141,57 +152,57 @@
     }
   </style>
 </head>
-<body class="text-slate-900 antialiased flex flex-col min-h-screen">
+<body class="text-[#2f2c29] antialiased flex flex-col min-h-screen">
 
   <!-- 1. 上部固定PRバー（全ページ統一表記） -->
-  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 text-center text-[11px] font-bold text-slate-500 py-1.5 px-2">
+  <div class="sticky top-0 z-40 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e4ded2] text-center text-[11px] font-bold text-[#7a736b] py-1.5 px-2">
     ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
   <!-- 2. ヘッダー -->
-  <header class="bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white py-8 sm:py-10 px-4 shadow-md">
+  <header class="hero-grid-bg border-b border-[#dfd9cc] py-10 sm:py-14 px-4">
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-baseline gap-2.5 mb-3">
-        <span class="text-lg sm:text-xl font-black tracking-tight text-white">モヤほどく</span>
-        <span class="text-[11px] sm:text-xs font-bold text-blue-200/90 tracking-wide">moyahodoku.com</span>
+      <div class="flex items-baseline gap-2.5 mb-3.5">
+        <span class="text-lg sm:text-xl font-black tracking-tight text-[#2c5f8a]">モヤほどく</span>
+        <span class="text-[11px] sm:text-xs font-bold text-[#7a736b] tracking-wide">moyahodoku.com</span>
       </div>
 
-      <h1 class="text-xl sm:text-3xl font-black leading-snug tracking-tight mb-2.5">
+      <h1 class="text-xl sm:text-3xl font-black leading-snug tracking-tight text-[#2f2c29] mb-3">
         現場と経営のあいだにたまった<span class="inline-block">『言葉にできないモヤモヤ』を、</span><span class="inline-block">数字と構造でほどく。</span>
       </h1>
 
-      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+      <p class="text-xs sm:text-sm text-[#5c564f] font-medium leading-relaxed max-w-2xl">
         紙・ハンコ・手作業・確認会議など、お互いに悪気はないのに噛み合わない実務の違和感を、30秒で可視化します。
       </p>
 
-      <div class="mt-5 flex flex-wrap gap-2.5">
-        <a href="construction/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="construction/" class="bg-[#c8643c] hover:bg-[#b05430] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
           建設業版を開く →
         </a>
-        <a href="logistics/" class="bg-[#ea580c] hover:bg-[#c2410c] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition-colors">
+        <a href="logistics/" class="bg-[#c8643c] hover:bg-[#b05430] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
           運送・物流業版を開く →
         </a>
-        <a href="data.html" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
+        <a href="data.html" class="bg-[#fdfcf9] hover:bg-[#ebe6dc] border border-[#d6cfc2] text-[#2f2c29] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
           統計データを見る
         </a>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:py-10 space-y-8 sm:space-y-10">
 
     <!-- 3. 30秒簡易チェッカー -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
-      <div class="flex items-center gap-2 mb-5">
-        <span class="bg-[#1e3a8a] text-white text-[11px] font-black px-2 py-0.5 rounded">30秒試算</span>
-        <h2 class="text-base sm:text-lg font-black text-slate-900">全業界共通チェッカー</h2>
+    <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="bg-[#2c5f8a] text-white text-[11px] font-black px-2.5 py-0.5 rounded">30秒試算</span>
+        <h2 class="text-base sm:text-lg font-black text-[#2f2c29]">全業界共通チェッカー</h2>
       </div>
 
       <!-- セレクトボックス（選択肢テキスト短縮） -->
-      <div class="grid sm:grid-cols-2 gap-3.5 mb-2">
+      <div class="grid sm:grid-cols-2 gap-4 mb-2.5">
         <div>
-          <label for="miniCostMode" class="block text-xs font-black text-slate-700 mb-1">時給基準</label>
-          <select id="miniCostMode" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
+          <label for="miniCostMode" class="block text-xs font-black text-[#4a4540] mb-1.5">時給基準</label>
+          <select id="miniCostMode" class="w-full border border-[#d6cfc2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#2f2c29] bg-[#f7f5f0] focus:bg-[#fdfcf9] focus:outline-none focus:border-[#2c5f8a]">
             <option value="part">1,482円（全産業パート時給）</option>
             <option value="std">2,027円（一般労働者・所定内）</option>
             <option value="low" selected>2,300円（小規模目安）</option>
@@ -201,86 +212,86 @@
         </div>
 
         <div>
-          <label for="miniReduction" class="block text-xs font-black text-slate-700 mb-1">削減率モデル</label>
-          <select id="miniReduction" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:border-[#1e3a8a]">
+          <label for="miniReduction" class="block text-xs font-black text-[#4a4540] mb-1.5">削減率モデル</label>
+          <select id="miniReduction" class="w-full border border-[#d6cfc2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#2f2c29] bg-[#f7f5f0] focus:bg-[#fdfcf9] focus:outline-none focus:border-[#2c5f8a]">
             <option value="0.30" selected>30%（標準）</option>
             <option value="0.40">40%（定型化）</option>
             <option value="0.50">50%（定型転記中心）</option>
           </select>
         </div>
       </div>
-      <p class="text-[11px] text-slate-400 mb-6">※公的統計ベンチマーク（パート1,482円／一般所定内2,027円／賞与込1,770h換算）から選択可</p>
+      <p class="text-[11px] text-[#7a736b] mb-7">※公的統計ベンチマーク（パート1,482円／一般所定内2,027円／賞与込1,770h換算）から選択可</p>
 
       <!-- スライダー2本（大きく見やすく） -->
-      <div class="grid sm:grid-cols-2 gap-6 mb-6">
+      <div class="grid sm:grid-cols-2 gap-7 mb-7">
         <div>
           <div class="flex justify-between items-center mb-2.5">
-            <label for="miniPeople" class="text-sm font-black text-slate-800">関わる人数</label>
-            <span id="miniPeopleVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">3名</span>
+            <label for="miniPeople" class="text-sm font-black text-[#2f2c29]">関わる人数</label>
+            <span id="miniPeopleVal" class="num-tabular text-xl font-black text-[#2c5f8a] bg-[#eef3f7] px-3 py-0.5 rounded-lg">3名</span>
           </div>
           <input type="range" id="miniPeople" min="1" max="30" step="1" value="3" class="thumb-slider" />
-          <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
+          <div class="flex justify-between text-[10px] text-[#7a736b] font-bold mt-1.5 px-0.5">
             <span>1名</span>
             <span>30名</span>
           </div>
         </div>
         <div>
           <div class="flex justify-between items-center mb-2.5">
-            <label for="miniHours" class="text-sm font-black text-slate-800">1人・1日のムダ時間</label>
-            <span id="miniHoursVal" class="num-tabular text-xl font-black text-[#1e3a8a] bg-blue-50 px-3 py-0.5 rounded-lg">1.5時間</span>
+            <label for="miniHours" class="text-sm font-black text-[#2f2c29]">1人・1日のムダ時間</label>
+            <span id="miniHoursVal" class="num-tabular text-xl font-black text-[#2c5f8a] bg-[#eef3f7] px-3 py-0.5 rounded-lg">1.5時間</span>
           </div>
           <input type="range" id="miniHours" min="0.5" max="4" step="0.5" value="1.5" class="thumb-slider" />
-          <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-1.5 px-0.5">
+          <div class="flex justify-between text-[10px] text-[#7a736b] font-bold mt-1.5 px-0.5">
             <span>0.5時間</span>
             <span>4.0時間</span>
           </div>
         </div>
       </div>
 
-      <!-- 試算結果（赤枠・クリーン表示＋免責折りたたみ） -->
-      <div class="bg-red-50 border-2 border-[#dc2626] rounded-2xl p-5 sm:p-6 text-center" aria-live="polite">
-        <div id="miniFormulaLabel" class="text-[11px] sm:text-xs font-black text-[#dc2626] mb-1">
+      <!-- 試算結果（手帳トーン・年額強調＋控えめな補足） -->
+      <div class="bg-[#f7f4ec] border border-[#ddd4c4] rounded-2xl p-6 sm:p-8 text-center" aria-live="polite">
+        <div id="miniFormulaLabel" class="text-[11px] sm:text-xs font-bold text-[#6b655e] mb-2">
           年間コスト目安（削減率30%・時給2,300円・240日）
         </div>
-        <div class="num-tabular text-3xl sm:text-5xl font-black text-[#dc2626] tracking-tight my-1">
+        <div class="num-tabular text-4xl sm:text-5xl font-black text-[#c8643c] tracking-tight my-2">
           年間 約<span id="miniAnnualMan">74.5</span>万円
         </div>
-        <div class="text-xs sm:text-sm font-bold text-slate-700 mt-1">
-          3年間累積：<span id="miniThreeYearMan" class="num-tabular font-black text-slate-900 underline decoration-2 decoration-[#dc2626]/40">約223.6万円</span>
+        <div class="text-xs sm:text-sm font-medium text-[#6b655e] mt-1.5">
+          3年間累積：<span id="miniThreeYearMan" class="num-tabular font-bold text-[#4a4540] underline decoration-2 decoration-[#c8643c]/35">約223.6万円</span>
         </div>
 
         <!-- 3シナリオ表示（保守的・標準・楽観） -->
-        <div class="mt-3.5 pt-3 border-t border-red-200/70 grid grid-cols-3 gap-1.5 text-center">
-          <div class="bg-white/90 border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-[10px] font-bold text-slate-500">保守的（50%換算）</div>
-            <div id="miniConsMan" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約37.3万円</div>
+        <div class="mt-5 pt-4 border-t border-[#e2dad0] grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-lg py-2.5 px-1.5">
+            <div class="text-[10px] font-bold text-[#7a736b]">保守的（50%換算）</div>
+            <div id="miniConsMan" class="num-tabular text-xs sm:text-sm font-bold text-[#4a4540] mt-0.5">約37.3万円</div>
           </div>
-          <div class="bg-red-100/70 border border-red-300 rounded-lg py-2 px-1">
-            <div class="text-[10px] font-bold text-[#dc2626]">標準（試算値）</div>
-            <div id="miniStdMan" class="num-tabular text-xs sm:text-sm font-black text-[#dc2626] mt-0.5">約74.5万円</div>
+          <div class="bg-[#f2e8dc] border border-[#d9c3ac] rounded-lg py-2.5 px-1.5">
+            <div class="text-[10px] font-bold text-[#9c5132]">標準（試算値）</div>
+            <div id="miniStdMan" class="num-tabular text-xs sm:text-sm font-black text-[#c8643c] mt-0.5">約74.5万円</div>
           </div>
-          <div class="bg-white/90 border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-[10px] font-bold text-slate-500">楽観（125%目安）</div>
-            <div id="miniOptMan" class="num-tabular text-xs sm:text-sm font-black text-slate-800 mt-0.5">約93.2万円</div>
+          <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-lg py-2.5 px-1.5">
+            <div class="text-[10px] font-bold text-[#7a736b]">楽観（125%目安）</div>
+            <div id="miniOptMan" class="num-tabular text-xs sm:text-sm font-bold text-[#4a4540] mt-0.5">約93.2万円</div>
           </div>
         </div>
-        <p class="mt-1.5 text-[10px] text-slate-400">※保守的＝確認工数等を見込んだ50%換算目安</p>
+        <p class="mt-2 text-[10px] text-[#8a8279]">※保守的＝確認工数等を見込んだ50%換算目安</p>
 
         <!-- 適正投資レンジ（自動判定・1行） -->
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left">
-          <span class="text-[11px] font-bold text-slate-500">適正投資目安</span>
-          <span id="miniBudgetBadge" class="text-xs font-black text-[#1e3a8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 bg-[#fdfcf9] border border-[#e4ded2] rounded-xl px-4 py-3 text-left">
+          <span class="text-[11px] font-bold text-[#6b655e]">適正投資目安</span>
+          <span id="miniBudgetBadge" class="text-xs font-black text-[#2c5f8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
         </div>
 
         <!-- 免責・前提の折りたたみ -->
-        <details class="mt-4 text-left bg-white/80 border border-red-200 rounded-xl overflow-hidden">
-          <summary class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer hover:bg-white select-none">
+        <details class="mt-4 text-left bg-[#fdfcf9]/90 border border-[#e4ded2] rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between px-3.5 py-2.5 text-[11px] font-bold text-[#5c564f] cursor-pointer hover:bg-[#fdfcf9] select-none">
             <span>試算の前提・免責事項（クリックで開く）</span>
-            <svg class="accordion-arrow w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="accordion-arrow w-3.5 h-3.5 text-[#7a736b] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
             </svg>
           </summary>
-          <div class="px-3 pb-3 pt-1 text-[11px] text-slate-600 space-y-1.5 leading-relaxed border-t border-red-100">
+          <div class="px-3.5 pb-3.5 pt-2 text-[11px] text-[#6b655e] space-y-1.5 leading-relaxed border-t border-[#ebe5da]">
             <p>※算出額は「人件費相当の時間価値」であり、残業削減等を伴わない限り現金支出（固定費）が直接減るものではありません。空いた時間をコア業務へ再配分する指標（保守的＝生産性換算率50%）としてご活用ください。</p>
             <p>※公的統計に「アナログ業務の平均時間」「業界平均削減率」は存在しないため、モデル値として扱っています。AI-OCR・自動化後も誤読確認・例外処理工数（例：月2時間増や1件2分）が残り、導入初期はデータ移行・整備（全工数の30〜40%を占める場合あり）や教育・並行運用で一時的に負荷が増えるため、ツール費用を含めた現実的な投資計画をご検討ください。</p>
             <p>※パート比率の高い業種（宿泊・飲食75.0%、卸売・小売50.3%）や企業規模（10〜99人 vs 1,000人以上）により実質時給は大きく異なります。時給基準を自社の雇用形態に合わせて切り替えて試算してください。</p>
@@ -289,21 +300,21 @@
       </div>
 
       <!-- 両側の視点メモ（翻訳ブロック） -->
-      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="bg-slate-800 text-white text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
-          <h3 class="text-xs sm:text-sm font-black text-slate-800">同じ数字でも、立場によって見えている景色が違います</h3>
+      <div class="mt-6 bg-[#f7f5f0] border border-[#e4ded2] rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3.5">
+          <span class="bg-[#2f2c29] text-[#f7f5f0] text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
+          <h3 class="text-xs sm:text-sm font-black text-[#2f2c29]">同じ数字でも、立場によって見えている景色が違います</h3>
         </div>
-        <div class="grid sm:grid-cols-2 gap-3 text-left">
-          <div class="bg-white border border-blue-200 rounded-xl p-3.5">
-            <div class="text-xs font-black text-[#1e3a8a] mb-1.5">経営者から見たこの数字</div>
-            <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+        <div class="grid sm:grid-cols-2 gap-3.5 text-left">
+          <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-4 sm:p-5">
+            <div class="text-xs font-black text-[#2c5f8a] mb-1.5">経営者から見たこの数字</div>
+            <p class="text-[11px] sm:text-xs text-[#4a4540] leading-relaxed">
               今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
             </p>
           </div>
-          <div class="bg-white border border-amber-200 rounded-xl p-3.5">
-            <div class="text-xs font-black text-[#b45309] mb-1.5">現場が外せない事情</div>
-            <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+          <div class="bg-[#f5efe6] border border-[#e2d6c3] rounded-xl p-4 sm:p-5">
+            <div class="text-xs font-black text-[#9c5132] mb-1.5">現場が外せない事情</div>
+            <p class="text-[11px] sm:text-xs text-[#4a4540] leading-relaxed">
               紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
             </p>
           </div>
@@ -311,36 +322,36 @@
       </div>
 
       <!-- スマホ→PC引き継ぎボタン -->
-      <div class="mt-4 text-center">
-        <button type="button" id="copyResultBtn" class="inline-flex items-center justify-center gap-1.5 bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs sm:text-sm font-black px-5 py-3 rounded-xl cursor-pointer transition-colors shadow-sm">
+      <div class="mt-6 text-center">
+        <button type="button" id="copyResultBtn" class="inline-flex items-center justify-center gap-1.5 bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs sm:text-sm font-black px-5 py-3 rounded-xl cursor-pointer transition-colors shadow-sm max-w-full">
           📱💻 この試算結果を会社PCやメモ用にコピーする
         </button>
-        <p class="mt-1.5 text-[11px] text-slate-500">試算数字とURLをまとめてコピー。メール・チャット・メモに貼ってPCで開けます。</p>
-        <span id="copyResultToast" class="hidden inline-block mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</span>
+        <p class="mt-2 text-[11px] text-[#6b655e]">試算数字とURLをまとめてコピー。メール・チャット・メモに貼ってPCで開けます。</p>
+        <span id="copyResultToast" class="hidden inline-block mt-1.5 text-xs font-bold text-[#2f6f4e]">コピーしました！</span>
       </div>
 
       <!-- 4. 規模別の動的ヒント＆モヤモヤが晴れたあとの3つの選択肢 -->
-      <div class="mt-6 pt-5 border-t border-slate-200">
-        <div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-xl p-3 text-xs sm:text-sm font-bold text-slate-800 leading-snug mb-4">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
-        <div id="ctaGrid" class="border border-slate-200 bg-slate-50 rounded-2xl p-4 sm:p-5">
-          <p class="text-xs sm:text-sm font-black text-slate-900 mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
-          <p class="text-[11px] sm:text-xs text-slate-600 mb-3.5">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
-          <div class="grid sm:grid-cols-3 gap-2.5 text-left">
-            <div class="bg-white border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">① 社内ルール・テンプレで見直す</div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">まずは書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
+      <div class="mt-7 pt-6 border-t border-[#e4ded2]">
+        <div id="diagnosisMsg" class="bg-[#eef3f7] border-l-4 border-[#2c5f8a] rounded-r-xl p-3.5 text-xs sm:text-sm font-bold text-[#2f2c29] leading-snug mb-5">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
+        <div id="ctaGrid" class="border border-[#e4ded2] bg-[#f7f5f0] rounded-2xl p-5 sm:p-6">
+          <p class="text-xs sm:text-sm font-black text-[#2f2c29] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
+          <p class="text-[11px] sm:text-xs text-[#6b655e] mb-4">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
+          <div class="grid sm:grid-cols-3 gap-3 text-left">
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
+              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">① 社内ルール・テンプレで見直す</div>
+              <p class="text-[11px] text-[#5c564f] leading-relaxed">まずは書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
             </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">② 単機能ツールで小さく試す</div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">いきなり全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
+              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">② 単機能ツールで小さく試す</div>
+              <p class="text-[11px] text-[#5c564f] leading-relaxed">いきなり全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
             </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">③ 専門家にスポットで相談する</div>
-              <p class="text-[11px] text-slate-600 leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しや優先順位づけだけ相談するのも手です。</p>
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl p-4">
+              <div class="text-[11px] font-black text-[#2c5f8a] mb-1.5">③ 専門家にスポットで相談する</div>
+              <p class="text-[11px] text-[#5c564f] leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しや優先順位づけだけ相談するのも手です。</p>
             </div>
           </div>
-          <div class="mt-3 text-right">
-            <a href="guide/" class="text-xs font-bold text-[#1e3a8a] hover:underline">進め方の整理には「稟議・DX解説ガイド」も参考に →</a>
+          <div class="mt-3.5 text-right">
+            <a href="guide/" class="text-xs font-bold text-[#2c5f8a] hover:underline">進め方の整理には「稟議・DX解説ガイド」も参考に →</a>
           </div>
         </div>
       </div>
@@ -348,159 +359,159 @@
 
     <!-- 5. 業界別シミュレーター一覧（コンパクトグリッド） -->
     <section>
-      <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-3.5">
+      <h2 class="text-base sm:text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-3 mb-4">
         業界別シミュレーター
       </h2>
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
-        <a href="construction/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <a href="construction/" class="col-span-2 lg:col-span-1 bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
-            <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">建設業・工務店版</h3>
-            <p class="text-xs text-slate-500 mt-1">紙日報・見積の二重入力を20業種で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[10px] font-black px-2 py-0.5 rounded-full mb-2">公開中</span>
+            <h3 class="text-sm sm:text-base font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">建設業・工務店版</h3>
+            <p class="text-xs text-[#6b655e] mt-1">紙日報・見積の二重入力を20業種で試算</p>
           </div>
-          <div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3.5 text-xs font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="logistics/" class="col-span-2 lg:col-span-1 bg-white border-2 border-[#1e3a8a] rounded-2xl p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="logistics/" class="col-span-2 lg:col-span-1 bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full mb-1.5">公開中</span>
-            <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#1e3a8a]">運送・物流業版</h3>
-            <p class="text-xs text-slate-500 mt-1">紙の配車表・手書き点呼を20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[10px] font-black px-2 py-0.5 rounded-full mb-2">公開中</span>
+            <h3 class="text-sm sm:text-base font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">運送・物流業版</h3>
+            <p class="text-xs text-[#6b655e] mt-1">紙の配車表・手書き点呼を20業態で試算</p>
           </div>
-          <div class="mt-3 text-xs font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3.5 text-xs font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="manufacturing/" class="bg-white border-2 border-[#1e3a8a]/80 hover:border-[#1e3a8a] rounded-2xl p-3.5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="manufacturing/" class="bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">公開中</span>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#1e3a8a]">製造・町工場版</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">受発注FAX・生産日報を20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-xs sm:text-sm font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">製造・町工場版</h3>
+            <p class="text-[11px] text-[#6b655e] mt-1">受発注FAX・生産日報を20業態で試算</p>
           </div>
-          <div class="mt-2.5 text-[11px] font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3 text-[11px] font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="care/" class="bg-white border-2 border-[#1e3a8a]/80 hover:border-[#1e3a8a] rounded-2xl p-3.5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="care/" class="bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">公開中</span>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#1e3a8a]">介護・医療版</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">シフト・申し送り転記を20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-xs sm:text-sm font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">介護・医療版</h3>
+            <p class="text-[11px] text-[#6b655e] mt-1">シフト・申し送り転記を20業態で試算</p>
           </div>
-          <div class="mt-2.5 text-[11px] font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3 text-[11px] font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="accounting/" class="bg-white border-2 border-[#1e3a8a]/80 hover:border-[#1e3a8a] rounded-2xl p-3.5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="accounting/" class="bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">公開中</span>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#1e3a8a]">一般企業・経理版</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">請求書・経費・電帳法を20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-xs sm:text-sm font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">一般企業・経理版</h3>
+            <p class="text-[11px] text-[#6b655e] mt-1">請求書・経費・電帳法を20業態で試算</p>
           </div>
-          <div class="mt-2.5 text-[11px] font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3 text-[11px] font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="retail/" class="bg-white border-2 border-[#1e3a8a]/80 hover:border-[#1e3a8a] rounded-2xl p-3.5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="retail/" class="bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">公開中</span>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#1e3a8a]">飲食・小売店版</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">レジ締め・FAX発注を20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-xs sm:text-sm font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">飲食・小売店版</h3>
+            <p class="text-[11px] text-[#6b655e] mt-1">レジ締め・FAX発注を20業態で試算</p>
           </div>
-          <div class="mt-2.5 text-[11px] font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3 text-[11px] font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
 
-        <a href="realestate/" class="bg-white border-2 border-[#1e3a8a]/80 hover:border-[#1e3a8a] rounded-2xl p-3.5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+        <a href="realestate/" class="bg-[#fdfcf9] border border-[#d6cfc2] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
           <div>
-            <span class="inline-block bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1">公開中</span>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#1e3a8a]">不動産管理版</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5">退去立会い・更新手続きを20業態で試算</p>
+            <span class="inline-block bg-[#e8f0eb] text-[#2f5d46] text-[9px] font-black px-1.5 py-0.5 rounded-full mb-1.5">公開中</span>
+            <h3 class="text-xs sm:text-sm font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">不動産管理版</h3>
+            <p class="text-[11px] text-[#6b655e] mt-1">退去立会い・更新手続きを20業態で試算</p>
           </div>
-          <div class="mt-2.5 text-[11px] font-black text-[#ea580c]">30秒で試算する →</div>
+          <div class="mt-3 text-[11px] font-black text-[#c8643c]">30秒で試算する →</div>
         </a>
       </div>
     </section>
 
     <!-- 6. すれ違いをほどく共有メモ（試算数値自動連動） -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-      <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-1">
+    <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-base sm:text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-3 mb-1.5">
         すれ違いをほどく共有メモ
       </h2>
-      <p class="text-xs text-slate-500 mb-3.5">上の試算結果が自動で反映されます。相手を責めずに話し合いを始めるための下書きです。</p>
+      <p class="text-xs text-[#6b655e] mb-4">上の試算結果が自動で反映されます。相手を責めずに話し合いを始めるための下書きです。</p>
 
-      <div class="flex flex-wrap gap-2 mb-3">
-        <button type="button" data-tpl="boss" class="tpl-tab bg-[#1e3a8a] text-white text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">社長向け</button>
-        <button type="button" data-tpl="staff" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
-        <button type="button" data-tpl="ringi" class="tpl-tab bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">稟議書用</button>
+      <div class="flex flex-wrap gap-2 mb-3.5">
+        <button type="button" data-tpl="boss" class="tpl-tab bg-[#2c5f8a] text-white text-xs font-black px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors">社長向け</button>
+        <button type="button" data-tpl="staff" class="tpl-tab bg-[#efeae0] text-[#4a4540] text-xs font-black px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
+        <button type="button" data-tpl="ringi" class="tpl-tab bg-[#efeae0] text-[#4a4540] text-xs font-black px-3.5 py-1.5 rounded-lg cursor-pointer transition-colors">稟議書用</button>
       </div>
 
-      <textarea id="tplText" readonly rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 leading-relaxed mb-3 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
+      <textarea id="tplText" readonly rows="5" class="w-full bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-3.5 text-xs sm:text-sm text-[#2f2c29] leading-relaxed mb-3.5 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
 ※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。
 まずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。</textarea>
       <div class="flex items-center gap-3">
-        <button type="button" id="copyTplBtn" class="bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors shadow-sm">
+        <button type="button" id="copyTplBtn" class="bg-[#c8643c] hover:bg-[#b05430] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors shadow-sm">
           文面をコピー
         </button>
-        <span id="tplToast" class="hidden text-xs font-bold text-emerald-700">コピーしました！</span>
+        <span id="tplToast" class="hidden text-xs font-bold text-[#2f6f4e]">コピーしました！</span>
       </div>
     </section>
 
     <!-- 7. 更新履歴・算出根拠・免責事項（折りたたみでスッキリ格納） -->
-    <section class="space-y-3">
+    <section class="space-y-3.5">
       <!-- 隠れ出血シミュレーターバナー（1行） -->
-      <a href="analog-bleed-check/" class="flex items-center justify-between bg-white border border-slate-200 hover:border-[#1e3a8a] rounded-xl px-4 py-3 shadow-sm transition-colors">
-        <div class="flex items-center gap-2">
-          <span class="text-sm">🩸</span>
-          <span class="text-xs sm:text-sm font-black text-slate-800">放置アナログ＆二重管理「隠れ出血」シミュレーター（30秒診断）</span>
+      <a href="analog-bleed-check/" class="flex items-center justify-between gap-2 bg-[#fdfcf9] border border-[#e4ded2] hover:border-[#2c5f8a] rounded-xl px-4 py-3.5 shadow-sm transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm shrink-0">🩸</span>
+          <span class="text-xs sm:text-sm font-black text-[#2f2c29]">放置アナログ＆二重管理「隠れ出血」シミュレーター（30秒診断）</span>
         </div>
-        <span class="text-xs font-black text-[#1e3a8a] shrink-0">使う →</span>
+        <span class="text-xs font-black text-[#2c5f8a] shrink-0">使う →</span>
       </a>
 
       <!-- 残業1.5倍ミニ計算機バナー（1行） -->
-      <a href="overtime/" class="flex items-center justify-between bg-white border border-slate-200 hover:border-[#1e3a8a] rounded-xl px-4 py-3 shadow-sm transition-colors">
-        <div class="flex items-center gap-2">
-          <span class="text-sm">⏱</span>
-          <span class="text-xs sm:text-sm font-black text-slate-800">残業60h超・割増1.5倍コスト計算機（10秒試算）</span>
+      <a href="overtime/" class="flex items-center justify-between gap-2 bg-[#fdfcf9] border border-[#e4ded2] hover:border-[#2c5f8a] rounded-xl px-4 py-3.5 shadow-sm transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm shrink-0">⏱</span>
+          <span class="text-xs sm:text-sm font-black text-[#2f2c29]">残業60h超・割増1.5倍コスト計算機（10秒試算）</span>
         </div>
-        <span class="text-xs font-black text-[#1e3a8a]">使う →</span>
+        <span class="text-xs font-black text-[#2c5f8a] shrink-0">使う →</span>
       </a>
 
       <!-- 解説ガイドバナー（1行） -->
-      <a href="guide/" class="flex items-center justify-between bg-white border border-slate-200 hover:border-[#1e3a8a] rounded-xl px-4 py-3 shadow-sm transition-colors">
-        <div class="flex items-center gap-2">
-          <span class="text-sm">📘</span>
-          <span class="text-xs sm:text-sm font-black text-slate-800">稟議・DX解説ガイド（補助金・進め方のコツ）</span>
+      <a href="guide/" class="flex items-center justify-between gap-2 bg-[#fdfcf9] border border-[#e4ded2] hover:border-[#2c5f8a] rounded-xl px-4 py-3.5 shadow-sm transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm shrink-0">📘</span>
+          <span class="text-xs sm:text-sm font-black text-[#2f2c29]">稟議・DX解説ガイド（補助金・進め方のコツ）</span>
         </div>
-        <span class="text-xs font-black text-[#1e3a8a]">読む →</span>
+        <span class="text-xs font-black text-[#2c5f8a] shrink-0">読む →</span>
       </a>
 
       <!-- 更新履歴（折りたたみ） -->
-      <details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-        <summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
+      <details class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl overflow-hidden shadow-sm">
+        <summary class="flex items-center justify-between px-4 py-3.5 text-xs font-black text-[#4a4540] cursor-pointer hover:bg-[#f7f5f0] select-none">
           <span>更新履歴・お知らせ</span>
-          <svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="accordion-arrow w-4 h-4 text-[#7a736b] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
           </svg>
         </summary>
-        <div class="px-4 pb-3 pt-1 text-xs text-slate-600 border-t border-slate-100">
+        <div class="px-4 pb-4 pt-2 text-xs text-[#5c564f] border-t border-[#ebe5da]">
           <ul class="space-y-1.5">
-            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>放置アナログ＆二重管理「隠れ出血」シミュレーター（シャドーAIリスク診断対応）をリリースしました。</li>
-            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>運送・物流業シミュレーター（20業態対応）をリリースしました。</li>
-            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>30秒簡易チェッカーを公的統計監査済みスペックへアップデートしました。</li>
-            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>サイト公開・建設業シミュレーター（20業種対応）をリリースしました。</li>
-            <li><span class="font-bold text-slate-400 mr-2">2026.12</span>公的統計データ早見表・稟議DX解説ガイド・FAQを追加しました。</li>
+            <li><span class="font-bold text-[#8a8279] mr-2">2026.12</span>放置アナログ＆二重管理「隠れ出血」シミュレーター（シャドーAIリスク診断対応）をリリースしました。</li>
+            <li><span class="font-bold text-[#8a8279] mr-2">2026.12</span>運送・物流業シミュレーター（20業態対応）をリリースしました。</li>
+            <li><span class="font-bold text-[#8a8279] mr-2">2026.12</span>30秒簡易チェッカーを公的統計監査済みスペックへアップデートしました。</li>
+            <li><span class="font-bold text-[#8a8279] mr-2">2026.12</span>サイト公開・建設業シミュレーター（20業種対応）をリリースしました。</li>
+            <li><span class="font-bold text-[#8a8279] mr-2">2026.12</span>公的統計データ早見表・稟議DX解説ガイド・FAQを追加しました。</li>
           </ul>
         </div>
       </details>
 
       <!-- 算出根拠・参考資料・免責事項（折りたたみ） -->
-      <details class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-        <summary class="flex items-center justify-between px-4 py-3 text-xs font-black text-slate-700 cursor-pointer hover:bg-slate-50 select-none">
+      <details class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl overflow-hidden shadow-sm">
+        <summary class="flex items-center justify-between px-4 py-3.5 text-xs font-black text-[#4a4540] cursor-pointer hover:bg-[#f7f5f0] select-none">
           <span>算出根拠・参考資料・免責事項</span>
-          <svg class="accordion-arrow w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="accordion-arrow w-4 h-4 text-[#7a736b] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
           </svg>
         </summary>
-        <div class="px-4 pb-4 pt-2 text-[11px] sm:text-xs text-slate-600 space-y-3 leading-relaxed border-t border-slate-100">
-          <div class="grid sm:grid-cols-2 gap-3">
+        <div class="px-4 pb-4 pt-2.5 text-[11px] sm:text-xs text-[#5c564f] space-y-3 leading-relaxed border-t border-[#ebe5da]">
+          <div class="grid sm:grid-cols-2 gap-3.5">
             <div>
-              <h3 class="font-black text-slate-700 mb-1">計算単価・稼働日数の根拠（公的統計）</h3>
+              <h3 class="font-black text-[#2f2c29] mb-1">計算単価・稼働日数の根拠（公的統計）</h3>
               <ul class="list-disc pl-4 space-y-0.5">
                 <li>厚生労働省「令和6年・令和7年賃金構造基本統計調査」（3年平均含む）</li>
                 <li>厚生労働省「毎月勤労統計調査 令和6年分結果確報／2025年度分結果確報／2026年10月分速報」</li>
@@ -509,7 +520,7 @@
               </ul>
             </div>
             <div>
-              <h3 class="font-black text-slate-700 mb-1">業務課題・改善目安の参考・設計方針</h3>
+              <h3 class="font-black text-[#2f2c29] mb-1">業務課題・改善目安の参考・設計方針</h3>
               <ul class="list-disc pl-4 space-y-0.5">
                 <li>国土交通省「国土交通白書」「トラック輸送状況の実態調査（令和6年度）」</li>
                 <li>厚生労働省「介護サービス事業における生産性向上に資するガイドライン 改訂版」</li>
@@ -517,8 +528,8 @@
               </ul>
             </div>
           </div>
-          <p class="pt-2 border-t border-slate-100">
-            <strong class="text-slate-800">免責事項：</strong>本ツールの試算結果は、公的統計に基づく時間単価目安と実務上の削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。企業規模（1,000人以上と10〜99人で200〜360万円の年収差）や雇用形態（正社員559万円 vs 非正規210万円）による乖離にご注意ください。詳細は <a href="data.html" class="text-[#1e3a8a] font-bold underline">統計データ・試算前提一覧</a> をご確認ください。
+          <p class="pt-2 border-t border-[#ebe5da]">
+            <strong class="text-[#2f2c29]">免責事項：</strong>本ツールの試算結果は、公的統計に基づく時間単価目安と実務上の削減率モデルを用いた概算試算であり、実際のコスト削減額や投資回収期間を保証するものではありません。企業規模（1,000人以上と10〜99人で200〜360万円の年収差）や雇用形態（正社員559万円 vs 非正規210万円）による乖離にご注意ください。詳細は <a href="data.html" class="text-[#2c5f8a] font-bold underline">統計データ・試算前提一覧</a> をご確認ください。
           </p>
         </div>
       </details>
@@ -527,26 +538,26 @@
   </main>
 
   <!-- フッター（全ページ統一15リンク） -->
-  <footer class="bg-[#0f172a] text-slate-400 text-xs py-6 px-4 mt-8">
+  <footer class="bg-[#2f2c29] text-[#c7c0b6] text-xs py-7 px-4 mt-10">
     <div class="max-w-4xl mx-auto space-y-3 text-center">
       <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <a href="./" class="text-white font-bold" aria-current="page">トップ</a>
-        <a href="construction/" class="hover:text-white transition-colors">建設業</a>
-        <a href="logistics/" class="hover:text-white transition-colors">運送・物流業</a>
-        <a href="manufacturing/" class="hover:text-white transition-colors">製造・町工場</a>
-        <a href="care/" class="hover:text-white transition-colors">介護・医療</a>
-        <a href="accounting/" class="hover:text-white transition-colors">一般企業・経理</a>
-        <a href="retail/" class="hover:text-white transition-colors">飲食・小売店</a>
-        <a href="realestate/" class="hover:text-white transition-colors">不動産管理</a>
-        <a href="overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a>
-        <a href="data.html" class="hover:text-white transition-colors">統計データ一覧</a>
-        <a href="guide/" class="hover:text-white transition-colors">解説ガイド</a>
-        <a href="faq.html" class="hover:text-white transition-colors">FAQ</a>
-        <a href="contact.html" class="hover:text-white transition-colors">お問い合わせ</a>
-        <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
+        <a href="./" class="text-[#fdfcf9] font-bold" aria-current="page">トップ</a>
+        <a href="construction/" class="hover:text-[#fdfcf9] transition-colors">建設業</a>
+        <a href="logistics/" class="hover:text-[#fdfcf9] transition-colors">運送・物流業</a>
+        <a href="manufacturing/" class="hover:text-[#fdfcf9] transition-colors">製造・町工場</a>
+        <a href="care/" class="hover:text-[#fdfcf9] transition-colors">介護・医療</a>
+        <a href="accounting/" class="hover:text-[#fdfcf9] transition-colors">一般企業・経理</a>
+        <a href="retail/" class="hover:text-[#fdfcf9] transition-colors">飲食・小売店</a>
+        <a href="realestate/" class="hover:text-[#fdfcf9] transition-colors">不動産管理</a>
+        <a href="overtime/" class="hover:text-[#fdfcf9] transition-colors">残業1.5倍計算機</a>
+        <a href="data.html" class="hover:text-[#fdfcf9] transition-colors">統計データ一覧</a>
+        <a href="guide/" class="hover:text-[#fdfcf9] transition-colors">解説ガイド</a>
+        <a href="faq.html" class="hover:text-[#fdfcf9] transition-colors">FAQ</a>
+        <a href="contact.html" class="hover:text-[#fdfcf9] transition-colors">お問い合わせ</a>
+        <a href="about.html" class="hover:text-[#fdfcf9] transition-colors">運営者情報</a>
+        <a href="privacy.html" class="hover:text-[#fdfcf9] transition-colors">プライバシーポリシー</a>
       </nav>
-      <p class="text-slate-500 whitespace-nowrap">© 2026 モヤほどく（moyahodoku.com）</p>
+      <p class="text-[#999187]">© 2026 モヤほどく（moyahodoku.com）</p>
     </div>
   </footer>
 
@@ -705,11 +716,11 @@
           document.getElementById("ctaGrid").innerHTML = `<div class="grid sm:grid-cols-2 gap-3">` + items.map(item => `
             <div class="border border-slate-200 bg-white rounded-xl p-4 flex flex-col justify-between">
               <div>
-                <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">${item.rank}</span>
+                <span class="inline-block bg-[#2c5f8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">${item.rank}</span>
                 <h3 class="text-sm font-black text-slate-900 mb-1">${item.title}</h3>
                 <p class="text-xs text-slate-600 mb-3">${item.desc}</p>
               </div>
-              <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">${item.btnText}</a>
+              <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#c8643c] hover:bg-[#b05430] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">${item.btnText}</a>
             </div>
           `).join("") + `</div>`;
         }
@@ -740,11 +751,11 @@
       document.querySelectorAll(".tpl-tab").forEach(btn => {
         btn.addEventListener("click", function () {
           document.querySelectorAll(".tpl-tab").forEach(b => {
-            b.classList.remove("bg-[#1e3a8a]", "text-white");
-            b.classList.add("bg-slate-100", "text-slate-700");
+            b.classList.remove("bg-[#2c5f8a]", "text-white");
+            b.classList.add("bg-[#efeae0]", "text-[#4a4540]");
           });
-          this.classList.remove("bg-slate-100", "text-slate-700");
-          this.classList.add("bg-[#1e3a8a]", "text-white");
+          this.classList.remove("bg-[#efeae0]", "text-[#4a4540]");
+          this.classList.add("bg-[#2c5f8a]", "text-white");
           currentTplKey = this.getAttribute("data-tpl");
           tplText.value = getTplContent(currentTplKey);
         });
