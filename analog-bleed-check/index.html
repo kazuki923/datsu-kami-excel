@@ -49,6 +49,43 @@
           { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
           { "@type": "ListItem", "position": 2, "name": "請求書・宛名書きロス診断", "item": "https://moyahodoku.com/analog-bleed-check/" }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で年間約18.4万円相当の見えないロスになります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "郵送実費（1通あたり130〜140円）の根拠は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円（25g以下は84円から26円値上げ）となりました。これに封筒・印刷用紙・糊やラベル代等の資材目安（20〜30円）を加えた金額を実費目安としています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から調整できるよう設計しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "中小企業で紙の請求書はどれくらい残っていますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -1177,6 +1214,73 @@
       <a href="../guide/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">失敗しない小さく試す手順（解説ガイド）を見る →</a>
     </section>
     </div><!-- /.mh-bleed-right -->
+
+    <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px;">
+      <!-- Public Data & References -->
+      <section class="section-card" aria-labelledby="section-sources-title">
+        <div class="section-header">
+          <span class="section-eyebrow">DATA &amp; SOURCES</span>
+          <h2 id="section-sources-title" class="section-title">試算の公的根拠・参考データ</h2>
+          <p class="section-desc">本診断の郵便料金・人件費・業務負担の目安は、以下の公的資料および実態調査にもとづいています。</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; line-height: 1.65; color: var(--text-primary);">
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
+            <strong style="color: var(--bg-navy);">1. 郵便料金の改定（2024年10月〜）</strong><br>
+            請求書等の郵送に使われる第一種定形郵便物（50g以下）は一律<strong>110円</strong>（25g以下は84円から+26円）に改定されました。本診断では切手110円に封筒・印刷用紙等の資材目安（20〜30円）を加え、1通130〜140円を実費目安としています。<br>
+            <span style="font-size: 12px; color: var(--text-muted);">出典：日本郵便株式会社「<a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">郵便料金の改定・手紙の料金</a>」（2024年6月公開）</span>
+          </div>
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
+            <strong style="color: var(--bg-navy);">2. 中小企業の経理・事務負担の増加</strong><br>
+            インボイス制度等への対応により、中小企業の<strong>73.4％が事務負担の増加</strong>、<strong>45.8％がコストの増加</strong>（事務スタッフの残業代34.5％など）を回答しています。また、売上高1千万円以下の事業者の31.1％が経理事務を「全て社内で対応」しています。<br>
+            <span style="font-size: 12px; color: var(--text-muted);">出典：日本商工会議所・東京商工会議所「<a href="https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">中小企業におけるインボイス制度等に関する実態調査結果</a>」（2025年9月公表）</span>
+          </div>
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
+            <strong style="color: var(--bg-navy);">3. 担当者の想定時給の公的目安</strong><br>
+            短時間労働者の1時間当たり賃金は男女計で<strong>1,518円</strong>、一般労働者の賃金月額は全企業平均<strong>340,600円</strong>（小企業10〜99人は<strong>305,600円</strong>、令和8年速報は348,500円）となっています。<br>
+            <span style="font-size: 12px; color: var(--text-muted);">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">令和7年賃金構造基本統計調査の概況</a>」（2026年3月公表）／ <a href="../data.html" style="color: var(--bg-navy); text-decoration: underline; font-weight: 700;">モヤほどく 統計データ一覧を見る →</a></span>
+          </div>
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
+            <strong style="color: var(--bg-navy);">4. 紙請求書の発行割合と発送負担（民間実態調査）</strong><br>
+            従業員100名以下の企業では<strong>79.1％が主に紙で請求書を発行</strong>しており、紙発行企業の75.2％が課題（「郵送料・印刷費・封筒代」57.2％、「印刷や発送準備の手間」46.1％）を感じています。郵便料金値上げ後は62.9％が値上げをきっかけに電子化を検討・実施しています。<br>
+            <span style="font-size: 12px; color: var(--text-muted);">出典：Sansan株式会社「請求書の発行に関する実態調査」（2024年9月／2025年3月公開）</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section-card" aria-labelledby="section-faq-title">
+        <div class="section-header">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 id="section-faq-title" class="section-title">よくある質問</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <details class="calc-formula-note" style="margin-top: 0;">
+            <summary><span>Q. 月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？</span><span>▾</span></summary>
+            <div class="formula-body">
+              1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で<strong>年間約18.4万円相当</strong>の見えないロスになります。
+            </div>
+          </details>
+          <details class="calc-formula-note" style="margin-top: 0;">
+            <summary><span>Q. 郵送実費（1通あたり130〜140円）の根拠は何ですか？</span><span>▾</span></summary>
+            <div class="formula-body">
+              2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円となりました。これに封筒・印刷用紙・宛名ラベル等の資材目安（20〜30円）を加えた金額を実費目安としています。
+            </div>
+          </details>
+          <details class="calc-formula-note" style="margin-top: 0;">
+            <summary><span>Q. 担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？</span><span>▾</span></summary>
+            <div class="formula-body">
+              厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から自社の実態に合わせて調整できるよう設計しています。
+            </div>
+          </details>
+          <details class="calc-formula-note" style="margin-top: 0;">
+            <summary><span>Q. 中小企業で紙の請求書はどれくらい残っていますか？</span><span>▾</span></summary>
+            <div class="formula-body">
+              民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
 
   </main>
 
