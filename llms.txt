@@ -1,4 +1,4 @@
-# 脱・紙Excel総研
+# モヤほどく（moyahodoku.com）
 
 > 特定企業名・特定製品に依存せず、公的統計を業界別デフォルト値・ベンチマークとして内蔵した中小企業向け「隠れ損失（時間価値コスト）」無料ブラウザ完結型シミュレーター総合ポータル。
 
@@ -35,7 +35,7 @@
 
 ## 運営・ポリシー
 
-- 運営者：中小企業DX・試算ツールラボ 運営事務局
+- 運営者：モヤほどく 運営事務局
 - [運営者情報](https://datsu-kami-excel.life-calc-tools.workers.dev/about.html)
 - [お問い合わせ](https://datsu-kami-excel.life-calc-tools.workers.dev/contact.html)
 - [プライバシーポリシー](https://datsu-kami-excel.life-calc-tools.workers.dev/privacy.html)

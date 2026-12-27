@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター総合ポータル</title>
-  <meta name="description" content="紙の日報・FAX・Excelの二重入力による時間価値コストを、公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで30秒試算。業界別シミュレーター総合ポータル。" />
+  <title>モヤほどく（moyahodoku.com）｜現場と経営のモヤモヤを数字と構造でほどく</title>
+  <meta name="description" content="紙・ハンコ・手作業・確認会議など、お互いに悪気はないのに噛み合わない実務の違和感を、公的統計に基づく時間単価と削減率モデルで30秒可視化。現場と経営のすれ違いをほどく翻訳所。" />
   <link rel="canonical" href="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <!-- OGP / SNS・AI引用表示用メタタグ -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
-  <meta property="og:description" content="公的統計に基づく時間単価・稼働日数目安と実務上の一般的な削減率モデルで、紙・Excelの手作業コストを30秒試算する無料ツール。" />
+  <meta property="og:title" content="モヤほどく（moyahodoku.com）｜現場と経営のモヤモヤを数字と構造でほどく" />
+  <meta property="og:description" content="紙・ハンコ・手作業・確認会議など、お互いに悪気はないのに噛み合わない実務の違和感を、公的統計ベースで30秒可視化。" />
   <meta property="og:url" content="https://datsu-kami-excel.life-calc-tools.workers.dev/" />
-  <meta property="og:site_name" content="脱・紙Excel総研" />
+  <meta property="og:site_name" content="モヤほどく" />
   <meta property="og:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="脱・紙Excel総研｜中小企業の「隠れ損失」シミュレーター" />
-  <meta name="twitter:description" content="紙・Excel事務処理の年間時間価値コストを公的統計ベースで30秒試算。無料・登録不要のWeb計算ツール。" />
+  <meta name="twitter:title" content="モヤほどく（moyahodoku.com）｜現場と経営のモヤモヤを数字と構造でほどく" />
+  <meta name="twitter:description" content="紙・ハンコ・手作業・確認会議など、実務の違和感を公的統計ベースで30秒可視化。無料・登録不要のWeb計算ツール。" />
   <meta name="twitter:image" content="https://datsu-kami-excel.life-calc-tools.workers.dev/ogp.png" />
 
   <!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "脱・紙Excel総研「紙・Excel隠れ損失」チェッカー",
+    "name": "モヤほどく（moyahodoku.com）30秒実務コスト試算チェッカー",
     "url": "https://datsu-kami-excel.life-calc-tools.workers.dev/",
     "inLanguage": "ja",
     "applicationCategory": "BusinessApplication",
@@ -38,13 +38,13 @@
     },
     "publisher": {
       "@type": "Organization",
-      "name": "中小企業DX・試算ツールラボ 運営事務局",
+      "name": "モヤほどく 運営事務局",
       "url": "https://datsu-kami-excel.life-calc-tools.workers.dev/about.html"
     },
     "featureList": [
       "公的統計（賃金構造基本統計調査・毎月勤労統計調査等）に基づく時間単価（1,482円・2,027円・2,300円・2,892円・3,335円）と年間稼働日数240日での試算",
       "実務上の削減率モデル（30%・40%・50%）および3シナリオ（保守的50%換算・標準・楽観125%）による年間時間価値コストと3年間累積の算出",
-      "特定ベンダーに依存しない導入アプローチ別の適正投資レンジ自動判定と社内稟議メモのワンタップコピー"
+      "経営者・現場双方の視点メモとすれ違いをほどく共有メモのワンタップコピー"
     ],
     "description": "特定製品に依存せず、公的統計（賃金構造基本統計調査・毎月勤労統計調査・民間給与実態統計調査等）に基づく時間単価・稼働日数目安と実務上の削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
   }
@@ -58,7 +58,7 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "「紙・Excel隠れ損失」チェッカーの計算式はどうなっていますか？",
+        "name": "モヤほどくの30秒チェッカーの計算式はどうなっていますか？",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "事務・集計に関わる人数 × 1人あたりの1日ムダ時間 × 年間稼働日数240日 × 選択した時給換算基準（1,482円 / 2,027円 / 2,300円 / 2,892円 / 3,335円） × 削減率モデル（30% / 40% / 50%）で年間コスト目安を算出し、保守的（生産性換算率50%）・標準・楽観（125%）の3シナリオと3年間累積目安を表示します。"
@@ -148,18 +148,20 @@
     ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
-  <!-- 2. ヘッダー（サブコピー1行化・余白スッキリ） -->
+  <!-- 2. ヘッダー -->
   <header class="bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] text-white py-8 sm:py-10 px-4 shadow-md">
     <div class="max-w-4xl mx-auto">
-      <h1 class="font-black leading-tight tracking-tight mb-2">
-        <span class="block text-sm sm:text-base text-blue-200 mb-1">脱・紙Excel総研</span>
-        <span class="block text-2xl sm:text-4xl">
-          中小企業の<span class="inline-block whitespace-nowrap">「隠れ損失」シミュレーター</span>
-        </span>
+      <div class="flex items-baseline gap-2.5 mb-3">
+        <span class="text-lg sm:text-xl font-black tracking-tight text-white">モヤほどく</span>
+        <span class="text-[11px] sm:text-xs font-bold text-blue-200/90 tracking-wide">moyahodoku.com</span>
+      </div>
+
+      <h1 class="text-xl sm:text-3xl font-black leading-snug tracking-tight mb-2.5">
+        現場と経営のあいだにたまった<span class="inline-block">『言葉にできないモヤモヤ』を、</span><span class="inline-block">数字と構造でほどく。</span>
       </h1>
 
-      <p class="text-xs sm:text-sm text-blue-100 font-medium">
-        紙・Excelの手作業コストを、公的統計ベースで30秒試算。
+      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+        紙・ハンコ・手作業・確認会議など、お互いに悪気はないのに噛み合わない実務の違和感を、30秒で可視化します。
       </p>
 
       <div class="mt-5 flex flex-wrap gap-2.5">
@@ -286,21 +288,59 @@
         </details>
       </div>
 
-      <!-- 稟議メモコピー -->
-      <div class="mt-3.5 text-center">
-        <button type="button" id="copyResultBtn" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-black px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
-          📋 稟議メモ用に試算結果をコピー
-        </button>
-        <span id="copyResultToast" class="hidden ml-2 text-xs font-bold text-emerald-700">コピーしました！</span>
+      <!-- 両側の視点メモ（翻訳ブロック） -->
+      <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="bg-slate-800 text-white text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
+          <h3 class="text-xs sm:text-sm font-black text-slate-800">同じ数字でも、立場によって見えている景色が違います</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-left">
+          <div class="bg-white border border-blue-200 rounded-xl p-3.5">
+            <div class="text-xs font-black text-[#1e3a8a] mb-1.5">経営者から見たこの数字</div>
+            <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+              今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
+            </p>
+          </div>
+          <div class="bg-white border border-amber-200 rounded-xl p-3.5">
+            <div class="text-xs font-black text-[#b45309] mb-1.5">現場が外せない事情</div>
+            <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+              紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
+            </p>
+          </div>
+        </div>
       </div>
 
-      <!-- 4. 規模別の動的ヒント＆PRガイド枠 -->
+      <!-- スマホ→PC引き継ぎボタン -->
+      <div class="mt-4 text-center">
+        <button type="button" id="copyResultBtn" class="inline-flex items-center justify-center gap-1.5 bg-[#1e3a8a] hover:bg-[#172554] text-white text-xs sm:text-sm font-black px-5 py-3 rounded-xl cursor-pointer transition-colors shadow-sm">
+          📱💻 この試算結果を会社PCやメモ用にコピーする
+        </button>
+        <p class="mt-1.5 text-[11px] text-slate-500">試算数字とURLをまとめてコピー。メール・チャット・メモに貼ってPCで開けます。</p>
+        <span id="copyResultToast" class="hidden inline-block mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</span>
+      </div>
+
+      <!-- 4. 規模別の動的ヒント＆モヤモヤが晴れたあとの3つの選択肢 -->
       <div class="mt-6 pt-5 border-t border-slate-200">
         <div id="diagnosisMsg" class="bg-blue-50 border-l-4 border-[#1e3a8a] rounded-r-xl p-3 text-xs sm:text-sm font-bold text-slate-800 leading-snug mb-4">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
-        <div id="ctaGrid" class="grid sm:grid-cols-2 gap-3">
-          <div class="col-span-full border border-slate-200 bg-slate-50 rounded-xl p-4 text-center">
-            <p class="text-xs sm:text-sm font-black text-slate-800 mb-1">おすすめの改善サービス（準備中）</p>
-            <p class="text-xs text-slate-600">現在、規模・課題別に比較できるサービス情報を整備中です。まずは <a href="guide/" class="text-[#1e3a8a] font-bold underline">稟議・DX解説ガイド</a> や各業界別シミュレーターをご活用ください。</p>
+        <div id="ctaGrid" class="border border-slate-200 bg-slate-50 rounded-2xl p-4 sm:p-5">
+          <p class="text-xs sm:text-sm font-black text-slate-900 mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
+          <p class="text-[11px] sm:text-xs text-slate-600 mb-3.5">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-left">
+            <div class="bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">① 社内ルール・テンプレで見直す</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">まずは書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">② 単機能ツールで小さく試す</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">いきなり全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-black text-[#1e3a8a] mb-1">③ 専門家にスポットで相談する</div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しや優先順位づけだけ相談するのも手です。</p>
+            </div>
+          </div>
+          <div class="mt-3 text-right">
+            <a href="guide/" class="text-xs font-bold text-[#1e3a8a] hover:underline">進め方の整理には「稟議・DX解説ガイド」も参考に →</a>
           </div>
         </div>
       </div>
@@ -377,12 +417,12 @@
       </div>
     </section>
 
-    <!-- 6. 説得コピペ文面集（試算数値自動連動） -->
+    <!-- 6. すれ違いをほどく共有メモ（試算数値自動連動） -->
     <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
       <h2 class="text-base sm:text-lg font-black text-slate-900 border-l-4 border-[#1e3a8a] pl-2.5 mb-1">
-        説得コピペ文面集
+        すれ違いをほどく共有メモ
       </h2>
-      <p class="text-xs text-slate-500 mb-3.5">上の試算結果が自動で反映されます。</p>
+      <p class="text-xs text-slate-500 mb-3.5">上の試算結果が自動で反映されます。相手を責めずに話し合いを始めるための下書きです。</p>
 
       <div class="flex flex-wrap gap-2 mb-3">
         <button type="button" data-tpl="boss" class="tpl-tab bg-[#1e3a8a] text-white text-xs font-black px-3 py-1.5 rounded-lg cursor-pointer transition-colors">社長向け</button>
@@ -506,7 +546,7 @@
         <a href="about.html" class="hover:text-white transition-colors">運営者情報</a>
         <a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a>
       </nav>
-      <p class="text-slate-500 whitespace-nowrap">© 2026 脱・紙Excel総研</p>
+      <p class="text-slate-500 whitespace-nowrap">© 2026 モヤほどく（moyahodoku.com）</p>
     </div>
   </footer>
 
@@ -612,10 +652,10 @@
       function getTplContent(key) {
         const s = latestState;
         if (key === "boss") {
-          return `お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約${s.man}万円相当（3年間累積で約${s.man3}万円相当）の規模になる目安が出ました。\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。\nまずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。`;
+          return `お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約${s.man}万円相当（3年間累積で約${s.man3}万円相当）の規模になる目安が出ました。\n※現金支出が直接減るものではなく、本来コア業務や顧客対応に使える時間の目安です（例外工数・移行期の並行運用は未控除）。\nまずは無料トライアルや社内ルールの見直しで無理なく試せないか、一度相談させてください。`;
         }
         if (key === "staff") {
-          return "いつも現場・事務のご対応ありがとうございます。毎日の手書き日報や転記作業の負担を減らすため、スマホ等で入力しやすい仕組みのテスト導入を検討しています。まずは一部の業務から無理なく試し、確認の手間が増えないかも見ながら進める予定ですので、ご意見があればぜひ教えてください。";
+          return "いつも現場・事務のご対応ありがとうございます。毎日の手書き日報や転記作業が重いのは、やり方や仕組みの問題なので、もっとラクになる余地がありそうです。確認のしやすさや責任の所在は変えずに、移行中の二重作業が増えない範囲から小さく試せないかと思っています。現場目線でやりにくい点やご意見があればぜひ教えてください。";
         }
         return `【費用対効果（試算メモ）】\n現状の紙・Excel作業：${s.p}名／1日${s.h.toFixed(1)}時間／年間240日／時給${s.rateObj.label}（${s.rateObj.desc}）／削減率モデル${s.redPct}%\n試算結果：年間 約${s.man}万円相当（3年間累積 約${s.man3}万円相当の時間価値目安）\n※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。`;
       }
@@ -661,9 +701,9 @@
         document.getElementById("diagnosisMsg").textContent = DIAGNOSIS_TEXT[tier];
 
         const items = AFFILIATE_ITEMS.filter(item => item.enabled && item.tier === tier).slice(0, 2);
-        document.getElementById("ctaGrid").innerHTML = items.length
-          ? items.map(item => `
-            <div class="border border-slate-200 bg-slate-50/50 rounded-xl p-4 flex flex-col justify-between">
+        if (items.length) {
+          document.getElementById("ctaGrid").innerHTML = `<div class="grid sm:grid-cols-2 gap-3">` + items.map(item => `
+            <div class="border border-slate-200 bg-white rounded-xl p-4 flex flex-col justify-between">
               <div>
                 <span class="inline-block bg-[#1e3a8a] text-white text-[10px] font-black px-2 py-0.5 rounded mb-2">${item.rank}</span>
                 <h3 class="text-sm font-black text-slate-900 mb-1">${item.title}</h3>
@@ -671,11 +711,8 @@
               </div>
               <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="block text-center bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs font-black py-2.5 px-3 rounded-lg shadow-sm transition-colors">${item.btnText}</a>
             </div>
-          `).join("")
-          : `<div class="col-span-full border border-slate-200 bg-slate-50 rounded-xl p-4 text-center">
-              <p class="text-xs sm:text-sm font-black text-slate-800 mb-1">おすすめの改善サービス（準備中）</p>
-              <p class="text-xs text-slate-600">現在、規模・課題別に比較できるサービス情報を整備中です。まずは <a href="guide/" class="text-[#1e3a8a] font-bold underline">稟議・DX解説ガイド</a> や各業界別シミュレーターをご活用ください。</p>
-            </div>`;
+          `).join("") + `</div>`;
+        }
 
         latestState = { p, h, man, man3, consMan, rateObj, redPct };
         tplText.value = getTplContent(currentTplKey);
@@ -687,14 +724,15 @@
       });
       calcMini();
 
-      // 結果コピーボタン
+      // 結果コピーボタン（スマホ→PC引き継ぎ・メモ用）
       document.getElementById("copyResultBtn").addEventListener("click", () => {
         const s = latestState;
         const text =
-          `【紙・Excel事務コスト試算メモ】\n` +
+          `【モヤほどく（moyahodoku.com）試算メモ】\n` +
           `条件：${s.p}名 / 1日${s.h.toFixed(1)}時間 / 年間240日 / 時給${s.rateObj.label}（${s.rateObj.desc}） / 削減率モデル${s.redPct}%\n` +
           `結果：年間 約${s.man}万円（保守的目安 約${s.consMan}万円／3年間累積 約${s.man3}万円相当の時間価値目安）\n` +
-          `※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。`;
+          `※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。\n` +
+          `URL：${window.location.href}`;
         copyText(text, document.getElementById("copyResultToast"));
       });
 
