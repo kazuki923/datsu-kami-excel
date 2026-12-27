@@ -1,0 +1,181 @@
+/* ==========================================================================
+   モヤほどく（moyahodoku.com）共通レスポンシブスタイル
+   Breakpoints:
+     - Mobile : <= 767px
+     - Tablet : 768px - 959px
+     - PC     : >= 960px
+   ========================================================================== */
+
+/* 1. 横はみ出し防止（position: sticky を壊さないよう clip を使用） */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* 2. 共通コンテナ幅 */
+.mh-sim-shell {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .mh-sim-shell {
+    max-width: 48rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .mh-sim-shell {
+    max-width: 1120px;
+  }
+}
+
+/* 3. シミュレーター2カラムレイアウト（PC 960px以上：左入力・右sticky結果） */
+.mh-sim-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mh-sim-inputs,
+.mh-sim-results {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .mh-sim-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .mh-sim-sticky {
+    position: sticky;
+    top: 2.75rem;
+  }
+
+  /* 初期状態でhiddenの結果エリアもPCでは最初から右カラムに表示 */
+  .mh-sim-results.hidden {
+    display: block !important;
+  }
+
+  /* PCでは「結果を見る」ボタンや固定ミニバー・戻るバーを非表示 */
+  .mh-pc-hide {
+    display: none !important;
+  }
+}
+
+/* 4. PC向け2〜3列グリッド（縦長抑制） */
+@media (min-width: 960px) {
+  .mh-grid-2-pc {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+
+  .mh-grid-3-pc {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+
+  .mh-model-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .mh-model-grid > article {
+    border: 1px solid #e4ded2 !important;
+    border-radius: 0.75rem;
+    padding: 0.875rem !important;
+    background-color: #f7f5f0;
+  }
+}
+
+/* 5. スマホ向け最適化（767px以下） */
+@media (max-width: 767px) {
+  /* タブ・短いリンク列は窮屈に折り返さず横スワイプ */
+  .mh-swipe-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .mh-swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mh-swipe-row > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* 選択肢・操作ボタンのタップ領域（高さ44px以上目安） */
+  .mh-tap-target {
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 横並びカードや比較欄を1カラムに統一 */
+  .mh-mobile-1col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* 選択肢ボタン等を2列グリッドに整える */
+  .mh-mobile-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* スマホで横並びFlexを縦積みにする */
+  .mh-mobile-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* 長い見出しやラベルの強制nowrap解除（横はみ出し防止） */
+  .mh-wrap-mobile {
+    white-space: normal !important;
+  }
+
+  /* モデルケース一覧の縦積み余白調整 */
+  .mh-model-grid > article {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.625rem;
+  }
+
+  .mh-model-grid > article > button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* 6. 印刷時（A4稟議レポート）は常に1カラム・sticky解除 */
+@media print {
+  .mh-sim-shell {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .mh-sim-grid {
+    display: block !important;
+  }
+
+  .mh-sim-sticky {
+    position: static !important;
+  }
+
+  .mh-sim-results.hidden {
+    display: block !important;
+  }
+}

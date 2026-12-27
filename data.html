@@ -24,10 +24,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/responsive.css" />
   <style>
     body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: #f7f5f0;
       color: #2f2c29;
-      overflow-x: hidden; }
+      overflow-x: clip; }
     .num-tabular { font-variant-numeric: tabular-nums; }
   </style>
 </head>
@@ -37,13 +38,13 @@
   </div>
 
   <header class="bg-[#2c5f8a] text-white py-4 px-4 shadow-md">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+    <div class="mh-sim-shell mx-auto flex items-center justify-between gap-2">
       <a href="./" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200"><span>モヤほどく</span><span class="ml-2 text-[11px] font-bold text-blue-200/90">moyahodoku.com</span></a>
       <a href="./" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
+  <main class="flex-1 mh-sim-shell w-full mx-auto px-4 py-8 space-y-6">
 
     <!-- タイトル -->
     <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -60,6 +61,7 @@
     <!-- 1. シミュレーター採用初期値テーブル -->
     <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-5 sm:p-7 shadow-sm space-y-4">
       <h2 class="text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-3">1. シミュレーター採用初期値（モデル設定）</h2>
+      <p class="sm:hidden text-[11px] font-bold text-[#7a736b] mb-1.5">← 表は横にスクロールできます →</p>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[600px] text-xs sm:text-sm border-collapse">
           <thead>
@@ -143,6 +145,7 @@
       <p class="text-xs text-[#5c564f] leading-relaxed">
         下表のうち「時給（業種別・法定福利費込み）」「月間総労働時間」「アナログ業務の平均時間」「デジタル化による業界平均削減率」は公的統計が存在しないため、公的統計の確認値と個別事例・民間調べの参考値を明確に分けて記載しています。
       </p>
+      <p class="sm:hidden text-[11px] font-bold text-[#7a736b] mb-1.5">← 表は横にスクロールできます →</p>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[780px] text-xs border-collapse">
           <thead>
@@ -265,7 +268,7 @@
       <p class="text-xs text-[#5c564f] leading-relaxed">
         特定企業名・製品名に依存しない、中小企業向けクラウド業務システム一般の導入アプローチ別レンジです。
       </p>
-      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+      <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
         <div class="bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-4 space-y-1.5">
           <h3 class="font-black text-[#2c5f8a]">① 既製クラウドサービス（汎用SaaS）</h3>
           <p class="text-[#4a4540]"><strong>初期：</strong>0〜10万円程度（設定代行込み0〜30万円、勤怠系10〜50万円、グループウェア無料〜30万円）</p>
@@ -338,7 +341,7 @@
   </main>
 
   <footer class="bg-[#2f2c29] text-[#8a8279] text-xs py-6 px-4 mt-8">
-    <div class="max-w-4xl mx-auto space-y-3 text-center">
+    <div class="mh-sim-shell mx-auto space-y-3 text-center">
       <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <a href="./" class="hover:text-white transition-colors">トップ</a>
         <a href="construction/" class="hover:text-white transition-colors">建設業</a>

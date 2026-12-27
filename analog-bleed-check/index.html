@@ -798,7 +798,68 @@
         padding: 28px 26px;
       }
     }
+
+    .mh-bleed-left,
+    .mh-bleed-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .calc-formula-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+    }
+    .calc-formula-note summary::-webkit-details-marker {
+      display: none;
+    }
+    .calc-formula-note[open] .formula-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (max-width: 767px) {
+      .radio-grid {
+        grid-template-columns: 1fr;
+      }
+      .share-actions {
+        grid-template-columns: 1fr;
+      }
+      .radio-card,
+      .btn-copy,
+      .btn-x-post,
+      .check-card,
+      .cta-button {
+        min-height: 44px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .header-inner,
+      .sticky-inner,
+      .main-container {
+        max-width: 1120px;
+      }
+      .main-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .mh-bleed-right {
+        position: sticky;
+        top: 100px;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="../assets/responsive.css" />
 </head>
 <body>
 
@@ -839,6 +900,7 @@
   </section>
 
   <main class="main-container">
+    <div class="mh-bleed-left">
 
     <!-- Section A: Basic Parameters -->
     <section class="section-card" aria-labelledby="section-a-title">
@@ -969,7 +1031,9 @@
         </label>
       </div>
     </section>
+    </div><!-- /.mh-bleed-left -->
 
+    <div class="mh-bleed-right">
     <!-- Diagnosis & Warnings -->
     <section class="section-card" aria-labelledby="section-diag-title">
       <div class="section-header">
@@ -983,10 +1047,12 @@
 
       <p id="tenYearNote" class="ten-year-note" aria-live="polite"></p>
 
-      <div class="calc-formula-note">
-        <strong>試算ロジック：</strong>
-        年間損失時間 = (1日あたり作業分 ÷ 60) × 20営業日 × 12ヶ月 × 対象人数 ／ 営業日換算 = 年間損失時間 ÷ 8時間 ／ 年間損失額 = 年間損失時間 × 想定時給
-      </div>
+      <details class="calc-formula-note">
+        <summary><span>試算ロジック・算出前提を見る</span><span>▾</span></summary>
+        <div class="formula-body">
+          年間損失時間 = (1日あたり作業分 ÷ 60) × 20営業日 × 12ヶ月 × 対象人数 ／ 営業日換算 = 年間損失時間 ÷ 8時間 ／ 年間損失額 = 年間損失時間 × 想定時給
+        </div>
+      </details>
     </section>
 
     <!-- Share & Copy -->
@@ -1023,6 +1089,7 @@
       <p id="ctaDesc" class="cta-desc">まずは定型的な手入力・転記から自動化し、本来業務の時間を確保しましょう。</p>
       <a href="#" id="ctaButton" class="cta-button">まずはExcel・手入力から脱出する『業務自動化（RPA）資料』を見る</a>
     </section>
+    </div><!-- /.mh-bleed-right -->
 
   </main>
 

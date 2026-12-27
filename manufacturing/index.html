@@ -78,12 +78,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f7f5f0;
       color: #2f2c29;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
     .num-tabular {
@@ -171,7 +172,7 @@
     <p id="printConditionSummary" class="text-[9.5pt] font-bold text-[#4a4540] mt-1.5 bg-[#efeae0] p-2 rounded"></p>
   </div>
 
-  <div id="mainContainer" class="max-w-lg mx-auto px-3.5 pt-3.5 safe-pb">
+  <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 safe-pb">
 
     <!-- ヘッダー（印刷時は非表示） -->
     <header class="no-print bg-[#2c5f8a] text-white rounded-2xl p-5 mb-3.5 shadow-lg">
@@ -195,6 +196,8 @@
 
     <main>
 
+    <div class="mh-sim-grid">
+    <div class="mh-sim-inputs space-y-4">
     <!-- コンパクト1行プリセットバー＋代表4クイックチップ -->
     <section id="presetSelectorSection" class="no-print bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-3 mb-3.5 shadow-sm">
       <div class="flex items-center justify-between gap-2">
@@ -207,7 +210,7 @@
             解除
           </button>
           <button type="button" id="openPresetDrawerBtn"
-            class="bg-[#efeae0] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#e4ded2] text-xs font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
+            class="mh-tap-target bg-[#efeae0] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#e4ded2] text-xs font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
             <span>20業態から選ぶ</span>
             <svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -217,20 +220,20 @@
       </div>
 
       <!-- 代表4パターンのワンタップクイックチップ -->
-      <div class="grid grid-cols-4 gap-1.5 mt-2 pt-2 border-t border-[#ebe5da]">
-        <button type="button" data-quick-preset="machining-small" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">町工場・切削</button>
-        <button type="button" data-quick-preset="sheet-metal" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">板金・溶接</button>
-        <button type="button" data-quick-preset="food-factory" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">食品・包装</button>
-        <button type="button" data-quick-preset="mid-factory" class="quick-chip-btn py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">中堅・多品種</button>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-[#ebe5da]">
+        <button type="button" data-quick-preset="machining-small" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">町工場・切削</button>
+        <button type="button" data-quick-preset="sheet-metal" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">板金・溶接</button>
+        <button type="button" data-quick-preset="food-factory" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">食品・包装</button>
+        <button type="button" data-quick-preset="mid-factory" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f7f5f0] hover:bg-[#eef3f7] text-[#5c564f] text-[11px] font-extrabold truncate cursor-pointer border border-[#e4ded2]/80">中堅・多品種</button>
       </div>
 
       <!-- 20業態選択ドロワー（初期非表示） -->
       <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-[#e4ded2]">
-        <div class="flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
-          <button type="button" data-cat="all" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer">すべて(20)</button>
-          <button type="button" data-cat="small" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">町工場・加工</button>
-          <button type="button" data-cat="process" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">組立・食品・印刷</button>
-          <button type="button" data-cat="mid" class="cat-tab-btn px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">中堅工場・多品種</button>
+        <div class="mh-swipe-row flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
+          <button type="button" data-cat="all" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer">すべて(20)</button>
+          <button type="button" data-cat="small" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">町工場・加工</button>
+          <button type="button" data-cat="process" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">組立・食品・印刷</button>
+          <button type="button" data-cat="mid" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#efeae0] text-[#4a4540] hover:bg-slate-200 cursor-pointer">中堅工場・多品種</button>
         </div>
         <div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
       </div>
@@ -244,7 +247,7 @@
         <div class="flex justify-between items-center gap-2 mb-2.5">
           <label for="empRange" class="text-sm sm:text-base font-black text-[#2f2c29] flex items-center gap-1.5">
             <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q1</span>
-            <span class="whitespace-nowrap">全体の従業員数（現場＋事務）は？</span>
+            <span class="mh-wrap-mobile sm:whitespace-nowrap">全体の従業員数（現場＋事務）は？</span>
           </label>
           <span id="empVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">12名</span>
         </div>
@@ -255,11 +258,11 @@
           <button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
             class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#f7f5f0] hover:bg-[#efeae0] active:bg-slate-200 border border-[#d6cfc2] text-xl font-black text-[#4a4540] flex items-center justify-center select-none cursor-pointer">＋</button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
-          <button type="button" data-preset-target="empRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">3名</button>
-          <button type="button" data-preset-target="empRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">10名</button>
-          <button type="button" data-preset-target="empRange" data-preset-val="25" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">25名</button>
-          <button type="button" data-preset-target="empRange" data-preset-val="80" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">80名</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+          <button type="button" data-preset-target="empRange" data-preset-val="3" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">3名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="10" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">10名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="25" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">25名</button>
+          <button type="button" data-preset-target="empRange" data-preset-val="80" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">80名</button>
         </div>
       </div>
 
@@ -268,7 +271,7 @@
         <div class="flex justify-between items-center gap-2 mb-2.5">
           <label for="usersRange" class="text-sm sm:text-base font-black text-[#2f2c29] flex items-center gap-1.5">
             <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q2</span>
-            <span class="whitespace-nowrap">受発注・日報・在庫集計の担当は？</span>
+            <span class="mh-wrap-mobile sm:whitespace-nowrap">受発注・日報・在庫集計の担当は？</span>
           </label>
           <span id="usersVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">3名</span>
         </div>
@@ -279,11 +282,11 @@
           <button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
             class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#f7f5f0] hover:bg-[#efeae0] active:bg-slate-200 border border-[#d6cfc2] text-xl font-black text-[#4a4540] flex items-center justify-center select-none cursor-pointer">＋</button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
-          <button type="button" data-preset-target="usersRange" data-preset-val="1" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1名</button>
-          <button type="button" data-preset-target="usersRange" data-preset-val="3" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">3名</button>
-          <button type="button" data-preset-target="usersRange" data-preset-val="5" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">5名</button>
-          <button type="button" data-preset-target="usersRange" data-preset-val="10" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">10名</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+          <button type="button" data-preset-target="usersRange" data-preset-val="1" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="3" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">3名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="5" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">5名</button>
+          <button type="button" data-preset-target="usersRange" data-preset-val="10" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">10名</button>
         </div>
       </div>
 
@@ -292,7 +295,7 @@
         <div class="flex justify-between items-center gap-2 mb-2.5">
           <label for="dailyRange" class="text-sm sm:text-base font-black text-[#2f2c29] flex items-center gap-1.5">
             <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q3</span>
-            <span class="whitespace-nowrap">1人・1日のFAX転記／日報時間は？</span>
+            <span class="mh-wrap-mobile sm:whitespace-nowrap">1人・1日のFAX転記／日報時間は？</span>
           </label>
           <span id="dailyVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">1.5時間</span>
         </div>
@@ -303,11 +306,11 @@
           <button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日次時間を増やす"
             class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#f7f5f0] hover:bg-[#efeae0] active:bg-slate-200 border border-[#d6cfc2] text-xl font-black text-[#4a4540] flex items-center justify-center select-none cursor-pointer">＋</button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
-          <button type="button" data-preset-target="dailyRange" data-preset-val="0.5" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">0.5h</button>
-          <button type="button" data-preset-target="dailyRange" data-preset-val="1.0" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1.0h</button>
-          <button type="button" data-preset-target="dailyRange" data-preset-val="1.5" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1.5h</button>
-          <button type="button" data-preset-target="dailyRange" data-preset-val="2.5" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">2.5h</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+          <button type="button" data-preset-target="dailyRange" data-preset-val="0.5" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">0.5h</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="1.0" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1.0h</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="1.5" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">1.5h</button>
+          <button type="button" data-preset-target="dailyRange" data-preset-val="2.5" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">2.5h</button>
         </div>
       </div>
 
@@ -316,7 +319,7 @@
         <div class="flex justify-between items-center gap-2 mb-2.5">
           <label for="costRange" class="text-sm sm:text-base font-black text-[#2f2c29] flex items-center gap-1.5">
             <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q4</span>
-            <span class="whitespace-nowrap">月末の原価・在庫・請求締め処理は？</span>
+            <span class="mh-wrap-mobile sm:whitespace-nowrap">月末の原価・在庫・請求締め処理は？</span>
           </label>
           <span id="costVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">24時間</span>
         </div>
@@ -327,11 +330,11 @@
           <button type="button" data-step-target="costRange" data-step-delta="2" aria-label="月末時間を増やす"
             class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#f7f5f0] hover:bg-[#efeae0] active:bg-slate-200 border border-[#d6cfc2] text-xl font-black text-[#4a4540] flex items-center justify-center select-none cursor-pointer">＋</button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5 mt-2.5">
-          <button type="button" data-preset-target="costRange" data-preset-val="12" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">12h</button>
-          <button type="button" data-preset-target="costRange" data-preset-val="20" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">20h</button>
-          <button type="button" data-preset-target="costRange" data-preset-val="36" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">36h</button>
-          <button type="button" data-preset-target="costRange" data-preset-val="60" class="preset-btn py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">60h</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+          <button type="button" data-preset-target="costRange" data-preset-val="12" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">12h</button>
+          <button type="button" data-preset-target="costRange" data-preset-val="20" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">20h</button>
+          <button type="button" data-preset-target="costRange" data-preset-val="36" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">36h</button>
+          <button type="button" data-preset-target="costRange" data-preset-val="60" class="preset-btn mh-tap-target py-1.5 rounded-lg bg-[#efeae0] hover:bg-[#eef3f7] active:bg-blue-100 text-[#5c564f] text-xs font-extrabold cursor-pointer">60h</button>
         </div>
       </div>
 
@@ -343,12 +346,12 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" id="btnPaperExcel" data-method="paper_excel"
-            class="method-btn border-2 border-[#2c5f8a] bg-[#eef3f7] text-[#2c5f8a] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
+            class="method-btn mh-tap-target flex-col border-2 border-[#2c5f8a] bg-[#eef3f7] text-[#2c5f8a] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
             <span class="block">紙・FAX・Excel中心</span>
             <span class="inline-block mt-1 text-[11px] font-bold bg-[#fdfcf9] px-2 py-0.5 rounded-full">削減目安 30%</span>
           </button>
           <button type="button" id="btnPartialApp" data-method="partial_app"
-            class="method-btn border-2 border-[#e4ded2] bg-[#fdfcf9] text-[#5c564f] hover:border-[#d6cfc2] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
+            class="method-btn mh-tap-target flex-col border-2 border-[#e4ded2] bg-[#fdfcf9] text-[#5c564f] hover:border-[#d6cfc2] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
             <span class="block">一部生産・販売管理ソフト併用</span>
             <span class="inline-block mt-1 text-[11px] font-bold bg-[#efeae0] px-2 py-0.5 rounded-full">削減目安 15%</span>
           </button>
@@ -383,9 +386,9 @@
       </details>
 
       <!-- 結果表示トリガー -->
-      <div class="pt-1">
+      <div class="pt-1 mh-pc-hide">
         <button type="button" id="diagnoseBtn"
-          class="w-full bg-gradient-to-r from-[#c8643c] to-[#c8643c] hover:from-[#b05430] hover:to-[#b91c1c] active:scale-[0.99] text-white font-black text-base sm:text-lg py-4 px-4 rounded-xl shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all">
+          class="mh-tap-target w-full bg-gradient-to-r from-[#c8643c] to-[#c8643c] hover:from-[#b05430] hover:to-[#b91c1c] active:scale-[0.99] text-white font-black text-base sm:text-lg py-4 px-4 rounded-xl shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all">
           <span>30秒診断の結果を見る</span>
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -394,11 +397,13 @@
       </div>
     </section>
 
+        </div><!-- /.mh-sim-inputs -->
+
     <!-- 結果表示エリア -->
-    <div id="resultWrapper" class="hidden mt-5 space-y-4">
+    <div id="resultWrapper" class="hidden mh-sim-results mh-sim-sticky mt-2 lg:mt-0 space-y-4">
 
       <!-- 入力に戻るバー（印刷時は非表示） -->
-      <div class="no-print flex items-center justify-between bg-[#fdfcf9] border border-[#e4ded2] rounded-xl px-3.5 py-2.5 shadow-sm">
+      <div class="no-print mh-pc-hide flex items-center justify-between bg-[#fdfcf9] border border-[#e4ded2] rounded-xl px-3.5 py-2.5 shadow-sm">
         <span class="text-xs font-extrabold text-[#5c564f]">条件を変えて再計算できます</span>
         <button type="button" id="backToInputBtn"
           class="text-xs font-black text-[#2c5f8a] hover:text-[#c8643c] underline cursor-pointer whitespace-nowrap">
@@ -422,7 +427,7 @@
             3年間累積：<span id="threeYearMan" class="num-tabular text-[#f6e3c5] underline decoration-2">約0.0万円</span> の改善余地目安
           </div>
 
-          <div class="mt-3 pt-3 border-t border-[#e2dad0] grid grid-cols-3 gap-1.5 text-center">
+          <div class="mt-3 pt-3 border-t border-[#e2dad0] grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
             <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-lg py-2 px-1">
               <div class="text-[10px] font-bold text-[#6b655e]">保守的（50%換算）</div>
               <div id="scenarioConservative" class="num-tabular text-xs sm:text-sm font-black text-[#2f2c29] mt-0.5">約0.0万円</div>
@@ -456,7 +461,7 @@
             <span class="bg-slate-800 text-white text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
             <h3 class="text-xs font-black text-[#2f2c29]">同じ数字でも、立場によって見えている景色が違います</h3>
           </div>
-          <div class="grid sm:grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-2.5">
             <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-4">
               <div class="text-xs font-black text-[#2c5f8a] mb-1">経営者から見たこの数字</div>
               <p class="text-[11px] text-[#5c564f] leading-relaxed">
@@ -475,7 +480,7 @@
         <!-- スマホ→PC引き継ぎボタン -->
         <div class="no-print mb-4 text-center">
           <button type="button" id="copyPcMemoBtn"
-            class="w-full bg-[#fdfcf9] hover:bg-[#eef3f7] active:scale-[0.99] text-[#2c5f8a] border-2 border-[#2c5f8a] font-black text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-sm">
+            class="mh-tap-target w-full bg-[#fdfcf9] hover:bg-[#eef3f7] active:scale-[0.99] text-[#2c5f8a] border-2 border-[#2c5f8a] font-black text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-sm">
             <span>📱💻 この試算結果を会社PCやメモ用にコピーする</span>
           </button>
           <p class="mt-1 text-[10.5px] font-bold text-[#6b655e]">試算数字とURLをまとめてコピー。メールやメモに貼ってPCで開けます。</p>
@@ -505,7 +510,7 @@
             <!-- ② A4印刷 & ③ 稟議書シート表示 -->
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="printReportBtn"
-                class="w-full bg-[#2c5f8a] hover:bg-[#234d70] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-3.5 px-2 rounded-xl shadow-md shadow-blue-900/15 flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-3.5 px-2 rounded-xl shadow-md shadow-blue-900/15 flex items-center justify-center gap-1.5 cursor-pointer transition-all">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                 </svg>
@@ -518,10 +523,10 @@
             </div>
 
             <!-- ④ URLコピー & ⑤ X投稿 -->
-            <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
               <div class="flex flex-col">
                 <button type="button" id="copyUrlBtn"
-                  class="w-full bg-[#fdfcf9] hover:bg-sky-50 active:scale-[0.99] text-[#2c5f8a] border border-sky-300 font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                  class="mh-tap-target w-full bg-[#fdfcf9] hover:bg-sky-50 active:scale-[0.99] text-[#2c5f8a] border border-sky-300 font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
                   </svg>
@@ -534,7 +539,7 @@
 
               <div class="flex flex-col">
                 <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"
-                  class="w-full bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors no-underline">
+                  class="mh-tap-target w-full bg-slate-700 hover:bg-slate-800 active:scale-[0.99] text-white font-black text-xs sm:text-[13px] py-3 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors no-underline">
                   <svg class="w-3.5 h-3.5 shrink-0 fill-current" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                   </svg>
@@ -565,6 +570,8 @@
 
     </div>
 
+        </div><!-- /.mh-sim-grid -->
+
     <!-- 印刷時専用フッター根拠表示 -->
     <div class="print-only mt-4 pt-2 border-t border-[#d6cfc2] text-[8.5pt] text-[#5c564f] leading-snug">
       <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
@@ -586,7 +593,7 @@
           <p class="text-[11px] text-[#6b655e] font-medium mb-2 leading-relaxed">
             製造・町工場の代表的な20業態・規模における標準的な事務作業時間と年間削減目安です。「この条件で試算」を押すと上のシミュレーターに数値が自動セットされます。
           </p>
-          <div id="seoModelListContainer" class="divide-y divide-slate-100">
+          <div id="seoModelListContainer" class="mh-model-grid divide-y divide-slate-100 lg:divide-y-0">
             <article class="py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#8a8279] num-tabular">01.</span><h3 class="text-xs font-black text-[#2f2c29] truncate">町工場・金属切削加工（5名・担当2名）</h3></div>

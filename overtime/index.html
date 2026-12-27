@@ -43,12 +43,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f7f5f0;
       color: #2f2c29;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
     .num-tabular { font-variant-numeric: tabular-nums; }
@@ -92,7 +93,7 @@
     ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
-  <div class="max-w-lg w-full mx-auto px-3.5 pt-5 pb-8 flex-1">
+  <div class="mh-sim-shell w-full mx-auto px-3.5 sm:px-6 pt-5 pb-8 flex-1">
     <header class="bg-[#2c5f8a] text-white rounded-2xl p-5 mb-4 shadow-lg">
       <div class="flex items-center justify-between gap-2 mb-2">
         <a href="../" class="inline-block text-[11px] font-bold text-blue-100 hover:text-white underline">← トップへ</a>
@@ -108,9 +109,9 @@
       🚧 本計算機は現在<strong>作成中（簡易β版）</strong>です。基本的な概算試算はご利用いただけますが、機能や解説を順次拡充予定です。
     </div>
 
-    <main>
+    <main class="mh-sim-grid">
       <!-- 3スライダー -->
-      <section class="bg-[#fdfcf9] rounded-2xl p-4 sm:p-5 border border-[#e4ded2] shadow-sm space-y-5">
+      <section class="mh-sim-inputs bg-[#fdfcf9] rounded-2xl p-4 sm:p-5 border border-[#e4ded2] shadow-sm space-y-5">
         <div>
           <div class="flex justify-between items-center mb-2">
             <label for="peopleRange" class="text-sm font-black text-[#2f2c29]">対象人数</label>
@@ -135,10 +136,10 @@
             <span id="wageVal" class="num-tabular text-lg font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">2,027円</span>
           </div>
           <input type="range" id="wageRange" min="1100" max="4000" step="1" value="2027" class="thumb-slider" />
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="px-2.5 py-1 rounded bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[10px] font-bold text-[#4a4540] cursor-pointer">パート 1,482円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2.5 py-1 rounded bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[10px] font-bold text-[#4a4540] cursor-pointer">一般労働者 2,027円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2.5 py-1 rounded bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[10px] font-bold text-[#4a4540] cursor-pointer">小規模目安 2,300円</button>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">パート 1,482円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">一般労働者 2,027円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">小規模目安 2,300円</button>
           </div>
           <label class="mt-3 flex items-start gap-2 cursor-pointer select-none text-xs">
             <input type="checkbox" id="socInsCheck" class="w-4 h-4 mt-0.5 accent-[#2c5f8a] rounded cursor-pointer" />
@@ -148,13 +149,13 @@
       </section>
 
       <!-- 結果 -->
-      <section class="mt-4 bg-[#fdfcf9] border border-[#d8cfc0] rounded-2xl p-4 sm:p-5 shadow-md text-center" aria-live="polite">
+      <section class="mh-sim-results mh-sim-sticky bg-[#fdfcf9] border border-[#d8cfc0] rounded-2xl p-4 sm:p-5 shadow-md text-center" aria-live="polite">
         <div class="bg-[#f7f4ec] rounded-xl p-4 border border-[#e2dad0]">
           <div id="resultHeaderLabel" class="text-[11px] font-black text-[#c8643c]">年間の残業代（現金支出目安・法定福利費別）</div>
           <div class="num-tabular text-3xl sm:text-4xl font-black text-[#c8643c] tracking-tight my-1">
             約<span id="totalMan">656.7</span>万円
           </div>
-          <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-center">
             <div class="bg-[#fdfcf9] rounded-lg border border-[#e4ded2] py-2 px-1">
               <div class="text-[10px] font-bold text-[#6b655e]">60hまで（1.25倍）</div>
               <div id="under60Man" class="num-tabular text-sm font-black text-[#2f2c29] mt-0.5">約547.3万円</div>
@@ -177,7 +178,7 @@
 
         <p class="mt-2.5 text-[10px] text-[#8a8279]">※2023年4月〜 中小企業も月60時間超は割増率1.50倍以上（深夜・休日割増や固定残業代制は別途）</p>
 
-        <button type="button" id="copyBtn" class="mt-3 bg-[#c8643c] hover:bg-[#b05430] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors">
+        <button type="button" id="copyBtn" class="mh-tap-target w-full sm:w-auto mt-3 bg-[#c8643c] hover:bg-[#b05430] text-white text-xs font-black px-5 py-2.5 rounded-xl cursor-pointer transition-colors">
           📋 試算メモをコピー
         </button>
         <div id="copyToast" class="hidden mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</div>
