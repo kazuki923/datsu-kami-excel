@@ -87,7 +87,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/responsive.css" />
   <style>
     html, body {
@@ -98,6 +98,14 @@
       background-color: #f7f5f0;
       color: #2f2c29;
     }
+    .font-serif-heading {
+      font-family: 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+    }
+    @media (min-width: 960px) {
+      .mh-span-2-pc {
+        grid-column: span 2 / span 2;
+      }
+    }
     .hero-grid-bg {
       background-color: #f1ede4;
       background-image:
@@ -106,7 +114,7 @@
       background-size: 20px 20px;
     }
     .num-tabular { font-variant-numeric: tabular-nums; }
-    /* カスタムスライダー */
+    /* カスタムスライダー（スマホでも指で掴みやすいサイズ） */
     input[type="range"].thumb-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -120,25 +128,25 @@
     input[type="range"].thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #fdfcf9;
       border: 6px solid #c8643c;
-      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.2);
+      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.22);
       cursor: pointer;
       transition: transform 0.1s ease;
     }
     input[type="range"].thumb-slider::-webkit-slider-thumb:active {
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
     input[type="range"].thumb-slider::-moz-range-thumb {
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #fdfcf9;
       border: 6px solid #c8643c;
-      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.2);
+      box-shadow: 0 2px 6px rgba(47, 44, 41, 0.22);
       cursor: pointer;
     }
     /* details/summary のデフォルトマーカー調整 */
@@ -155,8 +163,8 @@
 </head>
 <body class="text-[#2f2c29] antialiased flex flex-col min-h-screen">
 
-  <!-- 1. 上部固定PRバー（全ページ統一表記） -->
-  <div class="sticky top-0 z-40 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e4ded2] text-center text-[11px] font-bold text-[#7a736b] py-1.5 px-2">
+  <!-- 1. 上部PRバー（スマホでは画面を広く保つため固定しない） -->
+  <div class="sm:sticky sm:top-0 z-40 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e4ded2] text-center text-[11px] font-bold text-[#7a736b] py-1.5 px-2">
     ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
@@ -179,15 +187,15 @@
             </div>
           </a>
         </div>
-        <nav aria-label="ヘッダーナビゲーション" class="mh-swipe-row flex items-center gap-x-5 gap-y-1 text-xs font-bold text-[#4a4540]">
-          <a href="#checker" class="mh-tap-target px-2 sm:px-0 hover:text-[#2c5f8a] transition-colors">30秒試算</a>
-          <a href="#industry-tools" class="mh-tap-target px-2 sm:px-0 hover:text-[#2c5f8a] transition-colors">業界別ツール</a>
-          <a href="guide/" class="mh-tap-target px-2 sm:px-0 hover:text-[#2c5f8a] transition-colors">解説ガイド</a>
-          <a href="data.html" class="mh-tap-target px-2 sm:px-0 hover:text-[#2c5f8a] transition-colors">統計データ</a>
+        <nav aria-label="ヘッダーナビゲーション" class="flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1 text-xs font-bold text-[#4a4540]">
+          <a href="#checker" class="mh-tap-target px-1 sm:px-0 hover:text-[#2c5f8a] transition-colors whitespace-nowrap">30秒試算</a>
+          <a href="#industry-tools" class="mh-tap-target px-1 sm:px-0 hover:text-[#2c5f8a] transition-colors whitespace-nowrap">業界別ツール</a>
+          <a href="guide/" class="mh-tap-target px-1 sm:px-0 hover:text-[#2c5f8a] transition-colors whitespace-nowrap">解説ガイド</a>
+          <a href="data.html" class="mh-tap-target px-1 sm:px-0 hover:text-[#2c5f8a] transition-colors whitespace-nowrap">統計データ</a>
         </nav>
       </div>
 
-      <h1 class="text-xl sm:text-3xl font-black leading-snug tracking-tight text-[#2f2c29] mb-3">
+      <h1 class="font-serif-heading text-[22px] sm:text-3xl font-extrabold leading-snug tracking-tight text-[#2f2c29] mb-3.5">
         現場と経営のあいだにたまった<span class="inline-block">『言葉にできないモヤモヤ』を、</span><span class="inline-block">数字と構造でほどく。</span>
       </h1>
 
@@ -195,7 +203,7 @@
         紙・ハンコ・手作業・確認会議など、お互いに悪気はないのに噛み合わない実務の違和感を、30秒で可視化します。
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-4">
+      <div class="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
         <a href="#checker" class="mh-tap-target w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#c8643c] hover:bg-[#b05430] text-white font-black text-xs sm:text-sm px-6 py-3 rounded-xl shadow-sm transition-colors">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="4" y="2" width="16" height="20" rx="2"/>
@@ -209,7 +217,7 @@
           </svg>
           <span>まずは30秒で試算する ↓</span>
         </a>
-        <a href="#industry-tools" class="text-xs sm:text-sm font-bold text-[#2c5f8a] hover:underline px-1">
+        <a href="#industry-tools" class="mh-tap-target w-full sm:w-auto inline-flex items-center justify-center text-xs sm:text-sm font-bold text-[#2c5f8a] hover:underline px-2 py-2">
           業界別ツール（7業種）を見る →
         </a>
       </div>
@@ -224,13 +232,16 @@
     <div class="space-y-6 sm:space-y-8">
       <!-- 3. 30秒簡易チェッカー -->
       <section id="checker" class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm">
-        <div class="flex items-center gap-2 mb-5 sm:mb-6">
-          <span class="bg-[#2c5f8a] text-white text-[11px] font-black px-2 py-0.5 rounded shrink-0">STEP 1</span>
-          <svg class="w-4 h-4 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-          <h2 class="text-[15px] sm:text-lg font-black text-[#2f2c29]">30秒・全業界共通チェッカー</h2>
+        <div class="mb-5 sm:mb-6">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#2c5f8a] text-white text-[11px] font-black px-2.5 py-0.5 rounded-md shrink-0">STEP 1</span>
+            <svg class="w-4 h-4 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <h2 class="text-[15px] sm:text-lg font-black text-[#2f2c29]">30秒・全業界共通チェッカー</h2>
+          </div>
+          <p class="text-xs text-[#6b655e] mt-1.5">人数と1日のムダ時間を動かすだけで、年間の時間価値をすぐ試算できます。</p>
         </div>
 
         <div class="mh-sim-grid">
@@ -288,8 +299,8 @@
           <!-- 右カラム（PC時はsticky追従）：試算結果＋コピー -->
           <div class="mh-sim-results mh-sim-sticky space-y-4">
             <div class="bg-[#f7f4ec] border border-[#ddd4c4] rounded-2xl p-5 sm:p-6 text-center" aria-live="polite">
-              <div id="miniFormulaLabel" class="text-[11px] sm:text-xs font-bold text-[#6b655e] mb-2">
-                年間コスト目安（削減率30%・時給2,300円・240日）
+              <div id="miniFormulaLabel" class="text-[11px] sm:text-xs font-bold text-[#6b655e] mb-2 leading-relaxed">
+                年間コスト目安（<span class="whitespace-nowrap">削減率30%</span>・<span class="whitespace-nowrap">時給2,300円</span>・<span class="whitespace-nowrap">240日</span>）
               </div>
               <div class="num-tabular text-3xl sm:text-5xl font-black text-[#c8643c] tracking-tight my-2">
                 年間 約<span id="miniAnnualMan">74.5</span>万円
@@ -319,8 +330,8 @@
 
               <!-- 適正投資レンジ -->
               <div class="mt-4 flex flex-wrap items-center justify-between gap-2 bg-[#fdfcf9] rounded-xl px-4 py-3 text-left">
-                <span class="text-[11px] font-bold text-[#6b655e]">適正投資目安</span>
-                <span id="miniBudgetBadge" class="text-xs font-black text-[#2c5f8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
+                <span class="text-[11px] font-bold text-[#6b655e] shrink-0">適正投資目安</span>
+                <span id="miniBudgetBadge" class="text-xs font-black text-[#2c5f8a]">既製SaaS／ノーコード<span class="whitespace-nowrap">（初期10〜80万円）</span></span>
               </div>
 
               <p class="mt-3 text-[11px] text-[#7a736b]">
@@ -341,24 +352,26 @@
 
       <!-- すれ違いをほどく共有メモ（試算直下に配置して導線を一本化） -->
       <section class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-6 md:p-7 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2.5">
-            <span class="bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded shrink-0">STEP 2</span>
-            <svg class="w-5 h-5 text-[#c8643c] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-            <h2 class="text-base sm:text-lg font-black text-[#2f2c29]">すれ違いをほどく共有メモ</h2>
+        <div class="mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded-md shrink-0">STEP 2</span>
+              <svg class="w-4 h-4 text-[#c8643c] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <h2 class="text-[15px] sm:text-lg font-black text-[#2f2c29]">すれ違いをほどく共有メモ</h2>
+            </div>
           </div>
-          <span class="text-[11px] font-bold text-[#7a736b]">上の試算数値が自動で入ります</span>
+          <p class="text-xs text-[#6b655e] mt-1.5">上の試算数値が自動で入ります。相手に合わせてそのままコピーして使えます。</p>
         </div>
 
         <div class="mh-swipe-row flex flex-wrap gap-2 mb-3">
-          <button type="button" data-tpl="boss" class="tpl-tab mh-tap-target bg-[#2c5f8a] text-white text-xs font-black px-4 py-2 rounded-lg cursor-pointer transition-colors">社長向け</button>
-          <button type="button" data-tpl="staff" class="tpl-tab mh-tap-target bg-[#efeae0] text-[#4a4540] text-xs font-black px-4 py-2 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
-          <button type="button" data-tpl="ringi" class="tpl-tab mh-tap-target bg-[#efeae0] text-[#4a4540] text-xs font-black px-4 py-2 rounded-lg cursor-pointer transition-colors">稟議書用</button>
+          <button type="button" data-tpl="boss" class="tpl-tab mh-tap-target bg-[#2c5f8a] text-white text-xs font-black px-3 sm:px-4 py-2 rounded-lg cursor-pointer transition-colors">社長向け</button>
+          <button type="button" data-tpl="staff" class="tpl-tab mh-tap-target bg-[#efeae0] text-[#4a4540] text-xs font-black px-3 sm:px-4 py-2 rounded-lg cursor-pointer transition-colors">現場スタッフ向け</button>
+          <button type="button" data-tpl="ringi" class="tpl-tab mh-tap-target bg-[#efeae0] text-[#4a4540] text-xs font-black px-3 sm:px-4 py-2 rounded-lg cursor-pointer transition-colors">稟議書用</button>
         </div>
 
-        <textarea id="tplText" readonly rows="4" class="w-full bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-3.5 text-xs sm:text-sm text-[#2f2c29] leading-relaxed mb-3 focus:outline-none">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
+        <textarea id="tplText" readonly rows="6" class="w-full bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-3.5 text-xs sm:text-sm text-[#2f2c29] leading-relaxed mb-3 focus:outline-none resize-none overflow-hidden">お疲れ様です。社内の紙・Excelの事務処理にかかる時間価値を試算したところ、年間で約74.5万円相当（3年間累積で約223.6万円相当）の規模になる目安が出ました。
 ※現金支出が直接減るものではなく、例外工数・紙代・ツール導入費・確認工数・並行運用は未控除の概算試算です。
 まずは無料トライアルや資料で費用対効果を比較検証してみたいので、一度相談させてください。</textarea>
         <div class="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -379,7 +392,7 @@
          ================================================================= -->
     <section id="industry-tools" class="space-y-6">
       <div>
-        <h2 class="text-base sm:text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-3">
+        <h2 class="font-serif-heading text-base sm:text-lg font-extrabold text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-3">
           業界別・課題別シミュレーター
         </h2>
         <p class="text-xs sm:text-sm text-[#5c564f] mt-1 pl-4">
@@ -400,7 +413,7 @@
             </span>
             <div class="min-w-0">
               <h3 class="text-sm sm:text-base font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">建設業・工務店版</h3>
-              <p class="text-xs text-[#6b655e] mt-1">紙日報・見積の二重入力（20業種）</p>
+              <p class="text-xs text-[#6b655e] mt-1">紙日報・見積の二重入力（20業態）</p>
             </div>
           </div>
           <div class="mt-3 pl-12 text-xs font-black text-[#c8643c]">試算する →</div>
@@ -518,6 +531,23 @@
           </div>
           <div class="mt-3 pl-12 text-xs font-black text-[#c8643c]">試算する →</div>
         </a>
+
+        <a href="#checker" class="mh-span-2-pc bg-[#f7f4ec] border border-dashed border-[#cfc7b8] hover:border-[#2c5f8a] rounded-2xl p-4 sm:p-5 transition-all flex flex-col justify-between group">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-xl bg-[#fdfcf9] border border-[#ddd4c4] text-[#2c5f8a] flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-black text-[#2f2c29] group-hover:text-[#2c5f8a]">その他の業種・どの業種か迷ったら</h3>
+              <p class="text-xs text-[#6b655e] mt-1">上の「30秒・全業界共通チェッカー」で人数と時間からすぐに試算できます。まずは大まかな規模感をつかみたい方にもおすすめです。</p>
+            </div>
+          </div>
+          <div class="mt-3 pl-12 text-xs font-black text-[#2c5f8a]">30秒チェッカーへ戻る ↑</div>
+        </a>
       </div>
 
       <!-- その他の特化診断・解説ガイド -->
@@ -568,7 +598,7 @@
       <section class="space-y-4">
         <div>
           <span class="text-[11px] font-black tracking-wider text-[#7a736b] uppercase">PERSPECTIVE</span>
-          <h2 class="text-base sm:text-lg font-black text-[#1f1d1a] mt-0.5">同じ数字でも、立場によって見えている景色が違います</h2>
+          <h2 class="font-serif-heading text-base sm:text-lg font-extrabold text-[#1f1d1a] mt-0.5">同じ数字でも、立場によって見えている景色が違います</h2>
         </div>
 
         <!-- すれ違いのミニ図解（スマホ・PC共通で崩れない3ブロック構成） -->
@@ -664,12 +694,19 @@
 
       <!-- 規模別の動的ヒント＆モヤモヤが晴れたあとの3つの選択肢 -->
       <section class="space-y-6">
-        <div id="diagnosisMsg" class="bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-xl p-4 text-xs sm:text-sm font-bold text-[#1f1d1a] leading-relaxed">💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</div>
+        <div id="diagnosisMsg" class="flex items-start gap-2.5 bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-xl p-4 text-xs sm:text-sm font-bold text-[#1f1d1a] leading-relaxed">
+          <svg class="w-4 h-4 text-[#2c5f8a] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+          <span id="diagnosisMsgText">1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。</span>
+        </div>
 
         <!-- 試算結果に応じた具体的な次のアクション -->
         <div id="nextActionBox">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="text-sm sm:text-base font-black text-[#1f1d1a]">規模・課題別のおすすめの始め方</h2>
+            <h2 class="font-serif-heading text-sm sm:text-base font-extrabold text-[#1f1d1a]">規模・課題別のおすすめの始め方</h2>
             <span id="nextActionBadge" class="text-xs font-bold text-[#2c5f8a] bg-[#eef3f7] px-3 py-0.5 rounded-full">1〜3名規模向け</span>
           </div>
           <div id="nextActionLinks" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-left">
@@ -685,7 +722,7 @@
         </div>
 
         <div id="ctaGrid" class="pt-4 border-t border-[#e4ded2]">
-          <p class="text-sm sm:text-base font-black text-[#1f1d1a] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
+          <p class="font-serif-heading text-sm sm:text-base font-extrabold text-[#1f1d1a] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
           <p class="text-xs sm:text-sm text-[#524d46] mb-4">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
           <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3.5 text-left">
             <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-5">
@@ -896,9 +933,9 @@
       ];
 
       const DIAGNOSIS_TEXT = {
-        small: "💡 1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。",
-        medium: "💡 4〜10名規模：二重入力やデータ分断が負担になりやすい規模。連携しやすい環境を無料期間で比較してみましょう。",
-        large: "💡 11名以上：属人化の影響が大きい規模です。業務フローの棚卸しや部門横断での標準化が効果的です。"
+        small: "1〜3名規模：まずは単機能のクラウドツールや事務代行で、小さく効果を試すのがおすすめです。",
+        medium: "4〜10名規模：二重入力やデータ分断が負担になりやすい規模。連携しやすい環境を無料期間で比較してみましょう。",
+        large: "11名以上：属人化の影響が大きい規模です。業務フローの棚卸しや部門横断での標準化が効果的です。"
       };
 
       const pEl = document.getElementById("miniPeople");
@@ -908,6 +945,11 @@
       const tplText = document.getElementById("tplText");
       let currentTplKey = "boss";
       let latestState = { p: 3, h: 1.5, man: "74.5", monthlyMan: "6.2", man3: "223.6", consMan: "37.3", rateObj: STATS_DATA.hourlyRates.low, redPct: 30 };
+
+      function autoResizeTpl() {
+        tplText.style.height = "auto";
+        tplText.style.height = (tplText.scrollHeight + 4) + "px";
+      }
 
       const NEXT_ACTIONS = {
         small: {
@@ -964,27 +1006,27 @@
         const saasMinMan = ((p * 300 * 12) / 10000).toFixed(1);
         const saasMaxMan = ((p * 3000 * 12) / 10000).toFixed(1);
         const consManNum = (annualYen * 0.5) / 10000;
-        const budgetText = consManNum < 30
-          ? `既製SaaS（年${saasMinMan}〜${saasMaxMan}万円目安）`
+        const budgetHtml = consManNum < 30
+          ? `既製SaaS<span class="whitespace-nowrap">（年${saasMinMan}〜${saasMaxMan}万円目安）</span>`
           : consManNum < 100
-            ? `既製SaaS／ノーコード（初期10〜80万円）`
+            ? `既製SaaS／ノーコード<span class="whitespace-nowrap">（初期10〜80万円）</span>`
             : consManNum < 300
-              ? `ノーコード／小〜中規模開発（初期50〜300万円）`
+              ? `ノーコード／小〜中規模開発<span class="whitespace-nowrap">（初期50〜300万円）</span>`
               : `小〜中規模開発／基幹連携`;
 
-        document.getElementById("miniFormulaLabel").textContent =
-          `年間コスト目安（削減率${redPct}%・時給${rateObj.label}・${days}日）`;
+        document.getElementById("miniFormulaLabel").innerHTML =
+          `年間コスト目安（<span class="whitespace-nowrap">削減率${redPct}%</span>・<span class="whitespace-nowrap">時給${rateObj.label}</span>・<span class="whitespace-nowrap">${days}日</span>）`;
         document.getElementById("miniAnnualMan").textContent = man;
         document.getElementById("miniMonthlyMan").textContent = monthlyMan;
         document.getElementById("miniThreeYearMan").textContent = "約" + man3 + "万円";
         document.getElementById("miniConsMan").textContent = "約" + consMan + "万円";
         document.getElementById("miniStdMan").textContent = "約" + man + "万円";
         document.getElementById("miniOptMan").textContent = "約" + optMan + "万円";
-        document.getElementById("miniBudgetBadge").textContent = budgetText;
+        document.getElementById("miniBudgetBadge").innerHTML = budgetHtml;
 
         // 規模別の動的出し分け
         const tier = p <= 3 ? "small" : (p <= 10 ? "medium" : "large");
-        document.getElementById("diagnosisMsg").textContent = DIAGNOSIS_TEXT[tier];
+        document.getElementById("diagnosisMsgText").textContent = DIAGNOSIS_TEXT[tier];
 
         const na = NEXT_ACTIONS[tier];
         document.getElementById("nextActionBadge").textContent = na.badge;
@@ -1011,12 +1053,14 @@
 
         latestState = { p, h, man, monthlyMan, man3, consMan, rateObj, redPct };
         tplText.value = getTplContent(currentTplKey);
+        autoResizeTpl();
       }
 
       [pEl, hEl, cEl, rEl].forEach(el => {
         el.addEventListener("input", calcMini);
         el.addEventListener("change", calcMini);
       });
+      window.addEventListener("resize", autoResizeTpl);
       calcMini();
 
       // 結果コピーボタン（スマホ→PC引き継ぎ・メモ用）
@@ -1042,6 +1086,7 @@
           this.classList.add("bg-[#2c5f8a]", "text-white");
           currentTplKey = this.getAttribute("data-tpl");
           tplText.value = getTplContent(currentTplKey);
+          autoResizeTpl();
         });
       });
 
