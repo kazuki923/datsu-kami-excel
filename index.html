@@ -570,15 +570,91 @@
           <span class="text-[11px] font-black tracking-wider text-[#7a736b] uppercase">PERSPECTIVE</span>
           <h2 class="text-base sm:text-lg font-black text-[#1f1d1a] mt-0.5">同じ数字でも、立場によって見えている景色が違います</h2>
         </div>
+
+        <!-- すれ違いのミニ図解（スマホ・PC共通で崩れない3ブロック構成） -->
+        <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-4 text-center">
+            <!-- 左：経営者 -->
+            <div class="bg-[#eef4f8] border border-[#d3e0ec] rounded-xl p-3.5 flex items-center sm:flex-col gap-3 sm:gap-1.5 text-left sm:text-center">
+              <span class="w-9 h-9 rounded-full bg-white text-[#2c5f8a] flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"/>
+                  <path d="M5 21V7l7-4 7 4v14"/>
+                  <path d="M9 9h1"/>
+                  <path d="M14 9h1"/>
+                  <path d="M9 13h1"/>
+                  <path d="M14 13h1"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-[#2c5f8a]">経営者の視点</div>
+                <div class="text-[11px] text-[#4a4540] leading-snug mt-0.5">「転記や確認に時間が消えている…」</div>
+              </div>
+            </div>
+
+            <!-- 真ん中：紙・Excelのモヤモヤ -->
+            <div class="flex flex-col items-center justify-center py-1 px-2">
+              <div class="flex items-center gap-1.5 text-[#7a736b]">
+                <svg class="w-4 h-4 hidden sm:block text-[#2c5f8a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="m12 19-7-7 7-7"/>
+                </svg>
+                <span class="inline-flex items-center gap-1.5 bg-[#f4efe6] border border-[#ddd4c4] rounded-full px-3 py-1 text-[11px] font-black text-[#4a4540]">
+                  <svg class="w-3.5 h-3.5 text-[#7a736b] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M8 13h8"/>
+                    <path d="M8 17h5"/>
+                  </svg>
+                  <span>紙・Excelの壁</span>
+                </span>
+                <svg class="w-4 h-4 hidden sm:block text-[#c8643c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </div>
+              <span class="text-[10px] font-bold text-[#7a736b] mt-1">悪気はないのに噛み合わない</span>
+            </div>
+
+            <!-- 右：現場 -->
+            <div class="bg-[#faf3eb] border border-[#ebd7c3] rounded-xl p-3.5 flex items-center sm:flex-col gap-3 sm:gap-1.5 text-left sm:text-center">
+              <span class="w-9 h-9 rounded-full bg-white text-[#c8643c] flex items-center justify-center shrink-0 shadow-xs" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-[#9c5132]">現場の視点</div>
+                <div class="text-[11px] text-[#4a4540] leading-snug mt-0.5">「一覧で見やすく、責任も残せる…」</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-4 text-left">
           <div class="bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-2xl p-5 sm:p-6">
-            <div class="text-sm font-black text-[#2c5f8a] mb-2">経営者から見たこの数字</div>
+            <div class="flex items-center gap-2 text-sm font-black text-[#2c5f8a] mb-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+              </svg>
+              <span>経営者から見たこの数字</span>
+            </div>
             <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
               今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
             </p>
           </div>
           <div class="bg-[#faf3eb] border-l-4 border-[#c8643c] rounded-r-2xl p-5 sm:p-6">
-            <div class="text-sm font-black text-[#9c5132] mb-2">現場が外せない事情</div>
+            <div class="flex items-center gap-2 text-sm font-black text-[#9c5132] mb-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+              </svg>
+              <span>現場が外せない事情</span>
+            </div>
             <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
               紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
             </p>
@@ -611,17 +687,39 @@
         <div id="ctaGrid" class="pt-4 border-t border-[#e4ded2]">
           <p class="text-sm sm:text-base font-black text-[#1f1d1a] mb-1">モヤモヤが晴れたあとの3つの選択肢</p>
           <p class="text-xs sm:text-sm text-[#524d46] mb-4">すぐにツールを買わなくても大丈夫です。自社の状況に合う進め方から選べます。</p>
-          <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-5 text-left">
-            <div class="pl-3.5 border-l-2 border-[#cfc7b8]">
-              <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1">① 社内ルール・テンプレで見直す</div>
+          <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3.5 text-left">
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center justify-center text-[11px] font-black text-[#2c5f8a] bg-[#eef4f8] px-2.5 py-0.5 rounded-full">STEP 01</span>
+                <svg class="w-4 h-4 text-[#2c5f8a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+              </div>
+              <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1.5">社内ルール・テンプレで見直す</div>
               <p class="text-xs text-[#3f3b36] leading-relaxed">書式の統一や「誰が何を確認するか」の整理だけで、お金をかけずに負担を軽くできます。</p>
             </div>
-            <div class="pl-3.5 border-l-2 border-[#cfc7b8]">
-              <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1">② 単機能ツールで小さく試す</div>
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center justify-center text-[11px] font-black text-[#2c5f8a] bg-[#eef4f8] px-2.5 py-0.5 rounded-full">STEP 02</span>
+                <svg class="w-4 h-4 text-[#2c5f8a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1.5">単機能ツールで小さく試す</div>
               <p class="text-xs text-[#3f3b36] leading-relaxed">全体を変えず、日報や請求など「一番重たい1業務」だけ無料期間で試す進め方です。</p>
             </div>
-            <div class="pl-3.5 border-l-2 border-[#cfc7b8]">
-              <div class="text-xs sm:text-sm font-black text-[#2c5f8a] mb-1">③ 専門家にスポットで相談する</div>
+            <div class="bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="inline-flex items-center justify-center text-[11px] font-black text-[#c8643c] bg-[#faf3eb] px-2.5 py-0.5 rounded-full">STEP 03</span>
+                <svg class="w-4 h-4 text-[#c8643c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div class="text-xs sm:text-sm font-black text-[#9c5132] mb-1.5">専門家にスポットで相談する</div>
               <p class="text-xs text-[#3f3b36] leading-relaxed">何から手をつけるべきか迷う場合は、第三者に業務の棚卸しだけ相談するのも手です。</p>
             </div>
           </div>
