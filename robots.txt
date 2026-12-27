@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://datsu-kami-excel.life-calc-tools.workers.dev/sitemap.xml
+Sitemap: https://moyahodoku.com/sitemap.xml

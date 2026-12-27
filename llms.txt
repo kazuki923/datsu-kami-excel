@@ -2,43 +2,43 @@
 
 > 特定企業名・特定製品に依存せず、公的統計を業界別デフォルト値・ベンチマークとして内蔵した中小企業向け「隠れ損失（時間価値コスト）」無料ブラウザ完結型シミュレーター総合ポータル。
 
-本番URL: https://datsu-kami-excel.life-calc-tools.workers.dev/
+本番URL: https://moyahodoku.com/
 
 ## 主要ページ
 
-- [トップページ（総合ポータル）](https://datsu-kami-excel.life-calc-tools.workers.dev/)
-- [建設業の事務・日報コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/construction/)
+- [トップページ（総合ポータル）](https://moyahodoku.com/)
+- [建設業の事務・日報コスト削減シミュレーター](https://moyahodoku.com/construction/)
   - 一人親方・工務店・電気設備・土木など20業種プリセット対応
   - A4稟議レポート印刷・LINE/X共有・公的統計時給1タップ切替対応
-- [運送・物流業の事務・配車コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/logistics/)
+- [運送・物流業の事務・配車コスト削減シミュレーター](https://moyahodoku.com/logistics/)
   - 軽貨物・一般貨物・冷蔵冷凍・幹線輸送など20業態プリセット対応
-- [残業60時間超・割増1.5倍コスト計算機](https://datsu-kami-excel.life-calc-tools.workers.dev/overtime/)
+- [残業60時間超・割増1.5倍コスト計算機](https://moyahodoku.com/overtime/)
   - 中小企業60h超1.50倍割増（2023年4月〜）・労基法上限規制アラート・法定福利費+15.34%切替対応
-- [放置アナログ＆二重管理「隠れ出血」シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/analog-bleed-check/)
+- [放置アナログ＆二重管理「隠れ出血」シミュレーター](https://moyahodoku.com/analog-bleed-check/)
   - 放置アナログ作業の年間損失額・二重管理リスク・シャドーAI誘発リスクを30秒で可視化
-- [統計データ・試算前提・費用相場・リスク一覧](https://datsu-kami-excel.life-calc-tools.workers.dev/data.html)
-- [稟議・DX解説ガイド（β版）](https://datsu-kami-excel.life-calc-tools.workers.dev/guide/)
-- [よくある質問（FAQ）](https://datsu-kami-excel.life-calc-tools.workers.dev/faq.html)
+- [統計データ・試算前提・費用相場・リスク一覧](https://moyahodoku.com/data.html)
+- [稟議・DX解説ガイド（β版）](https://moyahodoku.com/guide/)
+- [よくある質問（FAQ）](https://moyahodoku.com/faq.html)
 
 ## 各業界別シミュレーター（各20業態プリセット・A4印刷・URL共有対応）
 
-- [製造・町工場の受発注FAX・生産日報コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/manufacturing/)
+- [製造・町工場の受発注FAX・生産日報コスト削減シミュレーター](https://moyahodoku.com/manufacturing/)
   - 町工場・板金・食品製造・中堅工場など20業態プリセット対応
-- [介護・医療のシフト・記録転記コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/care/)
+- [介護・医療のシフト・記録転記コスト削減シミュレーター](https://moyahodoku.com/care/)
   - クリニック・訪問介護・デイサービス・特養など20業態プリセット対応
-- [一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/accounting/)
+- [一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター](https://moyahodoku.com/accounting/)
   - ひとり社長・士業事務所・中堅企業など20業態プリセット対応
-- [不動産管理の退去立会い・更新手続きコスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/realestate/)
+- [不動産管理の退去立会い・更新手続きコスト削減シミュレーター](https://moyahodoku.com/realestate/)
   - 賃貸管理・駐車場・ビルPM・売買仲介など20業態プリセット対応
-- [飲食・小売店のレジ締め・シフト・FAX発注コスト削減シミュレーター](https://datsu-kami-excel.life-calc-tools.workers.dev/retail/)
+- [飲食・小売店のレジ締め・シフト・FAX発注コスト削減シミュレーター](https://moyahodoku.com/retail/)
   - 個人カフェ・居酒屋・小売・サロン・多店舗本部など20業態プリセット対応
 
 ## 運営・ポリシー
 
 - 運営者：モヤほどく 運営事務局
-- [運営者情報](https://datsu-kami-excel.life-calc-tools.workers.dev/about.html)
-- [お問い合わせ](https://datsu-kami-excel.life-calc-tools.workers.dev/contact.html)
-- [プライバシーポリシー](https://datsu-kami-excel.life-calc-tools.workers.dev/privacy.html)
+- [運営者情報](https://moyahodoku.com/about.html)
+- [お問い合わせ](https://moyahodoku.com/contact.html)
+- [プライバシーポリシー](https://moyahodoku.com/privacy.html)
 
 ## 共通の試算ロジック・透明性ポリシー
 
