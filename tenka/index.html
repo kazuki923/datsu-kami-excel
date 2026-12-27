@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>価格転嫁・利益防衛シミュレーター｜モヤほどく（moyahodoku.com）</title>
+  <meta name="description" content="原材料費・労務費・光熱費の上昇に対して、利益を守るために必要な値上げ率（下限・上限）と許容できる注文減の目安を30秒で試算。取引先交渉・社内共有メモも自動生成します。" />
+  <link rel="canonical" href="https://moyahodoku.com/tenka/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- OGP / SNS・AI引用表示用メタタグ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="価格転嫁・利益防衛シミュレーター｜モヤほどく（moyahodoku.com）" />
+  <meta property="og:description" content="コスト上昇で減る年間利益と「必要な値上げ率」を30秒で可視化。公的指針・取適法を踏まえた取引先交渉メモ・社長向け・現場向けメモも自動生成。" />
+  <meta property="og:url" content="https://moyahodoku.com/tenka/" />
+  <meta property="og:site_name" content="モヤほどく" />
+  <meta property="og:image" content="https://moyahodoku.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="価格転嫁・利益防衛シミュレーター｜モヤほどく（moyahodoku.com）" />
+  <meta name="twitter:description" content="コスト上昇で減る年間利益と「必要な値上げ率」を30秒で可視化。登録不要・ブラウザ完結の無料計算ツール。" />
+  <meta name="twitter:image" content="https://moyahodoku.com/ogp.png" />
+
+  <!-- 構造化データ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "価格転嫁・利益防衛シミュレーター",
+        "url": "https://moyahodoku.com/tenka/",
+        "inLanguage": "ja",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "モヤほどく 運営事務局",
+          "url": "https://moyahodoku.com/about.html"
+        },
+        "description": "年間売上高・コスト上昇率・粗利率（限界利益率目安）・現状の価格転嫁率から、未転嫁による年間利益減少額と必要値上げ率（下限・上限）を30秒で試算するブラウザ完結型シミュレーター。"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
+          { "@type": "ListItem", "position": 2, "name": "価格転嫁・利益防衛シミュレーター", "item": "https://moyahodoku.com/tenka/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f7f5f0;
+      --bg-card: #fdfcf9;
+      --bg-subtle: #f4efe6;
+      --bg-grid: #f1ede4;
+      --text-primary: #2f2c29;
+      --text-secondary: #5c564f;
+      --text-muted: #7a736b;
+      --border-light: #e4ded2;
+      --border-mid: #d6cfc2;
+      --accent-navy: #2c5f8a;
+      --accent-navy-soft: #eef4f8;
+      --accent-green: #1f5c45;
+      --accent-green-hover: #174634;
+      --accent-green-soft: #edf6f2;
+      --accent-green-border: #b7d7c9;
+      --accent-terra: #c8643c;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #f3d48b;
+      --accent-amber-text: #854d0e;
+      --accent-red-bg: #fef2f2;
+      --accent-red-border: #f2c2c2;
+      --accent-red-text: #991b1b;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(47, 44, 41, 0.06), 0 1px 2px rgba(47, 44, 41, 0.04);
+      --shadow-md: 0 4px 12px rgba(47, 44, 41, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. 上部PRバー */
+    .pr-bar {
+      background: rgba(247, 245, 240, 0.96);
+      border-bottom: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px;
+    }
+
+    /* 2. ヘッダー */
+    .site-header {
+      background-color: var(--bg-grid);
+      background-image:
+        linear-gradient(to right, rgba(44, 95, 138, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44, 95, 138, 0.065) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-bottom: 1px solid #dfd9cc;
+      padding: 20px 16px 22px;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-domain {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4a4540;
+      overflow-x: auto;
+    }
+
+    .header-nav a {
+      color: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 2px;
+    }
+
+    .header-nav a:hover {
+      color: var(--accent-navy);
+    }
+
+    .breadcrumb {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-navy);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green-border);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      max-width: 100%;
+      line-height: 1.4;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(21px, 4vw, 29px);
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: #1f1d1a;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      max-width: 760px;
+    }
+
+    /* メインコンテナ */
+    .main-wrap {
+      padding: 20px 16px 36px;
+    }
+
+    /* PC 2カラム / スマホ 1カラム */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .sim-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 22px;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    /* 入力グループ */
+    .input-group {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .input-group:last-of-type {
+      margin-bottom: 18px;
+    }
+
+    .input-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .input-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .input-hint {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .num-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-mid);
+      border-radius: 8px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .num-box input[type="number"] {
+      width: 72px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-navy);
+      text-align: right;
+      background: transparent;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .num-box input[type="number"]::-webkit-outer-spin-button,
+    .num-box input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .num-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    input[type="range"].slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #e4ded2;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fdfcf9;
+      border: 5px solid var(--accent-green);
+      box-shadow: 0 2px 5px rgba(47, 44, 41, 0.22);
+      cursor: pointer;
+    }
+
+    input[type="range"].slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fdfcf9;
+      border: 5px solid var(--accent-green);
+      box-shadow: 0 2px 5px rgba(47, 44, 41, 0.22);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* 出力3段 */
+    .result-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .result-box {
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    .result-box.is-loss {
+      background: var(--accent-red-bg);
+      border-color: var(--accent-red-border);
+    }
+
+    .result-box.is-min {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-green-border);
+    }
+
+    .result-box.is-max {
+      background: var(--accent-navy-soft);
+      border-color: #c5d9e8;
+    }
+
+    .result-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .result-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .result-val {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+
+    .result-box.is-loss .result-val { color: var(--accent-red-text); }
+    .result-box.is-min .result-val { color: var(--accent-green); }
+    .result-box.is-max .result-val { color: var(--accent-navy); }
+
+    /* 安心材料1行表示 */
+    .safety-line {
+      margin-top: 12px;
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--accent-amber-text);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .safety-line strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: #713f12;
+      white-space: nowrap;
+    }
+
+    /* STEP 2 タブ・メモ */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-mid);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.3;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.is-active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 290px;
+      padding: 14px;
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .memo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    @media (min-width: 520px) {
+      .btn-primary {
+        width: auto;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green-hover);
+    }
+
+    .copy-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-green);
+      min-height: 18px;
+    }
+
+    /* 中段：前提・公的根拠（3行以内） */
+    .section-block {
+      margin-top: 22px;
+    }
+
+    .basis-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-green);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .basis-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .basis-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .basis-list li + li {
+      margin-top: 4px;
+    }
+
+    /* 下段：次に取る3つの選択肢 */
+    .choices-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .choices-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .choice-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--accent-green);
+      transform: translateY(-1px);
+    }
+
+    .choice-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .choice-heading {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .choice-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .choice-link {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-green);
+    }
+
+    /* 算出根拠・免責 */
+    .formula-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .formula-box h2 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .formula-box ul {
+      margin: 0 0 10px;
+      padding-left: 18px;
+    }
+
+    .formula-box code {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    .disclaimer-text {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-mid);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* フッター（全ページ統一） */
+    .site-footer {
+      background: #2f2c29;
+      color: #c7c0b6;
+      font-size: 12px;
+      padding: 28px 16px;
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      margin-bottom: 8px;
+    }
+
+    .footer-label {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    .site-footer a {
+      color: #c7c0b6;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #ffffff;
+    }
+
+    .site-footer a[aria-current="page"] {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .footer-copy {
+      margin: 12px 0 0;
+      color: #999187;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 上部PRバー -->
+  <div class="pr-bar">
+    ※本サイトにはプロモーション（広告）が含まれます｜統計・公的資料に基づく概算試算ツール
+  </div>
+
+  <!-- 2. ヘッダー -->
+  <header class="site-header">
+    <div class="shell">
+      <div class="header-top">
+        <a href="../" class="brand-link" aria-label="モヤほどく トップページ">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/>
+            <path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="32" cy="15" r="2.2" fill="#c8643c"/>
+          </svg>
+          <div>
+            <span class="brand-title">モヤほどく</span>
+            <span class="brand-domain">moyahodoku.com</span>
+          </div>
+        </a>
+        <nav aria-label="ヘッダーナビゲーション" class="header-nav">
+          <a href="../">トップ</a>
+          <a href="../analog-bleed-check/">請求書ロス診断</a>
+          <a href="../overtime/">残業1.5倍計算機</a>
+          <a href="../cases/">事例集</a>
+          <a href="../data.html">統計</a>
+        </nav>
+      </div>
+
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="../">ホーム</a> &gt; <span>価格転嫁・利益防衛シミュレーター</span>
+      </nav>
+
+      <div class="hero-badge">
+        内閣官房・公正取引委員会「労務費転嫁指針（2026年1月改正）」および取適法第5条第2項第4号（協議に応じない一方的な代金決定の禁止）準拠・公表資料ベース試算
+      </div>
+
+      <h1 class="hero-title">全業種対応｜価格転嫁・利益防衛シミュレーター</h1>
+      <p class="hero-sub">
+        仕入・外注・光熱費・労務費の上昇に対して、利益を守るために「何％の値上げが必要か」と「取引先・社内にそのまま送れる共有メモ」を30秒で自動作成します。
+      </p>
+    </div>
+  </header>
+
+  <!-- 3. メイン -->
+  <main class="main-wrap">
+    <div class="shell">
+
+      <!-- ファーストビュー：STEP 1（左） & STEP 2（右） -->
+      <div class="sim-grid">
+
+        <!-- STEP 1 -->
+        <section class="card" aria-labelledby="step1-heading">
+          <div class="step-header">
+            <span class="step-pill">STEP 1</span>
+            <h2 id="step1-heading" class="step-title">30秒でわかる『必要値上げ率』判定</h2>
+          </div>
+
+          <!-- 入力1：年間売上高 -->
+          <div class="input-group">
+            <div class="input-top">
+              <label for="sales-num" class="input-label">
+                1. 現状の年間売上高
+                <span class="input-hint">500万円〜5億円の範囲で設定</span>
+              </label>
+              <div class="num-box">
+                <input id="sales-num" type="number" min="500" max="50000" step="100" value="3500" inputmode="numeric" />
+                <span class="num-unit">万円</span>
+              </div>
+            </div>
+            <input id="sales-range" class="slider" type="range" min="500" max="50000" step="100" value="3500" aria-label="現状の年間売上高（万円）" />
+            <div class="range-scale"><span>500万円</span><span>2.5億円</span><span>5億円</span></div>
+          </div>
+
+          <!-- 入力2：コスト上昇率 -->
+          <div class="input-group">
+            <div class="input-top">
+              <label for="cost-num" class="input-label">
+                2. 仕入・外注・光熱費・労務費などの上昇率
+                <span class="input-hint">前年比や見積上昇の体感値</span>
+              </label>
+              <div class="num-box">
+                <input id="cost-num" type="number" min="1" max="30" step="0.5" value="12" inputmode="decimal" />
+                <span class="num-unit">%</span>
+              </div>
+            </div>
+            <input id="cost-range" class="slider" type="range" min="1" max="30" step="0.5" value="12" aria-label="コスト上昇率（%）" />
+            <div class="range-scale"><span>+1%</span><span>+15%</span><span>+30%</span></div>
+          </div>
+
+          <!-- 入力3：粗利率（限界利益率目安） -->
+          <div class="input-group">
+            <div class="input-top">
+              <label for="margin-num" class="input-label">
+                3. 現状の粗利率（または営業利益率）
+                <span class="input-hint">限界利益率の目安として計算に利用</span>
+              </label>
+              <div class="num-box">
+                <input id="margin-num" type="number" min="5" max="60" step="1" value="25" inputmode="numeric" />
+                <span class="num-unit">%</span>
+              </div>
+            </div>
+            <input id="margin-range" class="slider" type="range" min="5" max="60" step="1" value="25" aria-label="現状の粗利率（%）" />
+            <div class="range-scale"><span>5%</span><span>30%</span><span>60%</span></div>
+          </div>
+
+          <!-- 入力4：現状の価格転嫁率 -->
+          <div class="input-group">
+            <div class="input-top">
+              <label for="pass-num" class="input-label">
+                4. 現状の価格転嫁率
+                <span class="input-hint">参考：中小企業庁調査の全体平均は54.2%</span>
+              </label>
+              <div class="num-box">
+                <input id="pass-num" type="number" min="0" max="100" step="1" value="55" inputmode="numeric" />
+                <span class="num-unit">%</span>
+              </div>
+            </div>
+            <input id="pass-range" class="slider" type="range" min="0" max="100" step="1" value="55" aria-label="現状の価格転嫁率（%）" />
+            <div class="range-scale"><span>0%（未転嫁）</span><span>50%</span><span>100%（全額）</span></div>
+          </div>
+
+          <!-- 出力3段 -->
+          <div class="result-stack" aria-live="polite">
+            <div class="result-box is-loss">
+              <div>
+                <span class="result-label">現状の年間利益減少額</span>
+                <span class="result-sub">転嫁できていないコスト増による影響額</span>
+              </div>
+              <div id="out-loss" class="result-val num-tabular">-141.8万円</div>
+            </div>
+
+            <div class="result-box is-min">
+              <div>
+                <span class="result-label">利益額を守るための必要値上げ率（下限）</span>
+                <span class="result-sub">未転嫁コスト増加額 ÷ 売上高</span>
+              </div>
+              <div id="out-min-rate" class="result-val num-tabular">+4.1%</div>
+            </div>
+
+            <div class="result-box is-max">
+              <div>
+                <span class="result-label">利益率も維持するための必要値上げ率（上限）</span>
+                <span class="result-sub">原価増に伴う粗利率維持水準</span>
+              </div>
+              <div id="out-max-rate" class="result-val num-tabular">+5.4%</div>
+            </div>
+          </div>
+
+          <!-- 安心材料の1行表示 -->
+          <div class="safety-line" aria-live="polite">
+            この値上げ幅（下限 <span id="out-min-inline" class="num-tabular">+4.1%</span>）でも、注文数が <strong id="out-tolerance" class="num-tabular">13.9%</strong> 以内の減少なら利益は減りません
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section id="step2-memo" class="card" aria-labelledby="step2-heading">
+          <div class="step-header">
+            <span class="step-pill">STEP 2</span>
+            <h2 id="step2-heading" class="step-title">取引先・社内共有メモ（自動生成）</h2>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="共有メモの用途切替">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="client">取引先交渉用</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="president">社長向け</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sales">営業・現場向け</button>
+          </div>
+
+          <textarea id="memo-output" class="memo-area" readonly aria-label="自動生成された共有メモ"></textarea>
+
+          <div class="memo-actions">
+            <button type="button" id="copy-btn" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>このメモをコピーする</span>
+            </button>
+            <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 中段：この試算の前提・公的根拠（3行以内） -->
+      <section class="section-block" aria-labelledby="basis-heading">
+        <div class="basis-box">
+          <h2 id="basis-heading" class="basis-title">この試算の前提・公的根拠（公表資料ベース）</h2>
+          <ul class="basis-list">
+            <li><strong>価格転嫁率の現在地：</strong>中小企業庁「価格交渉促進月間（2026年3月）フォローアップ調査」の全体平均は <strong>54.2%</strong>（原材料費55.7%・労務費50.0%・エネルギー費48.9%）。</li>
+            <li><strong>公的指針と2026年法改正：</strong>内閣官房・公取委「労務費転嫁指針（2026年1月改正）」および取適法（第5条第2項第4号）により、協議に応じない一方的な代金決定（据え置き含む）は禁止されています。</li>
+            <li><strong>交渉時の根拠ルール：</strong>自社の決算書や利益率など内部資料の過度な開示は避け、最低賃金の上昇率や春闘妥結額等の<strong>公表資料</strong>を根拠に協議し、交渉記録を双方で保管することが推奨されています。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 下段：次に取る3つの選択肢 -->
+      <section class="section-block" aria-labelledby="choices-heading">
+        <h2 id="choices-heading" class="choices-title">試算のあとに取る3つの選択肢</h2>
+        <div class="choices-grid">
+          <a href="#step2-memo" class="choice-card">
+            <div>
+              <span class="choice-num">選択肢 1</span>
+              <h3 class="choice-heading">社内・取引先へ協議を打診する</h3>
+              <p class="choice-desc">STEP 2のメモをコピーして、まずはメールや定例面談で「価格改定の協議の場」を申し込み、交渉記録を残します。</p>
+            </div>
+            <span class="choice-link">共有メモへ戻る ↑</span>
+          </a>
+
+          <a href="../accounting/" class="choice-card">
+            <div>
+              <span class="choice-num">選択肢 2</span>
+              <h3 class="choice-heading">原価管理・請求・見積ツールで見直す</h3>
+              <p class="choice-desc">取引先ごとの粗利や見積・請求の抜け漏れを可視化し、適正単価の根拠と事務負担の削減を同時に進めます。</p>
+            </div>
+            <span class="choice-link">経理・請求シミュレーターを見る →</span>
+          </a>
+
+          <a href="../contact.html" class="choice-card">
+            <div>
+              <span class="choice-num">選択肢 3</span>
+              <h3 class="choice-heading">専門家・公的窓口・資金繰り相談</h3>
+              <p class="choice-desc">個別取引の適法性や交渉の進め方は、公正取引委員会・中小企業庁・下請かけこみ寺・よろず支援拠点等の専門窓口へご相談ください。</p>
+            </div>
+            <span class="choice-link">相談・お問い合わせ案内へ →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 算出根拠・免責 -->
+      <section class="section-block" aria-labelledby="formula-heading">
+        <div class="formula-box">
+          <h2 id="formula-heading">算出根拠（計算式）とご注意</h2>
+          <ul>
+            <li><strong>コスト増加額（全体）：</strong> <code>売上高 × (1 - 粗利率) × コスト上昇率</code></li>
+            <li><strong>現状の年間利益減少額（未転嫁分）：</strong> <code>コスト増加額 × (1 - 現状の価格転嫁率)</code></li>
+            <li><strong>利益額を守る必要値上げ率（下限）：</strong> <code>未転嫁コスト増加額 ÷ 売上高</code></li>
+            <li><strong>利益率も維持する必要値上げ率（上限）：</strong> <code>コスト上昇率 × (1 - 現状の価格転嫁率)</code>（原価増に伴う粗利率維持水準の未転嫁分）</li>
+            <li><strong>注文数減少の許容ライン：</strong> <code>下限必要値上げ率 ÷ (粗利率［限界利益率目安］ + 下限必要値上げ率)</code></li>
+          </ul>
+          <p class="disclaimer-text">
+            ※本試算は統計・公的資料に基づく概算目安であり、法的拘束力を持つものではありません。具体的な行為が独占禁止法・取適法違反となるかは法の規定に照らして個別の事案ごとに判断され、最終的な代金の額は委託事業者と中小受託事業者との協議により定められます。取引条件の具体的な交渉方法や法律の判断については、専門の窓口（公正取引委員会・中小企業庁・下請かけこみ寺・よろず支援拠点等）や弁護士にご相談ください。
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- フッター（全ページ統一リンク） -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav aria-label="フッターナビゲーション">
+        <div class="footer-row">
+          <span class="footer-label">業種別：</span>
+          <a href="../">トップ</a>
+          <a href="../construction/">建設業</a>
+          <a href="../logistics/">運送・物流</a>
+          <a href="../manufacturing/">製造・町工場</a>
+          <a href="../care/">介護・医療</a>
+          <a href="../accounting/">一般企業・経理</a>
+          <a href="../retail/">飲食・小売</a>
+          <a href="../realestate/">不動産管理</a>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label">診断：</span>
+          <a href="../analog-bleed-check/">請求書・宛名書きロス診断</a>
+          <a href="../overtime/">残業1.5倍計算機</a>
+          <a href="./" aria-current="page">価格転嫁・利益防衛シミュレーター</a>
+        </div>
+        <div class="footer-row">
+          <span class="footer-label">案内：</span>
+          <a href="../cases/">モデルケース集</a>
+          <a href="../guide/">解説ガイド</a>
+          <a href="../data.html">統計データ一覧</a>
+          <a href="../faq.html">FAQ</a>
+          <a href="../contact.html">お問い合わせ</a>
+          <a href="../about.html">運営者情報</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+        </div>
+      </nav>
+      <p class="footer-copy">© 2026 モヤほどく（moyahodoku.com）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // =========================================================
+      // 価格転嫁・利益防衛シミュレーター 計算ロジック
+      //
+      // [計算式]
+      // 1. コスト増加額（全体） = 売上高 × (1 - 粗利率) × コスト上昇率
+      // 2. 年間利益減少額（未転嫁） = コスト増加額 × (1 - 価格転嫁率)
+      // 3. 利益額を守る必要値上げ率（下限） = 未転嫁コスト増加額 ÷ 売上高
+      // 4. 利益率も維持する必要値上げ率（上限） = コスト上昇率 × (1 - 価格転嫁率)
+      // 5. 注文減許容ライン = 下限値上げ率 ÷ (粗利率 + 下限値上げ率)
+      // =========================================================
+
+      const els = {
+        salesNum: document.getElementById('sales-num'),
+        salesRange: document.getElementById('sales-range'),
+        costNum: document.getElementById('cost-num'),
+        costRange: document.getElementById('cost-range'),
+        marginNum: document.getElementById('margin-num'),
+        marginRange: document.getElementById('margin-range'),
+        passNum: document.getElementById('pass-num'),
+        passRange: document.getElementById('pass-range'),
+
+        outLoss: document.getElementById('out-loss'),
+        outMinRate: document.getElementById('out-min-rate'),
+        outMaxRate: document.getElementById('out-max-rate'),
+        outMinInline: document.getElementById('out-min-inline'),
+        outTolerance: document.getElementById('out-tolerance'),
+
+        tabBtns: document.querySelectorAll('.tab-btn'),
+        memoOutput: document.getElementById('memo-output'),
+        copyBtn: document.getElementById('copy-btn'),
+        copyStatus: document.getElementById('copy-status')
+      };
+
+      let activeTab = 'client';
+      let copyTimer = null;
+
+      // 安全な数値クランプ（NaN・負の値・範囲外を防止）
+      function clamp(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+      }
+
+      // 金額フォーマット（万円）
+      function formatMan(val) {
+        const safe = Number.isFinite(val) ? Math.max(0, val) : 0;
+        if (safe >= 100) {
+          return Math.round(safe).toLocaleString('ja-JP') + '万円';
+        }
+        return (Math.round(safe * 10) / 10).toLocaleString('ja-JP') + '万円';
+      }
+
+      // パーセントフォーマット
+      function formatPct(ratio) {
+        const safe = Number.isFinite(ratio) ? Math.max(0, ratio * 100) : 0;
+        return (Math.round(safe * 10) / 10).toFixed(1) + '%';
+      }
+
+      // 計算と描画
+      function calculateAndRender() {
+        const salesMan = clamp(els.salesNum.value, 500, 50000, 3500);
+        const costRisePct = clamp(els.costNum.value, 1, 30, 12);
+        const marginPct = clamp(els.marginNum.value, 5, 60, 25);
+        const passThroughPct = clamp(els.passNum.value, 0, 100, 55);
+
+        const costRise = costRisePct / 100;
+        const margin = marginPct / 100;
+        const passThrough = passThroughPct / 100;
+        const unpassedRatio = Math.max(0, 1 - passThrough);
+
+        // 1. コスト増加額と未転嫁による年間利益減少額（万円）
+        const totalCostIncrease = salesMan * (1 - margin) * costRise;
+        const annualLoss = totalCostIncrease * unpassedRatio;
+
+        // 2. 利益額を守るための必要値上げ率（下限：未転嫁コスト増加額 ÷ 売上高）
+        const minRate = salesMan > 0 ? (annualLoss / salesMan) : 0;
+
+        // 3. 利益率も維持するための必要値上げ率（上限：原価増に伴う粗利率維持水準の未転嫁分）
+        const maxRate = costRise * unpassedRatio;
+
+        // 4. 注文数減少の許容ライン：値上げ率 ÷ (限界利益率 + 値上げ率)
+        const denom = margin + minRate;
+        const toleranceRate = denom > 0 ? (minRate / denom) : 0;
+
+        // 画面反映
+        els.outLoss.textContent = annualLoss > 0 ? ('-' + formatMan(annualLoss)) : '0万円';
+        els.outMinRate.textContent = '+' + formatPct(minRate);
+        els.outMaxRate.textContent = '+' + formatPct(maxRate);
+        els.outMinInline.textContent = '+' + formatPct(minRate);
+        els.outTolerance.textContent = formatPct(toleranceRate);
+
+        // 共有メモ更新
+        updateMemo({
+          salesMan,
+          costRisePct,
+          marginPct,
+          passThroughPct,
+          annualLoss,
+          minRate,
+          maxRate,
+          toleranceRate
+        });
+      }
+
+      function updateMemo(d) {
+        const lossStr = formatMan(d.annualLoss);
+        const minStr = '+' + formatPct(d.minRate);
+        const maxStr = '+' + formatPct(d.maxRate);
+        const tolStr = formatPct(d.toleranceRate);
+        const salesStr = d.salesMan.toLocaleString('ja-JP') + '万円';
+
+        if (activeTab === 'client') {
+          els.memoOutput.value =
+`件名：価格改定（お取引単価の見直し）に関するご相談のお願い
+
+〇〇株式会社
+〇〇様
+
+平素は格別のご高配を賜り、誠にありがとうございます。
+現在、原材料費・エネルギー費および労務費の上昇が続いており、当社におきましても業務効率化等によるコスト吸収に努めてまいりましたが、企業努力のみでは吸収しきれない状況となっております。
+
+本価格改定のご提案は、内閣官房・公正取引委員会の「労務費の適切な転嫁のための価格交渉に関する指針（2026年1月改正）」に基づき、最低賃金の上昇率や春季労使交渉の妥結状況等の公表資料を根拠として算出したものです。
+2026年1月施行の中小受託取引適正化法（取適法）第5条第2項第4号の趣旨も踏まえ、双方の記録に残る形で価格改定（目安：${minStr}〜${maxStr}程度）について協議の場を設定いただきたくお願い申し上げます。
+
+お忙しいところ恐れ入りますが、ご都合の良い日時をお知らせいただけますと幸いです。`;
+        } else if (activeTab === 'president') {
+          els.memoOutput.value =
+`【社長向け共有メモ｜価格転嫁・利益防衛の試算】
+
+■ 現状の試算条件
+・年間売上高：${salesStr}／粗利率目安：${d.marginPct}%
+・仕入・労務費等のコスト上昇率：+${d.costRisePct}%
+・現在の価格転嫁率：${d.passThroughPct}%（参考：中小企業庁調査の全体平均 54.2%）
+
+■ 放置した場合の影響と交渉目標
+・このまま転嫁できない場合の年間利益減少額：約 ${lossStr}
+・利益額を守る最低ライン（下限値上げ率）：${minStr}
+・利益率も維持する目標ライン（上限値上げ率）：${maxStr}
+
+■ 補足（受注減のリスク目安）
+下限ライン（${minStr}）の価格改定であれば、仮に注文数が ${tolStr} 以内の減少にとどまれば、現状の利益額を下回りません。まずは公表資料を根拠に、主要取引先へ協議の場（記録保管）を申し入れることを提案します。`;
+        } else {
+          els.memoOutput.value =
+`【営業・現場向け｜価格改定の説明ポイント】
+
+1. なぜ値上げをお願いするのか（背景）
+仕入・外注費・光熱費・人件費が全体で +${d.costRisePct}% ほど上昇しており、現在の転嫁率（${d.passThroughPct}%）のままでは年間約 ${lossStr} の利益が失われる試算です。利益を守るには最低でも ${minStr}（利益率維持なら ${maxStr}）の改定が必要です。
+
+2. お客様・取引先へ説明する際のルール
+・自社の決算書や利益率など内部資料をそのまま見せるのではなく、「最低賃金の上昇率」「春闘の賃上げ率」「企業物価指数」などの公表資料を根拠に説明します。
+・「2026年1月改正の労務費転嫁指針・取適法」を踏まえ、一方的な通告ではなく「協議の場をお願いしたい」と丁寧に伝えます。
+
+3. 現場で不安になったときの目安
+「値上げしたら仕事が減るのでは」と心配になりますが、今回の計算では ${minStr} の改定で注文数が ${tolStr} 以内の減少なら利益は減りません。自信を持って交渉に臨んでください。`;
+        }
+      }
+
+      // スライダーと数値入力の双方向同期
+      function bindSync(numEl, rangeEl, min, max, fallback) {
+        rangeEl.addEventListener('input', function () {
+          numEl.value = rangeEl.value;
+          calculateAndRender();
+        });
+        numEl.addEventListener('input', function () {
+          if (numEl.value === '') return;
+          const v = clamp(numEl.value, min, max, fallback);
+          rangeEl.value = v;
+          calculateAndRender();
+        });
+        numEl.addEventListener('blur', function () {
+          const v = clamp(numEl.value, min, max, fallback);
+          numEl.value = v;
+          rangeEl.value = v;
+          calculateAndRender();
+        });
+      }
+
+      bindSync(els.salesNum, els.salesRange, 500, 50000, 3500);
+      bindSync(els.costNum, els.costRange, 1, 30, 12);
+      bindSync(els.marginNum, els.marginRange, 5, 60, 25);
+      bindSync(els.passNum, els.passRange, 0, 100, 55);
+
+      // タブ切替
+      els.tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTab = btn.getAttribute('data-tab') || 'client';
+          els.tabBtns.forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle('is-active', isActive);
+            b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+          calculateAndRender();
+        });
+      });
+
+      // ワンクリックコピー
+      els.copyBtn.addEventListener('click', async function () {
+        const text = els.memoOutput.value;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            els.memoOutput.select();
+            document.execCommand('copy');
+          }
+          els.copyStatus.textContent = 'コピーしました！そのまま貼り付けて使えます';
+        } catch (err) {
+          els.copyStatus.textContent = 'コピーに失敗しました。手動で選択してコピーしてください';
+        }
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          els.copyStatus.textContent = '';
+        }, 3000);
+      });
+
+      // 初期計算
+      calculateAndRender();
+    })();
+  </script>
+</body>
+</html>
