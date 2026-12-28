@@ -40,9 +40,9 @@
 - [価格転嫁・利益防衛シミュレーター](https://moyahodoku.com/tenka/)
   - コスト上昇率・粗利率・現状の価格転嫁率から年間利益減少額・必要値上げ率（下限/上限）・許容注文減ラインを試算し、取引先交渉・社内共有メモを自動生成
 - [モデルケース集（改善前・後）](https://moyahodoku.com/cases/)
-- [統計データ・試算前提・費用相場・リスク一覧](https://moyahodoku.com/data.html)
+- [統計データ・試算前提・費用相場・リスク一覧](https://moyahodoku.com/data)
 - [稟議・DX解説ガイド](https://moyahodoku.com/guide/)
-- [よくある質問（FAQ）](https://moyahodoku.com/faq.html)
+- [よくある質問（FAQ）](https://moyahodoku.com/faq)
 
 ## 各業界別シミュレーター（各20業態プリセット・A4印刷・URL共有対応）
 
@@ -60,9 +60,9 @@
 ## 運営・ポリシー
 
 - 運営者：モヤほどく 運営事務局
-- [運営者情報](https://moyahodoku.com/about.html)
-- [お問い合わせ](https://moyahodoku.com/contact.html)
-- [プライバシーポリシー](https://moyahodoku.com/privacy.html)
+- [運営者情報](https://moyahodoku.com/about)
+- [お問い合わせ](https://moyahodoku.com/contact)
+- [プライバシーポリシー](https://moyahodoku.com/privacy)
 
 ## 共通の試算ロジック・透明性ポリシー
 
