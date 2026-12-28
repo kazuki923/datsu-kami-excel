@@ -743,6 +743,93 @@
       color: var(--accent-green);
     }
 
+    /* PR：ファクタリング比較枠 */
+    .pr-section-sub {
+      margin: -6px 0 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .pr-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pr-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pr-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--accent-green);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pr-cta-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #c8643c 0%, #f97316 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 900;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(200, 100, 60, 0.2);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .pr-cta-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .pr-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .at-pixel {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     /* 算出根拠・免責 */
     .formula-box {
       background: var(--bg-subtle);
@@ -1084,6 +1171,43 @@
             </ul>
           </div>
         </details>
+      </section>
+
+      <!-- 入金待ちの資金繰りを補う選択肢（PR） -->
+      <section class="section-block" aria-labelledby="factoring-pr-heading">
+        <h2 id="factoring-pr-heading" class="choices-title">入金待ちの資金繰りを補う選択肢（PR）</h2>
+        <p class="pr-section-sub">価格改定の協議と並行して「請求書の入金待ちによる手元資金不足」を補う場合、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。</p>
+        <div class="pr-grid">
+          <div class="pr-card">
+            <div>
+              <span class="pr-badge">PR｜法人・個人事業主向け／最短即日</span>
+              <h3 class="choice-heading">PAYTODAY（オンライン完結ファクタリング）</h3>
+              <p class="choice-desc">AI審査で最短30分から即日振込に対応。対面・郵送不要のオンライン完結で、手数料1%〜最大9.5%の上限が明瞭な売掛債権買取サービスです（二社間対応で取引先に知られず利用可）。</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="pr-cta-btn">
+                <span>公式サイトで条件・手数料を見る →</span>
+                <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+              </a>
+              <p class="pr-note">※本サービスは売掛債権の売買であり、融資・ローンではありません。最新の条件は公式サイトでご確認ください。</p>
+            </div>
+          </div>
+
+          <div class="pr-card">
+            <div>
+              <span class="pr-badge">PR｜法人・中小企業特化</span>
+              <h3 class="choice-heading">アウル経済のファクタリング</h3>
+              <p class="choice-desc">入金サイクルが長めの法人向け売掛債権買取サービスです。中小企業に特化し、手数料率の最低保証（条件あり）を掲げており、法人のまとまった資金繰り相談に向いています。</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="pr-cta-btn">
+                <span>公式サイトで相談・問い合わせをする →</span>
+                <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+              </a>
+              <p class="pr-note">※法人（売掛先も法人）向けです。個人・個人事業主の方は対象外となります。最新条件は公式サイトでご確認ください。</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 算出根拠・免責（折りたたみ） -->

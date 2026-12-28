@@ -969,6 +969,34 @@
           ctaText: "売掛金の資金化診断をする（PR）",
           defaultNote: "※本サービスは法人（売掛金を保有する企業）対象です。最新の料金・条件・対象要件は必ず公式サイトでご確認ください。",
           url: "https://px.a8.net/svt/ejp?a8mat=4BIQI1+1GZLMA+4EKW+HVV0I"
+        },
+        {
+          id: "paytoday",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "最短30分・オンライン完結の早期資金化",
+          title: "PAYTODAY（売掛債権買取）",
+          oneLineDesc: "建設・リフォーム業など回収サイトが長い法人・個人事業主向け。AI審査で最短即日振込、手数料1%〜最大9.5%で取引先に知られず資金化できます。",
+          ctaText: "条件・手数料を確認する（PR）",
+          defaultNote: "※本サービスは売掛債権の売買であり、融資・ローンではありません。法人・個人事業主対象。最新条件は公式サイトでご確認ください。",
+          url: "https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym",
+          beaconUrl: "https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym",
+          referrerPolicy: "no-referrer-when-downgrade"
+        },
+        {
+          id: "owl_factoring",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "中小法人向け・手数料最低保証",
+          title: "アウル経済のファクタリング",
+          oneLineDesc: "入金サイクルが長めの中小法人向け。手数料率の「最低保証（条件あり）」を掲げており、法人のまとまった売掛金の資金化相談に適しています。",
+          ctaText: "公式サイトで相談・問い合わせ（PR）",
+          defaultNote: "※法人（売掛先も法人）向けです。個人・個人事業主の方は対象外となります。最新条件は公式サイトでご確認ください。",
+          url: "https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym",
+          beaconUrl: "https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym",
+          referrerPolicy: "no-referrer-when-downgrade"
         }
       ];
 
@@ -1366,19 +1394,24 @@
           const card = document.createElement("div");
           card.className = "rounded-2xl p-4 border border-[#e4ded2] bg-[#f7f5f0]/60";
           const noteText = (item.id === "easyfactor" && emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
+          const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+          const beaconHtml = item.beaconUrl
+            ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />`
+            : "";
 
           card.innerHTML = `
             <div class="mb-2">
-              <span class="bg-[#2c5f8a] inline-block text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-md whitespace-nowrap">
+              <span class="bg-[#2c5f8a] inline-block max-w-full text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-md">
                 ${stepTitle}
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-[#2f2c29] mb-1.5 leading-snug">${item.title}</h3>
             <p class="text-xs sm:text-sm font-medium text-[#5c564f] mb-3.5 leading-relaxed">${item.oneLineDesc}</p>
-            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" data-pr-title="${item.title}"
-               class="no-print pr-cta-link flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap">
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
+               class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap">
               <span>${item.ctaText}</span>
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              ${beaconHtml}
             </a>
             <p class="mt-2 text-[11px] text-[#6b655e] font-medium leading-snug">${noteText}</p>
           `;

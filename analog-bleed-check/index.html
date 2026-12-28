@@ -971,10 +971,86 @@
         top: 100px;
       }
     }
+    .pr-top-bar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px 12px;
+      line-height: 1.4;
+    }
+
+    .factoring-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .factoring-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .factoring-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .factoring-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--bg-navy);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .factoring-cta {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #c8643c 0%, #f97316 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(200, 100, 60, 0.2);
+      transition: opacity 0.15s ease;
+    }
+    .factoring-cta:hover {
+      opacity: 0.94;
+    }
+    .at-pixel {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
   <link rel="stylesheet" href="../assets/responsive.css" />
 </head>
 <body>
+  <div class="pr-top-bar">※本ページにはプロモーション（広告）が含まれます｜郵便料金・公的統計に基づく概算試算ツール</div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -1216,6 +1292,46 @@
     </div><!-- /.mh-bleed-right -->
 
     <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px;">
+      <!-- Factoring PR -->
+      <section class="section-card" aria-labelledby="section-factoring-title">
+        <div class="section-header">
+          <span class="section-eyebrow">CASHFLOW SUPPORT（PR）</span>
+          <h2 id="section-factoring-title" class="section-title">請求書の入金待ちによる資金繰りを補う選択肢（PR）</h2>
+          <p class="section-desc">郵送や事務手間の見直しとあわせて「請求書を出してから入金までのタイムラグ」を埋めたい場合は、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。</p>
+        </div>
+        <div class="factoring-grid">
+          <div class="factoring-card">
+            <div>
+              <span class="factoring-badge">PR｜法人・個人事業主向け／最短即日</span>
+              <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--text-primary);">PAYTODAY（オンライン完結ファクタリング）</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">AI審査で最短30分から即日振込に対応。対面・郵送不要のオンライン完結で、手数料1%〜最大9.5%の上限が明瞭な売掛債権買取サービスです（二社間対応で取引先に知られず利用可）。</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
+                <span>公式サイトで条件・手数料を見る →</span>
+                <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+              </a>
+              <p style="margin: 0; font-size: 11px; color: var(--text-muted); line-height: 1.5;">※本サービスは売掛債権の売買であり、融資・ローンではありません。最新条件は公式サイトでご確認ください。</p>
+            </div>
+          </div>
+
+          <div class="factoring-card">
+            <div>
+              <span class="factoring-badge">PR｜法人・中小企業特化</span>
+              <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--text-primary);">アウル経済のファクタリング</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">入金サイクルが長めの法人向け売掛債権買取サービスです。中小企業に特化し、手数料率の最低保証（条件あり）を掲げており、法人のまとまった資金繰り相談に向いています。</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
+                <span>公式サイトで相談・問い合わせをする →</span>
+                <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+              </a>
+              <p style="margin: 0; font-size: 11px; color: var(--text-muted); line-height: 1.5;">※法人（売掛先も法人）向けです。個人・個人事業主の方は対象外となります。最新条件は公式サイトでご確認ください。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Public Data & References -->
       <section class="section-card" aria-labelledby="section-sources-title">
         <div class="section-header">
