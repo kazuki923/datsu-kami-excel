@@ -1049,14 +1049,14 @@
             <span class="choice-link">共有メモへ戻る ↑</span>
           </a>
 
-          <div class="choice-card is-placeholder">
+          <a href="#cost-guide-box" id="openCostGuideLink" class="choice-card">
             <div>
               <span class="choice-num">選択肢 2</span>
               <h3 class="choice-heading">原価管理・請求・見積ツールで見直す</h3>
               <p class="choice-desc">取引先ごとの粗利や見積・請求の抜け漏れを可視化し、適正単価の根拠と事務負担の削減を同時に進めます。</p>
             </div>
-            <span class="choice-link" style="color: var(--text-muted);">ガイド準備中</span>
-          </div>
+            <span class="choice-link">見直しガイドを見る ↓</span>
+          </a>
 
           <a href="https://kakakutenka.smrj.go.jp/support-info.html" target="_blank" rel="noopener noreferrer" class="choice-card">
             <div>
@@ -1067,6 +1067,23 @@
             <span class="choice-link">公的相談窓口案内を見る ↗</span>
           </a>
         </div>
+      </section>
+
+      <!-- 選択肢2連動：原価・見積・請求の見直しガイド（折りたたみ） -->
+      <section class="section-block" aria-labelledby="cost-guide-heading">
+        <details id="cost-guide-box" class="acc-box basis-box">
+          <summary id="cost-guide-heading" class="acc-summary">
+            <span>値上げ交渉とあわせて見直したい「原価・見積・請求」3つのポイント</span>
+            <span class="acc-arrow" aria-hidden="true">▼</span>
+          </summary>
+          <div class="acc-body">
+            <ul class="basis-list">
+              <li><strong>① 取引先・案件ごとの「本当の粗利」を把握する：</strong>会社全体では黒字でも、値上がり分を据え置いている取引先だけ赤字になっているケースが多くあります。まずは上位取引先から原価率を並べて確認します。</li>
+              <li><strong>② 見積書の内訳を「労務費・材料費・経費」に分けて根拠を残す：</strong>一式見積のままだと値上げ交渉の根拠が伝わりにくくなります。クラウド見積・原価管理ツール等を使うと、単価改定の履歴や根拠をすぐに出せるようになります。</li>
+              <li><strong>③ 請求漏れ・二重入力のムダを同時に減らす：</strong>値上げが難しい取引先ほど、追加作業の請求漏れや紙・Excelの転記工数を減らすことが利益防衛に直結します。事務コストの削減余地は <a href="../accounting/" style="color: var(--accent-green); font-weight: 800;">一般企業・経理シミュレーター</a> や <a href="../analog-bleed-check/" style="color: var(--accent-green); font-weight: 800;">請求書・宛名書きロス診断</a> でも試算できます。</li>
+            </ul>
+          </div>
+        </details>
       </section>
 
       <!-- 算出根拠・免責（折りたたみ） -->
@@ -1351,6 +1368,15 @@
           els.copyStatus.textContent = '';
         }, 3000);
       });
+
+      // 選択肢2：見直しガイドを開く
+      const openCostGuideLink = document.getElementById('openCostGuideLink');
+      const costGuideBox = document.getElementById('cost-guide-box');
+      if (openCostGuideLink && costGuideBox) {
+        openCostGuideLink.addEventListener('click', function () {
+          costGuideBox.open = true;
+        });
+      }
 
       // 初期計算
       calculateAndRender();
