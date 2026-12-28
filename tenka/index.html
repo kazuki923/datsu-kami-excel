@@ -35,6 +35,7 @@
         "name": "価格転嫁・利益防衛シミュレーター",
         "url": "https://moyahodoku.com/tenka/",
         "inLanguage": "ja",
+        "dateModified": "2026-12-28",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -47,7 +48,42 @@
           "name": "モヤほどく 運営事務局",
           "url": "https://moyahodoku.com/about.html"
         },
-        "description": "年間売上高・コスト上昇率・粗利率（限界利益率目安）・現状の価格転嫁率から、未転嫁による年間利益減少額と必要値上げ率（下限・上限）を30秒で試算するブラウザ完結型シミュレーター。"
+        "description": "年間売上高・コスト上昇率・粗利率（限界利益率目安）・現状の価格転嫁率から、未転嫁による年間利益減少額と必要値上げ率（下限・上限）を30秒で試算するブラウザ完結型シミュレーター。",
+        "featureList": [
+          "登録不要・完全無料・ブラウザ完結（外部送信なし）",
+          "利益額を守る下限値上げ率と粗利率を維持する上限値上げ率を同時算出",
+          "値上げしても利益が減らない「許容できる注文減ライン」を表示",
+          "取引先交渉・社長向け・現場向けの3種類の共有メモを自動生成"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "値上げ率の「下限」と「上限」はどう違いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "下限は「値上げ前の利益額（円）をそのまま守るための最低限の値上げ率」、上限は「値上げ前と同じ粗利率（%）も維持するための値上げ率」です。まずは下限ラインを目安に交渉し、余力があれば上限に近づけるのが現実的です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "注文減の許容ラインとは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "値上げによって一部の取引や注文数が減ったとしても、値上げ前と同じ粗利額を確保できる減少率の限界ラインです。たとえば許容ラインが10%なら、注文が5%減っても手元に残る利益は値上げ前より増えます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "入力した売上や粗利率のデータは外部に保存されますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。計算はすべてお使いのスマホやPCのブラウザ内だけで完結しており、入力した数値がサーバーへ送信・保存されることはありません。"
+            }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -1238,6 +1274,40 @@
         <p style="margin: 8px 2px 0; font-size: 11px; color: var(--text-muted); text-align: center;">
           ※本試算は統計・公的資料に基づく概算目安であり、法的拘束力を持つものではありません。
         </p>
+      </section>
+
+      <!-- よくある質問（折りたたみ） -->
+      <section class="section-block" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="section-title" style="font-size: 15px; margin-bottom: 10px;">よくある質問</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <details class="acc-box">
+            <summary class="acc-summary">
+              <span>値上げ率の「下限」と「上限」はどう違いますか？</span>
+              <span class="acc-arrow" aria-hidden="true">▼</span>
+            </summary>
+            <div class="acc-body">
+              <p style="margin: 0;">下限は「値上げ前の利益額（円）をそのまま守るための最低限の値上げ率」、上限は「値上げ前と同じ粗利率（%）も維持するための値上げ率」です。まずは下限ラインを目安に交渉し、余力があれば上限に近づけるのが現実的です。</p>
+            </div>
+          </details>
+          <details class="acc-box">
+            <summary class="acc-summary">
+              <span>注文減の許容ラインとは何ですか？</span>
+              <span class="acc-arrow" aria-hidden="true">▼</span>
+            </summary>
+            <div class="acc-body">
+              <p style="margin: 0;">値上げによって一部の取引や注文数が減ったとしても、値上げ前と同じ粗利額を確保できる減少率の限界ラインです。たとえば許容ラインが10%なら、注文が5%減っても手元に残る利益は値上げ前より増えます。</p>
+            </div>
+          </details>
+          <details class="acc-box">
+            <summary class="acc-summary">
+              <span>入力した売上や粗利率のデータは外部に保存されますか？</span>
+              <span class="acc-arrow" aria-hidden="true">▼</span>
+            </summary>
+            <div class="acc-body">
+              <p style="margin: 0;">いいえ。計算はすべてお使いのスマホやPCのブラウザ内だけで完結しており、入力した数値がサーバーへ送信・保存されることはありません。</p>
+            </div>
+          </details>
+        </div>
       </section>
 
     </div>
