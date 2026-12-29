@@ -200,6 +200,29 @@
     @media (min-width: 768px) { #prSection { padding: 1.75rem; } }
     @media (min-width: 960px) { #prCardsContainer { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
     .pr-card .pr-cta-link { white-space: normal !important; line-height: 1.35; }
+    /* ===== 1問ずつ表示（ウィザード方式） ===== */
+    .wiz-q { display: none; border-bottom: 0 !important; padding-bottom: 0 !important; }
+    .wiz-q.on { display: block; animation: wizIn .25s ease; }
+    @keyframes wizIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+    .wiz-q.on label, .wiz-q.on > span.flex { font-size: 18px !important; }
+    .wiz-q.on [id$="Val"] { font-size: 34px !important; line-height: 1.1; padding: .25rem .9rem !important; background: #eaf3fb !important; }
+    .wiz-q.on > div:first-child { flex-direction: column; align-items: flex-start !important; gap: .6rem !important; margin-bottom: 1.1rem !important; }
+    .wiz-q.on .step-btn { width: 52px !important; height: 52px !important; font-size: 24px !important; border-radius: 16px !important; }
+    .wiz-q.on .method-btn { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; font-size: 15px !important; }
+    .wiz-q.on .method-btn span.inline-block { font-size: 12px !important; }
+    #wizBar { margin-bottom: 1rem; }
+    #wizDots { display: flex; gap: 6px; margin-bottom: .6rem; }
+    #wizDots i { flex: 1; height: 6px; border-radius: 99px; background: #d9e4ef; }
+    #wizDots i.done { background: #9cc0de; } #wizDots i.on { background: #2c5f8a; }
+    #wizChips { display: flex; flex-wrap: wrap; gap: 6px; }
+    #wizChips button { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #f3f8fc; border: 1px solid #cddbe8; color: #2f4257; cursor: pointer; }
+    #wizChips button.on { background: #2c5f8a; border-color: #2c5f8a; color: #fff; }
+    #wizNav { display: flex; gap: .6rem; margin-top: 1.25rem; }
+    #wizNav button { flex: 1; border-radius: 16px; font-weight: 900; padding: .95rem 1rem; font-size: 16px; cursor: pointer; }
+    #wizBack { background: #fff; border: 2px solid #cddbe8; color: #4a5a6b; flex: 0 0 34% !important; }
+    #wizBack[disabled] { opacity: .35; cursor: default; }
+    #wizNext { background: #2c5f8a; color: #fff; border: 2px solid #2c5f8a; }
+    #wizNext.final { background: linear-gradient(90deg,#c8643c,#f97316); border-color: transparent; }
 </style>
   <script src="/assets/analytics.js" defer></script>
   <script src="/assets/share-state.js" defer></script>
@@ -1696,6 +1719,62 @@
         init();
       }
     })();
+
+      // ===== 1問ずつ大きく表示（ウィザード方式） =====
+      (function initWizard() {
+        const ids = ["empRange", "usersRange", "dailyRange", "costHoursRange"];
+        const blocks = ids.map(id => document.getElementById(id).parentElement.parentElement);
+        const q5 = document.querySelector("[data-method]").parentElement.parentElement;
+        blocks.push(q5);
+        const names = ["従業員", "担当者", "毎日", "月末", "方法"];
+        const valIds = ["empVal", "usersVal", "dailyVal", "costHoursVal"];
+        blocks.forEach(b => b.classList.add("wiz-q"));
+        const bar = document.createElement("div");
+        bar.id = "wizBar";
+        bar.innerHTML = '<div id="wizDots"></div><div id="wizChips"></div>';
+        blocks[0].parentElement.insertBefore(bar, blocks[0]);
+        const nav = document.createElement("div");
+        nav.id = "wizNav";
+        nav.innerHTML = '<button type="button" id="wizBack">← 戻る</button><button type="button" id="wizNext">次へ →</button>';
+        q5.after(nav);
+        const reveal = document.getElementById("revealBtn");
+        if (reveal) reveal.style.display = "none";
+        let step = 0;
+        function valueText(i) {
+          if (i < 4) return document.getElementById(valIds[i]).textContent;
+          return (typeof currentMethod !== "undefined" && currentMethod === "paper_excel") ? "紙・Excel" : "一部アプリ";
+        }
+        function render() {
+          blocks.forEach((b, i) => b.classList.toggle("on", i === step));
+          document.getElementById("wizDots").innerHTML = blocks.map((_, i) => `<i class="${i === step ? "on" : (i < step ? "done" : "")}"></i>`).join("");
+          const chips = document.getElementById("wizChips");
+          chips.innerHTML = "";
+          blocks.forEach((_, i) => {
+            const c = document.createElement("button");
+            c.type = "button";
+            c.className = i === step ? "on" : "";
+            c.textContent = `Q${i + 1} ${valueText(i)}`;
+            c.addEventListener("click", () => { step = i; render(); });
+            chips.appendChild(c);
+          });
+          document.getElementById("wizBack").disabled = step === 0;
+          const nx = document.getElementById("wizNext");
+          const last = step === blocks.length - 1;
+          nx.textContent = last ? "結果を見る ✓" : `次へ（${step + 1}/${blocks.length}） →`;
+          nx.classList.toggle("final", last);
+        }
+        document.getElementById("wizBack").addEventListener("click", () => { if (step > 0) { step--; render(); } });
+        document.getElementById("wizNext").addEventListener("click", () => {
+          if (step < blocks.length - 1) { step++; render(); return; }
+          if (reveal) reveal.click();
+          const target = document.getElementById("lossResultCard") || document.getElementById("prSection");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        const refresh = () => setTimeout(render, 0);
+        valIds.forEach(id => new MutationObserver(refresh).observe(document.getElementById(id), { childList: true, characterData: true, subtree: true }));
+        document.querySelectorAll("[data-method]").forEach(b => b.addEventListener("click", refresh));
+        render();
+      })();
   </script>
 </body>
 </html>
