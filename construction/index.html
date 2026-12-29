@@ -262,7 +262,7 @@
           <span class="whitespace-nowrap">建設業の社長・経理さん向け｜30秒診断</span>
         </div>
       </div>
-      <h1 id="pageTitle" style="text-wrap:balance" class="text-[20px] sm:text-3xl font-black leading-snug tracking-tight mb-2">
+      <h1 id="pageTitle" style="text-wrap:balance" class="text-[18px] sm:text-3xl font-black leading-snug tracking-tight mb-2">
         建設業の事務・日報コスト削減シミュレーター
       </h1>
       <p style="text-wrap:pretty" class="text-[13px] sm:text-base text-blue-50 font-medium leading-relaxed">
@@ -1742,7 +1742,7 @@
         let step = 0;
         function valueText(i) {
           if (i < 4) return document.getElementById(valIds[i]).textContent;
-          return (typeof currentMethod !== "undefined" && currentMethod === "paper_excel") ? "紙・Excel" : "一部アプリ";
+          const activeBtn = document.querySelector(".method-btn[class*='2c5f8a']"); return (!activeBtn || activeBtn.getAttribute("data-method") === "paper_excel") ? "紙・Excel" : "一部アプリ";
         }
         function render() {
           blocks.forEach((b, i) => b.classList.toggle("on", i === step));
