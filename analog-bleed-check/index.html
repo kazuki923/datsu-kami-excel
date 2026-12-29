@@ -1053,6 +1053,7 @@
   </style>
   <link rel="stylesheet" href="../assets/responsive.css" />
   <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/share-state.js" defer></script>
 </head>
 <body>
   <div class="pr-top-bar">※本ページにはプロモーション（広告）が含まれます｜郵便料金・公的統計に基づく概算試算ツール</div>
@@ -1292,13 +1293,14 @@
       <h2 id="ctaTitle" class="cta-title">宛名書きと紙発送の負担を軽くする</h2>
       <p id="ctaDesc" class="cta-desc">まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。</p>
       <a href="../accounting/" id="ctaButton" class="cta-button">「一般企業・経理版」でさらに詳しく試算する →</a>
+      <a href="../guide/invoice-dx/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.24); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.55);">請求書電子化の3つの方法と費用相場を見る →</a>
       <a href="../guide/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">失敗しない小さく試す手順（解説ガイド）を見る →</a>
     </section>
     </div><!-- /.mh-bleed-right -->
 
     <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px;">
       <!-- Factoring PR -->
-      <section class="section-card" aria-labelledby="section-factoring-title">
+      <section id="factoring-pr-section" class="section-card" aria-labelledby="section-factoring-title">
         <div class="section-header">
           <span class="section-eyebrow">CASHFLOW SUPPORT（PR）</span>
           <h2 id="section-factoring-title" class="section-title">請求書の入金待ちによる資金繰りを補う選択肢（PR）</h2>
@@ -1312,6 +1314,7 @@
               <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">対面や郵送なしで、手元の請求書をすぐ現金化したい法人・個人事業主向けです。取引先に知られず手続きを進められます。</p>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
+              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--bg-navy); text-align: center;">＼ オンライン完結・来店不要で最新条件を確認できます ／</p>
               <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
                 <span>オンライン資金化の条件を見る（PR）</span>
                 <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
@@ -1327,6 +1330,7 @@
               <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">入金サイクルが長い取引先を抱える中小法人向けです。まとまった売掛金の条件をまずは相談してみたい場合に向いています。</p>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px;">
+              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--bg-navy); text-align: center;">＼ 法人向け・まとまった売掛金の条件を相談できます ／</p>
               <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
                 <span>法人向けの条件を相談する（PR）</span>
                 <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
@@ -1411,7 +1415,7 @@
       <nav aria-label="フッターナビゲーション" class="site-footer-nav">
         <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">業種別：</span><a href="../">トップ</a><a href="../construction/">建設業</a><a href="../logistics/">運送・物流</a><a href="../manufacturing/">製造・町工場</a><a href="../care/">介護・医療</a><a href="../accounting/">一般企業・経理</a><a href="../retail/">飲食・小売</a><a href="../realestate/">不動産管理</a></div>
         <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">診断：</span><a href="../analog-bleed-check/" aria-current="page" style="color: #ffffff; font-weight: 700;">請求書・宛名書きロス診断</a><a href="../overtime/">残業1.5倍計算機</a><a href="../tenka/">価格転嫁・利益防衛シミュレーター</a></div>
-        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">案内：</span><a href="../cases/">モデルケース集</a><a href="../guide/">解説ガイド</a><a href="../data">統計データ一覧</a><a href="../faq">FAQ</a><a href="../contact">お問い合わせ</a><a href="../about">運営者情報</a><a href="../privacy">プライバシーポリシー</a></div>
+        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">案内：</span><a href="../cases/">モデルケース集</a><a href="../guide/">解説ガイド</a><a href="../data">統計データ一覧</a><a href="../faq">FAQ</a><a href="../media/">広告掲載</a> <a href="../contact">お問い合わせ</a><a href="../about">運営者情報</a><a href="../privacy">プライバシーポリシー</a></div>
       </nav>
       <p style="margin: 12px 0 0; font-size: 11px; color: #8c847b;">© moyahodoku.com</p>
     </div>

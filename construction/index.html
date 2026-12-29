@@ -191,6 +191,7 @@
     }
   </style>
   <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/share-state.js" defer></script>
 </head>
 <body class="text-[#2f2c29] antialiased">
 
@@ -848,7 +849,7 @@
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="text-white font-bold" aria-current="page">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="hover:text-white transition-colors">請求書・宛名書きロス診断</a> <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
-        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">案内：</span><a href="../cases/" class="hover:text-white transition-colors">モデルケース集</a> <a href="../guide/" class="hover:text-white transition-colors">解説ガイド</a> <a href="../data" class="hover:text-white transition-colors">統計データ一覧</a> <a href="../faq" class="hover:text-white transition-colors">FAQ</a> <a href="../contact" class="hover:text-white transition-colors">お問い合わせ</a> <a href="../about" class="hover:text-white transition-colors">運営者情報</a> <a href="../privacy" class="hover:text-white transition-colors">プライバシーポリシー</a></div>
+        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">案内：</span><a href="../cases/" class="hover:text-white transition-colors">モデルケース集</a> <a href="../guide/" class="hover:text-white transition-colors">解説ガイド</a> <a href="../data" class="hover:text-white transition-colors">統計データ一覧</a> <a href="../faq" class="hover:text-white transition-colors">FAQ</a> <a href="../media/" class="hover:text-white transition-colors">広告掲載</a> <a href="../contact" class="hover:text-white transition-colors">お問い合わせ</a> <a href="../about" class="hover:text-white transition-colors">運営者情報</a> <a href="../privacy" class="hover:text-white transition-colors">プライバシーポリシー</a></div>
       </div>
       </nav>
     </footer>
@@ -1352,6 +1353,8 @@
         try { window.print(); } catch (e) { console.error(e); }
       }
 
+      let currentPrFilter = "all";
+
       function renderSolutions(emp) {
         const container = document.getElementById("prCardsContainer");
         container.innerHTML = "";
@@ -1390,12 +1393,51 @@
             </div>
           </div>
           <p class="text-xs font-medium text-[#5c564f] leading-relaxed">
-            社内での合意形成には <a href="../guide/" class="text-[#2c5f8a] font-bold underline">稟議・DX解説ガイド</a> や <a href="../data" class="text-[#2c5f8a] font-bold underline">導入アプローチ別の費用相場</a> もあわせてご活用ください。
+            社内での合意形成には <a href="../guide/" class="text-[#2c5f8a] font-bold underline">稟議・DX解説ガイド</a> や <a href="../data#cost-range" class="text-[#2c5f8a] font-bold underline">導入アプローチ別の費用相場</a> もあわせてご活用ください。
           </p>
         `;
         container.appendChild(guideCard);
 
-        visibleItems.forEach((item, index) => {
+        // 1タップ絞り込みバー（書類外注 vs 資金繰り）
+        if (visibleItems.length > 1) {
+          const filterBar = document.createElement("div");
+          filterBar.className = "no-print flex flex-wrap items-center gap-1.5 pt-1";
+          const filters = [
+            { key: "all", label: "すべて表示" },
+            { key: "outsourcing", label: "書類・事務を外注したい" },
+            { key: "cashflow", label: "入金待ちの資金繰りを整えたい" }
+          ];
+          filters.forEach((f) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const active = currentPrFilter === f.key;
+            btn.className = active
+              ? "px-3 py-1.5 rounded-full text-xs font-black bg-[#2c5f8a] text-white transition-colors cursor-pointer"
+              : "px-3 py-1.5 rounded-full text-xs font-bold bg-[#fdfcf9] text-[#5c564f] border border-[#d6cfc2] hover:bg-[#eef3f7] transition-colors cursor-pointer";
+            btn.textContent = f.label;
+            btn.addEventListener("click", () => {
+              currentPrFilter = f.key;
+              renderSolutions(emp);
+            });
+            filterBar.appendChild(btn);
+          });
+          container.appendChild(filterBar);
+        }
+
+        const filteredItems = visibleItems.filter((item) => {
+          if (currentPrFilter === "all") return true;
+          const cat = item.id === "masse" ? "outsourcing" : "cashflow";
+          return cat === currentPrFilter;
+        });
+
+        const microCopyMap = {
+          masse: "公式サイトで対応業務・料金目安を無料確認できます",
+          paytoday: "オンライン完結・来店不要で最新条件を確認できます",
+          owl_factoring: "法人向け・まとまった売掛金の条件を相談できます",
+          easyfactor: "法人向け・オンラインで資金化の条件を確認できます"
+        };
+
+        filteredItems.forEach((item, index) => {
           const numSymbol = CIRCLED_NUMS[index] || `${index + 1}`;
           const stepTitle = `関連対策${numSymbol} ${item.badgeLabel}`;
           const card = document.createElement("div");
@@ -1405,6 +1447,7 @@
           const beaconHtml = item.beaconUrl
             ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />`
             : "";
+          const microCopy = microCopyMap[item.id] || "最新条件・対象範囲は公式サイトでご確認ください";
 
           card.innerHTML = `
             <div class="mb-2">
@@ -1413,7 +1456,8 @@
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-[#2f2c29] mb-1.5 leading-snug">${item.title}</h3>
-            <p class="text-xs sm:text-sm font-medium text-[#5c564f] mb-3.5 leading-relaxed">${item.oneLineDesc}</p>
+            <p class="text-xs sm:text-sm font-medium text-[#5c564f] mb-3 leading-relaxed">${item.oneLineDesc}</p>
+            <p class="no-print text-[11px] font-bold text-[#2c5f8a] text-center mb-1.5">＼ ${microCopy} ／</p>
             <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
                class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap">
               <span>${item.ctaText}</span>

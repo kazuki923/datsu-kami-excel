@@ -42,6 +42,10 @@
 - [モデルケース集（改善前・後）](https://moyahodoku.com/cases/)
 - [統計データ・試算前提・費用相場・リスク一覧](https://moyahodoku.com/data)
 - [稟議・DX解説ガイド](https://moyahodoku.com/guide/)
+- [請求書電子化の3つの方法と費用相場](https://moyahodoku.com/guide/invoice-dx/)
+  - クラウド請求書・会計一体型・経理代行の3タイプ比較と取引先に嫌がられない移行手順
+- [残業60時間超を防ぐ勤怠管理の選び方](https://moyahodoku.com/guide/overtime-tools/)
+  - 月60時間超1.5倍割増を防ぐスマホ打刻・シフト連動・給与一体型の3タイプ比較と費用相場
 - [よくある質問（FAQ）](https://moyahodoku.com/faq)
 
 ## 各業界別シミュレーター（各20業態プリセット・A4印刷・URL共有対応）
@@ -60,6 +64,7 @@
 ## 運営・ポリシー
 
 - 運営者：モヤほどく 運営事務局
+- [広告掲載・タイアップのご案内](https://moyahodoku.com/media/)
 - [運営者情報](https://moyahodoku.com/about)
 - [お問い合わせ](https://moyahodoku.com/contact)
 - [プライバシーポリシー](https://moyahodoku.com/privacy)

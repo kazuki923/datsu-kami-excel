@@ -961,6 +961,7 @@
     }
   </style>
   <script src="/assets/analytics.js" defer></script>
+  <script src="/assets/share-state.js" defer></script>
 </head>
 <body>
 
@@ -1216,7 +1217,7 @@
       </section>
 
       <!-- 入金待ちの資金繰りを補う選択肢（PR） -->
-      <section class="section-block" aria-labelledby="factoring-pr-heading">
+      <section id="pr-factoring" class="section-block" aria-labelledby="factoring-pr-heading">
         <h2 id="factoring-pr-heading" class="choices-title">入金待ちの資金繰りを補う選択肢（PR）</h2>
         <p class="pr-section-sub">価格改定の協議と並行して「請求書の入金待ちによる手元資金不足」を補う場合、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。</p>
         <div class="pr-grid">
@@ -1226,7 +1227,8 @@
               <h3 class="choice-heading">個人事業主もOK・即日オンライン資金化</h3>
               <p class="choice-desc">対面や郵送なしで、手元の請求書をすぐ現金化したい法人・個人事業主向けです。取引先に知られず手続きを進められます。</p>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--accent-green); text-align: center;">＼ オンライン完結・来店不要で最新条件を確認できます ／</p>
               <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="pr-cta-btn">
                 <span>オンライン資金化の条件を見る（PR）</span>
                 <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
@@ -1241,7 +1243,8 @@
               <h3 class="choice-heading">中小法人向けの売掛金・資金繰り相談</h3>
               <p class="choice-desc">入金サイクルが長い取引先を抱える中小法人向けです。まとまった売掛金の条件をまずは相談してみたい場合に向いています。</p>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--accent-green); text-align: center;">＼ 法人向け・まとまった売掛金の条件を相談できます ／</p>
               <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="pr-cta-btn">
                 <span>法人向けの条件を相談する（PR）</span>
                 <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
@@ -1341,7 +1344,7 @@
           <a href="../guide/">解説ガイド</a>
           <a href="../data">統計データ一覧</a>
           <a href="../faq">FAQ</a>
-          <a href="../contact">お問い合わせ</a>
+          <a href="../media/">広告掲載</a> <a href="../contact">お問い合わせ</a>
           <a href="../about">運営者情報</a>
           <a href="../privacy">プライバシーポリシー</a>
         </div>
