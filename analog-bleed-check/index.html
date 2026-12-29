@@ -916,6 +916,12 @@
       }
     }
 
+    .mh-bleed-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
     .mh-bleed-left,
     .mh-bleed-right {
       display: flex;
@@ -964,7 +970,7 @@
       .main-container {
         max-width: 1120px;
       }
-      .main-container {
+      .mh-bleed-grid {
         display: grid;
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
         gap: 24px;
@@ -1105,6 +1111,7 @@
   </section>
 
   <main class="main-container">
+    <div class="mh-bleed-grid">
     <div class="mh-bleed-left">
 
     <!-- Section A: Basic Parameters -->
@@ -1297,8 +1304,9 @@
       <a href="../guide/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">失敗しない小さく試す手順（解説ガイド）を見る →</a>
     </section>
     </div><!-- /.mh-bleed-right -->
+    </div><!-- /.mh-bleed-grid -->
 
-    <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
       <!-- Invoice Cloud PR -->
       <section id="invoice-cloud-pr-section" class="section-card" aria-labelledby="section-invoice-cloud-title">
         <div class="section-header">
