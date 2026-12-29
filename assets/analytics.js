@@ -6,7 +6,7 @@
  * 空文字のままの間は計測タグを読み込まず安全に待機します。
  */
 (function () {
-  const GA_MEASUREMENT_ID = "";
+  const GA_MEASUREMENT_ID = "G-QKL2BNLCSR";
 
   if (!GA_MEASUREMENT_ID || !/^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) {
     return;
