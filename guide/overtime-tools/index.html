@@ -198,7 +198,34 @@
 
   <script>
     (function () {
-      const SOLUTIONS = [];
+      const SOLUTIONS = [
+        {
+          id: "yayoi_kyuyo_next",
+          enabled: true,
+          badgeLabel: "PR｜中小法人向け",
+          title: "毎月の給与計算・残業代集計をクラウドで自動化",
+          oneLineDesc: "残業代や社会保険料の計算、給与明細の印刷・手渡しに時間を取られている中小法人向けです。法改正対応や勤怠データ連携で月末の締め作業を軽くします。",
+          microCopy: "無料体験プランから導入イメージを確認できます",
+          ctaText: "クラウド給与計算の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4CL1NE+35XE+6FWRM",
+          beaconUrl: "https://www16.a8.net/0.gif?a8mat=4BJ2A5+4CL1NE+35XE+6FWRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応機能・対象規模・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_payroll",
+          enabled: true,
+          badgeLabel: "PR｜法人向け・外注比較",
+          title: "毎月の給与計算をプロに任せたい法人向けの業者紹介",
+          oneLineDesc: "ツール導入だけでは担当者の負担が消えない、あるいは属人化を解消したい法人向けです。条件を伝えるだけで合う給与計算代行会社の候補を無料比較できます。",
+          microCopy: "利用料無料・条件に合う代行会社の候補を比較できます",
+          ctaText: "給与計算代行の無料相談をする（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+8P61QY+2LHA+4YM976",
+          beaconUrl: "https://www13.a8.net/0.gif?a8mat=4BJ2A5+8P61QY+2LHA+4YM976",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件や対応エリアの詳細は公式サイトでご確認ください。"
+        }
+      ];
       const container = document.getElementById("guidePrContainer");
       const heading = document.getElementById("guidePrHeading");
       const visible = SOLUTIONS.filter(function (s) { return s.enabled && s.url; });
@@ -217,21 +244,33 @@
         return;
       }
 
-      if (heading) heading.textContent = "3. 残業管理・勤怠効率化の選択肢（PR）";
+      if (heading) heading.textContent = "3. 残業管理・給与計算効率化の選択肢（PR）";
       visible.forEach(function (item) {
         const card = document.createElement("div");
-        card.className = "rounded-xl p-4 border border-[#d9e4ef] bg-[#f3f8fc] space-y-2";
+        card.className = "rounded-xl p-4 border border-[#d9e4ef] bg-[#f3f8fc] space-y-2.5";
         const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
         const beaconHtml = item.beaconUrl ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />` : "";
+        const microHtml = item.microCopy ? `<p class="text-[11px] font-bold text-[#2c5f8a] text-center">＼ ${item.microCopy} ／</p>` : "";
         card.innerHTML = `
           <span class="inline-block bg-[#2c5f8a] text-white text-[11px] font-black px-2.5 py-0.5 rounded">${item.badgeLabel}</span>
           <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">${item.title}</h3>
           <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">${item.oneLineDesc}</p>
-          <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl">${item.ctaText}${beaconHtml}</a>
-          <p class="text-[11px] text-[#586b7e]">${item.defaultNote}</p>
+          <div class="space-y-1.5 pt-0.5">
+            ${microHtml}
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition-colors whitespace-nowrap"><span>${item.ctaText}</span>${beaconHtml}</a>
+          </div>
+          <p class="text-[11px] text-[#586b7e] leading-snug">${item.defaultNote}</p>
         `;
         container.appendChild(card);
       });
+
+      const simLinks = document.createElement("div");
+      simLinks.className = "pt-2 flex flex-wrap gap-2";
+      simLinks.innerHTML = `
+        <a href="../../overtime/" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl transition-colors">先に残業1.5倍コストを試算する →</a>
+        <a href="../" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl transition-colors">社内稟議・伝え方ガイド →</a>
+      `;
+      container.appendChild(simLinks);
     })();
   </script>
 </body>

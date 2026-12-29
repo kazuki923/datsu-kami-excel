@@ -209,7 +209,21 @@
 
   <script>
     (function () {
-      const SOLUTIONS = [];
+      const SOLUTIONS = [
+        {
+          id: "misoca",
+          enabled: true,
+          badgeLabel: "PR｜個人〜中小法人向け",
+          title: "見積書・請求書のWeb発行と郵送代行をクラウド化",
+          oneLineDesc: "Excelでの転記や印刷・封入・投函の手間を減らしたい小規模法人・個人事業主向けです。取引先に合わせてメール送付と郵送代行を使い分けられます。",
+          microCopy: "無料体験プランから操作感を試せます",
+          ctaText: "クラウド請求書の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76",
+          beaconUrl: "https://www16.a8.net/0.gif?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※無料プラン・有料プランの対象範囲や最新料金は公式サイトでご確認ください。"
+        }
+      ];
       const container = document.getElementById("guidePrContainer");
       const heading = document.getElementById("guidePrHeading");
       const visible = SOLUTIONS.filter(function (s) { return s.enabled && s.url; });
@@ -231,18 +245,30 @@
       if (heading) heading.textContent = "3. 請求書電子化・経理負担軽減の選択肢（PR）";
       visible.forEach(function (item) {
         const card = document.createElement("div");
-        card.className = "rounded-xl p-4 border border-[#d9e4ef] bg-[#f3f8fc] space-y-2";
+        card.className = "rounded-xl p-4 border border-[#d9e4ef] bg-[#f3f8fc] space-y-2.5";
         const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
         const beaconHtml = item.beaconUrl ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />` : "";
+        const microHtml = item.microCopy ? `<p class="text-[11px] font-bold text-[#2c5f8a] text-center">＼ ${item.microCopy} ／</p>` : "";
         card.innerHTML = `
           <span class="inline-block bg-[#2c5f8a] text-white text-[11px] font-black px-2.5 py-0.5 rounded">${item.badgeLabel}</span>
           <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">${item.title}</h3>
           <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">${item.oneLineDesc}</p>
-          <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl">${item.ctaText}${beaconHtml}</a>
-          <p class="text-[11px] text-[#586b7e]">${item.defaultNote}</p>
+          <div class="space-y-1.5 pt-0.5">
+            ${microHtml}
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition-colors whitespace-nowrap"><span>${item.ctaText}</span>${beaconHtml}</a>
+          </div>
+          <p class="text-[11px] text-[#586b7e] leading-snug">${item.defaultNote}</p>
         `;
         container.appendChild(card);
       });
+
+      const simLinks = document.createElement("div");
+      simLinks.className = "pt-2 flex flex-wrap gap-2";
+      simLinks.innerHTML = `
+        <a href="../../analog-bleed-check/" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl transition-colors">先に請求書・宛名書きロスを試算する →</a>
+        <a href="../../accounting/" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl transition-colors">経理・電帳法コスト試算へ →</a>
+      `;
+      container.appendChild(simLinks);
     })();
   </script>
 </body>

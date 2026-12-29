@@ -1062,7 +1062,23 @@
         }
 ];
 
-      const SOLUTIONS = [];
+      const SOLUTIONS = [
+        {
+          id: "emeao_pos",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 150,
+          badgeLabel: "PR｜法人・店舗向け",
+          title: "業態・店舗規模に合うPOSレジ・システム会社を一括比較",
+          oneLineDesc: "レジ締めや日次売上集計、在庫・勤怠連携の手間を減らしたい飲食・小売法人向けです。条件に合うPOSレジ提供会社の候補を無料でピックアップしてもらえます。",
+          microCopy: "利用料無料・業態に合うPOSレジ候補を比較できます",
+          ctaText: "POSレジ導入の無料相談をする（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+C08QQI+2LHA+HVFKY",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ2A5+C08QQI+2LHA+HVFKY",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件や対応業態の詳細は公式サイトでご確認ください。"
+        }
+      ];
 
       let currentMethod = "paper_excel";
       let isRevealed = false;
@@ -1400,6 +1416,13 @@
         visibleItems.forEach((item, index) => {
           const num = CIRCLED_NUMS[index] || `${index + 1}`;
           const noteText = emp === 1 && item.soloNote ? item.soloNote : item.defaultNote;
+          const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+          const beaconHtml = item.beaconUrl
+            ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />`
+            : "";
+          const microHtml = item.microCopy
+            ? `<p class="no-print text-[11px] font-bold text-[#2c5f8a] text-center mb-1.5">＼ ${item.microCopy} ／</p>`
+            : "";
           const card = document.createElement("div");
           card.className = "rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#f3f8fc]/70";
           card.innerHTML = `
@@ -1408,10 +1431,12 @@
               <span class="text-xs font-black text-[#2c5f8a]">${item.badgeLabel}</span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-[#1e2f41] mb-1.5">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-[#4a5a6b] font-medium leading-relaxed mb-3.5">${item.oneLineDesc}</p>
-            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"
-              class="block w-full bg-[#c8643c] hover:bg-[#b05430] text-white text-center font-black text-sm py-3.5 px-4 rounded-xl shadow transition-colors no-underline">
-              ${item.ctaText}
+            <p class="text-xs sm:text-sm text-[#4a5a6b] font-medium leading-relaxed mb-3">${item.oneLineDesc}</p>
+            ${microHtml}
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
+              class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-center font-black text-[13px] sm:text-sm py-3.5 px-3 rounded-xl shadow-sm transition-colors no-underline whitespace-nowrap">
+              <span>${item.ctaText}</span>
+              ${beaconHtml}
             </a>
             <p class="mt-2 text-[10px] text-[#7488a0] leading-snug">${noteText}</p>
           `;

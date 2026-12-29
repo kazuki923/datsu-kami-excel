@@ -1062,7 +1062,53 @@
         }
 ];
 
-      const SOLUTIONS = [];
+      const SOLUTIONS = [
+        {
+          id: "misoca",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 150,
+          badgeLabel: "PR｜個人〜中小法人向け",
+          title: "見積書・請求書のWeb発行と郵送代行をクラウド化",
+          oneLineDesc: "Excelでの転記や印刷・封入・投函の手間を減らしたい小規模法人・個人事業主向けです。取引先に合わせてメール送付と郵送代行を使い分けられます。",
+          microCopy: "無料体験プランから操作感を試せます",
+          ctaText: "クラウド請求書の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76",
+          beaconUrl: "https://www16.a8.net/0.gif?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※無料プラン・有料プランの対象範囲や最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "yayoi_kyuyo_next",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 150,
+          badgeLabel: "PR｜中小法人向け",
+          title: "毎月の給与計算・明細発行をクラウドで自動化",
+          oneLineDesc: "残業代や社会保険料の計算、給与明細の印刷・手渡しに時間を取られている中小法人向けです。法改正対応や勤怠データ連携で月末の締め作業を軽くします。",
+          microCopy: "無料体験プランから導入イメージを確認できます",
+          ctaText: "クラウド給与計算の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4CL1NE+35XE+6FWRM",
+          beaconUrl: "https://www16.a8.net/0.gif?a8mat=4BJ2A5+4CL1NE+35XE+6FWRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応機能・対象規模・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_payroll",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 150,
+          badgeLabel: "PR｜法人向け・外注比較",
+          title: "毎月の給与計算をプロに任せたい法人向けの業者紹介",
+          oneLineDesc: "ツール導入だけでは担当者の負担が消えない、あるいは属人化を解消したい法人向けです。条件を伝えるだけで合う給与計算代行会社の候補を無料比較できます。",
+          microCopy: "利用料無料・条件に合う代行会社の候補を比較できます",
+          ctaText: "給与計算代行の無料相談をする（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+8P61QY+2LHA+4YM976",
+          beaconUrl: "https://www13.a8.net/0.gif?a8mat=4BJ2A5+8P61QY+2LHA+4YM976",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件や対応エリアの詳細は公式サイトでご確認ください。"
+        }
+      ];
 
       let currentMethod = "paper_excel";
       let isRevealed = false;
@@ -1403,6 +1449,13 @@
         visibleItems.forEach((item, index) => {
           const num = CIRCLED_NUMS[index] || `${index + 1}`;
           const noteText = emp === 1 && item.soloNote ? item.soloNote : item.defaultNote;
+          const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+          const beaconHtml = item.beaconUrl
+            ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />`
+            : "";
+          const microHtml = item.microCopy
+            ? `<p class="no-print text-[11px] font-bold text-[#2c5f8a] text-center mb-1.5">＼ ${item.microCopy} ／</p>`
+            : "";
           const card = document.createElement("div");
           card.className = "rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#f3f8fc]/70";
           card.innerHTML = `
@@ -1411,10 +1464,12 @@
               <span class="text-xs font-black text-[#2c5f8a]">${item.badgeLabel}</span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-[#1e2f41] mb-1.5">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-[#4a5a6b] font-medium leading-relaxed mb-3.5">${item.oneLineDesc}</p>
-            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"
-              class="block w-full bg-[#c8643c] hover:bg-[#b05430] text-white text-center font-black text-sm py-3.5 px-4 rounded-xl shadow transition-colors no-underline">
-              ${item.ctaText}
+            <p class="text-xs sm:text-sm text-[#4a5a6b] font-medium leading-relaxed mb-3">${item.oneLineDesc}</p>
+            ${microHtml}
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
+              class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-center font-black text-[13px] sm:text-sm py-3.5 px-3 rounded-xl shadow-sm transition-colors no-underline whitespace-nowrap">
+              <span>${item.ctaText}</span>
+              ${beaconHtml}
             </a>
             <p class="mt-2 text-[10px] text-[#7488a0] leading-snug">${noteText}</p>
           `;
