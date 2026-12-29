@@ -189,7 +189,18 @@
         break-inside: avoid;
       }
     }
-  </style>
+      /* 読みやすさ改善（2026-12-29） */
+    #prCardsContainer > .pr-span-all { grid-column: 1 / -1; }
+    #prCardsContainer { gap: 1.25rem !important; }
+    #prCardsContainer > .pr-card { margin-top: 0; }
+    .pr-card .pr-cta-link { margin-top: 0.25rem; }
+    main section, main details { scroll-margin-top: 12px; }
+    .mh-sim-inputs section { padding: 1.1rem; }
+    .mh-sim-inputs .text-3xl { line-height: 1.1; }
+    @media (min-width: 768px) { #prSection { padding: 1.75rem; } }
+    @media (min-width: 960px) { #prCardsContainer { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    .pr-card .pr-cta-link { white-space: normal !important; line-height: 1.35; }
+</style>
   <script src="/assets/analytics.js" defer></script>
   <script src="/assets/share-state.js" defer></script>
 </head>
@@ -228,10 +239,10 @@
           <span class="whitespace-nowrap">建設業の社長・経理さん向け｜30秒診断</span>
         </div>
       </div>
-      <h1 id="pageTitle" class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
+      <h1 id="pageTitle" style="text-wrap:balance" class="text-[20px] sm:text-3xl font-black leading-snug tracking-tight mb-2">
         建設業の事務・日報コスト削減シミュレーター
       </h1>
-      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+      <p style="text-wrap:pretty" class="text-[13px] sm:text-base text-blue-50 font-medium leading-relaxed">
         紙の日報やExcel見積で毎年いくら削減余地がある？5つの数字を選ぶだけで「隠れ損失」と「適正投資目安」がすぐ出ます。
       </p>
     </header>
@@ -1361,7 +1372,7 @@
         const visibleItems = SOLUTIONS.filter(item => item.enabled && emp >= (item.minEmployees || 1) && emp <= item.maxEmployees);
 
         const guideCard = document.createElement("div");
-        guideCard.className = "rounded-3xl p-4 border border-[#d9e4ef] bg-[#f3f8fc]/80 space-y-3";
+        guideCard.className = "pr-span-all rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#f3f8fc] space-y-3";
         guideCard.innerHTML = `
           <div>
             <span class="bg-[#2c5f8a] inline-block text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-md whitespace-nowrap">
@@ -1369,7 +1380,7 @@
             </span>
           </div>
           <h3 class="text-sm sm:text-base font-black text-[#1e2f41] leading-snug">現場の負担に合わせた3つの導入アプローチ</h3>
-          <div class="grid grid-cols-1 gap-2.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-[13px]">
             <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
               <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
                 <span class="font-black text-[#1e2f41]">① スマホ日報・現場写真クラウド</span>
@@ -1401,7 +1412,7 @@
         // 1タップ絞り込みバー（書類外注 vs 資金繰り）
         if (visibleItems.length > 1) {
           const filterBar = document.createElement("div");
-          filterBar.className = "no-print flex flex-wrap items-center gap-1.5 pt-1";
+          filterBar.className = "pr-span-all no-print flex flex-wrap items-center gap-2 pt-1";
           const filters = [
             { key: "all", label: "すべて表示" },
             { key: "outsourcing", label: "書類・事務を外注したい" },
@@ -1412,8 +1423,8 @@
             btn.type = "button";
             const active = currentPrFilter === f.key;
             btn.className = active
-              ? "px-3 py-1.5 rounded-full text-xs font-black bg-[#2c5f8a] text-white transition-colors cursor-pointer"
-              : "px-3 py-1.5 rounded-full text-xs font-bold bg-[#ffffff] text-[#4a5a6b] border border-[#cddbe8] hover:bg-[#eef3f7] transition-colors cursor-pointer";
+              ? "px-3.5 py-2 rounded-full text-[13px] font-black bg-[#2c5f8a] text-white transition-colors cursor-pointer"
+              : "px-3.5 py-2 rounded-full text-[13px] font-bold bg-[#ffffff] text-[#4a5a6b] border border-[#cddbe8] hover:bg-[#eef3f7] transition-colors cursor-pointer";
             btn.textContent = f.label;
             btn.addEventListener("click", () => {
               currentPrFilter = f.key;
@@ -1441,7 +1452,7 @@
           const numSymbol = CIRCLED_NUMS[index] || `${index + 1}`;
           const stepTitle = `関連対策${numSymbol} ${item.badgeLabel}`;
           const card = document.createElement("div");
-          card.className = "rounded-3xl p-4 border border-[#d9e4ef] bg-[#f3f8fc]/60";
+          card.className = "pr-card flex flex-col rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#ffffff] shadow-sm";
           const noteText = (item.id === "easyfactor" && emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
           const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
           const beaconHtml = item.beaconUrl
@@ -1456,15 +1467,15 @@
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-[#1e2f41] mb-1.5 leading-snug">${item.title}</h3>
-            <p class="text-xs sm:text-sm font-medium text-[#4a5a6b] mb-3 leading-relaxed">${item.oneLineDesc}</p>
-            <p class="no-print text-[11px] font-bold text-[#2c5f8a] text-center mb-1.5">＼ ${microCopy} ／</p>
+            <p class="text-[13px] sm:text-sm font-medium text-[#3a4b5d] mb-3 leading-relaxed">${item.oneLineDesc}</p>
+            <p class="no-print mt-auto pt-1 text-[12px] font-bold text-[#2c5f8a] text-center mb-1.5">＼ ${microCopy} ／</p>
             <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
                class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] active:scale-[0.99] text-white text-center font-black text-[13px] sm:text-base py-3.5 px-3 rounded-xl shadow-sm whitespace-nowrap">
               <span>${item.ctaText}</span>
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
               ${beaconHtml}
             </a>
-            <p class="mt-2 text-[11px] text-[#586b7e] font-medium leading-snug">${noteText}</p>
+            <p class="mt-2 text-[12px] text-[#586b7e] font-medium leading-snug">${noteText}</p>
           `;
           container.appendChild(card);
         });
