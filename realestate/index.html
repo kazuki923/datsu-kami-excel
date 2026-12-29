@@ -81,24 +81,31 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f3f8fc;
-      color: #1e2f41;
+      color: #14202d;
       overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
+    h1, h2, h3 {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    }
     .num-tabular {
       font-variant-numeric: tabular-nums;
+    }
+    /* 中央1カラムのゆったりワイド幅（PCでもスマホでも同じ一本道） */
+    #mainContainer.mh-sim-shell {
+      max-width: 820px !important;
     }
     input[type="range"].thumb-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 10px;
+      height: 12px;
       background: #d9e4ef;
       border-radius: 999px;
       outline: none;
@@ -107,53 +114,129 @@
     input[type="range"].thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #ffffff;
       border: 6px solid #c8643c;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
       cursor: pointer;
     }
     input[type="range"].thumb-slider::-moz-range-thumb {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #ffffff;
       border: 6px solid #c8643c;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
       cursor: pointer;
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .reveal-animate {
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .step-enter {
+      animation: fadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes recalcPulse {
-      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-      70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    /* 1問ずつ表示（Q1〜Q5） */
+    .wiz-q { display: none; }
+    .wiz-q.on { display: block; animation: fadeSlideUp 0.22s ease; }
+
+    /* 3ステップナビ＆下線タブ */
+    .step-nav-btn {
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
     }
-    .recalc-flash {
-      animation: recalcPulse 0.55s ease-out;
+    .step-nav-btn.is-active {
+      background-color: #2c5f8a;
+      border-color: #2c5f8a;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(44, 95, 138, 0.22);
     }
-    .safe-pb {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    .step-nav-btn.is-done {
+      background-color: #ffffff;
+      border-color: #c3d3e2;
+      color: #2c5f8a;
+      font-weight: 800;
+    }
+    .step-nav-btn.is-idle {
+      background-color: #ffffff;
+      border-color: #c3d3e2;
+      color: #475a6d;
+      font-weight: 700;
+    }
+    .step3-tab-btn {
+      border-bottom: 3px solid transparent;
+      color: #586b7e;
+      font-weight: 700;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .step3-tab-btn.is-active {
+      border-bottom-color: #2c5f8a;
+      color: #2c5f8a;
+      font-weight: 900;
+    }
+
+    /* PRカードは responsive.css の自動グリッドを上書きしてスッキリ2列（1件時は全幅） */
+    #prCardsContainer {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 1rem !important;
+    }
+    #prCardsContainer.hidden {
+      display: none !important;
+    }
+    @media (min-width: 640px) {
+      #prCardsContainer:not(.is-single) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    .pr-card .pr-cta-link {
+      white-space: normal !important;
+      line-height: 1.35;
     }
 
     /* 印刷専用スタイル（A4稟議書・相談レポート出力用） */
-    .print-only { display: none; }
+    .print-only {
+      display: none;
+    }
     @media print {
-      @page { size: A4 portrait; margin: 12mm 14mm; }
-      body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5pt !important; }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
-      #mainContainer { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      #resultWrapper { display: block !important; margin-top: 0 !important; }
-      .print-card-clean { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; break-inside: avoid; }
-      .print-danger-card { box-shadow: none !important; border: 2px solid #c8643c !important; break-inside: avoid; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #mainContainer.mh-sim-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #stepPanel2, #stepPanel3, #step3TabPr {
+        display: block !important;
+      }
+      #stepPanel1, #step3TabShare, #step3TabCompare {
+        display: none !important;
+      }
+      .print-card-clean {
+        box-shadow: none !important;
+        border: 1.5px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-danger-card {
+        box-shadow: none !important;
+        border: 2px solid #c8643c !important;
+        break-inside: avoid;
+      }
     }
   </style>
   <script src="/assets/analytics.js" defer></script>
@@ -161,8 +244,8 @@
 </head>
 <body class="text-[#1e2f41] antialiased">
 
-  <!-- ファーストビュー最上部：PR表記固定（印刷時は非表示） -->
-  <div class="no-print sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
+  <!-- ファーストビュー最上部：PR表記固定（PR案件がある時のみ表示・印刷時は非表示） -->
+  <div id="topPrBar" class="hidden no-print sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
     ※本ページにはプロモーション（広告）が含まれます
   </div>
 
@@ -178,10 +261,10 @@
     <p id="printConditionSummary" class="text-[9.5pt] font-bold text-[#2f4257] mt-1.5 bg-[#e6eff8] p-2 rounded"></p>
   </div>
 
-  <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 safe-pb">
+  <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 pb-12">
 
     <!-- ヘッダー（印刷時は非表示） -->
-    <header class="no-print bg-[#2c5f8a] text-white rounded-3xl p-5 mb-3.5 shadow-lg">
+    <header class="no-print bg-[#2c5f8a] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
       <div class="flex flex-wrap items-center gap-2 mb-2.5">
         <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline gap-1.5"><span class="text-xs font-black">モヤほどく</span><span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
         <a href="../" class="text-[11px] font-bold text-blue-100 hover:text-white underline whitespace-nowrap">← トップへ</a>
@@ -192,337 +275,512 @@
           <span>不動産管理会社・オーナー・仲介会社向け｜30秒診断</span>
         </div>
       </div>
-      <h1 id="pageTitle" class="text-[20px] sm:text-2xl font-black leading-snug tracking-tight mb-1.5">
+      <h1 id="pageTitle" class="text-[18px] sm:text-[26px] font-black leading-snug tracking-tight mb-1.5">
         不動産管理の退去立会い・更新手続きコスト削減シミュレーター
       </h1>
-      <p class="text-xs sm:text-sm text-blue-100 font-medium leading-relaxed">
+      <p style="text-wrap:pretty" class="text-[12.5px] sm:text-sm text-blue-50 font-medium leading-relaxed">
         紙の入居申込・更新案内郵送・FAX修繕手配・月末の家賃消込Excelで毎年いくら削減余地がある？5つの数字を選ぶだけで「隠れ損失」と「適正投資目安」がすぐ出ます。
       </p>
     </header>
 
     <main>
 
-    <div class="mh-sim-grid">
-    <div class="mh-sim-inputs space-y-4">
-    <!-- コンパクト1行プリセットバー＋代表4クイックチップ -->
-    <section id="presetSelectorSection" class="no-print bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-3 mb-3.5 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
-          <span id="activePresetName" class="text-xs font-extrabold text-[#2f4257] leading-snug">業態・規模から自動セット</span>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-          <button type="button" id="clearPresetBtn" class="hidden text-[11px] font-bold text-[#7488a0] hover:text-[#2f4257] px-1.5 py-1 cursor-pointer">
-            解除
-          </button>
-          <button type="button" id="openPresetDrawerBtn"
-            class="mh-tap-target bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-xs font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
-            <span>20業態から選ぶ</span>
-            <svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- 代表4パターンのワンタップクイックチップ -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-[#e3edf6]">
-        <button type="button" data-quick-preset="local-fudosan" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] text-[11px] font-extrabold truncate cursor-pointer border border-[#d9e4ef]/80">町の不動産店</button>
-        <button type="button" data-quick-preset="chintai-small" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] text-[11px] font-extrabold truncate cursor-pointer border border-[#d9e4ef]/80">賃貸管理小規模</button>
-        <button type="button" data-quick-preset="parking-mgmt" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] text-[11px] font-extrabold truncate cursor-pointer border border-[#d9e4ef]/80">駐車場管理</button>
-        <button type="button" data-quick-preset="total-realestate" class="quick-chip-btn mh-tap-target py-1.5 px-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] text-[11px] font-extrabold truncate cursor-pointer border border-[#d9e4ef]/80">総合管理会社</button>
-      </div>
-
-      <!-- 20業態選択ドロワー（初期非表示） -->
-      <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-[#d9e4ef]">
-        <div class="mh-swipe-row flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
-          <button type="button" data-cat="all" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer">すべて(20)</button>
-          <button type="button" data-cat="chintai" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">賃貸仲介・管理</button>
-          <button type="button" data-cat="owner" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">駐車場・ビル・資産</button>
-          <button type="button" data-cat="mid" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">中堅管理・売買・修繕</button>
-        </div>
-        <div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
-      </div>
-    </section>
-
-    <!-- 入力フォームカード -->
-    <section id="inputFormSection" class="no-print bg-[#ffffff] rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] shadow-sm space-y-5">
-
-      <!-- Q1. 全体の従業員数 -->
-      <div class="pb-4 border-b border-[#e3edf6]">
-        <div class="flex justify-between items-center gap-2 mb-2.5">
-          <label for="empRange" class="text-sm sm:text-base font-black text-[#1e2f41] flex items-center gap-1.5">
-            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q1</span>
-            <span class="mh-wrap-mobile sm:whitespace-nowrap">全体の従業員数（店舗・管理部）は？</span>
-          </label>
-          <span id="empVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">8名</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-step-target="empRange" data-step-delta="-1" aria-label="従業員数を減らす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">−</button>
-          <input type="range" id="empRange" min="1" max="150" step="1" value="8" class="thumb-slider" />
-          <button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">＋</button>
-        </div>
-      </div>
-
-      <!-- Q2. 担当人数 -->
-      <div class="pb-4 border-b border-[#e3edf6]">
-        <div class="flex justify-between items-center gap-2 mb-2.5">
-          <label for="usersRange" class="text-sm sm:text-base font-black text-[#1e2f41] flex items-center gap-1.5">
-            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q2</span>
-            <span class="mh-wrap-mobile sm:whitespace-nowrap">管理・更新・事務に関わる人数は？</span>
-          </label>
-          <span id="usersVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">3名</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-step-target="usersRange" data-step-delta="-1" aria-label="担当人数を減らす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">−</button>
-          <input type="range" id="usersRange" min="1" max="50" step="1" value="3" class="thumb-slider" />
-          <button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">＋</button>
-        </div>
-      </div>
-
-      <!-- Q3. 1人・1日の作業時間 -->
-      <div class="pb-4 border-b border-[#e3edf6]">
-        <div class="flex justify-between items-center gap-2 mb-2.5">
-          <label for="dailyRange" class="text-sm sm:text-base font-black text-[#1e2f41] flex items-center gap-1.5">
-            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q3</span>
-            <span class="mh-wrap-mobile sm:whitespace-nowrap">1人・1日の立会い／転記／郵送は？</span>
-          </label>
-          <span id="dailyVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">1.5時間</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-step-target="dailyRange" data-step-delta="-0.5" aria-label="日次時間を減らす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">−</button>
-          <input type="range" id="dailyRange" min="0" max="4" step="0.5" value="1.5" class="thumb-slider" />
-          <button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日次時間を増やす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">＋</button>
-        </div>
-      </div>
-
-      <!-- Q4. 月末の集計・請求処理 -->
-      <div class="pb-4 border-b border-[#e3edf6]">
-        <div class="flex justify-between items-center gap-2 mb-2.5">
-          <label for="costRange" class="text-sm sm:text-base font-black text-[#1e2f41] flex items-center gap-1.5">
-            <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q4</span>
-            <span class="mh-wrap-mobile sm:whitespace-nowrap">月末の家賃消込・オーナー送金計算は？</span>
-          </label>
-          <span id="costVal" class="num-tabular whitespace-nowrap text-xl sm:text-2xl font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">24時間</span>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-step-target="costRange" data-step-delta="-2" aria-label="月末時間を減らす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">−</button>
-          <input type="range" id="costRange" min="0" max="100" step="2" value="24" class="thumb-slider" />
-          <button type="button" data-step-target="costRange" data-step-delta="2" aria-label="月末時間を増やす"
-            class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border border-[#cddbe8] text-xl font-black text-[#2f4257] flex items-center justify-center select-none cursor-pointer">＋</button>
-        </div>
-      </div>
-
-      <!-- Q5. 現在の主な管理方法 -->
-      <div>
-        <div class="text-sm sm:text-base font-black text-[#1e2f41] flex items-center gap-1.5 mb-2.5">
-          <span class="inline-flex items-center justify-center bg-slate-800 text-white text-[11px] font-extrabold px-1.5 py-0.5 rounded">Q5</span>
-          <span>現在の主な管理方法は？</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="btnPaperExcel" data-method="paper_excel"
-            class="method-btn mh-tap-target flex-col border-2 border-[#2c5f8a] bg-[#eef3f7] text-[#2c5f8a] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
-            <span class="block">紙・FAX・Excel中心</span>
-            <span class="inline-block mt-1 text-[11px] font-bold bg-[#ffffff] px-2 py-0.5 rounded-full">削減目安 30%</span>
-          </button>
-          <button type="button" id="btnPartialApp" data-method="partial_app"
-            class="method-btn mh-tap-target flex-col border-2 border-[#d9e4ef] bg-[#ffffff] text-[#4a5a6b] hover:border-[#cddbe8] rounded-xl py-3 px-2 text-center font-black text-xs sm:text-sm cursor-pointer transition-all">
-            <span class="block">一部賃貸管理システム併用</span>
-            <span class="inline-block mt-1 text-[11px] font-bold bg-[#e6eff8] px-2 py-0.5 rounded-full">削減目安 15%</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 詳細条件（時給・法定福利費） -->
-      <details class="pt-1 text-xs text-[#4a5a6b] border-t border-[#e3edf6] group">
-        <summary class="flex items-center justify-between font-bold text-[#586b7e] hover:text-[#1e2f41] cursor-pointer py-1.5 list-none select-none">
-          <span>詳細設定（時給・社会保険料）を変更する</span>
-          <svg class="w-4 h-4 text-[#7488a0] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </summary>
-        <div class="mt-2 p-3.5 bg-[#f3f8fc] rounded-xl border border-[#d9e4ef] space-y-3">
-          <div class="flex justify-between items-center">
-            <label for="wageRange" class="font-extrabold text-[#2f4257]">時給目安（額面ベース）</label>
-            <span id="wageVal" class="num-tabular text-base font-black text-[#2c5f8a]">2,300円</span>
-          </div>
-          <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2300" class="thumb-slider" />
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
-          </div>
-          <p class="text-[10px] text-[#586b7e] leading-snug">※全産業の公的統計参考：一般労働者の所定内時給2,027円（賃金構造3年平均・月額329.8千円）、パート時給1,482円（毎勤2026年10月速報）、全国平均2,892円、月平均残業10.0時間。</p>
-          <label class="flex items-start gap-2 cursor-pointer select-none">
-            <input type="checkbox" id="socInsCheck" checked class="w-4 h-4 mt-0.5 accent-[#2c5f8a] rounded cursor-pointer" />
-            <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋15.34%目安）を加算して実質人件費で計算する</span>
-          </label>
-        </div>
-      </details>
-
-      <!-- 結果表示トリガー -->
-      <div class="pt-1 mh-pc-hide">
-        <button type="button" id="diagnoseBtn"
-          class="mh-tap-target w-full bg-gradient-to-r from-[#c8643c] to-[#c8643c] hover:from-[#b05430] hover:to-[#b91c1c] active:scale-[0.99] text-white font-black text-base sm:text-lg py-4 px-4 rounded-xl shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all">
-          <span>30秒診断の結果を見る</span>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-          </svg>
+      <!-- 3段階ステップナビ（いつでも①②③をワンタップで行き来できる） -->
+      <nav id="mainStepNav" aria-label="診断ステップ" class="no-print scroll-mt-10 grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
+        <button type="button" data-main-step="1" class="step-nav-btn is-active border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          <span class="step-check hidden">✓ </span>① 5問入力
         </button>
-      </div>
-    </section>
-
-        </div><!-- /.mh-sim-inputs -->
-
-    <!-- 結果表示エリア -->
-    <div id="resultWrapper" class="hidden mh-sim-results mh-sim-sticky mt-2 lg:mt-0 space-y-4">
-
-      <!-- 入力に戻るバー（印刷時は非表示） -->
-      <div class="no-print mh-pc-hide flex items-center justify-between bg-[#ffffff] border border-[#d9e4ef] rounded-xl px-3.5 py-2.5 shadow-sm">
-        <span class="text-xs font-extrabold text-[#4a5a6b]">条件を変えて再計算できます</span>
-        <button type="button" id="backToInputBtn"
-          class="text-xs font-black text-[#2c5f8a] hover:text-[#c8643c] underline cursor-pointer whitespace-nowrap">
-          ← 入力を調整する
+        <button type="button" data-main-step="2" class="step-nav-btn is-idle border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          <span class="step-check hidden">✓ </span>② 診断結果
         </button>
-      </div>
+        <button type="button" data-main-step="3" class="step-nav-btn is-idle border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          ③ 解決策・共有
+        </button>
+      </nav>
 
-      <!-- 年間損失・3シナリオ結果カード -->
-      <section id="resultCard" class="print-danger-card bg-[#ffffff] border border-[#d8cfc0] rounded-3xl p-4 sm:p-5 shadow-md" aria-live="polite">
-        <div class="bg-[#eef5fb] rounded-xl p-5 sm:p-6 text-center border border-[#cddbe8]">
-          <div id="resultFormulaLabel" class="text-[11px] sm:text-xs font-black text-[#c8643c] mb-1">
-            年間削減余地の目安（削減率30%・月20日換算）
-          </div>
-          <div class="num-tabular text-3xl sm:text-5xl font-black text-[#c8643c] tracking-tight my-1">
-            年間 約<span id="annualMan">0.0</span>万円
-          </div>
-          <div class="text-xs sm:text-sm font-bold text-[#2f4257]">
-            （年間 <span id="annualHours" class="num-tabular font-black">0</span>時間相当の業務負担）
-          </div>
-          <div class="mt-3 bg-[#2c5f8a] text-white rounded-xl py-2.5 px-3 text-xs sm:text-sm font-black">
-            3年間累積：<span id="threeYearMan" class="num-tabular text-[#f6e3c5] underline decoration-2">約0.0万円</span> の改善余地目安
+      <!-- ================================================================
+           STEP 1：時短入力 ＋ 1問ずつ大きく入力（Q1〜Q5）
+           ================================================================ -->
+      <div id="stepPanel1" class="no-print space-y-4">
+
+        <!-- 時短入力（業種・業態を選ぶと一発でステップ②の診断結果へ） -->
+        <section id="presetSelectorSection" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-3.5 sm:p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
+              <span id="activePresetName" class="text-xs sm:text-sm font-extrabold text-[#2f4257] leading-snug">業態を選ぶと一発で結果へ</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+              <button type="button" id="clearPresetBtn" class="hidden text-[11px] font-bold text-[#7488a0] hover:text-[#2f4257] px-1.5 py-1 cursor-pointer">
+                解除
+              </button>
+              <button type="button" id="openPresetDrawerBtn"
+                class="mh-tap-target bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
+                <span>20業態から選ぶ</span>
+                <svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div class="mt-3 pt-3 border-t border-[#d3e0ec] grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-            <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-lg py-2 px-1">
-              <div class="text-[10px] font-bold text-[#586b7e]">保守的（50%換算）</div>
-              <div id="scenarioConservative" class="num-tabular text-xs sm:text-sm font-black text-[#1e2f41] mt-0.5">約0.0万円</div>
-            </div>
-            <div class="bg-[#f2e8dc] border border-[#d9c3ac] rounded-lg py-2 px-1">
-              <div class="text-[10px] font-bold text-[#c8643c]">標準（試算値）</div>
-              <div id="scenarioStandard" class="num-tabular text-xs sm:text-sm font-black text-[#c8643c] mt-0.5">約0.0万円</div>
-            </div>
-            <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-lg py-2 px-1">
-              <div class="text-[10px] font-bold text-[#586b7e]">楽観（125%目安）</div>
-              <div id="scenarioOptimistic" class="num-tabular text-xs sm:text-sm font-black text-[#1e2f41] mt-0.5">約0.0万円</div>
-            </div>
+          <!-- 代表4パターンのワンタップクイックチップ -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-[#e3edf6]">
+            <button type="button" data-quick-preset="local-fudosan" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">町の不動産店</button>
+            <button type="button" data-quick-preset="chintai-small" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">賃貸管理小規模</button>
+            <button type="button" data-quick-preset="parking-mgmt" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">駐車場管理</button>
+            <button type="button" data-quick-preset="total-realestate" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">総合管理会社</button>
           </div>
-          <p class="mt-1.5 text-[10px] text-[#7488a0]">※保守的＝確認工数・並行運用負荷を見込んだ50%換算目安</p>
-        </div>
 
-        <div class="mt-3.5 grid sm:grid-cols-2 gap-2.5 text-left">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl px-3.5 py-2.5">
-            <div class="text-[10px] font-bold text-[#586b7e]">月間ムダ時間の目安</div>
-            <div id="monthlyWasteHours" class="num-tabular text-sm font-black text-[#1e2f41] mt-0.5">0時間 / 月</div>
+          <!-- ボタンを押したときだけ開く20パターン選択ドロワー -->
+          <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-[#d9e4ef]">
+            <div class="mh-swipe-row flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
+              <button type="button" data-cat="all" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer">すべて(20)</button>
+              <button type="button" data-cat="chintai" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">賃貸仲介・管理</button>
+              <button type="button" data-cat="owner" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">駐車場・ビル・資産</button>
+              <button type="button" data-cat="mid" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">中堅管理・売買・修繕</button>
+            </div>
+            <div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
           </div>
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl px-3.5 py-2.5">
-            <div class="text-[10px] font-bold text-[#586b7e]">適正投資レンジ目安</div>
-            <div id="budgetRange" class="text-xs sm:text-sm font-black text-[#2c5f8a] mt-0.5">既製SaaS／小規模導入</div>
-          </div>
-        </div>
+        </section>
 
-        <!-- 両側の視点メモ（翻訳ブロック） -->
-        <details class="bg-[#faf8f4] border border-[#c3d3e2] rounded-xl p-3.5 mb-4 text-left group">
-          <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="bg-[#14202d] text-white text-[10px] font-black px-2 py-0.5 rounded">両側の視点メモ</span>
-              <span class="text-xs font-black text-[#14202d]">立場によって見えている景色の違いを見る</span>
-            </div>
-            <svg class="w-4 h-4 text-[#524d46] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </summary>
-          <div class="mt-3 pt-3 border-t border-[#d9e4ef]">
-            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-2.5">
-            <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-4">
-              <div class="text-xs font-black text-[#2c5f8a] mb-1">経営者から見たこの数字</div>
-              <p class="text-[11px] text-[#4a5a6b] leading-relaxed">
-                今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
-              </p>
-            </div>
-            <div class="bg-[#f5efe6] border border-[#e2d6c3] rounded-xl p-4">
-              <div class="text-xs font-black text-[#9c5132] mb-1">現場が外せない事情</div>
-              <p class="text-[11px] text-[#4a5a6b] leading-relaxed">
-                紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
-              </p>
-            </div>
-          </div>
-          </div>
-        </details>
+        <!-- 1問ずつ大きく入力するメインカード -->
+        <section id="inputFormSection" class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d9e4ef] shadow-md">
 
-        <!-- 稟議・共有アクション（メイン2つ＋サブ横並び） -->
-        <div class="no-print mt-4 pt-4 border-t border-[#d9e4ef] space-y-2.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <a id="lineShareBtn" href="https://line.me/R/msg/text/" target="_blank" rel="noopener"
-              class="mh-tap-target w-full bg-[#06C755] hover:bg-[#05b04b] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer transition-all no-underline">
-              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-              <span class="whitespace-nowrap">LINEで共有</span>
-            </a>
-            <button type="button" id="printReportBtn"
-              class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] active:scale-[0.99] text-white font-black text-xs sm:text-sm py-3 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer transition-all">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-              </svg>
-              <span class="whitespace-nowrap">稟議用にA4印刷（PDF）</span>
+          <!-- 進捗表示＋ライブ仮試算ピル -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="wizStepCounter" class="text-xs font-black text-[#2c5f8a] whitespace-nowrap">質問 1 / 5</span>
+            <span class="inline-flex items-center bg-[#fef4ee] border border-[#f2c8b4] text-[#b44e27] text-xs font-black px-3 py-1 rounded-full num-tabular whitespace-nowrap">
+              今の仮試算：年間 約<span id="liveAnnualLoss">0.0</span>万円
+            </span>
+          </div>
+          <div id="wizDots" class="flex gap-1.5 mb-3.5"></div>
+          <div id="wizChips" class="flex flex-wrap gap-1.5 mb-6"></div>
+
+          <!-- Q1. 全体の従業員数 -->
+          <div class="wiz-q on" data-q-index="0">
+            <div class="text-center mb-5">
+              <label for="empRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
+                <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">全体の従業員数（店舗・管理部）は？</span>
+              </label>
+              <div class="my-1.5">
+                <span id="empVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">8名</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="empRange" data-step-delta="-1" aria-label="従業員数を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="empRange" min="1" max="150" step="1" value="8" class="thumb-slider" />
+              <button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+          </div>
+
+          <!-- Q2. 担当人数 -->
+          <div class="wiz-q" data-q-index="1">
+            <div class="text-center mb-5">
+              <label for="usersRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
+                <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">管理・更新・事務に関わる人数は？</span>
+              </label>
+              <div class="my-1.5">
+                <span id="usersVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">3名</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="usersRange" data-step-delta="-1" aria-label="担当人数を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="usersRange" min="1" max="50" step="1" value="3" class="thumb-slider" />
+              <button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+          </div>
+
+          <!-- Q3. 1日あたりの作業時間 -->
+          <div class="wiz-q" data-q-index="2">
+            <div class="text-center mb-5">
+              <label for="dailyRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
+                <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">1人・1日の立会い／転記／郵送は？</span>
+              </label>
+              <div class="my-1.5">
+                <span id="dailyVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">1.5時間</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="dailyRange" data-step-delta="-0.5" aria-label="日常事務時間を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="dailyRange" min="0" max="4" step="0.5" value="1.5" class="thumb-slider" />
+              <button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日常事務時間を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+          </div>
+
+          <!-- Q4. 月末の集計・締め処理 -->
+          <div class="wiz-q" data-q-index="3">
+            <div class="text-center mb-5">
+              <label for="costRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
+                <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">月末の家賃消込・オーナー送金計算は？</span>
+              </label>
+              <div class="my-1.5">
+                <span id="costVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">24時間</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="costRange" data-step-delta="-2" aria-label="月末処理時間を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="costRange" min="0" max="100" step="2" value="24" class="thumb-slider" />
+              <button type="button" data-step-target="costRange" data-step-delta="2" aria-label="月末処理時間を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+          </div>
+
+          <!-- Q5. 現在の管理方法 -->
+          <div class="wiz-q" data-q-index="4">
+            <div class="text-center mb-5">
+              <span class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">現在の主な管理方法は？</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto">
+              <button type="button" data-method="paper_excel"
+                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#2c5f8a] bg-[#eef3f7] text-[#2c5f8a] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
+                <span style="text-wrap:balance" class="block">紙・FAX・Excel中心</span>
+                <span class="inline-block mt-1.5 text-xs font-bold bg-[#ffffff] px-2.5 py-0.5 rounded-full whitespace-nowrap">削減目安 30%</span>
+              </button>
+              <button type="button" data-method="partial_app"
+                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#d9e4ef] bg-[#ffffff] text-[#4a5a6b] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
+                <span style="text-wrap:balance" class="block"><span class="inline-block">一部賃貸管理</span><span class="inline-block">システム併用</span></span>
+                <span class="inline-block mt-1.5 text-xs font-bold bg-[#e6eff8] px-2.5 py-0.5 rounded-full whitespace-nowrap">削減目安 15%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 戻る／次へボタン -->
+          <div id="wizNav" class="flex gap-2.5 sm:gap-3 max-w-xl mx-auto mt-7">
+            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
+              ← 戻る
+            </button>
+            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
+              次へ（1/5） →
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 pt-1 text-[11px] font-bold text-[#4a5a6b]">
-            <button type="button" id="copyPcMemoBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">メモ・PC用コピー</button>
-            <span class="text-[#c3d3e2]">|</span>
-            <button type="button" id="lineCopyBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">稟議メモコピー</button>
-            <span class="text-[#c3d3e2]">|</span>
-            <button type="button" id="openRingiModalBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">稟議シート確認</button>
-            <span class="text-[#c3d3e2]">|</span>
-            <button type="button" id="copyUrlBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">試算URLコピー</button>
-            <span class="text-[#c3d3e2]">|</span>
-            <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" class="hover:text-[#2c5f8a] underline underline-offset-2">Xで匿名シェア</a>
-          </div>
-
-          <div id="copyToast" class="hidden mt-2 bg-slate-900 text-emerald-300 text-xs font-bold rounded-lg py-2 px-3 text-center leading-snug">
-            コピーしました
-          </div>
-        </div>
-      </section>
-
+          <!-- 折りたたみ：時給目安・法定福利費 -->
+          <details id="advancedSettingsDetails" class="mt-5 pt-4 border-t border-[#e3edf6] text-xs text-[#4a5a6b] group">
+            <summary class="flex items-center justify-center gap-1.5 font-bold text-[#586b7e] hover:text-[#1e2f41] cursor-pointer select-none py-1 list-none text-center">
+              <svg class="w-4 h-4 text-[#7488a0] group-open:rotate-90 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+              <span>時給目安・法定福利費の微調整（初期値：不動産管理目安）</span>
+            </summary>
+            <div class="mt-3 p-3.5 bg-[#f3f8fc] rounded-2xl border border-[#d9e4ef] space-y-3 text-left">
+              <div class="flex justify-between items-center">
+                <label for="wageRange" class="font-extrabold text-[#2f4257]">時給目安（税抜・額面ベース）</label>
+                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#2c5f8a]">2,300円</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
+                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#cddbe8] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">−</button>
+                <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2300" class="thumb-slider" />
+                <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
+                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#cddbe8] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+              </div>
+              <p class="text-[10px] text-[#586b7e] leading-snug">※全産業の公的統計参考：一般労働者の所定内時給2,027円（賃金構造3年平均・月額329.8千円）、パート時給1,482円（毎勤2026年10月速報）、全国平均2,892円、月平均残業10.0時間。</p>
+              <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+                <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#2c5f8a] rounded cursor-pointer" />
+                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋15.34%目安）を加算して実質人件費で計算する</span>
+              </label>
+            </div>
+          </details>
+        </section>
       </div>
 
-        </div><!-- /.mh-sim-grid -->
+      <!-- ================================================================
+           STEP 2：診断結果（1画面を結果だけに集中して大きく表示）
+           ================================================================ -->
+      <div id="stepPanel2" class="hidden">
+        <section id="lossResultCard" class="print-danger-card bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-8 shadow-md">
+          <!-- 上部：試算条件チップ（押すとステップ①の該当質問へすぐ戻れる） -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div id="resultCondChips" class="flex flex-wrap gap-1.5"></div>
+            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#2c5f8a] underline cursor-pointer whitespace-nowrap">
+              条件を修正
+            </button>
+          </div>
 
-    <!-- PR解決策カード -->
-      <section id="prSection" class="print-card-clean bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-4 sm:p-6 shadow-sm mt-5">
-        <div class="flex items-center justify-between mb-3.5">
-          <h2 id="prSectionHeading" class="text-base sm:text-lg font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-2.5 whitespace-nowrap">
-            この損失を止める改善アプローチ
-          </h2>
-        </div>
-        <div id="prCardsContainer" class="space-y-3.5"></div>
-      </section>
+          <!-- ドーンと大きく見せる結果エリア -->
+          <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 sm:p-9 text-center mb-4">
+            <div id="annualLossMain" class="text-[13px] sm:text-base font-extrabold text-[#1e2f41] leading-snug">
+              <div><span class="inline-block">紙とExcel運用で削減余地のある</span><span class="inline-block">年間コスト目安</span></div>
+              <div class="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2">
+                <span class="num-tabular whitespace-nowrap text-[30px] sm:text-[54px] leading-none font-black text-[#c8643c] tracking-tight">年間 約0.0万円</span>
+                <span class="num-tabular whitespace-nowrap text-[15px] sm:text-2xl font-black text-[#14202d] mt-1">（0時間分）</span>
+              </div>
+            </div>
 
-    <!-- 印刷時専用フッター根拠表示 -->
-    <div class="print-only mt-4 pt-2 border-t border-[#cddbe8] text-[8.5pt] text-[#4a5a6b] leading-snug">
+            <!-- 削減可能割合プログレスバー -->
+            <div class="mt-5 pt-3.5 border-t border-[#d3e0ec] max-w-lg mx-auto text-left">
+              <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#2a3b4e] mb-1.5">
+                <span class="whitespace-nowrap">年間事務時間の削減目安</span>
+                <span id="reductionRatioLabel" class="text-[#c8643c] whitespace-nowrap">30%（削減可能）</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="reductionBarFill" class="h-full bg-[#c8643c] rounded-full transition-all duration-300" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <div class="mt-4 bg-[#2c5f8a] text-white rounded-2xl py-3 px-3 text-[13px] sm:text-base font-black max-w-xl mx-auto">
+              3年間累積：<span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-lg sm:text-2xl text-[#f6e3c5] underline decoration-2 mx-1">約0.0万円</span><span class="inline-block">の改善余地</span>
+            </div>
+
+            <!-- 3シナリオ表示（保守的・標準・楽観） -->
+            <div class="mt-4 grid grid-cols-3 gap-1.5 sm:gap-3 max-w-xl mx-auto text-center">
+              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-2.5 px-1">
+                <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">保守的(50%)</div>
+                <div id="scenarioConservative" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
+              </div>
+              <div class="bg-[#f2e8dc] border border-[#d9c3ac] rounded-xl py-2.5 px-1">
+                <div class="text-[10.5px] sm:text-xs font-bold text-[#c8643c] whitespace-nowrap">標準(試算値)</div>
+                <div id="scenarioStandard" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#c8643c] mt-0.5">約0.0万円</div>
+              </div>
+              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-2.5 px-1">
+                <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">楽観(125%)</div>
+                <div id="scenarioOptimistic" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
+              </div>
+            </div>
+            <p class="mt-2 text-[10.5px] text-[#586b7e]">※保守的＝確認工数等を見込んだ50%換算目安</p>
+          </div>
+
+          <!-- 縦2段フル幅（変な改行が出ないゆったり設計） -->
+          <div class="space-y-2.5 mb-6">
+            <div class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#475a6d] whitespace-nowrap">適正投資目安</span>
+              <span id="budgetBadge" class="text-[13px] sm:text-sm font-black text-[#2c5f8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
+            </div>
+
+            <details class="bg-[#faf8f4] border border-[#c3d3e2] rounded-2xl px-4 py-3 text-left group">
+              <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="bg-[#14202d] text-white text-[10px] font-black px-2 py-0.5 rounded shrink-0 whitespace-nowrap">両側の視点</span>
+                  <span class="text-xs sm:text-sm font-black text-[#14202d]">経営者と管理現場で見えている景色の違いを見る</span>
+                </div>
+                <svg class="w-4 h-4 text-[#524d46] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-[#d9e4ef] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-3.5">
+                  <div class="text-xs font-black text-[#2c5f8a] mb-1">経営者から見たこの数字</div>
+                  <p class="text-[11.5px] text-[#4a5a6b] leading-relaxed">
+                    今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
+                  </p>
+                </div>
+                <div class="bg-[#f5efe6] border border-[#e2d6c3] rounded-xl p-3.5">
+                  <div class="text-xs font-black text-[#9c5132] mb-1">現場が外せない事情</div>
+                  <p class="text-[11.5px] text-[#4a5a6b] leading-relaxed">
+                    紙やExcelをやめられないのは怠慢ではなく、「一覧で確認しやすい」「責任の所在を残せる」「移行中の二重作業が重い」という実務上の理由があるからです。
+                  </p>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- ステップ③へ進むナビボタン -->
+          <div class="no-print flex gap-2.5 sm:gap-3">
+            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
+              ← 条件を直す
+            </button>
+            <button type="button" id="goToStep3Btn" class="flex-1 py-4 px-2 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-[13px] sm:text-lg font-black shadow-lg cursor-pointer whitespace-nowrap">
+              次へ：解決策・共有へ →
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           STEP 3：解決策・社内相談・他社相場（シンプルな下線3タブ）
+           ================================================================ -->
+      <div id="stepPanel3" class="hidden">
+        <section id="prSection" class="print-card-clean bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-7 shadow-md">
+
+          <!-- 下線3タブ（枠を重ねずスッキリ！） -->
+          <div class="no-print grid grid-cols-3 border-b border-[#d9e4ef] mb-6 -mx-1" role="tablist">
+            <button type="button" role="tab" id="step3TabPrBtn" data-step3-tab="pr" class="step3-tab-btn is-active pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              解決策・進め方
+            </button>
+            <button type="button" role="tab" data-step3-tab="share" class="step3-tab-btn pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              社内相談・共有
+            </button>
+            <button type="button" role="tab" data-step3-tab="compare" class="step3-tab-btn pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              他社相場・事例
+            </button>
+          </div>
+
+          <!-- タブ1：解決策・進め方（PRあり時のみPR表記を自動表示） -->
+          <div id="step3TabPr">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <h2 class="text-base sm:text-xl font-black text-[#14202d]">
+                年間 <span id="prHeadingLoss" class="text-[#c8643c] num-tabular">約0.0万円</span> を減らす対策<span id="prHeadingSuffix"></span>
+              </h2>
+              <div id="prFilterChips" class="no-print flex items-center gap-1.5 text-xs"></div>
+            </div>
+
+            <p id="prIntroNote" class="hidden no-print text-xs font-medium text-[#4a5a6b] leading-relaxed bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl px-3.5 py-2.5 mb-4"></p>
+
+            <div id="prCardsContainer" class="mb-5"></div>
+
+            <!-- 導入アプローチ3選（PRあり時は閉じてスッキリ、PRゼロ時は自動で開いて表示） -->
+            <details id="approachGuideDetails" open class="no-print bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl px-4 py-3 text-xs text-[#2a3b4e] mb-5 group">
+              <summary class="flex items-center justify-between gap-2 font-extrabold cursor-pointer select-none list-none">
+                <span>3つの導入アプローチと費用相場を見る</span>
+                <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                    <div class="font-black text-[#14202d] mb-1">① Web入居申込・電子契約ツール</div>
+                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月数千円〜2万円台目安</div>
+                    <p class="text-[#475a6d] leading-relaxed">紙申込書のFAXやり取りや、更新案内の印刷・郵送・押印回収の手間をまとめて減らす方法。</p>
+                  </div>
+                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                    <div class="font-black text-[#14202d] mb-1">② 家賃入金消込・オーナー送金自動化</div>
+                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月1〜3万円台目安</div>
+                    <p class="text-[#475a6d] leading-relaxed">月末の通帳チェックやExcel消込・収支報告書作成の転記ミスと残業を減らす方法。</p>
+                  </div>
+                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                    <div class="font-black text-[#14202d] mb-1">③ 退去立会いアプリ・修繕連絡集約</div>
+                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月数千円〜1万円台目安</div>
+                    <p class="text-[#475a6d] leading-relaxed">現地写真整理や電話・FAXの修繕手配を一元化し、1案件あたりの手戻りを減らす方法。</p>
+                  </div>
+                </div>
+                <p class="text-xs font-medium text-[#475a6d] leading-relaxed">
+                  詳しくは <a href="../guide/" class="text-[#2c5f8a] font-bold underline">稟議・DX解説ガイド</a> や <a href="../data#cost-range" class="text-[#2c5f8a] font-bold underline">導入アプローチ別の費用相場</a> もご覧ください。
+                </p>
+              </div>
+            </details>
+
+            <!-- 静かな切り替え案内（色を増やさない） -->
+            <div class="no-print pt-4 border-t border-[#e3edf6] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+              <button type="button" id="prBackToStep2Btn" class="text-[#586b7e] hover:text-[#14202d] cursor-pointer">
+                ← 診断結果に戻る
+              </button>
+              <button type="button" id="prGoToShareTabBtn" class="text-[#2c5f8a] hover:underline cursor-pointer">
+                次へ：社長・管理部へ共有する（LINE・A4印刷） →
+              </button>
+            </div>
+          </div>
+
+          <!-- タブ2：社内相談・共有 -->
+          <div id="step3TabShare" class="no-print hidden">
+            <h2 class="text-base sm:text-xl font-black text-[#14202d] mb-2">
+              試算結果（年間 <span id="shareHeadingLoss" class="text-[#c8643c] num-tabular">約0.0万円</span>）を社内で共有する
+            </h2>
+            <p class="text-xs sm:text-sm text-[#475a6d] mb-5">
+              このまま社長・管理部へ送れる文章・A4の稟議レポートを用意しています。
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <a id="lineCopyBtn" href="https://line.me/R/msg/text/" target="_blank" rel="noopener"
+                class="mh-tap-target w-full bg-gradient-to-r from-[#06c755] to-[#05b34c] hover:from-[#05b34c] hover:to-[#049f43] text-white font-black text-sm sm:text-base py-4 px-3 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer no-underline">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                </svg>
+                <span class="whitespace-nowrap">LINEで社長・管理部へ送る</span>
+              </a>
+
+              <button type="button" id="printReportBtn"
+                class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-sm sm:text-base py-4 px-3 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                </svg>
+                <span class="whitespace-nowrap">稟議用にA4印刷（PDF）</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 bg-[#f3f8fc] rounded-2xl text-xs font-bold text-[#2a3b4e] mb-4">
+              <button type="button" id="copyPcMemoBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">
+                メモ・PC用にコピー
+              </button>
+              <span class="text-[#c3d3e2]">|</span>
+              <button type="button" id="copyUrlBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">
+                試算URLをコピー
+              </button>
+              <span class="text-[#c3d3e2]">|</span>
+              <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" class="hover:text-[#2c5f8a] underline underline-offset-2">
+                Xで匿名シェア
+              </a>
+            </div>
+
+            <div id="copyToast" class="hidden mb-4 bg-slate-900 text-emerald-300 text-xs font-bold rounded-xl py-2.5 px-3 text-center leading-snug">
+              コピーしました。そのままLINEに貼り付けて共有できます
+            </div>
+
+            <!-- 社内への伝え方ガイドへの自然な誘導 -->
+            <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-black text-[#14202d]">社長・上司への切り出し方に迷ったら</div>
+                <p class="text-xs text-[#475a6d] mt-0.5">そのままコピペして使える相談文面と稟議のコツをまとめています。</p>
+              </div>
+              <a href="../guide/#share-templates" class="bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">
+                社内への伝え方を見る →
+              </a>
+            </div>
+          </div>
+
+          <!-- タブ3：他社相場・事例 -->
+          <div id="step3TabCompare" class="no-print hidden">
+            <h2 class="text-base sm:text-xl font-black text-[#14202d] mb-4">
+              同業他社の相場・導入事例と比べる
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+              <div class="bg-[#fafcfe] border border-[#d3e0ec] rounded-2xl p-5 flex flex-col">
+                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">20業態の相場データ</span>
+                <h3 class="text-base font-black text-[#14202d] mb-1.5">不動産管理20パターンの試算相場</h3>
+                <p class="text-xs text-[#475a6d] leading-relaxed mb-4">町の不動産店・賃貸管理・駐車場管理・総合管理会社など、規模別の相場一覧を確認してワンタップ再試算できます。</p>
+                <button type="button" id="openSeoModelListBtn" class="mt-auto w-full text-center py-2.5 rounded-xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs font-black cursor-pointer">
+                  20業態の相場一覧を開く ↓
+                </button>
+              </div>
+
+              <div class="bg-[#fafcfe] border border-[#d3e0ec] rounded-2xl p-5 flex flex-col">
+                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">他社の具体例</span>
+                <h3 class="text-base font-black text-[#14202d] mb-1.5">紙・Excel削減のモデルケース集</h3>
+                <p class="text-xs text-[#475a6d] leading-relaxed mb-4">実際に他の会社がどの手順で手作業を減らしたか、失敗しにくい進め方を読めます。</p>
+                <a href="../cases/" class="mt-auto block w-full text-center py-2.5 rounded-xl bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] text-xs font-black">
+                  モデルケース集を見る →
+                </a>
+              </div>
+            </div>
+
+            <button type="button" id="openFaqLogicBtn" class="w-full bg-[#f3f8fc] hover:bg-[#eef5fb] border border-[#d9e4ef] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
+              <span>公的統計参考値・3シナリオ・免責事項を見る</span>
+              <span class="shrink-0 ml-2">↓</span>
+            </button>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- 印刷時専用フッター根拠表示 -->
+      <div class="print-only mt-4 pt-2 border-t border-[#cddbe8] text-[8.5pt] text-[#4a5a6b] leading-snug">
       <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
     </div>
 
-    <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
+      <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
     <section class="no-print mt-5">
-      <details class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3.5 text-xs text-[#4a5a6b] group">
+      <details id="seoModelDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
         <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none list-none">
           <div class="flex items-center gap-2 min-w-0">
             <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">相場データ</span>
@@ -688,9 +946,11 @@
       </details>
     </section>
 
-    <!-- アコーディオン②：試算の前提・公的統計根拠・免責事項 -->
-    <section class="no-print mt-3">
-      <details class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3.5 text-xs text-[#4a5a6b] group">
+    </main>
+
+    <!-- アコーディオン②：よくある質問・算出根拠・公的統計データ -->
+    <footer class="no-print mt-3">
+      <details id="faqLogicDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
         <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none list-none">
           <div class="flex items-center gap-2 min-w-0">
             <span class="shrink-0 bg-[#e6eff8] text-[#4a5a6b] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">算出根拠</span>
@@ -706,26 +966,9 @@
           <p>・算出額は人件費相当の時間価値であり現金支出が直接減るものではなく、誤読確認・例外処理工数やデータ移行・整備（全工数の30〜40%を占める場合あり）・並行運用負荷も未控除のため、保守的（生産性換算率50%）と併せてご判断ください。</p>
         </div>
       </details>
-    </section>
 
-    
-    <!-- 次のステップ案内（モデルケース・社内共有） -->
-    <section class="no-print bg-[#eef3f7] border border-[#cddae5] rounded-3xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-sm sm:text-base font-black text-[#1e2f41]">数字が出たら、次のステップへ</h2>
-      <p class="text-xs sm:text-sm text-[#2f4257] leading-relaxed">
-        他の会社がどう手作業を減らしたかの具体例や、社長・上司へ相談するときのコピペ用文面も用意しています。
-      </p>
-      <div class="flex flex-wrap gap-2.5 text-xs font-black">
-        <a href="../cases/" class="inline-block bg-[#2c5f8a] hover:bg-[#234d70] text-white px-4 py-2.5 rounded-xl transition-colors">モデルケース集を見る →</a>
-        <a href="../guide/#share-templates" class="inline-block bg-[#ffffff] hover:bg-[#f3f8fc] text-[#2c5f8a] border border-[#2c5f8a] px-4 py-2.5 rounded-xl transition-colors">社内への伝え方を見る →</a>
-      </div>
-    </section>
-
-  </main>
-
-    <!-- サイト内ナビゲーションフッター -->
-    <footer class="no-print mt-6">
-      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
+      <!-- サイト内ナビゲーションフッター -->
+      <nav aria-label="フッターナビゲーション" class="mt-4 bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="text-white font-bold" aria-current="page">不動産管理</a></div>
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="hover:text-white transition-colors">請求書・宛名書きロス診断</a> <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
@@ -733,33 +976,35 @@
       </div>
       </nav>
     </footer>
+
   </div>
 
-  <!-- 稟議書・相談シートモーダル -->
-  <div id="ringiSheetModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#ffffff] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-[#d9e4ef]">
-      <div class="flex items-center justify-between border-b border-[#d9e4ef] pb-3 mb-3">
-        <span class="bg-[#2c5f8a] text-white text-[10px] font-black px-2 py-0.5 rounded">社内稟議・相談シート</span>
+  <!-- A4稟議レポート プレビュー兼印刷モーダル -->
+  <div id="ringiSheetModal" role="dialog" aria-modal="true" aria-labelledby="ringiModalHeading" class="no-print fixed inset-0 bg-slate-900/75 hidden items-center justify-center p-3 z-50">
+    <div class="bg-[#ffffff] rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl border-2 border-slate-800">
+      <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2 mb-3">
+        <span class="bg-slate-900 text-white text-[10px] font-black px-2 py-0.5 rounded">A4稟議レポート プレビュー</span>
         <span id="ringiModalDate" class="text-[11px] font-bold text-[#586b7e]"></span>
       </div>
       <h3 id="ringiModalHeading" class="text-base font-black text-[#1e2f41] mb-2">不動産管理の退去立会い・更新手続きコスト削減シミュレーター</h3>
       <div id="ringiModalCondition" class="bg-[#e6eff8] rounded-lg p-2.5 text-[11px] font-bold text-[#2f4257] leading-relaxed mb-3"></div>
-      <div class="bg-[#eef5fb] border border-[#cddbe8] rounded-xl p-3 text-center mb-3">
-        <div class="text-[11px] font-bold text-[#c8643c]">年間コスト削減余地目安</div>
+      <div class="border border-[#d8cfc0] bg-[#eef5fb] rounded-xl p-3 text-center mb-3">
+        <div class="text-xs font-black text-[#c8643c]">現状で削減余地のある事務コスト（年間目安）</div>
         <div id="ringiModalLoss" class="text-2xl font-black text-[#c8643c] my-1 num-tabular"></div>
         <div id="ringiModalThreeYear" class="text-xs font-black text-[#1e2f41]"></div>
         <div id="ringiModalScenarios" class="mt-2 pt-2 border-t border-[#d3e0ec] text-[10.5px] font-bold text-[#2f4257] num-tabular"></div>
         <div id="ringiModalBudget" class="mt-1 text-[11px] font-black text-[#2c5f8a]"></div>
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
-      <p class="text-[10.5px] text-[#586b7e] leading-relaxed mb-4">
-        ※算出額は人件費相当の時間価値であり現金支出が直接減るものではありません。例外処理や初期データ整備負荷を考慮し、保守的（50%換算）と併せてご検討ください。
-      </p>
-      <div class="flex gap-2">
-        <button type="button" id="ringiModalPrintBtn" class="flex-1 bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs font-black py-3 rounded-xl cursor-pointer">
-          🖨 この内容でA4印刷
+      <div class="text-[10px] text-[#586b7e] bg-[#f3f8fc] p-2 rounded border border-[#d9e4ef] leading-snug mb-3">
+        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
+        ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="retryNativePrintBtn" class="bg-[#2c5f8a] text-white font-black text-xs py-3 rounded-xl cursor-pointer">
+          印刷ダイアログを開く
         </button>
-        <button type="button" id="ringiModalCloseBtn" class="px-4 bg-[#e6eff8] hover:bg-slate-200 text-[#2f4257] text-xs font-black py-3 rounded-xl cursor-pointer">
+        <button type="button" id="closeRingiModalBtn" class="bg-slate-200 text-[#1e2f41] font-black text-xs py-3 rounded-xl cursor-pointer">
           閉じる
         </button>
       </div>
@@ -777,8 +1022,11 @@
       };
 
       const CIRCLED_NUMS = ["①", "②", "③", "④", "⑤"];
+      const COST_RANGE_ID = "costRange";
+      const COST_VAL_ID = "costVal";
+      const ACTIVE_PRESET_DEFAULT = "業態を選ぶと一発で結果へ";
+      const PARTIAL_METHOD_LABEL = "一部賃貸管理システム併用";
 
-      // 不動産管理 20業態プリセット
       const INDUSTRY_PRESETS = [
         {
                 "id": "local-fudosan",
@@ -1065,7 +1313,6 @@
       const SOLUTIONS = [];
 
       let currentMethod = "paper_excel";
-      let isRevealed = false;
       let shareMessage = "";
       let activePresetId = null;
       let currentPresetCategory = "all";
@@ -1076,30 +1323,29 @@
         const effectiveWage = includeSocIns
           ? Math.round(baseWage * PUBLIC_STATS.SOCIAL_INSURANCE_RATE)
           : baseWage;
-
-        const reductionRate = method === "paper_excel"
+        const monthlyAdminHours = (mgr * daily * PUBLIC_STATS.WORKING_DAYS_PER_MONTH) + costHours;
+        const annualAdminHours = monthlyAdminHours * 12;
+        const reductionRate = (method === "paper_excel")
           ? PUBLIC_STATS.REDUCTION_PAPER_EXCEL
           : PUBLIC_STATS.REDUCTION_PARTIAL_APP;
-
-        const monthlyTotalWorkHours = mgr * daily * PUBLIC_STATS.WORKING_DAYS_PER_MONTH + costHours;
-        const annualSavedHours = monthlyTotalWorkHours * 12 * reductionRate;
-        const annualYen = annualSavedHours * effectiveWage;
-        const conservativeYen = annualYen * 0.5;
-        const optimisticYen = annualYen * 1.25;
-
+        const createdAnnualHours = Math.round(annualAdminHours * reductionRate);
+        const annualLossYen = createdAnnualHours * effectiveWage;
+        const threeYearLossYen = annualLossYen * 3;
         return {
           effectiveWage,
+          monthlyAdminHours,
+          annualAdminHours,
           reductionRate,
-          monthlyTotalWorkHours,
-          annualSavedHours,
-          annualYen,
-          conservativeYen,
-          optimisticYen,
-          threeYearYen: annualYen * 3
+          createdAnnualHours,
+          annualLossYen,
+          threeYearLossYen,
+          annualMan: (annualLossYen / 10000).toFixed(1),
+          threeYearMan: (threeYearLossYen / 10000).toFixed(1)
         };
       }
 
       function updateSliderFill(el) {
+        if (!el) return;
         const min = parseFloat(el.min);
         const max = parseFloat(el.max);
         const val = parseFloat(el.value);
@@ -1108,122 +1354,284 @@
       }
 
       function setMethodUI(method) {
-        currentMethod = method;
-        document.querySelectorAll(".method-btn").forEach(btn => {
-          const active = btn.dataset.method === method;
-          btn.classList.toggle("border-[#2c5f8a]", active);
-          btn.classList.toggle("bg-[#eef3f7]", active);
-          btn.classList.toggle("text-[#2c5f8a]", active);
-          btn.classList.toggle("border-[#d9e4ef]", !active);
-          btn.classList.toggle("bg-[#ffffff]", !active);
-          btn.classList.toggle("text-[#4a5a6b]", !active);
+        currentMethod = (method === "partial_app") ? "partial_app" : "paper_excel";
+        document.querySelectorAll(".method-btn").forEach(b => {
+          if (b.getAttribute("data-method") === currentMethod) {
+            b.classList.remove("border-[#d9e4ef]", "bg-[#ffffff]", "text-[#4a5a6b]");
+            b.classList.add("border-[#2c5f8a]", "bg-[#eef3f7]", "text-[#2c5f8a]");
+          } else {
+            b.classList.remove("border-[#2c5f8a]", "bg-[#eef3f7]", "text-[#2c5f8a]");
+            b.classList.add("border-[#d9e4ef]", "bg-[#ffffff]", "text-[#4a5a6b]");
+          }
         });
       }
 
-      function applyPresetObject(preset, shouldRevealAndScroll) {
+      let currentMainStep = 1;
+      let currentQIndex = 0;
+      let currentStep3Tab = "pr";
+      let currentPrFilter = "all";
+
+      function getQuestionSummaryList() {
+        const emp = document.getElementById("empRange").value;
+        const mgr = document.getElementById("usersRange").value;
+        const daily = parseFloat(document.getElementById("dailyRange").value).toFixed(1);
+        const cost = document.getElementById(COST_RANGE_ID).value;
+        const methodShort = (currentMethod === "paper_excel") ? "紙・Excel" : "一部ソフト";
+        return [
+          { q: 0, chip: `Q1 ${emp}名`, short: `${emp}名` },
+          { q: 1, chip: `Q2 ${mgr}名`, short: `担当${mgr}名` },
+          { q: 2, chip: `Q3 ${daily}時間`, short: `日次${daily}h` },
+          { q: 3, chip: `Q4 ${cost}時間`, short: `月末${cost}h` },
+          { q: 4, chip: `Q5 ${methodShort}`, short: methodShort }
+        ];
+      }
+
+      function renderWizardStep() {
+        const blocks = document.querySelectorAll("#inputFormSection .wiz-q");
+        const total = blocks.length;
+        blocks.forEach((b, i) => b.classList.toggle("on", i === currentQIndex));
+
+        const counter = document.getElementById("wizStepCounter");
+        if (counter) counter.textContent = `質問 ${currentQIndex + 1} / ${total}`;
+
+        const dots = document.getElementById("wizDots");
+        if (dots) {
+          dots.innerHTML = Array.from(blocks).map((_, i) => {
+            const cls = i === currentQIndex ? "bg-[#2c5f8a]" : (i < currentQIndex ? "bg-[#9cc0de]" : "bg-[#d9e4ef]");
+            return `<i class="flex-1 h-2 rounded-full ${cls}"></i>`;
+          }).join("");
+        }
+
+        const items = getQuestionSummaryList();
+        const chipsWrap = document.getElementById("wizChips");
+        if (chipsWrap) {
+          chipsWrap.innerHTML = "";
+          items.forEach((item, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = i === currentQIndex
+              ? "text-xs font-black px-3 py-1 rounded-full bg-[#2c5f8a] text-white cursor-pointer"
+              : "text-xs font-bold px-3 py-1 rounded-full bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#e6eff8] cursor-pointer";
+            btn.textContent = item.chip;
+            btn.addEventListener("click", () => {
+              currentQIndex = i;
+              renderWizardStep();
+            });
+            chipsWrap.appendChild(btn);
+          });
+        }
+
+        const backBtn = document.getElementById("wizBack");
+        if (backBtn) backBtn.disabled = currentQIndex === 0;
+
+        const nextBtn = document.getElementById("wizNext");
+        if (nextBtn) {
+          const isLast = currentQIndex === total - 1;
+          nextBtn.textContent = isLast ? "診断結果を見る →" : `次へ（${currentQIndex + 1}/${total}） →`;
+          if (isLast) {
+            nextBtn.className = "flex-1 py-4 px-3 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap";
+          } else {
+            nextBtn.className = "flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap";
+          }
+        }
+      }
+
+      function renderResultConditionChips() {
+        const wrap = document.getElementById("resultCondChips");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        getQuestionSummaryList().forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#f3f8fc] hover:bg-[#e6eff8] border border-[#c3d3e2] text-[#2a3b4e] cursor-pointer";
+          btn.textContent = item.short;
+          btn.title = `${item.chip} を修正する`;
+          btn.addEventListener("click", () => {
+            goToMainStep(1, { qIndex: item.q, scroll: true });
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function setStep3Tab(tabKey) {
+        currentStep3Tab = (tabKey === "share" || tabKey === "compare") ? tabKey : "pr";
+        const panels = {
+          pr: document.getElementById("step3TabPr"),
+          share: document.getElementById("step3TabShare"),
+          compare: document.getElementById("step3TabCompare")
+        };
+        Object.keys(panels).forEach((k) => {
+          if (panels[k]) panels[k].classList.toggle("hidden", k !== currentStep3Tab);
+        });
+        document.querySelectorAll("[data-step3-tab]").forEach((btn) => {
+          const active = btn.getAttribute("data-step3-tab") === currentStep3Tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+
+      function goToMainStep(stepNum, options) {
+        const opts = options || {};
+        currentMainStep = stepNum;
+        if (typeof opts.qIndex === "number") {
+          currentQIndex = Math.max(0, Math.min(4, opts.qIndex));
+        }
+        if (opts.tab) {
+          setStep3Tab(opts.tab);
+        }
+
+        const p1 = document.getElementById("stepPanel1");
+        const p2 = document.getElementById("stepPanel2");
+        const p3 = document.getElementById("stepPanel3");
+        [p1, p2, p3].forEach((p, idx) => {
+          if (!p) return;
+          const active = (idx + 1) === currentMainStep;
+          p.classList.toggle("hidden", !active);
+          if (active) {
+            p.classList.remove("step-enter");
+            void p.offsetWidth;
+            p.classList.add("step-enter");
+          }
+        });
+
+        document.querySelectorAll("[data-main-step]").forEach((btn) => {
+          const s = parseInt(btn.getAttribute("data-main-step"), 10);
+          btn.classList.remove("is-active", "is-done", "is-idle");
+          const check = btn.querySelector(".step-check");
+          if (s === currentMainStep) {
+            btn.classList.add("is-active");
+            if (check) check.classList.add("hidden");
+          } else if (s < currentMainStep) {
+            btn.classList.add("is-done");
+            if (check) check.classList.remove("hidden");
+          } else {
+            btn.classList.add("is-idle");
+            if (check) check.classList.add("hidden");
+          }
+        });
+
+        if (currentMainStep === 1) {
+          renderWizardStep();
+        } else if (currentMainStep === 2) {
+          renderResultConditionChips();
+        }
+
+        if (opts.scroll) {
+          const nav = document.getElementById("mainStepNav");
+          if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function applyPresetObject(preset, shouldJumpToResult) {
         if (!preset) return;
         activePresetId = preset.id;
 
-        const empEl = document.getElementById("empRange");
-        const usersEl = document.getElementById("usersRange");
-        const dailyEl = document.getElementById("dailyRange");
-        const costEl = document.getElementById("costRange");
-        const wageEl = document.getElementById("wageRange");
-        const socEl = document.getElementById("socInsCheck");
-
-        empEl.value = preset.emp;
-        usersEl.value = preset.mgr;
-        dailyEl.value = preset.daily;
-        costEl.value = preset.cost;
-        wageEl.value = preset.wage;
-        socEl.checked = preset.soc;
+        document.getElementById("empRange").value = preset.emp;
+        document.getElementById("usersRange").value = preset.mgr;
+        document.getElementById("dailyRange").value = preset.daily;
+        document.getElementById(COST_RANGE_ID).value = preset.cost;
+        document.getElementById("wageRange").value = preset.wage;
+        document.getElementById("socInsCheck").checked = Boolean(preset.soc);
         setMethodUI(preset.method);
 
-        [empEl, usersEl, dailyEl, costEl, wageEl].forEach(updateSliderFill);
-
-        document.getElementById("activePresetName").textContent = `${preset.title}（設定済み）`;
+        const labelEl = document.getElementById("activePresetName");
+        labelEl.textContent = `${preset.title}（${preset.emp}名）`;
+        labelEl.classList.remove("text-[#2f4257]");
+        labelEl.classList.add("text-[#2c5f8a]");
         document.getElementById("clearPresetBtn").classList.remove("hidden");
 
-        document.querySelectorAll(".quick-chip-btn").forEach(btn => {
-          const isMatch = btn.getAttribute("data-quick-preset") === preset.id;
-          btn.classList.toggle("bg-[#eef3f7]", isMatch);
-          btn.classList.toggle("border-[#2c5f8a]", isMatch);
-          btn.classList.toggle("text-[#2c5f8a]", isMatch);
-        });
-
         if (isPresetDrawerOpen) {
-          renderPresetSelectorGrid();
+          togglePresetDrawer(false);
         }
 
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          if (chip.getAttribute("data-quick-preset") === preset.id) {
+            chip.classList.remove("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
+            chip.classList.add("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
+          } else {
+            chip.classList.remove("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
+            chip.classList.add("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
+          }
+        });
+
+        renderPresetSelectorGrid();
         updateCalculation();
 
-        if (shouldRevealAndScroll) {
-          revealResults(true);
+        if (shouldJumpToResult) {
+          goToMainStep(2, { scroll: true });
         }
       }
 
       function clearActivePreset() {
         activePresetId = null;
-        document.getElementById("activePresetName").textContent = "業態・規模から自動セット";
+        const labelEl = document.getElementById("activePresetName");
+        labelEl.textContent = ACTIVE_PRESET_DEFAULT;
+        labelEl.classList.remove("text-[#2c5f8a]");
+        labelEl.classList.add("text-[#2f4257]");
         document.getElementById("clearPresetBtn").classList.add("hidden");
-        document.querySelectorAll(".quick-chip-btn").forEach(btn => {
-          btn.classList.remove("bg-[#eef3f7]", "border-[#2c5f8a]", "text-[#2c5f8a]");
+
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          chip.classList.remove("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
+          chip.classList.add("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
         });
-        if (isPresetDrawerOpen) {
-          renderPresetSelectorGrid();
-        }
+
+        renderPresetSelectorGrid();
+        updateCalculation();
       }
 
       function togglePresetDrawer(forceState) {
-        isPresetDrawerOpen = typeof forceState === "boolean" ? forceState : !isPresetDrawerOpen;
+        isPresetDrawerOpen = (typeof forceState === "boolean") ? forceState : !isPresetDrawerOpen;
         const body = document.getElementById("presetDrawerBody");
         const icon = document.getElementById("presetChevronIcon");
-        body.classList.toggle("hidden", !isPresetDrawerOpen);
-        icon.style.transform = isPresetDrawerOpen ? "rotate(180deg)" : "rotate(0deg)";
         if (isPresetDrawerOpen) {
-          renderPresetSelectorGrid();
+          body.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+        } else {
+          body.classList.add("hidden");
+          icon.classList.remove("rotate-180");
         }
       }
 
       function renderPresetSelectorGrid() {
         const grid = document.getElementById("presetCardsGrid");
-        const filtered = currentPresetCategory === "all"
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        const filtered = (currentPresetCategory === "all")
           ? INDUSTRY_PRESETS
           : INDUSTRY_PRESETS.filter(p => p.cat === currentPresetCategory);
 
-        grid.innerHTML = filtered.map(p => {
-          const isActive = activePresetId === p.id;
-          return `
-            <button type="button" data-preset-id="${p.id}"
-              class="preset-card-item w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${isActive ? 'border-[#2c5f8a] bg-[#eef3f7]/70' : 'border-[#d9e4ef] bg-[#f3f8fc]/50 hover:bg-[#eef3f7]/40 hover:border-blue-300'}">
-              <div class="min-w-0">
-                <div class="text-xs font-black text-[#1e2f41] truncate">${p.title}</div>
-                <div class="text-[11px] text-[#586b7e] truncate mt-0.5">${p.shortDesc}</div>
-              </div>
-              <span class="shrink-0 text-[10px] font-black px-2 py-1 rounded-lg ${isActive ? 'bg-[#2c5f8a] text-white' : 'bg-[#ffffff] border border-[#d9e4ef] text-[#c8643c]'}">
-                ${isActive ? '適用中' : 'セット'}
-              </span>
-            </button>
-          `;
-        }).join("");
+        filtered.forEach(p => {
+          const isSelected = (p.id === activePresetId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSelected
+            ? "w-full text-left px-3 py-2 rounded-xl border border-[#2c5f8a] bg-[#eef3f7] flex items-center justify-between gap-2 cursor-pointer"
+            : "w-full text-left px-3 py-2 rounded-xl border border-[#d9e4ef] bg-[#f3f8fc]/60 hover:bg-[#eef3f7]/50 hover:border-[#cddbe8] flex items-center justify-between gap-2 cursor-pointer";
 
-        grid.querySelectorAll(".preset-card-item").forEach(btn => {
-          btn.addEventListener("click", function () {
-            const id = this.getAttribute("data-preset-id");
-            const found = INDUSTRY_PRESETS.find(p => p.id === id);
-            applyPresetObject(found, true);
-            togglePresetDrawer(false);
-          });
+          btn.innerHTML = `
+            <div class="min-w-0">
+              <div class="text-xs font-black text-[#1e2f41] truncate">${p.title}</div>
+              <div class="text-[11px] font-medium text-[#586b7e] truncate">${p.shortDesc}</div>
+            </div>
+            <span class="shrink-0 text-[10px] font-black ${isSelected ? 'bg-[#2c5f8a] text-white' : 'bg-[#ffffff] text-[#4a5a6b] border border-[#d9e4ef]'} px-2 py-0.5 rounded-md">
+              ${isSelected ? '選択中' : '結果へ'}
+            </span>
+          `;
+          btn.addEventListener("click", () => applyPresetObject(p, true));
+          grid.appendChild(btn);
         });
       }
 
       function bindSeoModelListButtons() {
-        document.querySelectorAll(".seo-apply-btn").forEach(btn => {
+        const container = document.getElementById("seoModelListContainer");
+        if (!container) return;
+        container.querySelectorAll("[data-load-preset], [data-seo-preset]").forEach(btn => {
           btn.addEventListener("click", function () {
-            const id = this.getAttribute("data-seo-preset");
-            const found = INDUSTRY_PRESETS.find(p => p.id === id);
-            if (found) {
-              applyPresetObject(found, true);
+            const id = this.getAttribute("data-load-preset") || this.getAttribute("data-seo-preset");
+            const target = INDUSTRY_PRESETS.find(item => item.id === id);
+            if (target) {
+              applyPresetObject(target, true);
             }
           });
         });
@@ -1231,189 +1639,210 @@
 
       function stepSlider(id, delta) {
         const el = document.getElementById(id);
+        if (!el) return;
         const min = parseFloat(el.min);
         const max = parseFloat(el.max);
-        const next = Math.min(max, Math.max(min, parseFloat(el.value) + delta));
-        el.value = el.step === "0.5" ? next.toFixed(1) : Math.round(next);
-        clearActivePreset();
-        updateCalculation();
-      }
-
-      function setSliderValue(id, value) {
-        const el = document.getElementById(id);
-        el.value = value;
-        clearActivePreset();
+        const val = parseFloat(el.value);
+        el.value = Math.min(max, Math.max(min, Math.round((val + delta) * 10) / 10));
         updateCalculation();
       }
 
       function buildShareUrl() {
-        const params = new URLSearchParams({
-          emp: document.getElementById("empRange").value,
-          mgr: document.getElementById("usersRange").value,
-          daily: document.getElementById("dailyRange").value,
-          cost: document.getElementById("costRange").value,
-          method: currentMethod,
-          wage: document.getElementById("wageRange").value,
-          soc: document.getElementById("socInsCheck").checked ? "1" : "0"
-        });
-        if (activePresetId) {
-          params.set("preset", activePresetId);
+        try {
+          const url = new URL(window.location.href.split("#")[0]);
+          url.searchParams.set("emp", document.getElementById("empRange").value);
+          url.searchParams.set("mgr", document.getElementById("usersRange").value);
+          url.searchParams.set("daily", document.getElementById("dailyRange").value);
+          url.searchParams.set("cost", document.getElementById(COST_RANGE_ID).value);
+          url.searchParams.set("method", currentMethod);
+          url.searchParams.set("wage", document.getElementById("wageRange").value);
+          url.searchParams.set("soc", document.getElementById("socInsCheck").checked ? "1" : "0");
+          if (activePresetId) {
+            url.searchParams.set("preset", activePresetId);
+          } else {
+            url.searchParams.delete("preset");
+          }
+          return url.toString();
+        } catch (e) {
+          return window.location.href.split("#")[0];
         }
-        return `${location.origin}${location.pathname}?${params.toString()}`;
       }
 
       function applyUrlPresets() {
-        const params = new URLSearchParams(location.search);
-        if (!params.toString()) return;
-
-        const presetId = params.get("preset");
-        if (presetId) {
-          const found = INDUSTRY_PRESETS.find(p => p.id === presetId);
-          if (found) applyPresetObject(found, false);
-        }
-
-        const map = { emp: "empRange", mgr: "usersRange", daily: "dailyRange", cost: "costRange", wage: "wageRange" };
-        Object.entries(map).forEach(([k, id]) => {
-          if (params.has(k)) {
-            const el = document.getElementById(id);
-            const v = parseFloat(params.get(k));
-            if (!isNaN(v)) {
-              el.value = Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), v));
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.has("preset")) {
+            const found = INDUSTRY_PRESETS.find(p => p.id === params.get("preset"));
+            if (found) {
+              applyPresetObject(found, false);
             }
           }
-        });
-
-        if (params.get("method") === "paper_excel" || params.get("method") === "partial_app") {
-          setMethodUI(params.get("method"));
-        }
-        if (params.has("soc")) {
-          document.getElementById("socInsCheck").checked = params.get("soc") !== "0";
-        }
-
-        revealResults(false);
-      }
-
-      function revealResults(shouldScroll) {
-        const wrapper = document.getElementById("resultWrapper");
-        if (!isRevealed) {
-          isRevealed = true;
-          wrapper.classList.remove("hidden");
-          wrapper.classList.add("reveal-animate");
-        } else {
-          const card = document.getElementById("resultCard");
-          card.classList.remove("recalc-flash");
-          void card.offsetWidth;
-          card.classList.add("recalc-flash");
-        }
-        if (shouldScroll) {
-          setTimeout(() => {
-            wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 50);
+          const rangeMap = { emp: "empRange", mgr: "usersRange", daily: "dailyRange", cost: COST_RANGE_ID, wage: "wageRange" };
+          Object.keys(rangeMap).forEach((k) => {
+            if (params.has(k)) {
+              const el = document.getElementById(rangeMap[k]);
+              const v = parseFloat(params.get(k));
+              if (el && !Number.isNaN(v)) {
+                el.value = Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), v));
+              }
+            }
+          });
+          if (params.has("method")) setMethodUI(params.get("method"));
+          if (params.has("soc")) document.getElementById("socInsCheck").checked = params.get("soc") !== "0";
+          if (params.has("emp") || params.has("preset") || params.has("mgr") || params.has("daily") || params.has("cost")) {
+            updateCalculation();
+            goToMainStep(2, { scroll: false });
+          }
+        } catch (e) {
+          console.error(e);
         }
       }
 
       function copyTextWithFallback(text, feedbackMsg) {
         const toast = document.getElementById("copyToast");
-        function showToast() {
+        const showToast = () => {
+          if (!toast) return;
           toast.textContent = feedbackMsg;
           toast.classList.remove("hidden");
-          setTimeout(() => toast.classList.add("hidden"), 3200);
-        }
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(showToast).catch(() => fallback());
-        } else {
-          fallback();
-        }
-        function fallback() {
-          const tmp = document.createElement("textarea");
-          tmp.value = text;
-          document.body.appendChild(tmp);
-          tmp.select();
-          try { document.execCommand("copy"); } catch (e) {}
-          document.body.removeChild(tmp);
+          setTimeout(() => toast.classList.add("hidden"), 5000);
+        };
+
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand("copy");
           showToast();
+        } catch (err) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showToast).catch(() => {});
+          }
         }
+        document.body.removeChild(textarea);
+      }
+
+      function copyAndShareLine() {
+        copyTextWithFallback(
+          shareMessage,
+          "コピーしました。そのままLINEに貼り付けて社長・管理部へ送れます"
+        );
+      }
+
+      function copyParameterizedUrl() {
+        const url = buildShareUrl();
+        copyTextWithFallback(
+          url,
+          "試算結果のURLをコピーしました。メールやChatworkにそのまま貼れます"
+        );
       }
 
       function openRingiSheetModal() {
-        if (!lastComputedState) return;
-        const s = lastComputedState;
-        const today = new Date();
-        document.getElementById("ringiModalDate").textContent = `試算日：${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
-        document.getElementById("ringiModalCondition").textContent =
-          `条件：従業員 ${s.emp}名 ／ 担当 ${s.mgr}名 ／ 日次事務 ${s.daily.toFixed(1)}h ／ 月末処理 ${s.costHours}h ／ ${s.methodLabel} ／ 実質時給換算 ${s.effectiveWage.toLocaleString()}円`;
-        document.getElementById("ringiModalLoss").textContent = `約${s.annualMan}万円（年間 約${s.annualSavedHours}時間相当）`;
-        document.getElementById("ringiModalThreeYear").textContent = `3年間累積目安：約${s.threeYearMan}万円`;
-        document.getElementById("ringiModalScenarios").textContent =
-          `保守的（50%換算）：約${s.consMan}万円 ／ 標準：約${s.annualMan}万円 ／ 楽観（125%）：約${s.optMan}万円`;
-        document.getElementById("ringiModalBudget").textContent = `適正投資レンジ目安：${s.budgetLabel}`;
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        document.getElementById("ringiModalDate").textContent = `出力日：${dateStr}`;
+        document.getElementById("ringiModalCondition").textContent = document.getElementById("printConditionSummary").textContent;
+        document.getElementById("ringiModalLoss").textContent = lastComputedState
+          ? `年間 約${lastComputedState.annualMan}万円（${lastComputedState.createdAnnualHours.toLocaleString("ja-JP")}時間分）`
+          : "";
+        document.getElementById("ringiModalThreeYear").textContent = `現状維持の場合、3年間で ${document.getElementById("threeYearLossHighlight").textContent} の改善余地`;
+        if (lastComputedState) {
+          document.getElementById("ringiModalScenarios").textContent =
+            `保守的（50%）：約${lastComputedState.consMan}万円 ／ 標準：約${lastComputedState.annualMan}万円 ／ 楽観（125%）：約${lastComputedState.optMan}万円`;
+          document.getElementById("ringiModalBudget").textContent = `適正投資目安：${lastComputedState.budgetText}`;
+        }
 
         const solWrap = document.getElementById("ringiModalSolutions");
-        solWrap.innerHTML = `<div class="font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-2">検討の方向性・業務改善アプローチ</div>`;
-        const visible = SOLUTIONS.filter(item => item.enabled && s.emp >= item.minEmployees && s.emp <= item.maxEmployees);
+        solWrap.innerHTML = `<div class="font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-2">検討の方向性・関連サービス</div>`;
+        const emp = parseInt(document.getElementById("empRange").value, 10);
+        const visible = SOLUTIONS.filter(s => s.enabled && emp >= (s.minEmployees || 1) && emp <= s.maxEmployees);
         if (visible.length) {
-          visible.forEach((sol, idx) => {
+          visible.forEach((s, idx) => {
             const div = document.createElement("div");
             div.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-lg p-2";
-            div.innerHTML = `<div class="font-black text-[#2c5f8a]">対策${CIRCLED_NUMS[idx] || idx + 1}：${sol.title}（PR）</div><div class="text-[11px] text-[#4a5a6b] mt-0.5">${sol.oneLineDesc}</div>`;
+            div.innerHTML = `<div class="font-black text-[#2c5f8a]">参考${CIRCLED_NUMS[idx] || idx + 1}：${s.title}（PR）</div><div class="text-[11px] text-[#4a5a6b] mt-0.5">${s.oneLineDesc}</div>`;
             solWrap.appendChild(div);
           });
         } else {
           const div = document.createElement("div");
-          div.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-lg p-2.5 text-[11px] text-[#4a5a6b] leading-relaxed";
-          div.textContent = "まずは既製クラウドSaaS（月数千円〜）や業務範囲を絞ったノーコード化・事務代行等から、保守的試算額（年額）の範囲内で小さく検証を始めるのがおすすめです。";
+          div.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-lg p-2 text-[11px] text-[#4a5a6b]";
+          div.textContent = "まずはWeb入居申込・電子契約・家賃消込自動化などの中から、手戻りが一番多い1業務を選んで小さく導入検証するのがおすすめです。";
           solWrap.appendChild(div);
         }
 
-        document.getElementById("ringiSheetModal").classList.remove("hidden");
+        const modal = document.getElementById("ringiSheetModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function printRingiReport() {
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+        document.getElementById("printDateLabel").textContent = `出力日：${dateStr}`;
+        openRingiSheetModal();
+        try { window.print(); } catch (e) { console.error(e); }
       }
 
       function renderSolutions(emp) {
         const container = document.getElementById("prCardsContainer");
+        const filterWrap = document.getElementById("prFilterChips");
+        const topPrBar = document.getElementById("topPrBar");
+        const tab1Btn = document.getElementById("step3TabPrBtn");
+        const headingSuffix = document.getElementById("prHeadingSuffix");
+        const approachDetails = document.getElementById("approachGuideDetails");
         container.innerHTML = "";
-        const visibleItems = SOLUTIONS.filter(item => item.enabled && emp >= item.minEmployees && emp <= item.maxEmployees);
-        const prHeading = document.getElementById("prSectionHeading");
-        if (prHeading) {
-          prHeading.textContent = visibleItems.length ? "この損失を止める改善アプローチ（PR）" : "この損失を止める改善アプローチ";
-        }
+        const visibleItems = SOLUTIONS.filter(item => item.enabled && emp >= (item.minEmployees || 1) && emp <= item.maxEmployees);
+        const hasPr = visibleItems.length > 0;
 
-        if (!visibleItems.length) {
-          container.innerHTML = `
-            <div class="rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#f3f8fc] text-center space-y-2">
-              <p class="text-xs sm:text-sm font-black text-[#1e2f41]">不動産管理向けの業務改善アプローチ</p>
-              <p class="text-xs text-[#4a5a6b] leading-relaxed">
-                Web入居申込・電子契約、家賃入金消込の自動化ツール、退去立会いアプリ・修繕連絡チャット等を、まずは更新手続きや入居申込など手戻りの多い1業務から導入するのがおすすめです。
-              </p>
-              <div class="pt-1 flex flex-wrap justify-center gap-2">
-                <a href="../guide/" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2 rounded-xl transition-colors">
-                  稟議・DX解説ガイドを見る →
-                </a>
-                <a href="../data#cost-range" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2 rounded-xl transition-colors">
-                  導入アプローチ別の費用相場 →
-                </a>
-              </div>
-            </div>
-          `;
-          return;
+        // PR表記・上部バナー・導入アプローチの開閉を実際の表示PR件数と自動連動
+        if (topPrBar) topPrBar.classList.toggle("hidden", !hasPr);
+        if (tab1Btn) tab1Btn.textContent = hasPr ? "解決策（PR）" : "解決策・進め方";
+        if (headingSuffix) headingSuffix.textContent = hasPr ? "（PR）" : "";
+        if (approachDetails) approachDetails.open = !hasPr;
+        
+        const introEl = document.getElementById("prIntroNote");
+        if (introEl) introEl.classList.add("hidden");
+        
+        
+        if (filterWrap) {
+          filterWrap.innerHTML = "";
         }
+        const filteredItems = visibleItems;
 
-        visibleItems.forEach((item, index) => {
-          const num = CIRCLED_NUMS[index] || `${index + 1}`;
-          const noteText = emp === 1 && item.soloNote ? item.soloNote : item.defaultNote;
+        container.classList.toggle("hidden", !hasPr);
+        container.classList.toggle("is-single", filteredItems.length === 1);
+        if (!hasPr) return;
+
+        const microCopyMap = {};
+
+        filteredItems.forEach((item) => {
           const card = document.createElement("div");
-          card.className = "rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] bg-[#f3f8fc]/70";
+          card.className = "pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]";
+          const noteText = (emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
+          const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+          const beaconHtml = item.beaconUrl
+            ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />`
+            : "";
+          const microCopy = item.microCopy || microCopyMap[item.id] || "最新条件・対象範囲は公式サイトでご確認ください";
+
           card.innerHTML = `
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="bg-[#2c5f8a] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">対策${num}</span>
-              <span class="text-xs font-black text-[#2c5f8a]">${item.badgeLabel}</span>
+            <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+              ${item.badgeLabel}
+            </span>
+            <h3 style="text-wrap:balance" class="text-base font-black text-[#14202d] mb-2 leading-snug">${item.title}</h3>
+            <p class="text-[13px] font-medium text-[#475a6d] mb-5 leading-relaxed">${item.oneLineDesc}</p>
+            <div class="mt-auto">
+              <p style="text-wrap:balance" class="no-print text-[11px] font-bold text-[#586b7e] text-center mb-1.5">${microCopy}</p>
+              <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}"
+                 class="no-print pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] active:scale-[0.99] text-white text-center font-black text-sm py-3.5 px-3 rounded-xl shadow-sm">
+                <span>${item.ctaText}</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                ${beaconHtml}
+              </a>
+              <p class="mt-2.5 text-[11px] text-[#586b7e] font-medium leading-snug">${noteText}</p>
             </div>
-            <h3 class="text-base sm:text-lg font-black text-[#1e2f41] mb-1.5">${item.title}</h3>
-            <p class="text-xs sm:text-sm text-[#4a5a6b] font-medium leading-relaxed mb-3.5">${item.oneLineDesc}</p>
-            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"
-              class="block w-full bg-[#c8643c] hover:bg-[#b05430] text-white text-center font-black text-sm py-3.5 px-4 rounded-xl shadow transition-colors no-underline">
-              ${item.ctaText}
-            </a>
-            <p class="mt-2 text-[10px] text-[#7488a0] leading-snug">${noteText}</p>
           `;
           container.appendChild(card);
         });
@@ -1423,191 +1852,179 @@
         const empEl = document.getElementById("empRange");
         const usersEl = document.getElementById("usersRange");
         const dailyEl = document.getElementById("dailyRange");
-        const costEl = document.getElementById("costRange");
+        const costEl = document.getElementById(COST_RANGE_ID);
         const wageEl = document.getElementById("wageRange");
-        const socEl = document.getElementById("socInsCheck");
 
         const emp = parseInt(empEl.value, 10);
-        const mgr = parseInt(usersEl.value, 10);
+        let users = parseInt(usersEl.value, 10);
+        if (users > emp) { users = emp; usersEl.value = emp; }
+
         const daily = parseFloat(dailyEl.value);
         const costHours = parseInt(costEl.value, 10);
         const baseWage = parseInt(wageEl.value, 10);
-        const includeSocIns = socEl.checked;
-
-        document.getElementById("empVal").textContent = `${emp}名`;
-        document.getElementById("usersVal").textContent = `${mgr}名`;
-        document.getElementById("dailyVal").textContent = `${daily.toFixed(1)}時間`;
-        document.getElementById("costVal").textContent = `${costHours}時間`;
-        document.getElementById("wageVal").textContent = `${baseWage.toLocaleString()}円`;
+        const includeSocIns = document.getElementById("socInsCheck").checked;
 
         [empEl, usersEl, dailyEl, costEl, wageEl].forEach(updateSliderFill);
 
-        const m = computeMetrics(emp, mgr, daily, costHours, currentMethod, baseWage, includeSocIns);
-        const annualMan = (m.annualYen / 10000).toFixed(1);
-        const threeYearMan = (m.threeYearYen / 10000).toFixed(1);
-        const consMan = (m.conservativeYen / 10000).toFixed(1);
-        const optMan = (m.optimisticYen / 10000).toFixed(1);
-        const redPct = Math.round(m.reductionRate * 100);
-        const savedHrs = Math.round(m.annualSavedHours);
+        document.getElementById("empVal").textContent = `${emp}名`;
+        document.getElementById("usersVal").textContent = `${users}名`;
+        document.getElementById("dailyVal").textContent = `${daily.toFixed(1)}時間`;
+        document.getElementById(COST_VAL_ID).textContent = `${costHours}時間`;
+        document.getElementById("wageVal").textContent = `${baseWage.toLocaleString("ja-JP")}円`;
 
-        document.getElementById("resultFormulaLabel").textContent =
-          `年間削減余地の目安（削減率${redPct}%・月${PUBLIC_STATS.WORKING_DAYS_PER_MONTH}日換算）`;
-        document.getElementById("annualMan").textContent = annualMan;
-        document.getElementById("annualHours").textContent = savedHrs.toLocaleString();
-        document.getElementById("threeYearMan").textContent = `約${threeYearMan}万円`;
-        document.getElementById("scenarioConservative").textContent = `約${consMan}万円`;
-        document.getElementById("scenarioStandard").textContent = `約${annualMan}万円`;
-        document.getElementById("scenarioOptimistic").textContent = `約${optMan}万円`;
-        document.getElementById("monthlyWasteHours").textContent = `${Math.round(m.monthlyTotalWorkHours).toLocaleString()}時間 / 月`;
-
-        let budgetLabel = "既製クラウドSaaS（初期0〜10万円／月額数千円〜）";
-        if (m.annualYen >= 3000000) {
-          budgetLabel = "パッケージ改修・業務基盤（初期50〜300万円）";
-        } else if (m.annualYen >= 1000000) {
-          budgetLabel = "既製SaaS／ノーコード（初期10〜80万円）";
-        }
-        document.getElementById("budgetRange").textContent = budgetLabel;
-
-        const methodLabel = currentMethod === "paper_excel" ? "紙・FAX・Excel中心" : "一部賃貸管理システム併用";
-        document.getElementById("printConditionSummary").textContent =
-          `試算条件：従業員${emp}名 / 担当${mgr}名 / 日次事務${daily.toFixed(1)}h / 月末処理${costHours}h / ${methodLabel} / 実質時給${m.effectiveWage.toLocaleString()}円`;
-
-        const today = new Date();
-        document.getElementById("printDateLabel").textContent = `出力日：${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
-
-        const shareUrl = buildShareUrl();
-        shareMessage =
-          `【不動産管理・事務コスト試算メモ】\\n` +
-          `条件：従業員${emp}名 / 担当${mgr}名 / 日次${daily.toFixed(1)}h / 月末${costHours}h（${methodLabel}）\\n` +
-          `試算結果：年間 約${annualMan}万円（年間${savedHrs}時間相当・保守的目安 約${consMan}万円 / 3年間累積 約${threeYearMan}万円）\\n` +
-          `適正投資目安：${budgetLabel}\\n` +
-          `※現金支出が直接減るものではなく、例外処理・初期整備負荷は未控除の概算試算です。\\n` +
-          `▼試算画面（条件入り）\\n${shareUrl}`;
-
-        document.getElementById("lineShareBtn").href =
-          `https://line.me/R/msg/text/?${encodeURIComponent(shareMessage)}`;
-
-        const xText =
-          `不動産管理の紙・Excel事務コストを試算したら、年間約${annualMan}万円（${savedHrs}時間相当）の削減余地目安が出た。まずは小さく試してみたい。 #モヤほどく`;
-        document.getElementById("shareXBtn").href =
-          `https://twitter.com/intent/tweet?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(shareUrl)}`;
+        const metrics = computeMetrics(emp, users, daily, costHours, currentMethod, baseWage, includeSocIns);
+        const methodLead = (currentMethod === "paper_excel") ? "紙とExcel" : "今のやり方";
+        const methodLabel = (currentMethod === "paper_excel") ? "紙・FAX・Excel中心" : PARTIAL_METHOD_LABEL;
+        const pctText = Math.round(metrics.reductionRate * 100);
 
         lastComputedState = {
-          emp, mgr, daily, costHours,
-          methodLabel,
-          effectiveWage: m.effectiveWage,
-          annualMan,
-          annualSavedHours: savedHrs,
-          threeYearMan,
-          consMan,
-          optMan,
-          budgetLabel
+          emp, mgr: users, daily, costHours, methodLead, methodLabel,
+          annualMan: metrics.annualMan, threeYearMan: metrics.threeYearMan, createdAnnualHours: metrics.createdAnnualHours
         };
 
+        const liveEl = document.getElementById("liveAnnualLoss");
+        if (liveEl) liveEl.textContent = metrics.annualMan;
+
+        const prLossEl = document.getElementById("prHeadingLoss");
+        if (prLossEl) prLossEl.textContent = `約${metrics.annualMan}万円`;
+        const shareLossEl = document.getElementById("shareHeadingLoss");
+        if (shareLossEl) shareLossEl.textContent = `約${metrics.annualMan}万円`;
+
+        const numSizeClass = Number(metrics.annualMan) >= 1000
+          ? "text-[26px] sm:text-[48px]"
+          : "text-[30px] sm:text-[54px]";
+        document.getElementById("annualLossMain").innerHTML = `
+          <div><span class="inline-block">${methodLead}運用で削減余地のある</span><span class="inline-block">年間コスト目安</span></div>
+          <div class="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2">
+            <span class="num-tabular whitespace-nowrap ${numSizeClass} leading-none font-black text-[#c8643c] tracking-tight">年間 約${metrics.annualMan}万円</span>
+            <span class="num-tabular whitespace-nowrap text-[15px] sm:text-2xl font-black text-[#14202d] mt-1">（${metrics.createdAnnualHours.toLocaleString("ja-JP")}時間分）</span>
+          </div>
+        `;
+        document.getElementById("reductionRatioLabel").textContent = `${pctText}%（削減可能）`;
+        document.getElementById("reductionBarFill").style.width = `${pctText}%`;
+        document.getElementById("threeYearLossHighlight").textContent = `約${metrics.threeYearMan}万円`;
+
+        const stdYen = metrics.annualLossYen;
+        const consMan = (stdYen * 0.5 / 10000).toFixed(1);
+        const optMan = (stdYen * 1.25 / 10000).toFixed(1);
+        document.getElementById("scenarioConservative").textContent = `約${consMan}万円`;
+        document.getElementById("scenarioStandard").textContent = `約${metrics.annualMan}万円`;
+        document.getElementById("scenarioOptimistic").textContent = `約${optMan}万円`;
+        const saasMinMan = ((users * 300 * 12) / 10000).toFixed(1);
+        const saasMaxMan = ((users * 3000 * 12) / 10000).toFixed(1);
+        const consManNum = (stdYen * 0.5) / 10000;
+        const budgetText = consManNum < 30
+          ? `既製SaaS（年${saasMinMan}〜${saasMaxMan}万円目安）`
+          : consManNum < 100
+            ? `既製SaaS／ノーコード（初期10〜80万円）`
+            : consManNum < 300
+              ? `ノーコード／小〜中規模開発（初期50〜300万円）`
+              : `小〜中規模開発／基幹連携`;
+        document.getElementById("budgetBadge").textContent = budgetText;
+        lastComputedState.consMan = consMan;
+        lastComputedState.optMan = optMan;
+        lastComputedState.budgetText = budgetText;
+
+        const presetObj = activePresetId ? INDUSTRY_PRESETS.find(p => p.id === activePresetId) : null;
+        const presetPrefix = presetObj ? `【${presetObj.title}】` : "";
+        document.getElementById("printConditionSummary").textContent =
+          `試算条件：${presetPrefix}従業員${emp}名 / 管理・更新事務担当${users}名 / 日次事務${daily.toFixed(1)}時間 / 月末処理${costHours}時間 / ${methodLabel}`;
+
+        const shareUrl = buildShareUrl();
+        shareMessage = `【不動産管理 事務コスト試算メモ】\n条件：従業員${emp}名 / 担当${users}名 / 日次${daily.toFixed(1)}h / 月末${costHours}h（${methodLabel}）\n試算結果：年間 約${metrics.annualMan}万円（年間${metrics.createdAnnualHours}時間相当・保守的目安 約${consMan}万円 / 3年間累積 約${metrics.threeYearMan}万円）\n適正投資目安：${budgetText}\n※現金支出が直接減るものではなく、例外処理・初期整備負荷は未控除の概算試算です。\n▼試算画面（条件入り）\n${shareUrl}`;
+
+        document.getElementById("lineCopyBtn").href =
+          `https://line.me/R/msg/text/?${encodeURIComponent(shareMessage)}`;
+
+        const tweetText = `不動産管理の退去立会い・更新手続き・家賃消込コストを試算したら、年間約${metrics.annualMan}万円（${metrics.createdAnnualHours}時間相当）の削減余地目安が出た。まずは小さく試してみたい。 #モヤほどく\n${shareUrl}`;
+        document.getElementById("shareXBtn").href =
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+
         renderSolutions(emp);
+        renderWizardStep();
+        renderResultConditionChips();
       }
 
       function filterSeoModelList(cat) {
         const catMap = {};
         INDUSTRY_PRESETS.forEach(p => { catMap[p.id] = p.cat; });
         document.querySelectorAll("#seoModelListContainer > article").forEach(article => {
-          const btn = article.querySelector("button[data-seo-preset]") || article.querySelector("button[data-load-preset]");
-          const presetId = btn ? (btn.getAttribute("data-seo-preset") || btn.getAttribute("data-load-preset")) : "";
+          const btn = article.querySelector("button[data-load-preset]") || article.querySelector("button[data-seo-preset]");
+          const presetId = btn ? (btn.getAttribute("data-load-preset") || btn.getAttribute("data-seo-preset")) : "";
           const show = (cat === "all") || (catMap[presetId] === cat);
           article.classList.toggle("hidden", !show);
         });
       }
 
       function init() {
-        document.getElementById("openPresetDrawerBtn").addEventListener("click", () => togglePresetDrawer());
-        document.getElementById("clearPresetBtn").addEventListener("click", clearActivePreset);
+        renderPresetSelectorGrid();
+        bindSeoModelListButtons();
+        filterSeoModelList("chintai");
 
-        document.querySelectorAll(".quick-chip-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            const id = this.getAttribute("data-quick-preset");
-            const found = INDUSTRY_PRESETS.find(p => p.id === id);
-            applyPresetObject(found, true);
+        // 3段階ステップナビ
+        document.querySelectorAll("[data-main-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const targetStep = parseInt(btn.getAttribute("data-main-step"), 10);
+            goToMainStep(targetStep, { scroll: true });
           });
         });
 
-        document.querySelectorAll(".cat-tab-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            currentPresetCategory = this.getAttribute("data-cat");
-            document.querySelectorAll(".cat-tab-btn").forEach(b => {
-              const active = b === this;
-              b.classList.toggle("bg-[#2c5f8a]", active);
-              b.classList.toggle("text-white", active);
-              b.classList.toggle("bg-[#e6eff8]", !active);
-              b.classList.toggle("text-[#2f4257]", !active);
-            });
-            renderPresetSelectorGrid();
-          });
+        // ステップ① 質問ウィザード（戻る／次へ）
+        document.getElementById("wizBack").addEventListener("click", () => {
+          if (currentQIndex > 0) {
+            currentQIndex--;
+            renderWizardStep();
+          }
         });
-
-        ["empRange", "usersRange", "dailyRange", "costRange", "wageRange", "socInsCheck"].forEach(id => {
-          const el = document.getElementById(id);
-          el.addEventListener("input", () => {
-            clearActivePreset();
-            updateCalculation();
-          });
-          el.addEventListener("change", () => {
-            clearActivePreset();
-            updateCalculation();
-          });
-        });
-
-        document.querySelectorAll(".step-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            stepSlider(this.getAttribute("data-step-target"), parseFloat(this.getAttribute("data-step-delta")));
-          });
-        });
-
-        document.querySelectorAll(".preset-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            setSliderValue(this.getAttribute("data-preset-target"), this.getAttribute("data-preset-val"));
-          });
-        });
-
-        document.querySelectorAll(".method-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            clearActivePreset();
-            setMethodUI(this.getAttribute("data-method"));
-            updateCalculation();
-          });
-        });
-
-        document.getElementById("diagnoseBtn").addEventListener("click", () => revealResults(true));
-        document.getElementById("backToInputBtn").addEventListener("click", () => {
-          document.getElementById("inputFormSection").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-
-        document.getElementById("lineCopyBtn").addEventListener("click", () => {
-          copyTextWithFallback(shareMessage, "コピーしました。そのままLINEや社内チャットに貼り付けられます");
-        });
-        document.getElementById("copyPcMemoBtn").addEventListener("click", () => {
-        copyTextWithFallback(shareMessage, "試算結果とURLをコピーしました。会社PCやメモに貼り付けられます");
-      });
-      document.getElementById("copyUrlBtn").addEventListener("click", () => {
-          copyTextWithFallback(buildShareUrl(), "試算結果のURLをコピーしました。メールやチャットにそのまま貼れます");
-        });
-        document.getElementById("printReportBtn").addEventListener("click", () => window.print());
-
-        document.getElementById("openRingiModalBtn").addEventListener("click", openRingiSheetModal);
-        document.getElementById("ringiModalPrintBtn").addEventListener("click", () => {
-          document.getElementById("ringiSheetModal").classList.add("hidden");
-          window.print();
-        });
-        document.getElementById("ringiModalCloseBtn").addEventListener("click", () => {
-          document.getElementById("ringiSheetModal").classList.add("hidden");
-        });
-        document.getElementById("ringiSheetModal").addEventListener("click", (e) => {
-          if (e.target.id === "ringiSheetModal") {
-            document.getElementById("ringiSheetModal").classList.add("hidden");
+        document.getElementById("wizNext").addEventListener("click", () => {
+          if (currentQIndex < 4) {
+            currentQIndex++;
+            renderWizardStep();
+          } else {
+            goToMainStep(2, { scroll: true });
           }
         });
 
-        bindSeoModelListButtons();
-        filterSeoModelList("chintai");
+        // ステップ② ボタン
+        document.getElementById("backToStep1Btn").addEventListener("click", () => goToMainStep(1, { qIndex: 0, scroll: true }));
+        document.getElementById("backToStep1Link").addEventListener("click", () => goToMainStep(1, { qIndex: 0, scroll: true }));
+        document.getElementById("goToStep3Btn").addEventListener("click", () => goToMainStep(3, { tab: "pr", scroll: true }));
+
+        // ステップ③ 下線タブ＆下部導線
+        document.querySelectorAll("[data-step3-tab]").forEach(btn => {
+          btn.addEventListener("click", () => setStep3Tab(btn.getAttribute("data-step3-tab")));
+        });
+        document.getElementById("prBackToStep2Btn").addEventListener("click", () => goToMainStep(2, { scroll: true }));
+        document.getElementById("prGoToShareTabBtn").addEventListener("click", () => {
+          setStep3Tab("share");
+          const nav = document.getElementById("mainStepNav");
+          if (nav) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        // タブ3（他社相場・事例）から下部アコーディオンを自動展開＆スクロール
+        document.getElementById("openSeoModelListBtn").addEventListener("click", () => {
+          const det = document.getElementById("seoModelDetails");
+          if (det) {
+            det.open = true;
+            det.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        document.getElementById("openFaqLogicBtn").addEventListener("click", () => {
+          const det = document.getElementById("faqLogicDetails");
+          if (det) {
+            det.open = true;
+            det.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        // 共有URL案内バナーの「解決策を見る」押下時はステップ③へ切替
+        document.addEventListener("click", (e) => {
+          const btn = e.target && e.target.closest ? e.target.closest("#mhSharedBanner button") : null;
+          if (btn && /解決策/.test(btn.textContent || "")) {
+            goToMainStep(3, { tab: "pr", scroll: true });
+          }
+        });
+
         document.querySelectorAll(".seo-cat-tab").forEach(btn => {
           btn.addEventListener("click", function () {
             const cat = this.getAttribute("data-seo-cat");
@@ -1620,11 +2037,86 @@
             filterSeoModelList(cat);
           });
         });
-        applyUrlPresets();
+
+        document.getElementById("openPresetDrawerBtn").addEventListener("click", () => togglePresetDrawer());
+
+        document.querySelectorAll(".cat-tab-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            currentPresetCategory = this.getAttribute("data-cat");
+            document.querySelectorAll(".cat-tab-btn").forEach(b => {
+              b.classList.remove("bg-[#2c5f8a]", "text-white");
+              b.classList.add("bg-[#e6eff8]", "text-[#2f4257]");
+            });
+            this.classList.remove("bg-[#e6eff8]", "text-[#2f4257]");
+            this.classList.add("bg-[#2c5f8a]", "text-white");
+            renderPresetSelectorGrid();
+          });
+        });
+
+        document.querySelectorAll(".quick-chip-btn").forEach(chip => {
+          chip.addEventListener("click", function () {
+            const presetId = this.getAttribute("data-quick-preset");
+            const found = INDUSTRY_PRESETS.find(p => p.id === presetId);
+            if (found) applyPresetObject(found, true);
+          });
+        });
+
+        document.getElementById("clearPresetBtn").addEventListener("click", clearActivePreset);
+
+        ["empRange", "usersRange", "dailyRange", COST_RANGE_ID, "wageRange", "socInsCheck"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", updateCalculation);
+            el.addEventListener("change", updateCalculation);
+          }
+        });
+
+        document.querySelectorAll(".step-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            stepSlider(this.getAttribute("data-step-target"), parseFloat(this.getAttribute("data-step-delta")));
+          });
+        });
+
+        document.querySelectorAll(".method-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            setMethodUI(this.getAttribute("data-method"));
+            updateCalculation();
+          });
+        });
+
+        document.getElementById("lineCopyBtn").addEventListener("click", copyAndShareLine);
+        document.getElementById("printReportBtn").addEventListener("click", printRingiReport);
+        document.getElementById("copyPcMemoBtn").addEventListener("click", () => {
+          copyTextWithFallback(shareMessage, "試算結果とURLをコピーしました。会社PCやメモに貼り付けられます");
+        });
+        document.getElementById("copyUrlBtn").addEventListener("click", copyParameterizedUrl);
+
+        function closeRingiModal() {
+          const m = document.getElementById("ringiSheetModal");
+          m.classList.add("hidden");
+          m.classList.remove("flex");
+        }
+        document.getElementById("closeRingiModalBtn").addEventListener("click", closeRingiModal);
+        document.getElementById("ringiSheetModal").addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) closeRingiModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeRingiModal();
+        });
+
+        document.getElementById("retryNativePrintBtn").addEventListener("click", () => {
+          try { window.print(); } catch (e) {}
+        });
+
         updateCalculation();
+        applyUrlPresets();
       }
 
-      init();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
