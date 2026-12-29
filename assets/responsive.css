@@ -14,59 +14,59 @@ body {
 }
 
 body {
-  background-color: #f3efe6 !important;
-  color: #1f1d1a !important;
+  background-color: #f3f8fc !important;
+  color: #14202d !important;
   font-size: 15px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
 /* 2. 視認性・コントラスト底上げ（ベージュ同系色のボヤけ解消） */
-.bg-\[\#fdfcf9\] {
+.bg-\[\#ffffff\] {
   background-color: #ffffff !important;
 }
 
-.border-\[\#e4ded2\],
-.border-\[\#e4ded2\]\/90,
-.border-\[\#e4ded2\]\/80,
+.border-\[\#d9e4ef\],
+.border-\[\#d9e4ef\]\/90,
+.border-\[\#d9e4ef\]\/80,
 .border-\[\#d8cfc0\],
-.border-\[\#d6cfc2\] {
-  border-color: #cfc7b8 !important;
+.border-\[\#cddbe8\] {
+  border-color: #c3d3e2 !important;
 }
 
-.text-\[\#2f2c29\] {
-  color: #1f1d1a !important;
+.text-\[\#1e2f41\] {
+  color: #14202d !important;
 }
 
-.text-\[\#4a4540\] {
-  color: #2c2925 !important;
+.text-\[\#2f4257\] {
+  color: #1e2f41 !important;
 }
 
-.text-\[\#5c564f\] {
-  color: #3f3b36 !important;
+.text-\[\#4a5a6b\] {
+  color: #2a3b4e !important;
 }
 
-.text-\[\#6b655e\],
-.text-\[\#7a736b\],
-.text-\[\#8a8279\] {
-  color: #524d46 !important;
+.text-\[\#586b7e\],
+.text-\[\#64778a\],
+.text-\[\#7488a0\] {
+  color: #475a6d !important;
 }
 
 /* ダーク背景フッター内の文字は明るく保つ */
 footer nav.bg-\[\#0f172a\],
 footer nav.bg-\[\#0f172a\] a,
-footer.bg-\[\#2f2c29\] a {
+footer.bg-\[\#1e2f41\] a {
   color: #cbd5e1 !important;
 }
 
 footer nav.bg-\[\#0f172a\] a:hover,
 footer nav.bg-\[\#0f172a\] a[aria-current="page"],
-footer.bg-\[\#2f2c29\] a[aria-current="page"] {
+footer.bg-\[\#1e2f41\] a[aria-current="page"] {
   color: #ffffff !important;
 }
 
 footer nav.bg-\[\#0f172a\] p,
-footer.bg-\[\#2f2c29\] p {
+footer.bg-\[\#1e2f41\] p {
   color: #94a3b8 !important;
 }
 
@@ -82,10 +82,10 @@ footer.bg-\[\#2f2c29\] p {
 }
 
 /* カードの輪郭を明確化 */
-section.rounded-2xl,
-a.rounded-2xl,
+section.rounded-3xl,
+a.rounded-3xl,
 details.rounded-xl {
-  box-shadow: 0 2px 10px rgba(31, 29, 26, 0.045);
+  box-shadow: 0 2px 10px rgba(30, 47, 65, 0.045);
 }
 
 /* 3. 共通コンテナ幅 */
@@ -163,10 +163,10 @@ details.rounded-xl {
   }
 
   .mh-model-grid > article {
-    border: 1px solid #cfc7b8 !important;
+    border: 1px solid #c3d3e2 !important;
     border-radius: 0.75rem;
     padding: 1rem !important;
-    background-color: #faf8f4;
+    background-color: #f3f8fc;
   }
 
   #prCardsContainer {

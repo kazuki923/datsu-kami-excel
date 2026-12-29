@@ -91,8 +91,8 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f7f5f0;
-      color: #2f2c29;
+      background-color: #f3f8fc;
+      color: #1e2f41;
       overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
     }
@@ -102,7 +102,7 @@
       appearance: none;
       width: 100%;
       height: 10px;
-      background: #e4ded2;
+      background: #d9e4ef;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -113,7 +113,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #fdfcf9;
+      background: #ffffff;
       border: 6px solid #c8643c;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
       cursor: pointer;
@@ -122,7 +122,7 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #fdfcf9;
+      background: #ffffff;
       border: 6px solid #c8643c;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
       cursor: pointer;
@@ -134,13 +134,13 @@
   <script src="/assets/analytics.js" defer></script>
   <script src="/assets/share-state.js" defer></script>
 </head>
-<body class="text-[#2f2c29] antialiased flex flex-col min-h-screen">
-  <div class="sticky top-0 z-40 bg-[#f7f5f0]/95 backdrop-blur-md border-b border-[#e4ded2] text-center text-[11px] font-bold text-[#6b655e] py-1.5 px-2">
+<body class="text-[#1e2f41] antialiased flex flex-col min-h-screen">
+  <div class="sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
     ※本サイトにはプロモーション（広告）が含まれます
   </div>
 
   <div class="mh-sim-shell w-full mx-auto px-3.5 sm:px-6 pt-5 pb-8 flex-1">
-    <header class="bg-[#2c5f8a] text-white rounded-2xl p-5 mb-5 shadow-lg">
+    <header class="bg-[#2c5f8a] text-white rounded-3xl p-5 mb-5 shadow-lg">
       <div class="flex items-center justify-between gap-2 mb-2">
         <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors">
           <svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg>
@@ -161,10 +161,10 @@
 
     <main class="mh-sim-grid">
       <!-- 3スライダー -->
-      <section class="mh-sim-inputs bg-[#fdfcf9] rounded-2xl p-4 sm:p-5 border border-[#e4ded2] shadow-sm space-y-5">
+      <section class="mh-sim-inputs bg-[#ffffff] rounded-3xl p-4 sm:p-5 border border-[#d9e4ef] shadow-sm space-y-5">
         <div>
           <div class="flex justify-between items-center mb-2">
-            <label for="peopleRange" class="text-sm font-black text-[#2f2c29]">対象人数</label>
+            <label for="peopleRange" class="text-sm font-black text-[#1e2f41]">対象人数</label>
             <span id="peopleVal" class="num-tabular text-lg font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">3名</span>
           </div>
           <input type="range" id="peopleRange" min="1" max="50" step="1" value="3" class="thumb-slider" />
@@ -172,7 +172,7 @@
 
         <div>
           <div class="flex justify-between items-center mb-2">
-            <label for="hoursRange" class="text-sm font-black text-[#2f2c29]">1人の月間残業（合計）</label>
+            <label for="hoursRange" class="text-sm font-black text-[#1e2f41]">1人の月間残業（合計）</label>
             <span id="hoursVal" class="num-tabular text-lg font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">70時間</span>
           </div>
           <input type="range" id="hoursRange" min="0" max="100" step="5" value="70" class="thumb-slider" />
@@ -180,29 +180,29 @@
 
         <div>
           <div class="flex justify-between items-center mb-2">
-            <label for="wageRange" class="text-sm font-black text-[#2f2c29]">基礎時給（額面）</label>
+            <label for="wageRange" class="text-sm font-black text-[#1e2f41]">基礎時給（額面）</label>
             <span id="wageVal" class="num-tabular text-lg font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-lg">2,027円</span>
           </div>
           <input type="range" id="wageRange" min="1100" max="4000" step="1" value="2027" class="thumb-slider" />
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">パート 1,482円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">一般労働者 2,027円</button>
-            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f7f5f0] border border-[#e4ded2] hover:bg-[#eef3f7] text-[11px] font-bold text-[#4a4540] cursor-pointer">小規模目安 2,300円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f3f8fc] border border-[#d9e4ef] hover:bg-[#eef3f7] text-[11px] font-bold text-[#2f4257] cursor-pointer">パート 1,482円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f3f8fc] border border-[#d9e4ef] hover:bg-[#eef3f7] text-[11px] font-bold text-[#2f4257] cursor-pointer">一般労働者 2,027円</button>
+            <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="mh-tap-target px-2.5 py-1.5 rounded-lg bg-[#f3f8fc] border border-[#d9e4ef] hover:bg-[#eef3f7] text-[11px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
           </div>
           <label class="mt-3 flex items-start gap-2 cursor-pointer select-none text-xs">
             <input type="checkbox" id="socInsCheck" class="w-4 h-4 mt-0.5 accent-[#2c5f8a] rounded cursor-pointer" />
-            <span class="font-bold text-[#4a4540] leading-snug">会社負担の法定福利費（＋15.34%目安）を含める</span>
+            <span class="font-bold text-[#2f4257] leading-snug">会社負担の法定福利費（＋15.34%目安）を含める</span>
           </label>
         </div>
       </section>
 
       <!-- 結果 -->
-      <section class="mh-sim-results mh-sim-sticky bg-[#fdfcf9] border border-[#d8cfc0] rounded-2xl p-4 sm:p-5 shadow-md text-center space-y-3.5" aria-live="polite">
+      <section class="mh-sim-results mh-sim-sticky bg-[#ffffff] border border-[#d8cfc0] rounded-3xl p-4 sm:p-5 shadow-md text-center space-y-3.5" aria-live="polite">
 
         <!-- 状態バー（0〜45h / 45〜60h / 60〜100h） -->
-        <div class="bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-3.5 text-left">
+        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 text-left">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-black text-[#4a4540]">現在の残業ライン</span>
+            <span class="text-[11px] font-black text-[#2f4257]">現在の残業ライン</span>
             <span id="zoneBadge" class="text-[11px] font-black px-2 py-0.5 rounded bg-red-100 text-[#c8643c]">60h超（1.5倍・危険水準）</span>
           </div>
           <div class="relative pt-1 pb-4">
@@ -212,16 +212,16 @@
               <div class="bg-[#c8643c] h-full" style="width: 40%;" title="1.5倍割増 60h超"></div>
             </div>
             <div id="gaugeMarker" class="absolute top-0 -translate-x-1/2 transition-all duration-200" style="left: 70%;">
-              <div class="w-4 h-4 rounded-full bg-[#fdfcf9] border-[3px] border-[#1f1d1a] shadow"></div>
+              <div class="w-4 h-4 rounded-full bg-[#ffffff] border-[3px] border-[#14202d] shadow"></div>
             </div>
-            <div class="flex justify-between text-[10px] font-bold text-[#6b655e] mt-1.5 relative">
+            <div class="flex justify-between text-[10px] font-bold text-[#586b7e] mt-1.5 relative">
               <span>0h</span>
               <span class="absolute left-[45%] -translate-x-full pr-1 whitespace-nowrap">原則 45h</span>
               <span class="absolute left-[60%] pl-1 text-[#c8643c] whitespace-nowrap">1.5倍 60h</span>
               <span>100h</span>
             </div>
           </div>
-          <p id="zoneHint" class="text-[11px] font-bold text-[#4a4540] leading-snug">
+          <p id="zoneHint" class="text-[11px] font-bold text-[#2f4257] leading-snug">
             あと<span class="text-[#c8643c] font-black">10時間</span>減らすと1.5倍割増を回避できます（年840h＝特別条項上限720h超過）。
           </p>
         </div>
@@ -234,21 +234,21 @@
           <div id="extraMainVal" class="num-tabular text-3xl sm:text-4xl font-black text-[#c8643c] tracking-tight my-1">
             年間 約<span id="extraMan">18.2</span>万円
           </div>
-          <p id="extraSubNote" class="text-[11px] font-bold text-[#5c564f]">
+          <p id="extraSubNote" class="text-[11px] font-bold text-[#4a5a6b]">
             残業を責めるのではなく「手作業や確認待ちを減らす仕組み」に回せる現金目安です
           </p>
         </div>
 
         <!-- 内訳：年間の残業代合計 -->
-        <div class="bg-[#f7f4ec] rounded-xl p-4 border border-[#e2dad0]">
-          <div id="resultHeaderLabel" class="text-[11px] font-bold text-[#5c564f]">年間の残業代合計（現金支出目安・法定福利費別）</div>
-          <div class="num-tabular text-2xl sm:text-3xl font-black text-[#2f2c29] tracking-tight my-1">
+        <div class="bg-[#eef5fb] rounded-xl p-4 border border-[#d3e0ec]">
+          <div id="resultHeaderLabel" class="text-[11px] font-bold text-[#4a5a6b]">年間の残業代合計（現金支出目安・法定福利費別）</div>
+          <div class="num-tabular text-2xl sm:text-3xl font-black text-[#1e2f41] tracking-tight my-1">
             約<span id="totalMan">656.7</span>万円
           </div>
           <div class="mt-2.5 grid grid-cols-2 gap-2 text-center">
-            <div class="bg-[#fdfcf9] rounded-lg border border-[#e4ded2] py-2 px-1">
-              <div class="text-[10px] font-bold text-[#6b655e]">60hまで（1.25倍）</div>
-              <div id="under60Man" class="num-tabular text-xs sm:text-sm font-black text-[#2f2c29] mt-0.5">約547.3万円</div>
+            <div class="bg-[#ffffff] rounded-lg border border-[#d9e4ef] py-2 px-1">
+              <div class="text-[10px] font-bold text-[#586b7e]">60hまで（1.25倍）</div>
+              <div id="under60Man" class="num-tabular text-xs sm:text-sm font-black text-[#1e2f41] mt-0.5">約547.3万円</div>
             </div>
             <div id="over60Box" class="bg-[#f2e8dc] rounded-lg border border-[#d9c3ac] py-2 px-1">
               <div id="over60Label" class="text-[10px] font-bold text-[#c8643c]">60h超（1.50倍）</div>
@@ -264,12 +264,12 @@
           <div id="copyToast" class="hidden mt-1.5 text-xs font-bold text-emerald-700">コピーしました！</div>
         </div>
 
-        <details class="text-left bg-[#f7f5f0] border border-[#e4ded2] rounded-xl overflow-hidden">
-          <summary class="flex items-center justify-between px-3 py-2.5 text-[11px] font-bold text-[#5c564f] cursor-pointer">
+        <details class="text-left bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl overflow-hidden">
+          <summary class="flex items-center justify-between px-3 py-2.5 text-[11px] font-bold text-[#4a5a6b] cursor-pointer">
             <span>算出根拠・法改正・業界平均残業の目安</span>
-            <svg class="accordion-arrow w-3.5 h-3.5 text-[#8a8279] transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="accordion-arrow w-3.5 h-3.5 text-[#7488a0] transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
-          <div class="px-3 pb-3 pt-2 text-[11px] text-[#5c564f] space-y-1.5 leading-relaxed border-t border-[#e4ded2]">
+          <div class="px-3 pb-3 pt-2 text-[11px] text-[#4a5a6b] space-y-1.5 leading-relaxed border-t border-[#d9e4ef]">
             <p>・2023年4月より中小企業でも月60時間超の時間外労働の割増賃金率が1.25倍から1.50倍以上に引き上げられました（60時間までは1.25倍、61時間目以降が1.50倍）。</p>
             <p>・2024年4月より建設業（原則月45h/年360h・特別条項年720h・月45h超は年6回まで）、自動車運転業務（年960h）、医師にも時間外労働の上限規制が適用されています。</p>
             <p>・業界別の月平均残業目安（厚労省「毎月勤労統計調査 令和6年分」）：全産業10.0h／建設14.0h／運輸19.8h／製造13.0h／医療福祉6.0h。</p>
@@ -280,25 +280,25 @@
       </section>
     
     <!-- 次のステップ案内（モデルケース・社内共有） -->
-    <section id="overtime-next-step" class="no-print bg-[#eef3f7] border border-[#cddae5] rounded-2xl p-5 sm:p-6 space-y-3">
-      <h2 class="text-sm sm:text-base font-black text-[#2f2c29]">数字が出たら、次のステップへ</h2>
-      <p class="text-xs sm:text-sm text-[#4a4540] leading-relaxed">
+    <section id="overtime-next-step" class="no-print bg-[#eef3f7] border border-[#cddae5] rounded-3xl p-5 sm:p-6 space-y-3">
+      <h2 class="text-sm sm:text-base font-black text-[#1e2f41]">数字が出たら、次のステップへ</h2>
+      <p class="text-xs sm:text-sm text-[#2f4257] leading-relaxed">
         他の会社がどう手作業を減らしたかの具体例や、社長・上司へ相談するときのコピペ用文面も用意しています。
       </p>
       <div class="flex flex-wrap gap-2.5 text-xs font-black">
         <a href="../guide/overtime-tools/" class="inline-block bg-[#c8643c] hover:bg-[#b05430] text-white px-4 py-2.5 rounded-xl transition-colors">残業60h超を防ぐ勤怠管理の選び方 →</a>
         <a href="../cases/" class="inline-block bg-[#2c5f8a] hover:bg-[#234d70] text-white px-4 py-2.5 rounded-xl transition-colors">モデルケース集を見る →</a>
-        <a href="../guide/#share-templates" class="inline-block bg-[#fdfcf9] hover:bg-[#f7f5f0] text-[#2c5f8a] border border-[#2c5f8a] px-4 py-2.5 rounded-xl transition-colors">社内への伝え方を見る →</a>
+        <a href="../guide/#share-templates" class="inline-block bg-[#ffffff] hover:bg-[#f3f8fc] text-[#2c5f8a] border border-[#2c5f8a] px-4 py-2.5 rounded-xl transition-colors">社内への伝え方を見る →</a>
       </div>
     </section>
 
   </main>
 
     <!-- 両側の視点メモ（モヤほどく共通の翻訳ブロック） -->
-    <section class="mt-8 pt-6 border-t border-[#ddd4c4] space-y-4">
+    <section class="mt-8 pt-6 border-t border-[#cddbe8] space-y-4">
       <div>
-        <span class="text-[11px] font-black tracking-wider text-[#7a736b] uppercase">PERSPECTIVE</span>
-        <h2 class="text-base sm:text-lg font-black text-[#1f1d1a] mt-0.5">残業が減らないとき、双方に見えている景色が違います</h2>
+        <span class="text-[11px] font-black tracking-wider text-[#64778a] uppercase">PERSPECTIVE</span>
+        <h2 class="text-base sm:text-lg font-black text-[#14202d] mt-0.5">残業が減らないとき、双方に見えている景色が違います</h2>
       </div>
       <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-4 text-left">
         <div class="bg-[#eef4f8] border-l-4 border-[#2c5f8a] rounded-r-2xl p-5">
@@ -307,7 +307,7 @@
             60h超の1.5倍は確実に通帳から現金が減る負担です。現場に「気合いで早く帰れ」と求めるより、この上乗せ分を仕組みづくりに回す方が合理的です。
           </p>
         </div>
-        <div class="bg-[#faf3eb] border-l-4 border-[#c8643c] rounded-r-2xl p-5">
+        <div class="bg-[#fdf3ec] border-l-4 border-[#c8643c] rounded-r-2xl p-5">
           <div class="text-sm font-black text-[#9c5132] mb-1.5">現場が帰れない事情</div>
           <p class="text-xs sm:text-sm text-[#2c2925] leading-relaxed">
             早く帰りたいのは現場も同じです。ただ、紙の転記・二重入力・確認待ちがある限り、個人の努力だけでは60時間を切れません。
@@ -321,38 +321,38 @@
 
     <!-- よくある質問（折りたたみ） -->
     <section class="mt-6 space-y-2" aria-label="よくある質問">
-      <h2 class="text-sm font-black text-[#2f2c29]">よくある質問</h2>
-      <details class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#2f2c29] cursor-pointer">
+      <h2 class="text-sm font-black text-[#1e2f41]">よくある質問</h2>
+      <details class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#1e2f41] cursor-pointer">
           <span>月60時間超の残業代1.5倍は中小企業も対象ですか？</span>
-          <svg class="accordion-arrow w-4 h-4 text-[#8a8279] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="accordion-arrow w-4 h-4 text-[#7488a0] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <div class="px-4 pb-3 pt-2 text-xs text-[#5c564f] leading-relaxed border-t border-[#e4ded2]">
+        <div class="px-4 pb-3 pt-2 text-xs text-[#4a5a6b] leading-relaxed border-t border-[#d9e4ef]">
           はい。2023年4月から中小企業の猶予措置が廃止され、規模を問わず月60時間を超える法定時間外労働には50%以上（1.50倍）の割増賃金率の適用が義務付けられています。
         </div>
       </details>
-      <details class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#2f2c29] cursor-pointer">
+      <details class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#1e2f41] cursor-pointer">
           <span>法定福利費（＋15.34%）とは何ですか？</span>
-          <svg class="accordion-arrow w-4 h-4 text-[#8a8279] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="accordion-arrow w-4 h-4 text-[#7488a0] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <div class="px-4 pb-3 pt-2 text-xs text-[#5c564f] leading-relaxed border-t border-[#e4ded2]">
+        <div class="px-4 pb-3 pt-2 text-xs text-[#4a5a6b] leading-relaxed border-t border-[#d9e4ef]">
           残業代が増えると、会社が負担する社会保険料（健康保険・厚生年金・雇用保険・労災保険等）も連動して増えるため、実際の会社負担総額に近づける目安として＋15.34%を切り替えられるようにしています。
         </div>
       </details>
-      <details class="bg-[#fdfcf9] border border-[#e4ded2] rounded-xl overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#2f2c29] cursor-pointer">
+      <details class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-[#1e2f41] cursor-pointer">
           <span>入力した人数や時給のデータは外部に保存されますか？</span>
-          <svg class="accordion-arrow w-4 h-4 text-[#8a8279] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="accordion-arrow w-4 h-4 text-[#7488a0] shrink-0 ml-2 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <div class="px-4 pb-3 pt-2 text-xs text-[#5c564f] leading-relaxed border-t border-[#e4ded2]">
+        <div class="px-4 pb-3 pt-2 text-xs text-[#4a5a6b] leading-relaxed border-t border-[#d9e4ef]">
           いいえ。計算はすべてお使いのスマホやPCのブラウザ内だけで完結しており、入力した数値がサーバーへ送信・保存されることはありません。
         </div>
       </details>
     </section>
 
     <footer class="mt-6">
-      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#8a8279] text-xs rounded-2xl px-4 py-5 shadow-sm">
+      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="hover:text-white transition-colors">請求書・宛名書きロス診断</a> <a href="../overtime/" class="text-white font-bold" aria-current="page">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
@@ -412,9 +412,9 @@
         const over60Label = document.getElementById("over60Label");
         const over60ManEl = document.getElementById("over60Man");
         if (overH === 0) {
-          over60Box.className = "bg-[#f7f5f0] rounded-lg border border-[#e4ded2] py-2 px-1";
-          over60Label.className = "text-[10px] font-bold text-[#8a8279]";
-          over60ManEl.className = "text-xs font-bold text-[#8a8279] mt-1";
+          over60Box.className = "bg-[#f3f8fc] rounded-lg border border-[#d9e4ef] py-2 px-1";
+          over60Label.className = "text-[10px] font-bold text-[#7488a0]";
+          over60ManEl.className = "text-xs font-bold text-[#7488a0] mt-1";
           over60ManEl.textContent = "該当なし（60h以下）";
         } else {
           over60Box.className = "bg-[#f2e8dc] rounded-lg border border-[#d9c3ac] py-2 px-1";
@@ -429,8 +429,8 @@
         const extraMainVal = document.getElementById("extraMainVal");
         const extraSubNote = document.getElementById("extraSubNote");
         if (overH === 0) {
-          extraCard.className = "bg-[#f7f5f0] border border-[#e4ded2] rounded-xl p-4 text-center";
-          extraCardLabel.className = "text-xs font-black text-[#5c564f]";
+          extraCard.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 text-center";
+          extraCardLabel.className = "text-xs font-black text-[#4a5a6b]";
           extraMainVal.className = "num-tabular text-2xl sm:text-3xl font-black text-[#2f6f4e] tracking-tight my-1";
           extraMainVal.innerHTML = '年間 <span id="extraMan">0</span>円（対象外）';
           extraSubNote.textContent = "月60時間以下のため、1.5倍の割増上乗せは発生しません";
