@@ -68,6 +68,9 @@
       color: #1e2f41;
       overflow-x: clip;
     }
+    section[id] {
+      scroll-margin-top: 44px;
+    }
   </style>
   <script src="/assets/analytics.js" defer></script>
 </head>
@@ -98,7 +101,7 @@
       </div>
       <h1 class="text-2xl sm:text-3xl font-black text-[#1e2f41] mb-3 leading-tight">稟議・DX解説ガイド</h1>
       <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        「紙やExcelの手作業を減らしたいけれど、社長や現場にどう説明すればいいかわからない」という方向けに、社内稟議の通し方・小さく始めるDXのコツ・補助金活用の基本ポイントをまとめました。
+        「紙やExcelの手作業を減らしたいけれど、社長・現場・取引先にどう説明すればいいかわからない」という方向けに、社内稟議の通し方・補助金の早わかり・業者へ聞く質問リスト・そのまま使える案内文をまとめました。
       </p>
     </section>
 
@@ -119,9 +122,10 @@
         <li><a href="#ringi" class="hover:underline">1. 社内稟議を通すための3ステップ</a></li>
         <li><a href="#cost" class="hover:underline">2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</a></li>
         <li><a href="#tips" class="hover:underline">3. 現場に定着させるDXの進め方</a></li>
-        <li><a href="#subsidy" class="hover:underline">4. 活用を検討したい補助金・支援制度</a></li>
-        <li><a href="#share-templates" class="hover:underline">5. 社内への伝え方（コピペ用文面・反対意見への返し方）</a></li>
-        <li><a href="#simulators" class="hover:underline">6. まずは自社の数字を試算する（業界別）</a></li>
+        <li><a href="#subsidy" class="hover:underline">4. 補助金・助成金の「うちは使える？」早わかり</a></li>
+        <li><a href="#vendor-check" class="hover:underline">5. 無料お試し・業者に聞く前の「質問チェックリスト」</a></li>
+        <li><a href="#share-templates" class="hover:underline">6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方）</a></li>
+        <li><a href="#simulators" class="hover:underline">7. まずは自社の数字を試算する（業界別）</a></li>
       </ol>
       <div class="mt-4 pt-3.5 border-t border-[#d9e4ef]">
         <p class="text-xs font-black text-[#4a5a6b] mb-2">テーマ別の比較・選び方ガイド</p>
@@ -223,7 +227,7 @@
       </ul>
     </section>
 
-    <!-- 4. 補助金・支援制度 -->
+    <!-- 4. 補助金・助成金の「うちは使える？」早わかり -->
     <section id="subsidy" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
       <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
         <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -231,38 +235,149 @@
           <path d="M5 21V7l7-4 7 4v14"/>
           <path d="M9 21v-4h6v4"/>
         </svg>
-        <span>4. 活用を検討したい補助金・支援制度</span>
+        <span>4. 補助金・助成金の「うちは使える？」早わかり</span>
       </h2>
       <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        ITツール導入の初期費用負担を抑える手段として、国や自治体の補助金・助成金が活用できる場合があります。代表例として以下のような制度があります。
+        ITツールや業務改善の費用負担を抑える手段として、国や自治体の補助金・助成金が使える場合があります。「うちも対象？」「いくらくらい戻る？」の目安を整理しました。
       </p>
-      <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
-          <h3 class="font-black text-[#1e2f41] mb-1">IT導入補助金（デジタル化・AI導入支援系）</h3>
-          <p class="text-[#4a5a6b] leading-relaxed">会計・受発注・決済・労務などのITツール導入費用の一部が補助対象となる代表的な制度です。対象ツールや導入枠の条件を確認しましょう。</p>
+
+      <!-- 対象になるかの3つの目安 -->
+      <div class="bg-[#eef3f7]/80 border border-[#cddae5] rounded-xl p-4 space-y-2">
+        <div class="text-xs sm:text-sm font-black text-[#2c5f8a]">まず確認したい「対象の目安」3つ</div>
+        <ul class="space-y-1.5 text-xs sm:text-sm text-[#2f4257] list-disc pl-5 leading-relaxed">
+          <li><strong>中小企業・小規模事業者（個人事業主・一人親方を含む制度あり）：</strong>業種ごとに従業員数や資本金の基準があり、多くの中小企業が当てはまります。</li>
+          <li><strong>対象になる業務の例：</strong>会計・請求書・受発注・勤怠管理・シフト・電子帳簿保存・労務管理などの効率化。</li>
+          <li><strong>採択（許可）の「あと」に契約・購入する：</strong>すでに契約済み・支払い済みのツールは原則として対象外です。</li>
+        </ul>
+      </div>
+
+      <!-- 代表的な3つの制度 -->
+      <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">もっとも代表的</span>
+          <h3 class="font-black text-[#1e2f41]">IT導入補助金</h3>
+          <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4程度<span class="text-[11px] font-normal text-[#586b7e]">（枠により異なる）</span></p>
+          <p class="text-[#4a5a6b] leading-relaxed">会計・請求・受発注・決済などの登録済みITツールが対象。販売業者（支援事業者）と一緒に申請するのが一般的です。</p>
         </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
-          <h3 class="font-black text-[#1e2f41] mb-1">自治体・商工会議所のDX支援</h3>
-          <p class="text-[#4a5a6b] leading-relaxed">都道府県・市区町村独自のDX補助金や、専門家による無料相談窓口が設けられているケースがあります。</p>
+        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">賃上げ・残業対策</span>
+          <h3 class="font-black text-[#1e2f41]">業務改善・働き方改革の助成金</h3>
+          <p class="text-[#2c5f8a] font-bold">戻りの目安：3/4前後など<span class="text-[11px] font-normal text-[#586b7e]">（要件あり）</span></p>
+          <p class="text-[#4a5a6b] leading-relaxed">事業場内最低賃金の引き上げや残業削減の取り組みとあわせて、勤怠管理・労務効率化ツールの費用を支援する制度があります。</p>
+        </div>
+        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">業種別・地元</span>
+          <h3 class="font-black text-[#1e2f41]">介護ICT支援・自治体のDX補助金</h3>
+          <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4など<span class="text-[11px] font-normal text-[#586b7e]">（地域差あり）</span></p>
+          <p class="text-[#4a5a6b] leading-relaxed">介護事業所のICT導入支援や、都道府県・市区町村独自のDX補助金、商工会議所の無料相談窓口が用意されている場合があります。</p>
         </div>
       </div>
+
+      <!-- 申請前に知っておきたい3つの注意点（開閉式） -->
+      <details class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl overflow-hidden">
+        <summary class="flex items-center justify-between gap-2 px-4 py-3 text-xs sm:text-sm font-black text-[#1e2f41] cursor-pointer select-none list-none">
+          <span>申請前に知っておきたい「3つの注意点（落とし穴）」を見る</span>
+          <span class="text-[#2c5f8a] font-black shrink-0">＋</span>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-[#d9e4ef] space-y-2.5 text-xs sm:text-sm text-[#2f4257] leading-relaxed">
+          <p><strong class="text-[#c8643c]">① 原則「先払い（あとで振り込み）」：</strong>最初に自社で全額を支払い、実績報告が終わってから数か月後に補助金が入ります。手元資金の余裕を確認しましょう。</p>
+          <p><strong class="text-[#c8643c]">② 許可が出る前の契約はNG：</strong>「交付決定」の前に申し込んだり支払ったりすると、あとから申請しても対象になりません。</p>
+          <p><strong class="text-[#c8643c]">③ 月数千円のツールは「待たずに始める」のも手：</strong>申請書類の準備や審査待ちに数か月かかることもあります。月額3,000〜5,000円程度の単機能ツールなら、補助金を待たずにすぐ始めて1か月早く楽になる方が得な場合も多いです。</p>
+        </div>
+      </details>
+
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
-        <strong>ご注意：</strong>補助金の名称・公募期間・補助率・対象経費・交付要件は年度や回次によって変更されます。申請前には必ず各制度の<strong>公式サイト・最新公募要領</strong>をご確認ください。
+        <strong>ご注意：</strong>補助金・助成金の名称・公募期間・補助率・対象経費・交付要件は年度や回次によって変更されます。申請前には必ず各制度の<strong>公式サイト・最新公募要領</strong>をご確認ください。
       </div>
     </section>
 
-    <!-- 5. 社内への伝え方（コピペ用文面・反対意見への返し方） -->
-    <section id="share-templates" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
-      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">5. 社内への伝え方（コピペ用文面・反対意見への返し方）</h2>
+    <!-- 5. 無料お試し・業者に聞く前の「質問チェックリスト」 -->
+    <section id="vendor-check" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+          <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>5. 無料お試し・業者に聞く前の「質問チェックリスト」</span>
+        </h2>
+        <span id="vendorCheckCount" class="text-xs font-black text-[#2c5f8a] bg-[#eef3f7] px-3 py-1 rounded-full">確認済み 0 / 6</span>
+      </div>
       <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        診断結果が出ても「いきなり高額な導入を提案する」と警戒されがちです。まずは<strong>「現状の数字を共有して、1業務だけ試す許可をもらう」</strong>ための文面と、よくある反対意見への返し方を用意しました。
+        「営業の人に何を聞けばいいか分からない」という方向けに、無料お試しや見積もり時にこれだけ聞けば安心な6項目をまとめました。タップしてチェックしながら使えます。
       </p>
 
-      <!-- コピペ用テンプレート -->
+      <div id="vendorChecklist" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">① 初期費用と「2年目以降の月額」の総額は？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">初年度だけ安いキャンペーンや、人数追加・オプション料金で2年目から高くなるケースを防ぎます。</span>
+          </span>
+        </label>
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">② 最低契約期間と「解約のしやすさ」は？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">「1年縛り」「途中解約は残月分を一括支払い」などの条件がないか、事前に確認しておきます。</span>
+          </span>
+        </label>
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">③ 現場スタッフが「スマホだけ」で使えるか？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">パソコンが苦手な人でも、無料お試し期間中に実際に3分で入力できるか触ってもらうのが確実です。</span>
+          </span>
+        </label>
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">④ やめるとき、データをExcel等で取り出せるか？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">自社で入力した顧客や日報のデータを取り出せるか確認しておくと、乗り換え時も安心です。</span>
+          </span>
+        </label>
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">⑤ 困ったときのサポート（電話・チャット）は無料？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">電話サポートが有料オプションのサービスも多いため、最初の設定や操作で誰に聞けるか確認します。</span>
+          </span>
+        </label>
+        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+          <span class="space-y-1">
+            <strong class="block text-[#1e2f41]">⑥ 今の会計ソフト・Excel・紙と二重入力にならない？</strong>
+            <span class="block text-xs text-[#4a5a6b] leading-relaxed">新しいツールを入れたのに、結局Excelへ手打ちし直す羽目にならないか、データの流れを聞きます。</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <p class="text-xs text-[#586b7e]">商談メモやメールに貼り付けてそのまま使えます。</p>
+        <button type="button" id="copy-vendor-check-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-4 py-2 rounded-xl transition-colors cursor-pointer">
+          質問リスト6項目をコピーする
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方） -->
+    <section id="share-templates" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方）</h2>
+      <p class="text-sm text-[#4a5a6b] leading-relaxed">
+        診断結果が出ても「いきなり高額な導入を提案する」と警戒されがちです。相手に合わせて角が立たない<strong>3種類のコピペ用文面（社長・現場・取引先）</strong>と、よくある反対意見への返し方を用意しました。
+      </p>
+
+      <!-- コピペ用テンプレート（3種タブ切替） -->
       <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-black text-[#1e2f41]">社長・上司へ送る共有メッセージ（LINE・メール用）</h3>
-          <button type="button" id="copy-share-btn" class="text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-3 py-1.5 rounded-lg transition-colors">
+        <div class="mh-swipe-row flex flex-wrap gap-2" role="tablist" aria-label="案内文の相手を選ぶ">
+          <button type="button" data-guide-tpl="boss" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#2c5f8a] text-white border border-[#2c5f8a] cursor-pointer transition-colors">社長・上司向け</button>
+          <button type="button" data-guide-tpl="staff" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">現場スタッフ向け</button>
+          <button type="button" data-guide-tpl="client" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">取引先向け（請求書メール化）</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <h3 id="share-template-title" class="text-sm font-black text-[#1e2f41]">社長・上司へ送る共有メッセージ（LINE・メール用）</h3>
+          <button type="button" id="copy-share-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer">
             文面をコピーする
           </button>
         </div>
@@ -304,12 +419,12 @@
           </div>
         </div>
         <div class="pt-1 text-xs">
-          <a href="../cases/" class="font-black text-[#2c5f8a] hover:underline">→ 他の会社の改善例（モデルケース集）を見てみる</a>
+          <a href="../cases/" class="font-black text-[#2c5f8a] hover:underline">→ 他の会社の改善例・失敗パターン（モデルケース集）を見てみる</a>
         </div>
       </div>
     </section>
 
-    <!-- 6. 業界別シミュレーターへの導線 -->
+    <!-- 7. 業界別シミュレーターへの導線 -->
     <section id="simulators" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
       <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
         <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -322,7 +437,7 @@
           <line x1="12" y1="15" x2="12.01" y2="15"/>
           <line x1="16" y1="15" x2="16.01" y2="15"/>
         </svg>
-        <span>6. まずは自社の数字を試算する</span>
+        <span>7. まずは自社の数字を試算する</span>
       </h2>
       <p class="text-sm text-[#4a5a6b] leading-relaxed">
         稟議のたたき台づくりには、業界別シミュレーターの試算結果メモやA4印刷レポートをご活用ください。
@@ -355,15 +470,18 @@
 
   <script>
     (function () {
-      const btn = document.getElementById('copy-share-btn');
-      const pre = document.getElementById('share-template-text');
-      if (!btn || !pre) return;
-      btn.addEventListener('click', function () {
-        const text = pre.textContent.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(showCopied, fallbackCopy);
-        } else {
-          fallbackCopy();
+      function copyWithFeedback(text, btn, doneLabel) {
+        function showCopied() {
+          const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+          btn.setAttribute('data-orig-label', orig);
+          btn.textContent = doneLabel || 'コピーしました！';
+          btn.classList.remove('bg-[#2c5f8a]');
+          btn.classList.add('bg-emerald-700');
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('bg-emerald-700');
+            btn.classList.add('bg-[#2c5f8a]');
+          }, 1800);
         }
         function fallbackCopy() {
           const ta = document.createElement('textarea');
@@ -376,18 +494,91 @@
           document.body.removeChild(ta);
           showCopied();
         }
-        function showCopied() {
-          const orig = btn.textContent;
-          btn.textContent = 'コピーしました！';
-          btn.classList.remove('bg-[#2c5f8a]');
-          btn.classList.add('bg-emerald-700');
-          setTimeout(function () {
-            btn.textContent = orig;
-            btn.classList.remove('bg-emerald-700');
-            btn.classList.add('bg-[#2c5f8a]');
-          }, 1800);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied, fallbackCopy);
+        } else {
+          fallbackCopy();
         }
+      }
+
+      // 5. 業者への質問チェックリスト
+      const boxes = document.querySelectorAll('.vendor-checkbox');
+      const countEl = document.getElementById('vendorCheckCount');
+      function updateVendorCount() {
+        let checked = 0;
+        boxes.forEach(function (cb) {
+          const card = cb.closest('.vendor-check-item');
+          if (cb.checked) {
+            checked++;
+            if (card) card.classList.add('bg-[#eef3f7]', 'border-[#2c5f8a]');
+          } else {
+            if (card) card.classList.remove('bg-[#eef3f7]', 'border-[#2c5f8a]');
+          }
+        });
+        if (countEl) countEl.textContent = '確認済み ' + checked + ' / ' + boxes.length;
+      }
+      boxes.forEach(function (cb) {
+        cb.addEventListener('change', updateVendorCount);
       });
+
+      const copyVendorBtn = document.getElementById('copy-vendor-check-btn');
+      if (copyVendorBtn) {
+        copyVendorBtn.addEventListener('click', function () {
+          const text = [
+            '【無料お試し・導入前に確認する質問リスト】',
+            '□ 1. 初期費用と「2年目以降の月額」の総額はいくらか？',
+            '□ 2. 最低契約期間・解約条件（違約金や手続き期限）はあるか？',
+            '□ 3. 現場スタッフがスマホだけで迷わず入力できるか？',
+            '□ 4. 解約時に、入力済みデータをExcel/CSVで取り出せるか？',
+            '□ 5. 電話・チャットサポートは無料か、有料オプションか？',
+            '□ 6. 今の会計ソフト・Excel・紙と二重入力にならないか？'
+          ].join('\n');
+          copyWithFeedback(text, copyVendorBtn, '6項目をコピーしました！');
+        });
+      }
+
+      // 6. コピペ用文面3種のタブ切替＆コピー
+      const TEMPLATES = {
+        boss: {
+          title: '社長・上司へ送る共有メッセージ（LINE・メール用）',
+          body: 'お疲れさまです。〇〇（業務名：日報や請求書など）の作業時間について、公的データの基準でざっくり試算してみました。\n\n■ 今の作業時間の目安：月〇〇時間くらい\n■ 人件費換算（控えめに見積もって半分で計算）：年間〇〇万円相当\n\nすぐに大きなシステムを入れる話ではなく、まずは「一番手間の大きい1作業」だけ、無料お試しや小規模なやり方でどれくらい楽になるか調べてみたいのですが、来週10分だけご相談できますでしょうか？'
+        },
+        staff: {
+          title: '現場スタッフへ送る「お試し導入」の案内文（LINE・朝礼用）',
+          body: 'いつもお疲れさまです。毎日の〇〇（日報・写真整理・シフト提出など）の負担を少しでも減らすため、来週から2週間だけ「スマホでできる簡単なやり方」を試してみたいと思います。\n\n■ 試すのは〇〇の1つだけです（他のやり方は変えません）\n■ うまくいかなければ、いつでも元の紙・Excelに戻します\n■ 「ここが使いにくい」「逆に手間が増えた」など率直な感想を教えてください\n\nまずは無理のない範囲で試してみて、本当に楽になるか一緒に判断できれば嬉しいです。よろしくお願いします。'
+        },
+        client: {
+          title: '取引先へ送る「請求書のPDF・メール化」お願い文（メール・書面用）',
+          body: 'いつも大変お世話になっております。株式会社〇〇の△△です。\n\nこのたび、郵便到着の遅延防止と事務手続きの迅速化のため、〇〇月ご請求分より、請求書を郵送から「PDFのメール送付（またはWeb発行）」へ順次切り替えさせていただくこととなりました。\n\nつきましては、請求書をお送りするご担当者様のメールアドレスをお知らせいただけますでしょうか。\n※社内規定等で紙の郵送が必要な場合は、これまで通り郵送にてお送りいたしますので、その旨お申し付けください。\n\nお手数をおかけいたしますが、今後ともよろしくお願いいたします。'
+        }
+      };
+
+      const tplTabs = document.querySelectorAll('.guide-tpl-tab');
+      const tplTitle = document.getElementById('share-template-title');
+      const pre = document.getElementById('share-template-text');
+      const btn = document.getElementById('copy-share-btn');
+
+      tplTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-guide-tpl');
+          const item = TEMPLATES[key];
+          if (!item) return;
+          tplTabs.forEach(function (t) {
+            const active = t === tab;
+            t.className = active
+              ? 'guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#2c5f8a] text-white border border-[#2c5f8a] cursor-pointer transition-colors'
+              : 'guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors';
+          });
+          if (tplTitle) tplTitle.textContent = item.title;
+          if (pre) pre.textContent = item.body;
+        });
+      });
+
+      if (btn && pre) {
+        btn.addEventListener('click', function () {
+          copyWithFeedback(pre.textContent.trim(), btn, 'コピーしました！');
+        });
+      }
     })();
   </script>
 </body>

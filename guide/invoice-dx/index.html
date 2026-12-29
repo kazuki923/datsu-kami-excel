@@ -168,6 +168,24 @@
           導入前に試算した金額の半分（保守的シナリオ）の範囲内にツール月額が収まっていれば、社内稟議も通りやすくなります。
         </li>
       </ol>
+
+      <!-- そのまま使える取引先向け案内文 -->
+      <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs sm:text-sm font-black text-[#1e2f41]">そのまま使える「取引先への電子化お願い文」</h3>
+          <button type="button" id="copy-invoice-client-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer">
+            文面をコピーする
+          </button>
+        </div>
+        <pre id="invoice-client-text" class="whitespace-pre-wrap text-xs sm:text-sm text-[#2f4257] bg-[#ffffff] border border-[#d9e4ef] rounded-lg p-3.5 leading-relaxed font-sans">いつも大変お世話になっております。株式会社〇〇の△△です。
+
+このたび、郵便到着の遅延防止と事務手続きの迅速化のため、〇〇月ご請求分より、請求書を郵送から「PDFのメール送付（またはWeb発行）」へ順次切り替えさせていただくこととなりました。
+
+つきましては、請求書をお送りするご担当者様のメールアドレスをお知らせいただけますでしょうか。
+※社内規定等で紙の郵送が必要な場合は、これまで通り郵送にてお送りいたしますので、その旨お申し付けください。
+
+お手数をおかけいたしますが、今後ともよろしくお願いいたします。</pre>
+      </div>
     </section>
 
     <!-- 解決アプローチ受け皿（将来ASP案件を差し込むと自動でPR見出し＆カード表示） -->
@@ -269,6 +287,43 @@
         <a href="../../accounting/" class="inline-block bg-[#ffffff] hover:bg-[#eef3f7] border border-[#cddbe8] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl transition-colors">経理・電帳法コスト試算へ →</a>
       `;
       container.appendChild(simLinks);
+    })();
+
+    (function () {
+      const btn = document.getElementById("copy-invoice-client-btn");
+      const pre = document.getElementById("invoice-client-text");
+      if (!btn || !pre) return;
+      btn.addEventListener("click", function () {
+        const text = pre.textContent.trim();
+        function showCopied() {
+          const orig = btn.getAttribute("data-orig-label") || btn.textContent;
+          btn.setAttribute("data-orig-label", orig);
+          btn.textContent = "コピーしました！";
+          btn.classList.remove("bg-[#2c5f8a]");
+          btn.classList.add("bg-emerald-700");
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove("bg-emerald-700");
+            btn.classList.add("bg-[#2c5f8a]");
+          }, 1800);
+        }
+        function fallbackCopy() {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          showCopied();
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
     })();
   </script>
 </body>
