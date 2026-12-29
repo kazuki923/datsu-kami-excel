@@ -156,6 +156,7 @@
       .print-danger-card { box-shadow: none !important; border: 2px solid #c8643c !important; break-inside: avoid; }
     }
   </style>
+  <script src="/assets/analytics.js" defer></script>
 </head>
 <body class="text-[#2f2c29] antialiased">
 
@@ -181,7 +182,7 @@
     <!-- ヘッダー（印刷時は非表示） -->
     <header class="no-print bg-[#2c5f8a] text-white rounded-2xl p-5 mb-3.5 shadow-lg">
       <div class="flex flex-wrap items-center gap-2 mb-2.5">
-        <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class=\"inline-flex items-baseline gap-1.5\"><span class="text-xs font-black">モヤほどく</span><span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span></a></span>
+        <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline gap-1.5"><span class="text-xs font-black">モヤほどく</span><span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
         <a href="../" class="text-[11px] font-bold text-blue-100 hover:text-white underline whitespace-nowrap">← トップへ</a>
         <div class="inline-flex items-center gap-1.5 bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -506,8 +507,8 @@
     <!-- PR解決策カード -->
       <section id="prSection" class="print-card-clean bg-[#fdfcf9] border border-[#e4ded2] rounded-2xl p-4 sm:p-6 shadow-sm mt-5">
         <div class="flex items-center justify-between mb-3.5">
-          <h2 class="text-base sm:text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-2.5 whitespace-nowrap">
-            この損失を止める改善アプローチ（PR）
+          <h2 id="prSectionHeading" class="text-base sm:text-lg font-black text-[#2f2c29] border-l-4 border-[#2c5f8a] pl-2.5 whitespace-nowrap">
+            この損失を止める改善アプローチ
           </h2>
         </div>
         <div id="prCardsContainer" class="space-y-3.5"></div>
@@ -1370,6 +1371,10 @@
         const container = document.getElementById("prCardsContainer");
         container.innerHTML = "";
         const visibleItems = SOLUTIONS.filter(item => item.enabled && emp >= item.minEmployees && emp <= item.maxEmployees);
+        const prHeading = document.getElementById("prSectionHeading");
+        if (prHeading) {
+          prHeading.textContent = visibleItems.length ? "この損失を止める改善アプローチ（PR）" : "この損失を止める改善アプローチ";
+        }
 
         if (!visibleItems.length) {
           container.innerHTML = `
