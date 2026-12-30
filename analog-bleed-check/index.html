@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>請求書の宛名書き・紙発送ロス診断｜モヤほどく</title>
-  <meta name="description" content="請求書の宛名書き・印刷・三つ折り・封入・郵送にかかる時間とコストを30秒で可視化。登録不要・ブラウザ完結で年間の見えないロスを試算します。">
+  <meta name="description" content="請求書の宛名書き・印刷・三つ折り・封入・郵送にかかる時間とコストを30秒で可視化。登録不要・ブラウザ完結で年間の見えないロスを試算します。" />
   <link rel="canonical" href="https://moyahodoku.com/analog-bleed-check/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -94,960 +94,181 @@
     ]
   }
   </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
-    :root {
-      --bg-page: #f3f8fc;
-      --bg-card: #ffffff;
-      --bg-subtle: #f4efe6;
-      --bg-navy: #2c5f8a;
-      --bg-navy-light: #234d70;
-      --text-primary: #1e2f41;
-      --text-secondary: #4a5a6b;
-      --text-muted: #64778a;
-      --border-light: #d9e4ef;
-      --border-mid: #cddbe8;
-      --accent-navy: #2c5f8a;
-      --accent-blue: #2c5f8a;
-      --accent-blue-soft: #eef4f8;
-      --status-normal-bg: #e2e8f0;
-      --status-normal-text: #1e293b;
-      --status-normal-border: #cbd5e1;
-      --status-amber-bg: #fef3c7;
-      --status-amber-text: #92400e;
-      --status-amber-border: #f59e0b;
-      --status-amber-card-bg: #fffbeb;
-      --status-red-bg: #fee2e2;
-      --status-red-text: #991b1b;
-      --status-red-border: #ef4444;
-      --status-red-card-bg: #fef2f2;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-sticky: 0 6px 20px rgba(15, 23, 42, 0.14);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
-      scroll-behavior: smooth;
-    }
-
     body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.65;
-      font-size: 15px;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f8fc;
+      color: #14202d;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    /* Header */
-    .site-header {
-      background: linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-light) 100%);
-      color: #ffffff;
-      padding: 28px 18px 24px;
+    h1, h2, h3 {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
     }
-
-    .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .header-title {
-      margin: 0 0 10px;
-      font-size: clamp(21px, 5.2vw, 28px);
-      font-weight: 800;
-      line-height: 1.32;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-    }
-
-    .header-subtitle {
-      margin: 0 0 14px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #cbd5e1;
-    }
-
-    .header-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .header-trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Sticky Result Dashboard */
-    .sticky-dashboard {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--bg-navy);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: var(--shadow-sticky);
-      padding: 10px 16px;
-      transition: background-color 0.25s ease;
-    }
-
-    .sticky-inner {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .sticky-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px 8px;
-      margin-bottom: 4px;
-    }
-
-    .sticky-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: #cbd5e1;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      max-width: 100%;
-      transition: all 0.2s ease;
-    }
-
-    .status-badge.is-normal {
-      background-color: #334155;
-      color: #e2e8f0;
-      border: 1px solid #475569;
-    }
-
-    .status-badge.is-amber {
-      background-color: var(--status-amber-bg);
-      color: var(--status-amber-text);
-      border: 1px solid var(--status-amber-border);
-    }
-
-    .status-badge.is-red {
-      background-color: var(--status-red-bg);
-      color: var(--status-red-text);
-      border: 1px solid var(--status-red-border);
-    }
-
-    .sticky-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      align-items: baseline;
-    }
-
-    .metric-block {
-      min-width: 0;
-    }
-
-    .metric-caption {
-      font-size: 11px;
-      color: #cbd5e1;
-      margin-bottom: 2px;
-    }
-
-    .metric-value-cost {
-      font-size: clamp(24px, 6.2vw, 32px);
-      font-weight: 800;
-      line-height: 1.15;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .metric-value-cost .unit {
-      font-size: 14px;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-left: 2px;
-    }
-
-    .metric-value-time {
-      font-size: clamp(18px, 4.5vw, 22px);
-      font-weight: 700;
-      line-height: 1.2;
-      color: #f8fafc;
+    .num-tabular {
       font-variant-numeric: tabular-nums;
     }
-
-    .metric-value-time .unit {
-      font-size: 12px;
-      font-weight: 500;
-      color: #cbd5e1;
+    #mainContainer.mh-sim-shell {
+      max-width: 820px !important;
     }
-
-    .metric-days {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: #93c5fd;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Main Container */
-    .main-container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    /* Section Card */
-    .section-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .section-header {
-      margin-bottom: 20px;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent-navy);
-      background-color: #eef2f6;
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.4;
-    }
-
-    .section-desc {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* Slider Controls */
-    .param-list {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .param-item {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .param-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .param-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    .param-sub {
-      display: block;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .param-output {
-      flex-shrink: 0;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent-navy);
-      font-variant-numeric: tabular-nums;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      padding: 4px 12px;
-      border-radius: 8px;
-      min-width: 92px;
-      text-align: right;
-    }
-
-    .range-wrap {
-      padding: 6px 0;
-    }
-
-    input[type="range"] {
+    input[type="range"].thumb-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 10px;
-      border-radius: 999px;
+      height: 12px;
       background: #d9e4ef;
+      border-radius: 999px;
       outline: none;
       cursor: pointer;
-      touch-action: pan-y;
     }
-
-    input[type="range"]::-webkit-slider-thumb {
+    input[type="range"].thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--bg-navy);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.1);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--bg-navy);
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      background: #ffffff;
+      border: 6px solid #c8643c;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
       cursor: pointer;
     }
-
-    .range-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
+    input[type="range"].thumb-slider::-moz-range-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #c8643c;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
+      cursor: pointer;
     }
-
-    /* Radio Group */
-    .radio-group-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-      display: block;
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    .wiz-q { display: none; }
+    .wiz-q.on { display: block; animation: fadeSlideUp 0.22s ease; }
 
-    .radio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .step-nav-btn {
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .step-nav-btn.is-active {
+      background-color: #2c5f8a;
+      border-color: #2c5f8a;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(44, 95, 138, 0.22);
+    }
+    .step-nav-btn.is-done {
+      background-color: #ffffff;
+      border-color: #c3d3e2;
+      color: #2c5f8a;
+      font-weight: 800;
+    }
+    .step-nav-btn.is-idle {
+      background-color: #ffffff;
+      border-color: #c3d3e2;
+      color: #475a6d;
+      font-weight: 700;
+    }
+    .step3-tab-btn {
+      border-bottom: 3px solid transparent;
+      color: #586b7e;
+      font-weight: 700;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .step3-tab-btn.is-active {
+      border-bottom-color: #2c5f8a;
+      color: #2c5f8a;
+      font-weight: 900;
     }
 
     .radio-card {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 50px;
-      padding: 10px 8px;
-      background-color: var(--bg-subtle);
-      border: 1.5px solid var(--border-mid);
-      border-radius: 10px;
-      cursor: pointer;
       text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      gap: 4px;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 2px solid #d9e4ef;
+      background: #ffffff;
+      color: #2a3b4e;
+      cursor: pointer;
+      transition: border-color .16s ease, background-color .16s ease, color .16s ease;
     }
-
-    .radio-card input {
+    .radio-card input[type="radio"] {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
-
     .radio-card.is-selected {
-      background-color: var(--accent-blue-soft);
-      border-color: var(--accent-navy);
-      color: var(--bg-navy);
-      box-shadow: inset 0 0 0 1px var(--accent-navy);
-    }
-
-    /* Distortion Checkboxes */
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      border-color: #2c5f8a;
+      background: #eef5fb;
+      color: #1e2f41;
+      box-shadow: 0 2px 8px rgba(44, 95, 138, 0.12);
     }
 
     .check-card {
       position: relative;
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      padding: 16px 15px;
-      min-height: 56px;
-      background-color: var(--bg-subtle);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #d9e4ef;
+      background: #ffffff;
       cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      transition: border-color .16s ease, background-color .16s ease;
     }
-
-    .check-card:hover {
-      border-color: var(--border-mid);
-    }
-
-    .check-card.is-checked {
-      background-color: #f0f5ff;
-      border-color: var(--accent-navy);
-    }
-
     .check-card input[type="checkbox"] {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
-
     .check-box-visual {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      margin-top: 1px;
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
-      border: 2px solid var(--border-mid);
-      background-color: #ffffff;
-      display: flex;
+      border: 2px solid #94a8bc;
+      background: #ffffff;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color .15s ease, border-color .15s ease;
     }
-
-    .check-card.is-checked .check-box-visual {
-      background-color: var(--bg-navy);
-      border-color: var(--bg-navy);
-    }
-
     .check-box-visual svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       stroke: #ffffff;
       stroke-width: 3;
       fill: none;
       opacity: 0;
-      transform: scale(0.8);
-      transition: all 0.15s ease;
     }
-
+    .check-card.is-checked {
+      border-color: #2c5f8a;
+      background: #eef5fb;
+    }
+    .check-card.is-checked .check-box-visual {
+      border-color: #2c5f8a;
+      background: #2c5f8a;
+    }
     .check-card.is-checked .check-box-visual svg {
       opacity: 1;
-      transform: scale(1);
     }
 
-    .check-text {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
-
-    /* Diagnosis & Warning Cards */
-    .warnings-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .warning-card {
-      border-radius: var(--radius-md);
-      padding: 16px 16px 16px 18px;
-      border: 1px solid;
-      border-left-width: 5px;
-    }
-
-    .warning-card.is-red {
-      background-color: var(--status-red-card-bg);
-      border-color: #fecaca;
-      border-left-color: var(--status-red-border);
-      color: #7f1d1d;
-    }
-
-    .warning-card.is-amber {
-      background-color: var(--status-amber-card-bg);
-      border-color: #fde68a;
-      border-left-color: var(--status-amber-border);
-      color: #78350f;
-    }
-
-    .warning-card.is-slate {
-      background-color: var(--bg-subtle);
-      border-color: var(--border-light);
-      border-left-color: var(--accent-navy);
-      color: var(--text-primary);
-    }
-
-    .warning-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-
-    .warning-card.is-red .warning-tag {
-      background-color: var(--status-red-bg);
-      color: var(--status-red-text);
-    }
-
-    .warning-card.is-amber .warning-tag {
-      background-color: var(--status-amber-bg);
-      color: var(--status-amber-text);
-    }
-
-    .warning-card.is-slate .warning-tag {
-      background-color: #e2e8f0;
-      color: #334155;
-    }
-
-    .warning-body {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.65;
-      font-weight: 500;
-    }
-
-    .real-conversion-banner {
-      background-color: #f0f4f8;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      margin-bottom: 14px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--bg-navy);
-      line-height: 1.55;
-    }
-
-    .ten-year-note {
-      margin: 14px 0 0;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #c8643c;
-      line-height: 1.55;
-    }
-
-    .calc-formula-note {
-      margin-top: 10px;
-      padding: 12px 14px;
-      background-color: var(--bg-subtle);
-      border-radius: 8px;
-      border: 1px dashed var(--border-mid);
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* Share & Copy */
-    .share-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .share-preview {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 13.5px;
-      color: var(--text-primary);
-      line-height: 1.6;
-      word-break: break-word;
-    }
-
-    .share-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-copy,
-    .btn-x-post {
-      width: 100%;
-      min-height: 52px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 12px 10px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-      white-space: nowrap;
-    }
-
-    .btn-copy {
-      background-color: #ffffff;
-      color: var(--bg-navy);
-      border: 2px solid var(--bg-navy);
-    }
-
-    .btn-copy:hover {
-      background-color: #f3f8fc;
-      color: #1e2f41;
-      overflow-x: hidden;
-    }
-
-    .btn-copy:active,
-    .btn-x-post:active {
-      transform: scale(0.99);
-    }
-
-    .btn-x-post {
-      background-color: #0f172a;
-      color: #ffffff;
-      border: 2px solid #0f172a;
-    }
-
-    .btn-x-post:hover {
-      background-color: #1e293b;
-      border-color: #1e293b;
-    }
-
-    /* Dynamic CTA */
-    .cta-card {
-      background: linear-gradient(135deg, var(--bg-navy) 0%, #172e4f 100%);
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 24px 18px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .cta-eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #93c5fd;
-      margin-bottom: 8px;
-    }
-
-    .cta-title {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #ffffff;
-    }
-
-    .cta-desc {
-      margin: 0 0 18px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #cbd5e1;
-    }
-
-    .cta-button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      width: 100%;
-      min-height: 54px;
-      padding: 14px 18px;
-      background-color: #ffffff;
-      color: var(--bg-navy);
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.4;
-      text-decoration: none;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .cta-button:hover {
-      background-color: #f8fafc;
-    }
-
-    .cta-button:active {
-      transform: scale(0.99);
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: #1e2f41;
-      color: #c5d3e0;
-      padding: 28px 16px;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.7;
-      margin-top: 24px;
-    }
-    .site-footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .site-footer a {
-      color: #c5d3e0;
-      text-decoration: none;
-    }
-    .site-footer a:hover {
-      color: #ffffff;
-    }
-    .site-footer-nav {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #45403b;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .site-footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 14px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
-      background-color: var(--bg-navy);
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (min-width: 600px) {
-      .site-header {
-        padding: 36px 24px 30px;
-      }
-      .sticky-dashboard {
-        padding: 14px 24px;
-      }
-      .main-container {
-        padding: 28px 24px 56px;
-      }
-      .section-card {
-        padding: 28px 26px;
-      }
-      .cta-card {
-        padding: 28px 26px;
-      }
-    }
-
-    .mh-bleed-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .mh-bleed-left,
-    .mh-bleed-right {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      min-width: 0;
-    }
-
-    .calc-formula-note summary {
-      cursor: pointer;
-      font-weight: 700;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 36px;
-    }
-    .calc-formula-note summary::-webkit-details-marker {
-      display: none;
-    }
-    .calc-formula-note[open] .formula-body {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-light);
-    }
-
-    @media (max-width: 767px) {
-      .radio-grid {
-        grid-template-columns: 1fr;
-      }
-      .share-actions {
-        grid-template-columns: 1fr;
-      }
-      .radio-card,
-      .btn-copy,
-      .btn-x-post,
-      .check-card,
-      .cta-button {
-        min-height: 44px;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .header-inner,
-      .sticky-inner,
-      .main-container {
-        max-width: 1120px;
-      }
-      .mh-bleed-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 24px;
-        align-items: start;
-      }
-      .mh-bleed-right {
-        position: sticky;
-        top: 100px;
-      }
-    }
-    .pr-top-bar {
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-light);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      padding: 5px 12px;
-      line-height: 1.4;
-    }
-
-    .factoring-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 768px) {
-      .factoring-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    .factoring-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .factoring-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--bg-navy);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      white-space: nowrap;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .factoring-cta {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 44px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #c8643c 0%, #f97316 100%);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(200, 100, 60, 0.2);
-      transition: opacity 0.15s ease;
-    }
-    .factoring-cta:hover {
-      opacity: 0.94;
+    .pr-card .pr-cta-link {
+      white-space: normal !important;
+      line-height: 1.35;
     }
     .at-pixel {
       position: absolute;
@@ -1056,404 +277,608 @@
       opacity: 0;
       pointer-events: none;
     }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
   </style>
-  <link rel="stylesheet" href="../assets/responsive.css" />
   <script src="/assets/analytics.js" defer></script>
   <script src="/assets/share-state.js" defer></script>
 </head>
-<body>
-  <div class="pr-top-bar">※本ページにはプロモーション（広告）が含まれます｜郵便料金・公的統計に基づく概算試算ツール</div>
+<body class="text-[#1e2f41] antialiased">
 
-  <header class="site-header">
-    <div class="header-inner">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
-        <a href="../" style="display: inline-flex; align-items: center; gap: 8px; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 14px;">
-          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink: 0;">
+  <!-- 上部PR固定バー -->
+  <div class="no-print sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
+    ※本ページにはプロモーション（広告）が含まれます
+  </div>
+
+  <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 pb-12">
+
+    <!-- ヘッダー（サイト統一の濃い青カード） -->
+    <header class="no-print bg-[#2c5f8a] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/>
             <path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/>
             <circle cx="32" cy="15" r="2.2" fill="#c8643c"/>
           </svg>
-          <span>モヤほどく</span>
-          <span style="font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8);">moyahodoku.com</span>
+          <span class="inline-flex items-baseline gap-1.5">
+            <span class="text-xs font-black">モヤほどく</span>
+            <span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span>
+          </span>
         </a>
-        <a href="../" style="color: #ffffff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; padding: 5px 10px; text-decoration: none; font-size: 11px; font-weight: 700; white-space: nowrap;">← トップへ戻る</a>
-      </div>
-      <div class="header-badge">登録不要・30秒で診断</div>
-      <h1 class="header-title">請求書の宛名書き・紙発送<span style="display: inline-block;">「見えないロス」診断</span></h1>
-      <p class="header-subtitle">宛名書き・印刷・三つ折り・封入・切手貼り・郵送にかかる時間とコストを30秒で可視化</p>
-      <div class="header-trust">
-        <span>✓ ブラウザ完結</span>
-        <span>✓ 企業名・個人情報収集なし</span>
-        <span>✓ サーバー送信なし</span>
-      </div>
-    </div>
-  </header>
-
-  <section class="sticky-dashboard" aria-live="polite" aria-label="診断結果サマリー">
-    <div class="sticky-inner">
-      <div class="sticky-top-row">
-        <span class="sticky-label">請求書発送の見えないロス</span>
-        <span id="statusBadge" class="status-badge is-normal">見直しの余地あり（手作業中心）</span>
-      </div>
-      <div class="sticky-metrics">
-        <div class="metric-block">
-          <div class="metric-caption">年間コスト目安（時間＋実費）</div>
-          <div class="metric-value-cost"><span id="lossAmountDisplay">18.4</span><span class="unit">万円 / 年</span></div>
-        </div>
-        <div class="metric-block">
-          <div class="metric-caption">年間作業時間</div>
-          <div class="metric-value-time"><span id="lossHoursDisplay">50</span><span class="unit">時間 / 年</span></div>
-          <span class="metric-days" id="lossDaysDisplay">丸6.3営業日分</span>
+        <a href="../" class="text-[11px] font-bold text-blue-100 hover:text-white underline whitespace-nowrap">← トップへ</a>
+        <div class="inline-flex items-center gap-1.5 bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="whitespace-nowrap">登録不要・30秒で診断</span>
         </div>
       </div>
-    </div>
-  </section>
+      <h1 class="text-[18px] sm:text-[26px] font-black leading-snug tracking-tight mb-1.5">
+        <span class="inline-block">請求書の宛名書き・紙発送</span><span class="inline-block">「見えないロス」診断</span>
+      </h1>
+      <p style="text-wrap:pretty" class="text-[12.5px] sm:text-sm text-blue-50 font-medium leading-relaxed">
+        宛名書き・印刷・三つ折り・封入・切手貼り・郵送にかかる時間と実費を30秒で可視化します。ブラウザ完結・外部送信なし。
+      </p>
+    </header>
 
-  <main class="main-container">
-    <div class="mh-bleed-grid">
-    <div class="mh-bleed-left">
+    <main>
 
-    <!-- Section A: Basic Parameters -->
-    <section class="section-card" aria-labelledby="section-a-title">
-      <div class="section-header">
-        <span class="section-eyebrow">STEP 1</span>
-        <h2 id="section-a-title" class="section-title">請求書の発行・発送条件</h2>
-        <p class="section-desc">スライダーを動かして、毎月の紙請求書の枚数と手間に近い数値を設定してください。</p>
-      </div>
-
-      <div class="param-list">
-        <!-- 月の紙請求書枚数 -->
-        <div class="param-item">
-          <div class="param-top">
-            <label for="invoiceCountRange" class="param-label">
-              月の紙請求書 発行枚数
-              <span class="param-sub">印刷・封入・郵送している枚数</span>
-            </label>
-            <output id="invoiceCountOutput" for="invoiceCountRange" class="param-output">50枚/月</output>
-          </div>
-          <div class="range-wrap">
-            <input type="range" id="invoiceCountRange" min="10" max="500" step="10" value="50">
-            <div class="range-ticks">
-              <span>10枚</span>
-              <span>250枚</span>
-              <span>500枚</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1通あたりの手作業時間 -->
-        <div class="param-item">
-          <div class="param-top">
-            <label for="minutesPerInvoiceRange" class="param-label">
-              1通あたりの手作業時間
-              <span class="param-sub">宛名書き・印刷・折り・封入・切手・投函など</span>
-            </label>
-            <output id="minutesPerInvoiceOutput" for="minutesPerInvoiceRange" class="param-output">5分/通</output>
-          </div>
-          <div class="range-wrap">
-            <input type="range" id="minutesPerInvoiceRange" min="2" max="20" step="1" value="5">
-            <div class="range-ticks">
-              <span>2分</span>
-              <span>10分</span>
-              <span>20分</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 想定時給 -->
-        <div class="param-item">
-          <div class="param-top">
-            <label for="wageRange" class="param-label">
-              担当者の想定時給
-              <span class="param-sub">時間あたりの人件費目安</span>
-            </label>
-            <output id="wageOutput" for="wageRange" class="param-output">2,000円</output>
-          </div>
-          <div class="range-wrap">
-            <input type="range" id="wageRange" min="1200" max="4000" step="100" value="2000">
-            <div class="range-ticks">
-              <span>1,200円</span>
-              <span>2,600円</span>
-              <span>4,000円</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 宛名書き・郵送のやり方 -->
-        <div class="param-item">
-          <span class="radio-group-label" id="mailingLabel">宛名書き・郵送のやり方</span>
-          <div class="radio-grid" role="radiogroup" aria-labelledby="mailingLabel">
-            <label class="radio-card is-selected">
-              <input type="radio" name="mailingMethod" value="hand" checked>
-              <span>手書き宛名＋切手郵送</span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="mailingMethod" value="label">
-              <span>宛名ラベル印刷＋郵送</span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="mailingMethod" value="double">
-              <span>ソフト作成後に印刷・郵送</span>
-            </label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section B: Distortion Check -->
-    <section class="section-card" aria-labelledby="section-b-title">
-      <div class="section-header">
-        <span class="section-eyebrow">STEP 2</span>
-        <h2 id="section-b-title" class="section-title">宛名書き・紙発送あるあるチェック</h2>
-        <p class="section-desc">当てはまる項目をタップしてください（複数選択可）。</p>
-      </div>
-
-      <div class="check-list">
-        <label class="check-card" id="cardDoubleMgmt">
-          <input type="checkbox" id="chkDoubleMgmt">
-          <span class="check-box-visual" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="check-text">会計ソフトやExcelで作ったあと、印刷・宛名書きして郵送している（二重管理）</span>
-        </label>
-
-        <label class="check-card" id="cardPersonDep">
-          <input type="checkbox" id="chkPersonDep">
-          <span class="check-box-visual" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="check-text">取引先の宛名や送付ルール（控え同封・部署指定など）が担当者まかせになっている</span>
-        </label>
-
-        <label class="check-card" id="cardAddressError">
-          <input type="checkbox" id="chkAddressError">
-          <span class="check-box-visual" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="check-text">宛名間違い・封入ミス・金額ミスで送り直したことがある（手戻り）</span>
-        </label>
-
-        <label class="check-card" id="cardMonthEnd">
-          <input type="checkbox" id="chkMonthEnd">
-          <span class="check-box-visual" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-          <span class="check-text">月末・月初に発送作業のため残業や郵便局への往復が発生している</span>
-        </label>
-      </div>
-    </section>
-    </div><!-- /.mh-bleed-left -->
-
-    <div class="mh-bleed-right">
-    <!-- Diagnosis & Warnings -->
-    <section class="section-card" aria-labelledby="section-diag-title">
-      <div class="section-header">
-        <span class="section-eyebrow">DIAGNOSIS</span>
-        <h2 id="section-diag-title" class="section-title">診断結果・リスク分析</h2>
-      </div>
-
-      <div id="realConversionBanner" class="real-conversion-banner" aria-live="polite"></div>
-
-      <div id="warningsContainer" class="warnings-stack"></div>
-
-      <p id="tenYearNote" class="ten-year-note" aria-live="polite"></p>
-
-      <details class="calc-formula-note">
-        <summary><span>試算ロジック・算出前提を見る</span><span>▾</span></summary>
-        <div class="formula-body">
-          年間作業時間 = (月の発行枚数 × 1通あたり作業分 ÷ 60) × 12ヶ月 ／ 営業日換算 = 年間作業時間 ÷ 8時間 ／ 年間人件費目安 = 年間作業時間 × 想定時給 ／ 年間郵送実費目安 = 月の発行枚数 × 12ヶ月 × 1通あたり140円（切手110円＋封筒・用紙代約30円、ラベル印刷時は130円）
-        </div>
-      </details>
-    </section>
-
-    <!-- Share & Copy -->
-    <section class="section-card" aria-labelledby="section-share-title">
-      <div class="section-header">
-        <span class="section-eyebrow">SHARE</span>
-        <h2 id="section-share-title" class="section-title">診断結果をシェア・メモする</h2>
-      </div>
-
-      <div class="share-box">
-        <div id="sharePreview" class="share-preview" aria-live="polite"></div>
-        <div class="share-actions">
-          <button type="button" id="copyBtn" class="btn-copy">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>結果をコピー</span>
-          </button>
-          <a id="xPostBtn" class="btn-x-post" href="#" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-            <span>Xでポストする</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dynamic CTA -->
-    <section class="cta-card" aria-labelledby="ctaTitle">
-      <span class="cta-eyebrow" id="ctaEyebrow">RECOMMENDED NEXT STEP</span>
-      <h2 id="ctaTitle" class="cta-title">宛名書きと紙発送の負担を軽くする</h2>
-      <p id="ctaDesc" class="cta-desc">まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。</p>
-      <a href="../accounting/" id="ctaButton" class="cta-button">「一般企業・経理版」でさらに詳しく試算する →</a>
-      <a href="../guide/invoice-dx/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.24); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.55);">請求書電子化の3つの方法と費用相場を見る →</a>
-      <a href="../guide/" class="cta-button" style="margin-top: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.4);">失敗しない小さく試す手順（解説ガイド）を見る →</a>
-    </section>
-    </div><!-- /.mh-bleed-right -->
-    </div><!-- /.mh-bleed-grid -->
-
-    <div style="display: flex; flex-direction: column; gap: 20px;">
-      <!-- Invoice Cloud PR -->
-      <section id="invoice-cloud-pr-section" class="section-card" aria-labelledby="section-invoice-cloud-title">
-        <div class="section-header">
-          <span class="section-eyebrow">INVOICE DX（PR）</span>
-          <h2 id="section-invoice-cloud-title" class="section-title">請求書の宛名書き・紙発送を減らす選択肢（PR）</h2>
-          <p class="section-desc">毎月の印刷・封入・宛名書きと切手代の負担をまとめて減らしたい場合は、取引先に合わせてWeb送付と郵送代行を使い分けられるクラウド請求書サービスが現実的な第一歩になります。</p>
-        </div>
-        <div class="factoring-card">
-          <div>
-            <span class="factoring-badge">PR｜個人〜中小法人向け</span>
-            <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--text-primary);">見積書・請求書のWeb発行と郵送代行をクラウド化</h3>
-            <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">Excelでの転記や印刷・封入・投函の手間を減らしたい小規模法人・個人事業主向けです。紙を希望する取引先だけ郵送代行に任せられます。</p>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 6px;">
-            <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--bg-navy); text-align: center;">＼ 無料体験プランから操作感を試せます ／</p>
-            <a href="https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" data-pr-title="見積書・請求書のWeb発行と郵送代行をクラウド化" class="factoring-cta">
-              <span>クラウド請求書の詳細を見る（PR）</span>
-              <img src="https://www16.a8.net/0.gif?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76" width="1" height="1" border="0" alt="" class="at-pixel" />
-            </a>
-            <p style="margin: 0; font-size: 11px; color: var(--text-muted); line-height: 1.5;">※無料プラン・有料プランの対象範囲や最新料金は公式サイトでご確認ください。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Factoring PR -->
-      <section id="factoring-pr-section" class="section-card" aria-labelledby="section-factoring-title">
-        <div class="section-header">
-          <span class="section-eyebrow">CASHFLOW SUPPORT（PR）</span>
-          <h2 id="section-factoring-title" class="section-title">請求書の入金待ちによる資金繰りを補う選択肢（PR）</h2>
-          <p class="section-desc">郵送や事務手間の見直しとあわせて「請求書を出してから入金までのタイムラグ」を埋めたい場合は、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。</p>
-        </div>
-        <div class="factoring-grid">
-          <div class="factoring-card">
-            <div>
-              <span class="factoring-badge">PR｜法人・個人事業主向け</span>
-              <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--text-primary);">個人事業主もOK・即日オンライン資金化</h3>
-              <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">対面や郵送なしで、手元の請求書をすぐ現金化したい法人・個人事業主向けです。取引先に知られず手続きを進められます。</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--bg-navy); text-align: center;">＼ オンライン完結・来店不要で最新条件を確認できます ／</p>
-              <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
-                <span>オンライン資金化の条件を見る（PR）</span>
-                <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
-              </a>
-              <p style="margin: 0; font-size: 11px; color: var(--text-muted); line-height: 1.5;">※本サービスは売掛債権の売買であり、融資・ローンではありません。最新条件は公式サイトでご確認ください。</p>
-            </div>
-          </div>
-
-          <div class="factoring-card">
-            <div>
-              <span class="factoring-badge">PR｜中小法人向け</span>
-              <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--text-primary);">中小法人向けの売掛金・資金繰り相談</h3>
-              <p style="margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.6;">入金サイクルが長い取引先を抱える中小法人向けです。まとまった売掛金の条件をまずは相談してみたい場合に向いています。</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <p style="margin: 0; font-size: 11px; font-weight: 800; color: var(--bg-navy); text-align: center;">＼ 法人向け・まとまった売掛金の条件を相談できます ／</p>
-              <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" class="factoring-cta">
-                <span>法人向けの条件を相談する（PR）</span>
-                <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
-              </a>
-              <p style="margin: 0; font-size: 11px; color: var(--text-muted); line-height: 1.5;">※法人（売掛先も法人）向けです。個人・個人事業主の方は対象外となります。最新条件は公式サイトでご確認ください。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Public Data & References -->
-      <section class="section-card" aria-labelledby="section-sources-title">
-        <div class="section-header">
-          <span class="section-eyebrow">DATA &amp; SOURCES</span>
-          <h2 id="section-sources-title" class="section-title">試算の公的根拠・参考データ</h2>
-          <p class="section-desc">本診断の郵便料金・人件費・業務負担の目安は、以下の公的資料および実態調査にもとづいています。</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; line-height: 1.65; color: var(--text-primary);">
-          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
-            <strong style="color: var(--bg-navy);">1. 郵便料金の改定（2024年10月〜）</strong><br>
-            請求書等の郵送に使われる第一種定形郵便物（50g以下）は一律<strong>110円</strong>（25g以下は84円から+26円）に改定されました。本診断では切手110円に封筒・印刷用紙等の資材目安（20〜30円）を加え、1通130〜140円を実費目安としています。<br>
-            <span style="font-size: 12px; color: var(--text-muted);">出典：日本郵便株式会社「<a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">郵便料金の改定・手紙の料金</a>」（2024年6月公開）</span>
-          </div>
-          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
-            <strong style="color: var(--bg-navy);">2. 中小企業の経理・事務負担の増加</strong><br>
-            インボイス制度等への対応により、中小企業の<strong>73.4％が事務負担の増加</strong>、<strong>45.8％がコストの増加</strong>（事務スタッフの残業代34.5％など）を回答しています。また、売上高1千万円以下の事業者の31.1％が経理事務を「全て社内で対応」しています。<br>
-            <span style="font-size: 12px; color: var(--text-muted);">出典：日本商工会議所・東京商工会議所「<a href="https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">中小企業におけるインボイス制度等に関する実態調査結果</a>」（2025年9月公表）</span>
-          </div>
-          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
-            <strong style="color: var(--bg-navy);">3. 担当者の想定時給の公的目安</strong><br>
-            短時間労働者の1時間当たり賃金は男女計で<strong>1,518円</strong>、一般労働者の賃金月額は全企業平均<strong>340,600円</strong>（小企業10〜99人は<strong>305,600円</strong>、令和8年速報は348,500円）となっています。<br>
-            <span style="font-size: 12px; color: var(--text-muted);">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" style="color: var(--bg-navy); text-decoration: underline;">令和7年賃金構造基本統計調査の概況</a>」（2026年3月公表）／ <a href="../data" style="color: var(--bg-navy); text-decoration: underline; font-weight: 700;">モヤほどく 統計データ一覧を見る →</a></span>
-          </div>
-          <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 10px; padding: 12px 14px;">
-            <strong style="color: var(--bg-navy);">4. 紙請求書の発行割合と発送負担（民間実態調査）</strong><br>
-            従業員100名以下の企業では<strong>79.1％が主に紙で請求書を発行</strong>しており、紙発行企業の75.2％が課題（「郵送料・印刷費・封筒代」57.2％、「印刷や発送準備の手間」46.1％）を感じています。郵便料金値上げ後は62.9％が値上げをきっかけに電子化を検討・実施しています。<br>
-            <span style="font-size: 12px; color: var(--text-muted);">出典：Sansan株式会社「請求書の発行に関する実態調査」（2024年9月／2025年3月公開）</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="section-card" aria-labelledby="section-faq-title">
-        <div class="section-header">
-          <span class="section-eyebrow">FAQ</span>
-          <h2 id="section-faq-title" class="section-title">よくある質問</h2>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <details class="calc-formula-note" style="margin-top: 0;">
-            <summary><span>Q. 月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？</span><span>▾</span></summary>
-            <div class="formula-body">
-              1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で<strong>年間約18.4万円相当</strong>の見えないロスになります。
-            </div>
-          </details>
-          <details class="calc-formula-note" style="margin-top: 0;">
-            <summary><span>Q. 郵送実費（1通あたり130〜140円）の根拠は何ですか？</span><span>▾</span></summary>
-            <div class="formula-body">
-              2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円となりました。これに封筒・印刷用紙・宛名ラベル等の資材目安（20〜30円）を加えた金額を実費目安としています。
-            </div>
-          </details>
-          <details class="calc-formula-note" style="margin-top: 0;">
-            <summary><span>Q. 担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？</span><span>▾</span></summary>
-            <div class="formula-body">
-              厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から自社の実態に合わせて調整できるよう設計しています。
-            </div>
-          </details>
-          <details class="calc-formula-note" style="margin-top: 0;">
-            <summary><span>Q. 中小企業で紙の請求書はどれくらい残っていますか？</span><span>▾</span></summary>
-            <div class="formula-body">
-              民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。
-            </div>
-          </details>
-        </div>
-      </section>
-    </div>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <p style="margin: 0; font-size: 11px; color: #9c948b;">本シミュレーターは公開調査データ・郵便料金等に基づく概算試算ツールです。特定の法務・税務・セキュリティ判断を行うものではありません。</p>
-      <nav aria-label="フッターナビゲーション" class="site-footer-nav">
-        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">業種別：</span><a href="../">トップ</a><a href="../construction/">建設業</a><a href="../logistics/">運送・物流</a><a href="../manufacturing/">製造・町工場</a><a href="../care/">介護・医療</a><a href="../accounting/">一般企業・経理</a><a href="../retail/">飲食・小売</a><a href="../realestate/">不動産管理</a></div>
-        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">診断：</span><a href="../analog-bleed-check/" aria-current="page" style="color: #ffffff; font-weight: 700;">請求書・宛名書きロス診断</a><a href="../overtime/">残業1.5倍計算機</a><a href="../tenka/">価格転嫁・利益防衛シミュレーター</a></div>
-        <div class="site-footer-row"><span style="font-size: 11px; font-weight: 700; opacity: 0.75;">案内：</span><a href="../cases/">モデルケース集</a><a href="../guide/">解説ガイド</a><a href="../data">統計データ一覧</a><a href="../faq">FAQ</a><a href="../media/">広告掲載</a> <a href="../contact">お問い合わせ</a><a href="../about">運営者情報</a><a href="../privacy">プライバシーポリシー</a></div>
+      <!-- 3段階ステップナビ -->
+      <nav id="mainStepNav" aria-label="診断ステップ" class="no-print scroll-mt-10 grid grid-cols-3 gap-1.5 sm:gap-2 mb-4">
+        <button type="button" data-main-step="1" class="step-nav-btn is-active border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          <span class="step-check hidden">✓ </span>① 5問入力
+        </button>
+        <button type="button" data-main-step="2" class="step-nav-btn is-idle border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          <span class="step-check hidden">✓ </span>② 診断結果
+        </button>
+        <button type="button" data-main-step="3" class="step-nav-btn is-idle border rounded-2xl py-2.5 px-1 text-center text-[11px] sm:text-sm cursor-pointer whitespace-nowrap">
+          ③ 解決策・共有
+        </button>
       </nav>
-      <p style="margin: 12px 0 0; font-size: 11px; color: #8c847b;">© moyahodoku.com</p>
-    </div>
-  </footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">診断結果をクリップボードにコピーしました</div>
+      <!-- ================================================================
+           STEP 1：時短入力 ＋ 1問ずつ大きく入力（Q1〜Q5）
+           ================================================================ -->
+      <div id="stepPanel1" class="no-print space-y-4">
+
+        <!-- 時短入力（代表3パターン） -->
+        <section class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-3.5 sm:p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#2f4257] leading-snug">近い状況を選ぶと一発で結果へ</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-preset="small" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+              <span class="block">小規模（月30枚・手書き）</span>
+              <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">5分/通・時給2,000円</span>
+            </button>
+            <button type="button" data-preset="mid" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+              <span class="block">中小企業（月50枚・二重管理）</span>
+              <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">5分/通・印刷して郵送</span>
+            </button>
+            <button type="button" data-preset="large" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+              <span class="block">件数多め（月150枚・月末残業）</span>
+              <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">6分/通・時給2,200円</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 1問ずつ大きく入力するメインカード -->
+        <section class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d9e4ef] shadow-md">
+
+          <!-- 進捗表示＋ライブ仮試算ピル -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="wizStepCounter" class="text-xs font-black text-[#2c5f8a] whitespace-nowrap">質問 1 / 5</span>
+            <span class="inline-flex items-center bg-[#fef4ee] border border-[#f2c8b4] text-[#b44e27] text-xs font-black px-3 py-1 rounded-full num-tabular whitespace-nowrap">
+              今の仮試算：年間 約<span id="liveAnnualLoss">18.4</span>万円
+            </span>
+          </div>
+          <div id="wizDots" class="flex gap-1.5 mb-3.5"></div>
+          <div id="wizChips" class="flex flex-wrap gap-1.5 mb-6"></div>
+
+          <!-- Q1. 月の紙請求書 発行枚数 -->
+          <div class="wiz-q on" data-q-index="0">
+            <div class="text-center mb-5">
+              <label for="invoiceCountRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">月の紙請求書は何枚ですか？</span>
+              </label>
+              <p class="text-xs text-[#586b7e] mb-2">印刷・封入・郵送している毎月の枚数目安</p>
+              <div class="my-1.5">
+                <output id="invoiceCountOutput" for="invoiceCountRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">50枚/月</output>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="invoiceCountRange" data-step-delta="-10" aria-label="枚数を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="invoiceCountRange" min="10" max="500" step="10" value="50" class="thumb-slider" />
+              <button type="button" data-step-target="invoiceCountRange" data-step-delta="10" aria-label="枚数を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+            <div class="flex justify-between text-[11px] font-bold text-[#586b7e] max-w-xl mx-auto mt-2 px-16">
+              <span>10枚</span><span>250枚</span><span>500枚</span>
+            </div>
+          </div>
+
+          <!-- Q2. 1通あたりの手作業時間 -->
+          <div class="wiz-q" data-q-index="1">
+            <div class="text-center mb-5">
+              <label for="minutesPerInvoiceRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">1通あたりの手作業時間は？</span>
+              </label>
+              <p class="text-xs text-[#586b7e] mb-2">宛名書き・印刷・三つ折り・封入・切手貼り・投函の合計</p>
+              <div class="my-1.5">
+                <output id="minutesPerInvoiceOutput" for="minutesPerInvoiceRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">5分/通</output>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="minutesPerInvoiceRange" data-step-delta="-1" aria-label="時間を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="minutesPerInvoiceRange" min="2" max="20" step="1" value="5" class="thumb-slider" />
+              <button type="button" data-step-target="minutesPerInvoiceRange" data-step-delta="1" aria-label="時間を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+            <div class="flex justify-between text-[11px] font-bold text-[#586b7e] max-w-xl mx-auto mt-2 px-16">
+              <span>2分</span><span>10分</span><span>20分</span>
+            </div>
+          </div>
+
+          <!-- Q3. 担当者の想定時給 -->
+          <div class="wiz-q" data-q-index="2">
+            <div class="text-center mb-5">
+              <label for="wageRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">担当者の想定時給は？</span>
+              </label>
+              <p class="text-xs text-[#586b7e] mb-2">時間あたりの人件費目安（初期値：2,000円）</p>
+              <div class="my-1.5">
+                <output id="wageOutput" for="wageRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">2,000円</output>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5 max-w-xl mx-auto">
+              <button type="button" data-step-target="wageRange" data-step-delta="-100" aria-label="時給を減らす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+              <input type="range" id="wageRange" min="1200" max="4000" step="100" value="2000" class="thumb-slider" />
+              <button type="button" data-step-target="wageRange" data-step-delta="100" aria-label="時給を増やす"
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 max-w-xl mx-auto mt-4">
+              <button type="button" data-set-wage="1500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>短時間目安</span><span class="font-black text-[#2c5f8a]">1,500円</span>
+              </button>
+              <button type="button" data-set-wage="2000" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>一般事務目安</span><span class="font-black text-[#2c5f8a]">2,000円</span>
+              </button>
+              <button type="button" data-set-wage="2500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>経理・管理目安</span><span class="font-black text-[#2c5f8a]">2,500円</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q4. 宛名書き・郵送のやり方 -->
+          <div class="wiz-q" data-q-index="3">
+            <div class="text-center mb-5">
+              <span id="mailingLabel" class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">宛名書き・郵送のやり方は？</span>
+              </span>
+              <p class="text-xs text-[#586b7e]">一番近いものを選んでください</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-xl mx-auto" role="radiogroup" aria-labelledby="mailingLabel">
+              <label class="radio-card is-selected">
+                <input type="radio" name="mailingMethod" value="hand" checked />
+                <span class="text-sm font-black">手書き宛名＋切手郵送</span>
+                <span class="text-[11px] font-bold text-[#586b7e]">1通目安 140円</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="mailingMethod" value="label" />
+                <span class="text-sm font-black">宛名ラベル印刷＋郵送</span>
+                <span class="text-[11px] font-bold text-[#586b7e]">1通目安 130円</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="mailingMethod" value="double" />
+                <span class="text-sm font-black">ソフト作成後に印刷・郵送</span>
+                <span class="text-[11px] font-bold text-[#586b7e]">1通目安 140円</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q5. あるあるチェック -->
+          <div class="wiz-q" data-q-index="4">
+            <div class="text-center mb-4">
+              <span class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
+                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
+                <span class="text-lg sm:text-2xl font-black text-[#14202d]">当てはまるものはありますか？</span>
+              </span>
+              <p class="text-xs text-[#586b7e]">複数選択OK（なければそのまま結果へ進めます）</p>
+            </div>
+            <div class="space-y-2.5 max-w-xl mx-auto">
+              <label class="check-card" id="cardDoubleMgmt">
+                <input type="checkbox" id="chkDoubleMgmt" />
+                <span class="check-box-visual" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="text-[13px] sm:text-sm font-bold text-[#14202d] leading-snug">会計ソフトやExcelで作ったあと、印刷・宛名書きして郵送している（二重管理）</span>
+              </label>
+
+              <label class="check-card" id="cardPersonDep">
+                <input type="checkbox" id="chkPersonDep" />
+                <span class="check-box-visual" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="text-[13px] sm:text-sm font-bold text-[#14202d] leading-snug">取引先の宛名や送付ルール（控え同封・部署指定など）が担当者まかせになっている</span>
+              </label>
+
+              <label class="check-card" id="cardAddressError">
+                <input type="checkbox" id="chkAddressError" />
+                <span class="check-box-visual" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="text-[13px] sm:text-sm font-bold text-[#14202d] leading-snug">宛名間違い・封入ミス・金額ミスで送り直したことがある（手戻り）</span>
+              </label>
+
+              <label class="check-card" id="cardMonthEnd">
+                <input type="checkbox" id="chkMonthEnd" />
+                <span class="check-box-visual" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="text-[13px] sm:text-sm font-bold text-[#14202d] leading-snug">月末・月初に発送作業のため残業や郵便局への往復が発生している</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 戻る／次へボタン -->
+          <div id="wizNav" class="flex gap-2.5 sm:gap-3 max-w-xl mx-auto mt-7">
+            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
+              ← 戻る
+            </button>
+            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
+              次へ（1/5） →
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           STEP 2：診断結果（1画面を結果だけに集中して大きく表示）
+           ================================================================ -->
+      <div id="stepPanel2" class="hidden">
+        <section class="bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-8 shadow-md">
+          <!-- 上部：試算条件チップ -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div id="resultCondChips" class="flex flex-wrap gap-1.5"></div>
+            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#2c5f8a] underline cursor-pointer whitespace-nowrap">
+              条件を修正
+            </button>
+          </div>
+
+          <!-- ドーンと大きく見せる結果エリア -->
+          <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 sm:p-8 text-center mb-4" aria-live="polite">
+            <div class="mb-2.5">
+              <span id="statusBadge" class="inline-block text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                紙発送の負担あり（Web切替余地）
+              </span>
+            </div>
+
+            <div class="text-[13px] sm:text-base font-extrabold text-[#1e2f41] leading-snug">
+              請求書の紙発送にかかる年間コスト目安（時間＋実費）
+            </div>
+            <div class="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2">
+              <span class="num-tabular whitespace-nowrap text-[32px] sm:text-[54px] leading-none font-black text-[#c8643c] tracking-tight">年間 約<span id="lossAmountDisplay">18.4</span>万円</span>
+            </div>
+            <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-sm sm:text-lg font-black text-[#14202d] num-tabular">
+              <span>年間作業時間：<span id="lossHoursDisplay">50</span>時間</span>
+              <span id="lossDaysDisplay" class="bg-[#ffffff] border border-[#c3d3e2] text-[#2c5f8a] text-xs sm:text-sm px-2.5 py-0.5 rounded-full">丸6.3営業日分</span>
+            </div>
+
+            <!-- 内訳2カード -->
+            <div class="mt-5 grid grid-cols-2 gap-2.5 max-w-lg mx-auto text-center">
+              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-3 px-2">
+                <div class="text-[11px] font-bold text-[#475a6d]">手作業の時間価値</div>
+                <div id="laborCostDisplay" class="num-tabular whitespace-nowrap text-base sm:text-xl font-black text-[#14202d] mt-0.5">約10万円</div>
+              </div>
+              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-3 px-2">
+                <div class="text-[11px] font-bold text-[#475a6d]">切手・封筒など実費</div>
+                <div id="postCostDisplay" class="num-tabular whitespace-nowrap text-base sm:text-xl font-black text-[#c8643c] mt-0.5">約8.4万円</div>
+              </div>
+            </div>
+
+            <!-- 身近な換算 -->
+            <div id="realConversionBanner" class="mt-4 bg-[#2c5f8a] text-white rounded-2xl py-3 px-4 text-xs sm:text-sm font-bold leading-relaxed max-w-xl mx-auto text-left"></div>
+            <p id="tenYearNote" class="mt-2.5 text-xs font-extrabold text-[#475a6d] num-tabular"></p>
+          </div>
+
+          <!-- 診断リスク分析 -->
+          <div class="mb-5">
+            <h2 class="text-sm sm:text-base font-black text-[#14202d] mb-2.5">診断ポイント・リスク分析</h2>
+            <div id="warningsContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- 計算ロジック折りたたみ -->
+          <details class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl px-4 py-3 text-left mb-6 group">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer select-none text-xs font-extrabold text-[#2a3b4e]">
+              <span>試算ロジック・算出前提を見る</span>
+              <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-[#d9e4ef] text-xs text-[#475a6d] leading-relaxed">
+              年間作業時間 = (月の発行枚数 × 1通あたり作業分 ÷ 60) × 12ヶ月 ／ 営業日換算 = 年間作業時間 ÷ 8時間 ／ 年間人件費目安 = 年間作業時間 × 想定時給 ／ 年間郵送実費目安 = 月の発行枚数 × 12ヶ月 × 1通あたり140円（切手110円＋封筒・用紙代約30円、ラベル印刷時は130円）
+            </div>
+          </details>
+
+          <!-- ステップ③へ進むボタン -->
+          <div class="flex gap-2.5 sm:gap-3">
+            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
+              ← 条件を直す
+            </button>
+            <button type="button" id="goToStep3Btn" class="flex-1 py-4 px-2 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-[13px] sm:text-lg font-black shadow-lg cursor-pointer whitespace-nowrap">
+              次へ：解決策・共有へ →
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           STEP 3：解決策（PR）・社内共有・次の手順（シンプルな下線3タブ）
+           ================================================================ -->
+      <div id="stepPanel3" class="hidden">
+        <section id="factoring-pr-section" class="bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-7 shadow-md">
+
+          <!-- 下線3タブ -->
+          <div class="grid grid-cols-3 border-b border-[#d9e4ef] mb-6 -mx-1" role="tablist">
+            <button type="button" role="tab" data-step3-tab="pr" class="step3-tab-btn is-active pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              解決策（PR）
+            </button>
+            <button type="button" role="tab" data-step3-tab="share" class="step3-tab-btn pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              共有・メモ
+            </button>
+            <button type="button" role="tab" data-step3-tab="guide" class="step3-tab-btn pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
+              次の手順・根拠
+            </button>
+          </div>
+
+          <!-- タブ1：解決策（PR） -->
+          <div id="step3TabPr">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <h2 class="text-base sm:text-xl font-black text-[#14202d]">
+                年間 <span id="prHeadingLoss" class="text-[#c8643c] num-tabular">約18.4万円</span> の負担を軽くする選択肢（PR）
+              </h2>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" data-pr-filter="all" class="pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eef5fb] text-[#2c5f8a] cursor-pointer whitespace-nowrap">すべて</button>
+                <button type="button" data-pr-filter="invoice" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap">請求書電子化</button>
+                <button type="button" data-pr-filter="cashflow" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap">資金繰り</button>
+              </div>
+            </div>
+
+            <!-- 請求書電子化（PR） -->
+            <div id="invoice-cloud-pr-section" data-pr-cat="invoice" class="mb-4">
+              <p class="text-xs sm:text-sm text-[#475a6d] leading-relaxed mb-3">
+                毎月の印刷・封入・宛名書きと切手代の負担を減らしたい場合は、Web送付と郵送代行を使い分けられるクラウド請求書が現実的な第一歩になります。
+              </p>
+              <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
+                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+                  PR｜個人〜中小法人向け
+                </span>
+                <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug">見積書・請求書のWeb発行と郵送代行をクラウド化</h3>
+                <p class="text-[13px] font-medium text-[#475a6d] mb-5 leading-relaxed">
+                  Excelでの転記や印刷・封入・投函の手間を減らしたい小規模法人・個人事業主向けです。紙を希望する取引先だけ郵送代行に任せられます。
+                </p>
+                <div class="mt-auto">
+                  <p class="text-[11px] font-bold text-[#586b7e] text-center mb-1.5">無料体験プランから操作感を試せます</p>
+                  <a href="https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" data-pr-title="見積書・請求書のWeb発行と郵送代行をクラウド化"
+                    class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-center font-black text-sm py-3.5 px-3 rounded-xl shadow-sm">
+                    <span>クラウド請求書の詳細を見る（PR）</span>
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    <img src="https://www16.a8.net/0.gif?a8mat=4BJ2A5+4J4TAY+2ZJ4+5YZ76" width="1" height="1" border="0" alt="" class="at-pixel" />
+                  </a>
+                  <p class="mt-2.5 text-[11px] text-[#586b7e] font-medium leading-snug">※無料プラン・有料プランの対象範囲や最新料金は公式サイトでご確認ください。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 資金繰り（PR） -->
+            <div data-pr-cat="cashflow" class="mb-5">
+              <p class="text-xs sm:text-sm text-[#475a6d] leading-relaxed mb-3">
+                「請求書を出してから入金までのタイムラグ」を埋めたい場合は、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
+                  <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+                    PR｜法人・個人事業主向け
+                  </span>
+                  <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug"><span class="inline-block">個人事業主もOK・</span><span class="inline-block">即日オンライン資金化</span></h3>
+                  <p class="text-[13px] font-medium text-[#475a6d] mb-5 leading-relaxed">
+                    対面や郵送なしで、手元の請求書をすぐ現金化したい法人・個人事業主向けです。取引先に知られず手続きを進められます。
+                  </p>
+                  <div class="mt-auto">
+                    <p style="text-wrap:balance" class="text-[11px] font-bold text-[#586b7e] text-center mb-1.5">来店不要・オンライン完結で確認できます</p>
+                    <a href="https://h.accesstrade.net/sp/cc?rk=0100pyyo00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" data-pr-title="個人事業主もOK・即日オンライン資金化"
+                      class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-center font-black text-sm py-3.5 px-3 rounded-xl shadow-sm">
+                      <span>オンライン資金化の条件を見る（PR）</span>
+                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                      <img src="https://h.accesstrade.net/sp/rr?rk=0100pyyo00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+                    </a>
+                    <p class="mt-2.5 text-[11px] text-[#586b7e] font-medium leading-snug">※本サービスは売掛債権の売買であり、融資・ローンではありません。最新条件は公式サイトでご確認ください。</p>
+                  </div>
+                </div>
+
+                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
+                  <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+                    PR｜中小法人向け
+                  </span>
+                  <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug"><span class="inline-block">中小法人向けの</span><span class="inline-block">売掛金・資金繰り相談</span></h3>
+                  <p class="text-[13px] font-medium text-[#475a6d] mb-5 leading-relaxed">
+                    入金サイクルが長い取引先を抱える中小法人向けです。まとまった売掛金の条件をまずは相談してみたい場合に向いています。
+                  </p>
+                  <div class="mt-auto">
+                    <p style="text-wrap:balance" class="text-[11px] font-bold text-[#586b7e] text-center mb-1.5">法人向け・売掛金の条件を相談できます</p>
+                    <a href="https://h.accesstrade.net/sp/cc?rk=0100q0tp00p6ym" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="no-referrer-when-downgrade" data-pr-title="中小法人向けの売掛金・資金繰り相談"
+                      class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-center font-black text-sm py-3.5 px-3 rounded-xl shadow-sm">
+                      <span>法人向けの条件を相談する（PR）</span>
+                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                      <img src="https://h.accesstrade.net/sp/rr?rk=0100q0tp00p6ym" width="1" height="1" border="0" alt="" class="at-pixel" />
+                    </a>
+                    <p class="mt-2.5 text-[11px] text-[#586b7e] font-medium leading-snug">※法人（売掛先も法人）向けです。個人・個人事業主の方は対象外となります。最新条件は公式サイトでご確認ください。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#e3edf6] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+              <button type="button" id="prBackToStep2Btn" class="text-[#586b7e] hover:text-[#14202d] cursor-pointer">
+                ← 診断結果に戻る
+              </button>
+              <button type="button" id="prGoToShareTabBtn" class="text-[#2c5f8a] hover:underline cursor-pointer">
+                次へ：診断結果を共有・メモする →
+              </button>
+            </div>
+          </div>
+
+          <!-- タブ2：共有・メモ -->
+          <div id="step3TabShare" class="hidden">
+            <h2 class="text-base sm:text-xl font-black text-[#14202d] mb-2">
+              診断結果（年間 <span id="shareHeadingLoss" class="text-[#c8643c] num-tabular">約18.4万円</span>）を共有・メモする
+            </h2>
+            <p class="text-xs sm:text-sm text-[#475a6d] mb-4">
+              社内チャットやメモにそのまま貼り付けられる要約文と、条件つき共有URLを用意しています。
+            </p>
+
+            <div id="sharePreview" class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl p-4 text-xs sm:text-sm font-bold text-[#14202d] leading-relaxed mb-4" aria-live="polite"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+              <button type="button" id="copyBtn" class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>結果をコピーする</span>
+              </button>
+              <a id="xPostBtn" href="#" target="_blank" rel="noopener noreferrer" class="mh-tap-target w-full bg-[#14202d] hover:bg-[#24364a] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 no-underline">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <span>Xで匿名ポストする</span>
+              </a>
+            </div>
+            <div id="copyToast" class="hidden mt-3 bg-slate-900 text-emerald-300 text-xs font-bold rounded-xl py-2.5 px-3 text-center">
+              診断結果をクリップボードにコピーしました
+            </div>
+          </div>
+
+          <!-- タブ3：次の手順・根拠 -->
+          <div id="step3TabGuide" class="hidden">
+            <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-5 mb-4">
+              <span id="ctaEyebrow" class="inline-block bg-[#2c5f8a] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-2">RECOMMENDED NEXT STEP</span>
+              <h2 id="ctaTitle" class="text-base sm:text-xl font-black text-[#14202d] mb-1.5">宛名書きと紙発送の負担を軽くする</h2>
+              <p id="ctaDesc" class="text-xs sm:text-sm text-[#475a6d] leading-relaxed mb-4">
+                まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。
+              </p>
+              <div class="space-y-2.5">
+                <a href="../accounting/" id="ctaButton" class="block w-full text-center bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-sm">
+                  「一般企業・経理版」でさらに詳しく試算する →
+                </a>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <a href="../guide/invoice-dx/" class="block w-full text-center bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] font-black text-xs py-3 px-3 rounded-xl">
+                    請求書電子化の3つの方法と費用相場 →
+                  </a>
+                  <a href="../guide/" class="block w-full text-center bg-white hover:bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] font-black text-xs py-3 px-3 rounded-xl">
+                    失敗しない小さく試す手順（解説ガイド） →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="openFaqDataBtn" class="w-full bg-[#f3f8fc] hover:bg-[#eef5fb] border border-[#d9e4ef] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
+              <span>公的根拠データ・よくある質問（4問）を開く</span>
+              <span class="shrink-0 ml-2">↓</span>
+            </button>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- 下部アコーディオン：公的根拠データ＆FAQ（SEO静的HTML維持） -->
+      <section class="no-print mt-5 space-y-3">
+        <details id="sourcesDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
+          <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none">
+            <span>試算の公的根拠・参考データ（郵便料金・公的統計）を見る</span>
+            <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-2.5 leading-relaxed">
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
+              <strong class="text-[#2c5f8a]">1. 郵便料金の改定（2024年10月〜）</strong><br>
+              請求書等の郵送に使われる第一種定形郵便物（50g以下）は一律<strong>110円</strong>（25g以下は84円から+26円）に改定されました。本診断では切手110円に封筒・印刷用紙等の資材目安（20〜30円）を加え、1通130〜140円を実費目安としています。<br>
+              <span class="text-[11px] text-[#586b7e]">出典：日本郵便株式会社「<a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">郵便料金の改定・手紙の料金</a>」（2024年6月公開）</span>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
+              <strong class="text-[#2c5f8a]">2. 中小企業の経理・事務負担の増加</strong><br>
+              インボイス制度等への対応により、中小企業の<strong>73.4％が事務負担の増加</strong>、<strong>45.8％がコストの増加</strong>（事務スタッフの残業代34.5％など）を回答しています。また、売上高1千万円以下の事業者の31.1％が経理事務を「全て社内で対応」しています。<br>
+              <span class="text-[11px] text-[#586b7e]">出典：日本商工会議所・東京商工会議所「<a href="https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">中小企業におけるインボイス制度等に関する実態調査結果</a>」（2025年9月公表）</span>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
+              <strong class="text-[#2c5f8a]">3. 担当者の想定時給の公的目安</strong><br>
+              短時間労働者の1時間当たり賃金は男女計で<strong>1,518円</strong>、一般労働者の賃金月額は全企業平均<strong>340,600円</strong>（小企業10〜99人は<strong>305,600円</strong>、令和8年速報は348,500円）となっています。<br>
+              <span class="text-[11px] text-[#586b7e]">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">令和7年賃金構造基本統計調査の概況</a>」（2026年3月公表）／ <a href="../data" class="text-[#2c5f8a] underline font-bold">モヤほどく 統計データ一覧を見る →</a></span>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
+              <strong class="text-[#2c5f8a]">4. 紙請求書の発行割合と発送負担（民間実態調査）</strong><br>
+              従業員100名以下の企業では<strong>79.1％が主に紙で請求書を発行</strong>しており、紙発行企業の75.2％が課題（「郵送料・印刷費・封筒代」57.2％、「印刷や発送準備の手間」46.1％）を感じています。郵便料金値上げ後は62.9％が値上げをきっかけに電子化を検討・実施しています。<br>
+              <span class="text-[11px] text-[#586b7e]">出典：Sansan株式会社「請求書の発行に関する実態調査」（2024年9月／2025年3月公開）</span>
+            </div>
+          </div>
+        </details>
+
+        <details id="faqDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
+          <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none">
+            <span>よくある質問（4問）を見る</span>
+            <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-3 leading-relaxed">
+            <div>
+              <p class="font-extrabold text-[#1e2f41]">Q. 月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？</p>
+              <p class="mt-0.5">1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で<strong>年間約18.4万円相当</strong>の見えないロスになります。</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-[#1e2f41]">Q. 郵送実費（1通あたり130〜140円）の根拠は何ですか？</p>
+              <p class="mt-0.5">2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円となりました。これに封筒・印刷用紙・宛名ラベル等の資材目安（20〜30円）を加えた金額を実費目安としています。</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-[#1e2f41]">Q. 担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？</p>
+              <p class="mt-0.5">厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から自社の実態に合わせて調整できるよう設計しています。</p>
+            </div>
+            <div>
+              <p class="font-extrabold text-[#1e2f41]">Q. 中小企業で紙の請求書はどれくらい残っていますか？</p>
+              <p class="mt-0.5">民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- 統一フッター -->
+    <footer class="no-print mt-5">
+      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
+          <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="text-white font-bold" aria-current="page">請求書・宛名書きロス診断</a> <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
+          <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">案内：</span><a href="../cases/" class="hover:text-white transition-colors">モデルケース集</a> <a href="../guide/" class="hover:text-white transition-colors">解説ガイド</a> <a href="../data" class="hover:text-white transition-colors">統計データ一覧</a> <a href="../faq" class="hover:text-white transition-colors">FAQ</a> <a href="../media/" class="hover:text-white transition-colors">広告掲載</a> <a href="../contact" class="hover:text-white transition-colors">お問い合わせ</a> <a href="../about" class="hover:text-white transition-colors">運営者情報</a> <a href="../privacy" class="hover:text-white transition-colors">プライバシーポリシー</a></div>
+        </div>
+        <p class="mt-3 text-center text-[11px] text-[#94a3b8]">本シミュレーターは公開調査データ・郵便料金等に基づく概算試算ツールです。 © moyahodoku.com</p>
+      </nav>
+    </footer>
+
+  </div>
 
   <script>
     (function () {
@@ -1471,9 +896,14 @@
         chkPersonDep: document.getElementById('chkPersonDep'),
         chkAddressError: document.getElementById('chkAddressError'),
         chkMonthEnd: document.getElementById('chkMonthEnd'),
+        liveAnnualLoss: document.getElementById('liveAnnualLoss'),
+        prHeadingLoss: document.getElementById('prHeadingLoss'),
+        shareHeadingLoss: document.getElementById('shareHeadingLoss'),
         lossAmountDisplay: document.getElementById('lossAmountDisplay'),
         lossHoursDisplay: document.getElementById('lossHoursDisplay'),
         lossDaysDisplay: document.getElementById('lossDaysDisplay'),
+        laborCostDisplay: document.getElementById('laborCostDisplay'),
+        postCostDisplay: document.getElementById('postCostDisplay'),
         statusBadge: document.getElementById('statusBadge'),
         realConversionBanner: document.getElementById('realConversionBanner'),
         warningsContainer: document.getElementById('warningsContainer'),
@@ -1485,9 +915,18 @@
         ctaTitle: document.getElementById('ctaTitle'),
         ctaDesc: document.getElementById('ctaDesc'),
         ctaButton: document.getElementById('ctaButton'),
-        toast: document.getElementById('toast')
+        copyToast: document.getElementById('copyToast')
       };
 
+      const PRESETS = {
+        small: { cnt: 30, min: 5, wage: 2000, method: 'hand', c1: false, c2: true, c3: false, c4: false },
+        mid:   { cnt: 50, min: 5, wage: 2000, method: 'double', c1: true, c2: true, c3: false, c4: true },
+        large: { cnt: 150, min: 6, wage: 2200, method: 'double', c1: true, c2: true, c3: true, c4: true }
+      };
+
+      let currentMainStep = 1;
+      let currentQIndex = 0;
+      let currentStep3Tab = 'pr';
       let currentShareText = '';
       let toastTimer = null;
 
@@ -1498,15 +937,17 @@
       function formatCurrencyMan(yen) {
         const man = yen / 10000;
         const rounded = Math.round(man * 10) / 10;
-        return Number.isInteger(rounded) ? rounded.toLocaleString('ja-JP') : rounded.toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        return Number.isInteger(rounded)
+          ? rounded.toLocaleString('ja-JP')
+          : rounded.toLocaleString('ja-JP', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       }
 
-      function updateSliderTrack(input) {
+      function updateSliderFill(input) {
         const min = Number(input.min);
         const max = Number(input.max);
         const val = Number(input.value);
-        const percent = ((val - min) / (max - min)) * 100;
-        input.style.background = `linear-gradient(to right, #0f1e36 0%, #0f1e36 ${percent}%, #e2e8f0 ${percent}%, #e2e8f0 100%)`;
+        const pct = ((val - min) / (max - min)) * 100;
+        input.style.background = `linear-gradient(to right, #2c5f8a 0%, #2c5f8a ${pct}%, #d9e4ef ${pct}%, #d9e4ef 100%)`;
       }
 
       function getSelectedMailingMethod() {
@@ -1516,13 +957,138 @@
         return 'hand';
       }
 
+      function getMethodShortLabel(method) {
+        if (method === 'label') return 'ラベル印刷';
+        if (method === 'double') return 'ソフト後印刷';
+        return '手書き＋切手';
+      }
+
       function syncSelectionVisuals() {
         els.mailingRadios.forEach((radio) => {
-          radio.closest('.radio-card').classList.toggle('is-selected', radio.checked);
+          const card = radio.closest('.radio-card');
+          if (card) card.classList.toggle('is-selected', radio.checked);
         });
         [els.chkDoubleMgmt, els.chkPersonDep, els.chkAddressError, els.chkMonthEnd].forEach((chk) => {
-          chk.closest('.check-card').classList.toggle('is-checked', chk.checked);
+          const card = chk.closest('.check-card');
+          if (card) card.classList.toggle('is-checked', chk.checked);
         });
+      }
+
+      function renderWizardStep() {
+        const total = 5;
+        document.querySelectorAll('.wiz-q').forEach((qEl) => {
+          const idx = parseInt(qEl.getAttribute('data-q-index'), 10);
+          qEl.classList.toggle('on', idx === currentQIndex);
+        });
+
+        const counter = document.getElementById('wizStepCounter');
+        if (counter) counter.textContent = `質問 ${currentQIndex + 1} / ${total}`;
+
+        const dotsWrap = document.getElementById('wizDots');
+        if (dotsWrap) {
+          dotsWrap.innerHTML = Array.from({ length: total }, (_, i) => {
+            const cls = i === currentQIndex
+              ? 'flex-1 h-2 rounded-full bg-[#2c5f8a]'
+              : i < currentQIndex
+                ? 'flex-1 h-2 rounded-full bg-[#8fb3d4]'
+                : 'flex-1 h-2 rounded-full bg-[#d9e4ef]';
+            return `<span class="${cls}"></span>`;
+          }).join('');
+        }
+
+        const checkedCount = [els.chkDoubleMgmt, els.chkPersonDep, els.chkAddressError, els.chkMonthEnd].filter(c => c.checked).length;
+        const chipsData = [
+          `月${els.invoiceCountRange.value}枚`,
+          `${els.minutesPerInvoiceRange.value}分/通`,
+          `時給${Number(els.wageRange.value).toLocaleString('ja-JP')}円`,
+          getMethodShortLabel(getSelectedMailingMethod()),
+          `チェック${checkedCount}件`
+        ];
+
+        const chipsWrap = document.getElementById('wizChips');
+        if (chipsWrap) {
+          chipsWrap.innerHTML = chipsData.map((label, idx) => {
+            const active = idx === currentQIndex;
+            const cls = active
+              ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer whitespace-nowrap'
+              : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#eef5fb] cursor-pointer whitespace-nowrap';
+            return `<button type="button" data-jump-q="${idx}" class="${cls}">${label}</button>`;
+          }).join('');
+          chipsWrap.querySelectorAll('[data-jump-q]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              currentQIndex = parseInt(btn.getAttribute('data-jump-q'), 10);
+              renderWizardStep();
+            });
+          });
+        }
+
+        const resultChips = document.getElementById('resultCondChips');
+        if (resultChips) {
+          resultChips.innerHTML = chipsData.map((label, idx) =>
+            `<button type="button" data-edit-q="${idx}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#eef5fb] cursor-pointer whitespace-nowrap">${label}</button>`
+          ).join('');
+          resultChips.querySelectorAll('[data-edit-q]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              goToMainStep(1, { qIndex: parseInt(btn.getAttribute('data-edit-q'), 10), scroll: true });
+            });
+          });
+        }
+
+        const backBtn = document.getElementById('wizBack');
+        const nextBtn = document.getElementById('wizNext');
+        if (backBtn) backBtn.disabled = currentQIndex === 0;
+        if (nextBtn) {
+          if (currentQIndex < total - 1) {
+            nextBtn.textContent = `次へ（${currentQIndex + 1}/${total}） →`;
+            nextBtn.className = 'flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap';
+          } else {
+            nextBtn.textContent = '診断結果を見る →';
+            nextBtn.className = 'flex-1 py-4 px-3 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap';
+          }
+        }
+      }
+
+      function setStep3Tab(tabKey) {
+        currentStep3Tab = tabKey || 'pr';
+        document.querySelectorAll('[data-step3-tab]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-step3-tab') === currentStep3Tab);
+        });
+        document.getElementById('step3TabPr').classList.toggle('hidden', currentStep3Tab !== 'pr');
+        document.getElementById('step3TabShare').classList.toggle('hidden', currentStep3Tab !== 'share');
+        document.getElementById('step3TabGuide').classList.toggle('hidden', currentStep3Tab !== 'guide');
+      }
+
+      function goToMainStep(stepNum, opts) {
+        const o = opts || {};
+        currentMainStep = stepNum;
+        if (typeof o.qIndex === 'number') currentQIndex = o.qIndex;
+        if (o.tab) setStep3Tab(o.tab);
+
+        document.getElementById('stepPanel1').classList.toggle('hidden', stepNum !== 1);
+        document.getElementById('stepPanel2').classList.toggle('hidden', stepNum !== 2);
+        document.getElementById('stepPanel3').classList.toggle('hidden', stepNum !== 3);
+
+        document.querySelectorAll('[data-main-step]').forEach((btn) => {
+          const s = parseInt(btn.getAttribute('data-main-step'), 10);
+          btn.classList.remove('is-active', 'is-done', 'is-idle');
+          const chk = btn.querySelector('.step-check');
+          if (s === stepNum) {
+            btn.classList.add('is-active');
+            if (chk) chk.classList.add('hidden');
+          } else if (s < stepNum) {
+            btn.classList.add('is-done');
+            if (chk) chk.classList.remove('hidden');
+          } else {
+            btn.classList.add('is-idle');
+            if (chk) chk.classList.add('hidden');
+          }
+        });
+
+        renderWizardStep();
+        if (o.scroll) {
+          const nav = document.getElementById('mainStepNav');
+          if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
       function calculateAndRender() {
@@ -1536,22 +1102,20 @@
         const isAddressError = els.chkAddressError.checked;
         const isMonthEnd = els.chkMonthEnd.checked;
 
-        // Update input displays
         els.invoiceCountOutput.textContent = `${monthlyCount}枚/月`;
         els.minutesPerInvoiceOutput.textContent = `${minutesPerInvoice}分/通`;
         els.wageOutput.textContent = `${wage.toLocaleString('ja-JP')}円`;
 
-        updateSliderTrack(els.invoiceCountRange);
-        updateSliderTrack(els.minutesPerInvoiceRange);
-        updateSliderTrack(els.wageRange);
+        updateSliderFill(els.invoiceCountRange);
+        updateSliderFill(els.minutesPerInvoiceRange);
+        updateSliderFill(els.wageRange);
         syncSelectionVisuals();
 
-        // Formulas
         const annualCount = monthlyCount * 12;
         const annualHoursRaw = (monthlyCount * minutesPerInvoice / 60) * 12;
         const annualDaysRaw = annualHoursRaw / 8;
         const annualLaborCostRaw = annualHoursRaw * wage;
-        const unitPostCost = mailingMethod === 'label' ? 130 : 140; // 切手110円 + 封筒・紙代目安
+        const unitPostCost = mailingMethod === 'label' ? 130 : 140;
         const annualPostCostRaw = annualCount * unitPostCost;
         const annualTotalCostRaw = annualLaborCostRaw + annualPostCostRaw;
 
@@ -1561,26 +1125,26 @@
         const annualLaborMan = formatCurrencyMan(annualLaborCostRaw);
         const annualPostMan = formatCurrencyMan(annualPostCostRaw);
 
+        els.liveAnnualLoss.textContent = annualTotalMan;
+        els.prHeadingLoss.textContent = `約${annualTotalMan}万円`;
+        els.shareHeadingLoss.textContent = `約${annualTotalMan}万円`;
         els.lossAmountDisplay.textContent = annualTotalMan;
         els.lossHoursDisplay.textContent = annualHours.toLocaleString('ja-JP');
         els.lossDaysDisplay.textContent = `丸${annualDays.toLocaleString('ja-JP')}営業日分`;
-
-        // Status determination
-        let statusText = '見直しの余地あり（手作業中心）';
-        let statusClass = 'is-normal';
+        els.laborCostDisplay.textContent = `約${annualLaborMan}万円`;
+        els.postCostDisplay.textContent = `約${annualPostMan}万円`;
 
         if (isAddressError || monthlyCount >= 200) {
-          statusText = '発送負荷が高め（ミス・残業注意）';
-          statusClass = 'is-red';
+          els.statusBadge.textContent = '発送負荷が高め（ミス・残業注意）';
+          els.statusBadge.className = 'inline-block text-xs font-black px-3 py-1 rounded-full bg-red-100 text-red-800 border border-red-300';
         } else if (isDoubleMgmt || mailingMethod === 'hand') {
-          statusText = '紙発送の負担あり（Web切替余地）';
-          statusClass = 'is-amber';
+          els.statusBadge.textContent = '紙発送の負担あり（Web切替余地）';
+          els.statusBadge.className = 'inline-block text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+        } else {
+          els.statusBadge.textContent = '見直しの余地あり（手作業中心）';
+          els.statusBadge.className = 'inline-block text-xs font-black px-3 py-1 rounded-full bg-slate-200 text-slate-800 border border-slate-300';
         }
 
-        els.statusBadge.textContent = statusText;
-        els.statusBadge.className = `status-badge ${statusClass}`;
-
-        // Real-world conversion
         let metaphor = '';
         if (annualTotalCostRaw < 150000) {
           const count = Math.max(1, Math.round(annualTotalCostRaw / 35000));
@@ -1601,74 +1165,70 @@
         els.realConversionBanner.textContent =
           `年間で「${metaphor}」（うち時間価値 約${annualLaborMan}万円＋切手・封筒代 約${annualPostMan}万円）が請求書の紙発送にかかっている目安です。`;
 
-        // 10-year cumulative loss
         const tenYearCostMan = formatCurrencyMan(annualTotalCostRaw * 10);
         els.tenYearNote.textContent = `※今のやり方が10年続くと、累計 ${tenYearCostMan}万円相当 の時間と実費がかかる目安になります`;
 
-        // Render warning cards
         const warnings = [];
-
         if (mailingMethod === 'hand') {
           warnings.push({
-            type: 'is-amber',
+            style: 'bg-amber-50 border-amber-300',
+            tagStyle: 'bg-amber-100 text-amber-900',
             tag: '手書き宛名・切手貼りの負担',
             body: `月${monthlyCount}通（年間${annualCount.toLocaleString('ja-JP')}通）の宛名書きや封入・切手貼りは、1件数分でも積み上がると年間${annualHours.toLocaleString('ja-JP')}時間（丸${annualDays.toLocaleString('ja-JP')}営業日分）になります。`
           });
         }
-
         if (isDoubleMgmt) {
           warnings.push({
-            type: 'is-amber',
+            style: 'bg-amber-50 border-amber-300',
+            tagStyle: 'bg-amber-100 text-amber-900',
             tag: '画面と紙の二重管理',
             body: '会計ソフトやExcelで請求書を作っているのに「紙で印刷→折り→宛名書き→郵送」を続けると、画面と紙の二重作業になり、PDF送付やWeb発行に切り替えた場合の削減余地が大きくなります。'
           });
         }
-
         if (isAddressError) {
           warnings.push({
-            type: 'is-red',
+            style: 'bg-red-50 border-red-300',
+            tagStyle: 'bg-red-100 text-red-800',
             tag: '宛名・封入ミスの手戻りリスク',
             body: '手作業の封入や宛名書きは、送付先間違いや入れ違いが起きやすい工程です。再発行・お詫び連絡・再郵送の手間に加え、取引先からの信用にも影響します。'
           });
         }
-
         if (isPersonDep) {
           warnings.push({
-            type: 'is-amber',
+            style: 'bg-amber-50 border-amber-300',
+            tagStyle: 'bg-amber-100 text-amber-900',
             tag: '担当者まかせ（属人化）のリスク',
             body: '「この取引先は控えが必要」「部署名まで手書きする」といった細かいルールが特定の担当者まかせだと、急な休みや引き継ぎのときに請求漏れ・遅延が起きやすくなります。'
           });
         }
-
         if (isMonthEnd) {
           warnings.push({
-            type: 'is-slate',
+            style: 'bg-[#f3f8fc] border-[#c3d3e2]',
+            tagStyle: 'bg-[#e6f0fa] text-[#2c5f8a]',
             tag: '月末・月初の残業と外出ロス',
             body: '月末・月初に請求書発送のため残業したり、郵便局へ持ち込んだりする時間は、本来のお客さま対応や営業・経理チェックの時間を圧迫する原因になります。'
           });
         }
-
         if (warnings.length === 0) {
           warnings.push({
-            type: 'is-slate',
+            style: 'bg-[#f3f8fc] border-[#c3d3e2]',
+            tagStyle: 'bg-[#e6f0fa] text-[#2c5f8a]',
             tag: '概算診断サマリー',
             body: `月${monthlyCount}枚の紙請求書発送で、年間${annualTotalMan}万円（作業${annualHours.toLocaleString('ja-JP')}時間＋切手・封筒代${annualPostMan}万円）の目安です。まずは送付先が多い取引先からPDFメール送付などを打診するだけでも負担が大きく減ります。`
           });
         }
 
         els.warningsContainer.innerHTML = warnings.map((w) => `
-          <div class="warning-card ${w.type}">
-            <span class="warning-tag">${w.tag}</span>
-            <p class="warning-body">${w.body}</p>
+          <div class="rounded-2xl border p-4 ${w.style}">
+            <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5 ${w.tagStyle}">${w.tag}</span>
+            <p class="text-xs sm:text-[13px] font-medium text-[#2a3b4e] leading-relaxed">${w.body}</p>
           </div>
         `).join('');
 
-        // Share template & X Intent
         currentShareText = `【請求書の宛名書き・紙発送ロス診断】月${monthlyCount}枚の紙請求書で積み上がっているロスは年間${annualTotalMan}万円（作業${annualHours.toLocaleString('ja-JP')}時間＋郵送実費${annualPostMan}万円）でした。 #モヤほどく`;
         els.sharePreview.textContent = currentShareText;
         els.xPostBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(currentShareText)}`;
 
-        // Dynamic CTA
         if (isAddressError || monthlyCount >= 150) {
           els.ctaEyebrow.textContent = 'ミスと月末残業を減らす一歩';
           els.ctaTitle.textContent = 'まずは「送付件数の多い取引先」からWeb化する';
@@ -1684,15 +1244,17 @@
         }
         els.ctaButton.href = '../accounting/';
         els.ctaButton.textContent = '「一般企業・経理版」でさらに詳しく試算する →';
+
+        renderWizardStep();
       }
 
       function showToast(message) {
-        els.toast.textContent = message;
-        els.toast.classList.add('is-visible');
+        els.copyToast.textContent = message;
+        els.copyToast.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          els.toast.classList.remove('is-visible');
-        }, 2600);
+          els.copyToast.classList.add('hidden');
+        }, 2800);
       }
 
       async function copyShareText() {
@@ -1716,23 +1278,136 @@
         }
       }
 
-      // Event listeners
+      // ステップナビ
+      document.querySelectorAll('[data-main-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToMainStep(parseInt(btn.getAttribute('data-main-step'), 10), { scroll: true });
+        });
+      });
+
+      document.getElementById('wizBack').addEventListener('click', () => {
+        if (currentQIndex > 0) {
+          currentQIndex--;
+          renderWizardStep();
+        }
+      });
+
+      document.getElementById('wizNext').addEventListener('click', () => {
+        if (currentQIndex < 4) {
+          currentQIndex++;
+          renderWizardStep();
+        } else {
+          goToMainStep(2, { scroll: true });
+        }
+      });
+
+      document.getElementById('backToStep1Btn').addEventListener('click', () => goToMainStep(1, { qIndex: 0, scroll: true }));
+      document.getElementById('backToStep1Link').addEventListener('click', () => goToMainStep(1, { qIndex: 0, scroll: true }));
+      document.getElementById('goToStep3Btn').addEventListener('click', () => goToMainStep(3, { tab: 'pr', scroll: true }));
+
+      document.querySelectorAll('[data-step3-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => setStep3Tab(btn.getAttribute('data-step3-tab')));
+      });
+      document.getElementById('prBackToStep2Btn').addEventListener('click', () => goToMainStep(2, { scroll: true }));
+      document.getElementById('prGoToShareTabBtn').addEventListener('click', () => {
+        setStep3Tab('share');
+        const nav = document.getElementById('mainStepNav');
+        if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // PR絞り込み
+      document.querySelectorAll('[data-pr-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-pr-filter');
+          document.querySelectorAll('[data-pr-filter]').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eef5fb] text-[#2c5f8a] cursor-pointer whitespace-nowrap'
+              : 'pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap';
+          });
+          document.querySelectorAll('[data-pr-cat]').forEach((block) => {
+            const show = cat === 'all' || block.getAttribute('data-pr-cat') === cat;
+            block.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // 下部データ・FAQオープン
+      document.getElementById('openFaqDataBtn').addEventListener('click', () => {
+        const s = document.getElementById('sourcesDetails');
+        const f = document.getElementById('faqDetails');
+        if (s) s.open = true;
+        if (f) f.open = true;
+        if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // −／＋ボタン
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-step-target'));
+          if (!target) return;
+          const delta = parseFloat(btn.getAttribute('data-step-delta'));
+          const min = parseFloat(target.min);
+          const max = parseFloat(target.max);
+          const next = Math.min(max, Math.max(min, parseFloat(target.value) + delta));
+          target.value = String(next);
+          target.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+
+      // 時給早見ボタン
+      document.querySelectorAll('[data-set-wage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          els.wageRange.value = btn.getAttribute('data-set-wage');
+          els.wageRange.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      });
+
+      // 時短プリセット
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          els.invoiceCountRange.value = String(p.cnt);
+          els.minutesPerInvoiceRange.value = String(p.min);
+          els.wageRange.value = String(p.wage);
+          els.mailingRadios.forEach((r) => { r.checked = r.value === p.method; });
+          els.chkDoubleMgmt.checked = p.c1;
+          els.chkPersonDep.checked = p.c2;
+          els.chkAddressError.checked = p.c3;
+          els.chkMonthEnd.checked = p.c4;
+          calculateAndRender();
+          goToMainStep(2, { scroll: true });
+        });
+      });
+
+      // 共有URL案内バナーの「解決策を見る」押下時はSTEP3へ切替
+      document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('#mhSharedBanner button') : null;
+        if (btn && /解決策/.test(btn.textContent || '')) {
+          goToMainStep(3, { tab: 'pr', scroll: true });
+        }
+      });
+
+      // 入力リスナー
       [els.invoiceCountRange, els.minutesPerInvoiceRange, els.wageRange].forEach((el) => {
         el.addEventListener('input', calculateAndRender);
-      });
-
-      els.mailingRadios.forEach((el) => {
         el.addEventListener('change', calculateAndRender);
       });
-
+      els.mailingRadios.forEach((el) => el.addEventListener('change', calculateAndRender));
       [els.chkDoubleMgmt, els.chkPersonDep, els.chkAddressError, els.chkMonthEnd].forEach((el) => {
         el.addEventListener('change', calculateAndRender);
       });
-
       els.copyBtn.addEventListener('click', copyShareText);
 
-      // Initial render
+      // 初期描画
       calculateAndRender();
+
+      // 共有URLパラメータがある場合は自動でSTEP2（診断結果）を表示
+      const params = new URLSearchParams(window.location.search);
+      if (['cnt', 'min', 'w', 'c1', 'c2', 'c3', 'c4'].some((k) => params.has(k))) {
+        goToMainStep(2, { scroll: false });
+      }
     })();
   </script>
 </body>
