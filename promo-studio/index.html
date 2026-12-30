@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>モヤほどく 宣伝動画メーカー（非公開ツール）</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0a7f89;
+      --teal-bright: #0e9aa7;
+      --mint: #3cc9b0;
+      --teal-deep: #0b3b40;
+      --bg: #f4fbfa;
+      --surface: #ffffff;
+      --line: #d4ece9;
+      --text: #14202d;
+      --muted: #4b616b;
+      --orange: #e8742f;
+      --orange-dark: #c85c1d;
+      --orange-soft: #fff3eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+      margin: 0;
+    }
+
+    .topbar {
+      background: var(--teal-deep);
+      color: #e9f8f6;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .topbar strong {
+      color: #7ee8d6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--teal-bright) 0%, var(--mint) 100%);
+      color: #ffffff;
+      padding: 20px 16px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(11, 59, 64, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(20px, 4.5vw, 28px);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      margin: 8px auto 0;
+      max-width: 680px;
+      font-size: 13px;
+      line-height: 1.6;
+      opacity: 0.96;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .studio-grid > * {
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(10, 127, 137, 0.06);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      color: var(--teal-deep);
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* プレビュー枠 */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--teal-deep);
+      box-shadow: 0 14px 32px rgba(11, 59, 64, 0.22);
+      border: 4px solid #102a30;
+      position: relative;
+    }
+
+    #videoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scrubber-row {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scrubber-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .scene-pills {
+      width: 100%;
+      max-width: 300px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .scene-pill {
+      border: 1px solid var(--line);
+      background: #f6fcfb;
+      color: var(--teal-deep);
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .scene-pill.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .action-stack {
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(232, 116, 47, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--orange-dark);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--teal-deep);
+      border: 1.5px solid #9fd4cf;
+    }
+
+    .btn-soft {
+      background: #e8f7f5;
+      color: var(--teal-deep);
+      border: 1px solid #bde5e0;
+    }
+
+    .status-note {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #eef9f8;
+      color: var(--teal-deep);
+      font-size: 12px;
+      line-height: 1.5;
+      min-height: 36px;
+    }
+
+    /* テーマ選択グリッド */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .preset-btn {
+      border: 1.5px solid var(--line);
+      background: #fbfffe;
+      border-radius: 14px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--teal);
+    }
+
+    .preset-btn.active {
+      border-color: var(--teal);
+      background: #e7f7f5;
+      box-shadow: 0 0 0 2px rgba(10, 127, 137, 0.14);
+    }
+
+    .preset-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .preset-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .preset-amount {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    /* 編集フォーム */
+    .edit-details {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fafefe;
+    }
+
+    .edit-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .edit-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid #c9e3e0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    /* コピペ補助タブ */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid var(--line);
+      gap: 4px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    .copy-box {
+      background: #f5fbfa;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .copy-row .btn {
+      width: auto;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .mini-tip {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 8px 0 0;
+    }
+
+    /* iPhone画面収録用フルスクリーンモード */
+    .record-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #061b1e;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .record-overlay.open {
+      display: flex;
+    }
+
+    .record-canvas-box {
+      height: min(86vh, calc(94vw * 16 / 9));
+      aspect-ratio: 9 / 16;
+      max-width: 94vw;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.55);
+    }
+
+    #overlayCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .overlay-controls {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(11, 59, 64, 0.92);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 10001;
+      transition: opacity 0.2s ease;
+    }
+
+    .overlay-controls.hidden-during-rec {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-controls button {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ov-start {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .ov-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .countdown-badge {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 59, 64, 0.78);
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .countdown-badge.show {
+      display: flex;
+    }
+
+    .countdown-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 76px;
+      font-weight: 900;
+      color: #ff9c54;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--teal-deep);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10002;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .phone-frame,
+      .scrubber-row,
+      .scene-pills,
+      .action-stack,
+      .status-note {
+        max-width: min(320px, 100%);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 14px 10px 40px;
+      }
+      .card {
+        padding: 14px 12px;
+      }
+      .preset-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .edit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        border-bottom: none;
+        overflow-x: visible;
+      }
+      .tab-btn {
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 6px;
+        margin-bottom: 0;
+        font-size: 12px;
+        text-align: center;
+        background: #fafefe;
+      }
+      .tab-btn.active {
+        border-color: var(--teal);
+        background: #e7f7f5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    🔒 <strong>運営者専用・非公開ツール</strong>（検索非表示・既存公開ページへの影響なし）
+  </div>
+
+  <header class="hero">
+    <div class="hero-badge">モヤほどく 公式プロモーション用</div>
+    <h1>15秒 宣伝動画メーカー</h1>
+    <p>テーマを選んでボタンを押すだけで、TikTok・YouTubeショート・リール用の縦動画と、X・Threads用の投稿画像＆文章をまとめて作成できます。</p>
+  </header>
+
+  <main class="container">
+    <div class="studio-grid">
+      <!-- 左カラム：動画プレビュー＆書き出し -->
+      <section class="card stage-wrap" aria-label="動画プレビュー">
+        <div class="phone-frame">
+          <canvas id="videoCanvas" width="1080" height="1920"></canvas>
+        </div>
+
+        <div class="scrubber-row">
+          <span id="timeNow">0.0s</span>
+          <input id="timeSlider" type="range" min="0" max="15" step="0.05" value="8.8" aria-label="再生位置" />
+          <span>15.0s</span>
+        </div>
+
+        <div class="scene-pills" role="group" aria-label="場面ジャンプ">
+          <button type="button" class="scene-pill" data-jump="1.6">①つかみ</button>
+          <button type="button" class="scene-pill" data-jump="5.2">②条件</button>
+          <button type="button" class="scene-pill active" data-jump="9.2">③金額ドン</button>
+          <button type="button" class="scene-pill" data-jump="13.2">④案内</button>
+        </div>
+
+        <div class="action-stack">
+          <button type="button" id="playBtn" class="btn btn-teal">▶ 15秒プレビュー再生</button>
+          <button type="button" id="exportVideoBtn" class="btn btn-primary">🎬 動画ファイルを作成・保存（15秒）</button>
+          <button type="button" id="exportPngBtn" class="btn btn-soft">📷 X投稿用の結果画像を保存（PNG）</button>
+          <button type="button" id="iphoneModeBtn" class="btn btn-outline">📱 iPhone画面収録用フル表示</button>
+        </div>
+
+        <div id="statusNote" class="status-note">
+          テーマを選ぶと即反映されます。PCは「動画ファイルを作成・保存」、iPhoneは「画面収録用フル表示」がおすすめです。
+        </div>
+      </section>
+
+      <!-- 右カラム：テーマ選択・編集・投稿文コピー -->
+      <div>
+        <section class="card">
+          <h2 class="section-title"><span class="step-num">1</span>ネタ（全10テーマ）を選ぶ</h2>
+          <div id="presetGrid" class="preset-grid"></div>
+
+          <details class="edit-details">
+            <summary>
+              <span>✏️ 文字・金額を自由に書き換える（任意）</span>
+              <span>開く ▾</span>
+            </summary>
+            <div class="edit-grid">
+              <div class="field">
+                <label for="fBadge">上部ラベル（業種・テーマ）</label>
+                <input id="fBadge" type="text" />
+              </div>
+              <div class="field">
+                <label for="fUrl">表示するURL</label>
+                <input id="fUrl" type="text" />
+              </div>
+              <div class="field full">
+                <label for="fHook">① 冒頭キャッチコピー（改行OK）</label>
+                <textarea id="fHook" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="fCond1">② 条件1</label>
+                <input id="fCond1" type="text" />
+              </div>
+              <div class="field">
+                <label for="fCond2">② 条件2</label>
+                <input id="fCond2" type="text" />
+              </div>
+              <div class="field full">
+                <label for="fCond3">② 条件3</label>
+                <input id="fCond3" type="text" />
+              </div>
+              <div class="field">
+                <label for="fAmount">③ 年間金額の数値（万円）</label>
+                <input id="fAmount" type="number" step="0.1" min="1" max="9999" />
+              </div>
+              <div class="field">
+                <label for="fAmountSub">③ 金額の直下ラベル</label>
+                <input id="fAmountSub" type="text" />
+              </div>
+              <div class="field full">
+                <label for="fMetric">③ 補足チップ（3年累積や内訳）</label>
+                <input id="fMetric" type="text" />
+              </div>
+              <div class="field full">
+                <label for="fComment">③ ひとこと共感コメント</label>
+                <input id="fComment" type="text" />
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title"><span class="step-num">2</span>SNS投稿文・台本・Gemini指示文をコピー</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="x">X・Threads投稿文</button>
+            <button type="button" class="tab-btn" data-tab="video">動画キャプション</button>
+            <button type="button" class="tab-btn" data-tab="script">15秒台本</button>
+            <button type="button" class="tab-btn" data-tab="gemini">Gemini映像指示文</button>
+          </div>
+
+          <div id="copyContent" class="copy-box"></div>
+
+          <div class="copy-row">
+            <button type="button" id="copyBtn" class="btn btn-teal">📋 この文章をコピー</button>
+            <a id="openToolLink" href="https://moyahodoku.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="text-decoration:none;">🔗 実際の診断ページを開く</a>
+          </div>
+          <p class="mini-tip">
+            ※「必ず元が取れる」などの断定表現は避け、すべて公的統計ベースのモデル試算（目安）として中立表現に統一しています。
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- iPhone画面収録用フル表示オーバーレイ -->
+  <div id="recordOverlay" class="record-overlay" aria-hidden="true">
+    <div class="record-canvas-box">
+      <canvas id="overlayCanvas" width="1080" height="1920"></canvas>
+      <div id="countdownBadge" class="countdown-badge">
+        <div style="font-size:16px;font-weight:700;">画面収録をオンにしてお待ちください</div>
+        <div id="countdownNum" class="countdown-num">3</div>
+        <div style="font-size:13px;opacity:0.9;">ボタンは自動で消えます</div>
+      </div>
+    </div>
+    <div id="overlayControls" class="overlay-controls">
+      <button type="button" id="overlayStartBtn" class="ov-start">▶ 3秒後に15秒スタート</button>
+      <button type="button" id="overlayCloseBtn" class="ov-close">✕ 閉じる</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">コピーしました！</div>
+
+  <script>
+    (function () {
+      const DURATION = 15.0;
+      const W = 1080;
+      const H = 1920;
+
+      const PRESETS = [
+        {
+          id: "invoice",
+          tag: "請求書ロス診断",
+          name: "紙の請求書・手折り郵送",
+          badge: "請求書の紙発送ロス診断",
+          hook: "月末、請求書をまだ\n手で折って封筒に\n入れてませんか？",
+          hookSub: "切手代より痛い「隠れコスト」を試算",
+          cond1: "月の発行枚数：100通",
+          cond2: "印刷・押印・三つ折り・封入・投函",
+          cond3: "人件費＋紙・封筒・切手代を合算",
+          amount: 54,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の隠れロス（モデル試算）",
+          metric: "3年間つづくと 約162万円相当の目安",
+          comment: "切手代だけじゃない。\n毎月の手作業時間がじわじわ効きます。",
+          ctaTitle: "あなたの会社の\n請求書ロスはいくら？",
+          url: "moyahodoku.com/analog-bleed-check/",
+          fullUrl: "https://moyahodoku.com/analog-bleed-check/",
+          xText: "紙の請求書を月100通「印刷→押印→三つ折り→封入→投函」してる会社、切手代より痛いのが実は作業時間。\n紙代・郵送費と作業時間を合わせると、年間数十万円相当の隠れコストになっていることも。\n\n登録不要・30秒で自社の目安を出せる無料診断👇\nhttps://moyahodoku.com/analog-bleed-check/",
+          videoCaption: "月末の「紙の請求書・三つ折り封入」、年間いくらの負担になってるか知ってますか？\n登録不要・30秒で自社の目安を試算できます👇\nプロフィールのリンクから「モヤほどく」へ！\n\n#経理 #請求書 #中小企業 #業務改善 #バックオフィス #事務作業",
+          script: "【0〜3秒】月末、請求書をまだ手で折って封筒に入れてませんか？\n【3〜10秒】月100通を印刷・押印・封入・郵送すると、切手代だけじゃなく作業時間を含めて年間 約54万円相当の隠れロス（目安）。\n【10〜15秒】あなたの会社の請求書ロス、登録不要・30秒で無料試算。プロフィールのリンクから「モヤほどく」へ。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の小さなオフィスのデスクに、白い封筒と紙の請求書の束が高く積まれている。夕方、事務員の手元が紙を三つ折りにして封筒に入れ続けている少し疲れた雰囲気。自然光と蛍光灯、シネマティックで清潔感のある映像。画面内に文字・ロゴ・字幕は一切入れないでください。"
+        },
+        {
+          id: "overtime",
+          tag: "残業1.5倍計算機",
+          name: "残業1時間の本当の会社負担",
+          badge: "残業1.5倍・隠れコスト計算",
+          hook: "残業1時間、\n会社が本当に払ってる\n金額を知ってますか？",
+          hookSub: "割増賃金＋社会保険の会社負担まで試算",
+          cond1: "1日1時間の残業 × 3人チーム",
+          cond2: "割増 1.25倍〜1.5倍（深夜・月60h超）",
+          cond3: "社会保険の会社負担（約15%）も加算",
+          amount: 210,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の残業コスト（モデル試算）",
+          metric: "手作業の残業が減るだけで大きく変わる目安",
+          comment: "「ちょっと残業して片付けて」が、\n実は一番コストが高いことも。",
+          ctaTitle: "うちの残業コスト、\n30秒で見える化しよう",
+          url: "moyahodoku.com/overtime/",
+          fullUrl: "https://moyahodoku.com/overtime/",
+          xText: "「ちょっと残業して片付けて」が、実は一番高い。\n割増率（1.25倍〜1.5倍）に社会保険の会社負担まで乗ると、残業1時間のコストは想像以上に膨らみます。\n\n社内相談の前に、まず30秒で目安を試算できる無料計算機👇\nhttps://moyahodoku.com/overtime/",
+          videoCaption: "残業1時間って、額面の時給だけじゃありません。\n割増＋会社負担の社会保険まで入れると想像以上の金額に…\n登録不要・30秒で試算できます👇 プロフィールのリンクから！\n\n#残業 #労務管理 #中小企業 #経営者 #人手不足 #業務改善",
+          script: "【0〜3秒】残業1時間、会社が本当に払ってる金額を知ってますか？\n【3〜10秒】割増1.25〜1.5倍に社会保険の会社負担を合わせると、1日1時間×3人で年間 約210万円相当の負担目安に。\n【10〜15秒】現場の残業コスト、登録不要・30秒で見える化。プロフィールのリンクから「モヤほどく」へ。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。夜遅くの日本のオフィス、デスクライトの下でパソコンの表計算画面と紙の書類を交互に見比べてキーボードを打つ手元のアップ。時計の針が進む静かな焦りを感じる雰囲気。画面内に文字・ロゴ・数字は一切入れないでください。"
+        },
+        {
+          id: "tenka",
+          tag: "価格転嫁シミュレーター",
+          name: "値上げしないと消える利益",
+          badge: "価格転嫁・利益防衛チェック",
+          hook: "仕入れが10%上がったのに\n売値を据え置くと\n利益はどうなる？",
+          hookSub: "「値上げしないリスク」を30秒で試算",
+          cond1: "年商 6,000万円・原価率 60%の例",
+          cond2: "仕入れ・材料費が 10% 上昇",
+          cond3: "売値を据え置いたまま1年経過",
+          amount: 360,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "の利益が目減りする目安（試算）",
+          metric: "元の利益を守るには「適切な価格転嫁」が必要",
+          comment: "忙しいのに手元にお金が残らない…\n交渉前の「根拠づくり」に使えます。",
+          ctaTitle: "何％上げれば利益を守れる？\n今すぐ30秒で試算",
+          url: "moyahodoku.com/tenka/",
+          fullUrl: "https://moyahodoku.com/tenka/",
+          xText: "「値上げするとお客さんが離れそうで怖い…」と価格を据え置いた結果、忙しいのに利益だけ消えていくケースが急増中。\n\n原価上昇に対して「何％価格転嫁すれば利益を守れるか」を30秒で出せる無料シミュレーター👇\nhttps://moyahodoku.com/tenka/",
+          videoCaption: "仕入れが10%上がったのに売値を据え置くと、利益は想像以上に削られます。\n価格交渉の前に「何％上げれば守れるか」を30秒で試算できます👇 プロフ欄から！\n\n#価格転嫁 #値上げ #中小企業 #経営 #物価高 #利益改善",
+          script: "【0〜3秒】仕入れが10%上がったのに、売値を据え置くとどうなる？\n【3〜10秒】原価が上がると、放置するだけで年間 約360万円相当の利益が目減りする試算も。\n【10〜15秒】値上げ交渉の前に「いくら上げれば守れるか」30秒で試算。登録不要・無料「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の小さな会社の社長室・事務所のデスク。電卓を叩く手元と、仕入れ伝票・見積書の束が並んでいる真剣な雰囲気。温かみのある自然光。画面内に文字・ロゴ・数字は一切入れないでください。"
+        },
+        {
+          id: "top",
+          tag: "トップ・全業種汎用",
+          name: "紙とExcelの手転記ロス",
+          badge: "30秒 実務コスト試算",
+          hook: "「紙を見てExcelに手入力、\n1日1.5時間くらい」\nこれ年間いくら？",
+          hookSub: "公的統計ベースの時給でサクッと試算",
+          cond1: "事務・集計に関わる人数：3名",
+          cond2: "1人あたりの手作業ムダ：1日1.5時間",
+          cond3: "年間稼働240日 × 公的統計ベース時給",
+          amount: 74.5,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約223万円相当の目安",
+          comment: "「タダでやってる」つもりでも、\n会社の大切な時間が静かに消えています。",
+          ctaTitle: "現場と経営のモヤモヤを\n30秒で数字にしよう",
+          url: "moyahodoku.com",
+          fullUrl: "https://moyahodoku.com/",
+          xText: "「紙を見てExcelに転記するだけだからタダ」と思われがちですが、3人で1日1.5時間かかると公的統計ベースで年間 約74.5万円相当の時間価値（目安）に。\n\n現場と社長の認識ズレを数字でほどく30秒チェッカー（無料・登録不要）👇\nhttps://moyahodoku.com/",
+          videoCaption: "「紙を見てExcelに打ち直すの、毎日1.5時間くらい」\nたった3人でも年間 約74.5万円相当の時間価値（目安）に。\n登録不要・30秒で自社の数字を出せます👇 プロフ欄のリンクから！\n\n#エクセル #事務 #脱エクセル #業務改善 #中小企業 #効率化",
+          script: "【0〜3秒】「紙を見てExcelに打ち直すの、毎日1.5時間くらい」これ年間いくら？\n【3〜10秒】たった3人のチームでも公的統計ベースで換算すると、年間 約74.5万円相当の時間価値（3年で約223万円目安）。\n【10〜15秒】現場と経営のモヤモヤを30秒で数字に。登録不要・無料「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の明るいオフィスの机の上で、紙の伝票をめくりながらパソコンのキーボードで転記作業をしている手元のクローズアップ。付箋がたくさん貼られたモニターの端が少し見える。画面内に文字・ロゴ・字幕は一切入れないでください。"
+        },
+        {
+          id: "construction",
+          tag: "建設業専用",
+          name: "現場帰りの安全書類・日報",
+          badge: "建設業 事務ロス診断",
+          hook: "建設現場から戻ったあとの\n安全書類・写真台帳づくり\n年間いくら分？",
+          hookSub: "建設業あるあるの事務所作業を数字に",
+          cond1: "現場管理・事務チーム：5名規模",
+          cond2: "帰社後の日報・安全書類・写真整理 1.5h/日",
+          cond3: "建設業モデルの時間単価で試算",
+          amount: 149,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約447万円相当の目安",
+          comment: "現場仕事が終わってからの事務作業、\n数字にすると社長にも話が通りやすい。",
+          ctaTitle: "建設業専用の30秒診断＋\n対策ガイドを公開中",
+          url: "moyahodoku.com/construction/",
+          fullUrl: "https://moyahodoku.com/construction/",
+          xText: "建設業で一番しんどい「現場が終わったあとの事務所作業（安全書類・写真台帳・日報のExcel転記）」。\n感覚ではなく数字で整理すると、社長にも現場にも話が通りやすくなります。\n\n建設業専用の30秒無料シミュレーター👇\nhttps://moyahodoku.com/construction/",
+          videoCaption: "建設現場から戻ったあとの「安全書類・写真台帳・Excel日報」…年間いくら分の時間を使っていますか？\n建設業専用の30秒診断＋解説ガイドを無料公開中👇 プロフ欄から！\n\n#建設業 #現場監督 #施工管理 #安全書類 #中小企業 #業務改善",
+          script: "【0〜3秒】現場から戻ったあとの日報・写真台帳・安全書類づくり、年間いくら？\n【3〜10秒】5人規模の建設会社で毎日1.5時間の手戻りが続くと、年間 約149万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】建設業専用の30秒コスト診断＋対策ガイド公開中。登録不要・無料「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。夕方の日本の建設会社の事務所。机の隅に白い作業用ヘルメットが置かれ、その横に大量のファイルバインダーとノートパソコンが開かれている。カメラがゆっくり机の上を横切る。画面内に文字・ロゴは一切入れないでください。"
+        },
+        {
+          id: "logistics",
+          tag: "運送・物流専用",
+          name: "FAX受注・配車・点呼の紙",
+          badge: "運送・物流 ロス診断",
+          hook: "まだ鳴り止まないFAX受注と\n紙の配車表、\n年間いくらの負担？",
+          hookSub: "運送・物流の事務所ロスを30秒試算",
+          cond1: "配車・事務スタッフ：4名規模",
+          cond2: "FAX注文の手入力・紙の点呼簿・配車転記",
+          cond3: "1人あたり 1日2.0時間の手作業モデル",
+          amount: 159,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約477万円相当の目安",
+          comment: "「電話とFAXが当たり前」を見直すだけで、\n事務所の余裕が大きく変わります。",
+          ctaTitle: "運送・物流専用の30秒診断\nまずは無料でチェック",
+          url: "moyahodoku.com/logistics/",
+          fullUrl: "https://moyahodoku.com/logistics/",
+          xText: "運送・物流の事務所で毎日発生する「FAX受注の手入力」「紙の日報・点呼簿」「ホワイトボード配車の転記」。\nどれくらいの時間コストになっているか、30秒でざっくり見える化できる運送業専用ツール（無料・登録不要）👇\nhttps://moyahodoku.com/logistics/",
+          videoCaption: "運送・物流の「FAX受注の手入力」「紙の日報・配車表」、年間いくら分の負担になってる？\n運送業専用の30秒無料シミュレーター公開中👇 プロフィールのリンクから！\n\n#運送業 #物流 #配車 #FAX #2024年問題 #業務改善",
+          script: "【0〜3秒】FAXで届く注文書を手入力、配車表も紙とホワイトボード。\n【3〜10秒】事務・配車担当4人で1日2時間かかると、年間 約159万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】運送・物流専用の30秒診断で、まずムダの正体を見える化。登録不要・無料「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の物流事務所のデスクで、FAX複合機から紙の書類が次々と出力され、トレイにたまっていく様子。横にクリップボードとボールペンが置かれている。リアルな業務風景。画面内に文字やロゴは一切入れないでください。"
+        },
+        {
+          id: "accounting",
+          tag: "一般企業・経理専用",
+          name: "月末の請求・給与・領収書",
+          badge: "経理・総務 ロス診断",
+          hook: "月末になると\n経理だけ帰れない理由、\n数字にしてみた",
+          hookSub: "経理・バックオフィスの手作業を試算",
+          cond1: "経理・総務チーム：3名規模",
+          cond2: "領収書チェック・タイムカード手集計・振込入力",
+          cond3: "1人あたり 1日1.5時間相当の転記モデル",
+          amount: 99,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約297万円相当の目安",
+          comment: "「月末だけパンクする問題」は、\n数字で共有すると改善が一気に進みます。",
+          ctaTitle: "経理・総務専用の30秒診断\n社内相談メモも自動作成",
+          url: "moyahodoku.com/accounting/",
+          fullUrl: "https://moyahodoku.com/accounting/",
+          xText: "タイムカードの手集計、紙の領収書チェック、請求書の転記…。\n経理の「月末だけパンクする問題」を、社長に相談しやすい数字に変える30秒チェッカー（無料・登録不要）👇\nhttps://moyahodoku.com/accounting/",
+          videoCaption: "月末になるたびに経理だけ帰れない…それ、年間いくら分の手作業になってますか？\n登録不要・30秒で試算＆社内相談メモまで作れます👇 プロフ欄から！\n\n#経理 #総務 #バックオフィス #給与計算 #領収書 #業務改善",
+          script: "【0〜3秒】紙の領収書・タイムカード手集計・振込データ手打ち…月末だけ地獄。\n【3〜10秒】経理・総務3人で毎日1.5時間相当の転記が続くと、年間 約99万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】経理・バックオフィス専用の30秒診断＋0円DXガイド公開中。「モヤほどく」で無料試算。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本のオフィスのデスクで、たくさんの紙のレシートや領収書を仕分けしながら電卓とパソコンを操作している事務員の手元のクローズアップ。清潔感のある自然な映像。画面内に文字・ロゴ・数字は一切入れないでください。"
+        },
+        {
+          id: "retail",
+          tag: "飲食・小売専用",
+          name: "閉店後のレジ締め・紙シフト",
+          badge: "飲食・小売 ロス診断",
+          hook: "閉店後のレジ締めと\n紙のシフト表、\n店長が削ってる時間は？",
+          hookSub: "店舗の裏方手作業を30秒で金額換算",
+          cond1: "店長・シフト管理に関わるスタッフ：3名",
+          cond2: "閉店後のレジ締め・紙シフト転記・手書き発注",
+          cond3: "1人あたり 1日1.5時間の裏方作業モデル",
+          amount: 71,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約213万円相当の目安",
+          comment: "お客さま対応以外の「裏方手作業」を\n減らすだけで、お店の回転が変わります。",
+          ctaTitle: "飲食・小売専用の30秒診断\nスマホで今すぐ試算",
+          url: "moyahodoku.com/retail/",
+          fullUrl: "https://moyahodoku.com/retail/",
+          xText: "閉店後のレジ締め・紙シフトの書き写し・在庫の手数え。\n飲食・小売の「裏方の手作業」にどれだけ時間を使っているか、30秒で金額換算できる無料ツール👇\nhttps://moyahodoku.com/retail/",
+          videoCaption: "閉店後のレジ締め・紙シフト表・手書き発注…毎日の裏方作業、年間いくら分？\n飲食・小売専用の30秒無料診断はこちら👇 プロフィールのリンクから！\n\n#飲食店経営 #小売 #店長 #シフト管理 #レジ締め #業務改善",
+          script: "【0〜3秒】営業後のレジ締め・紙のシフト転記・手書き発注、毎日ヘトヘト。\n【3〜10秒】店舗スタッフ3人で1日1.5時間の裏方手作業が続くと、年間 約71万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】飲食・小売専用の30秒コスト試算。まずは無料でチェック。「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。閉店後の静かな日本のカフェや飲食店のバックヤード。小さな机の上でクリップボードのシフト表と伝票をめくりながらメモをとる店長の手元。落ち着いた暖色の店内照明。画面内に文字・ロゴは一切入れないでください。"
+        },
+        {
+          id: "manufacturing",
+          tag: "製造・町工場専用",
+          name: "紙の作業日報・図面探し",
+          badge: "製造・町工場 ロス診断",
+          hook: "町工場の\n「紙の作業日報→Excel入力」\n年間いくら分？",
+          hookSub: "現場と事務所の二重入力を30秒試算",
+          cond1: "現場リーダー・生産管理・事務：4名",
+          cond2: "手書き日報の転記・紙図面探し・在庫台帳入力",
+          cond3: "1人あたり 1日1.5時間の手戻りモデル",
+          amount: 119,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "3年間つづくと 約357万円相当の目安",
+          comment: "「いつもの紙」を1つ減らすだけで、\n現場のストレスとミスがぐっと減ります。",
+          ctaTitle: "製造・町工場専用の\n30秒無料診断はこちら",
+          url: "moyahodoku.com/manufacturing/",
+          fullUrl: "https://moyahodoku.com/manufacturing/",
+          xText: "手書きの作業日報、紙の図面ファイル探し、在庫台帳の二重入力…。\n製造・町工場の「見えない事務ロス」を30秒で見える化できる無料シミュレーター（登録不要）👇\nhttps://moyahodoku.com/manufacturing/",
+          videoCaption: "手書きの作業日報を事務所でExcelに打ち直す毎日…年間いくら分の時間ロスになってる？\n製造・町工場専用の30秒診断を無料公開中👇 プロフ欄から！\n\n#製造業 #町工場 #生産管理 #作業日報 #中小企業 #業務改善",
+          script: "【0〜3秒】手書きの作業日報を事務所でExcelに打ち直す毎日。\n【3〜10秒】4人で1日1.5時間の転記・図面探しが発生すると、年間 約119万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】製造業・町工場専用の30秒診断。登録不要・無料で今すぐ試算。「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の町工場の事務所スペース。金属部品の横にある机の上に、厚いファイルバインダーとクリップボードに挟まれた紙の日報、ノートパソコンが並んでいるリアルな風景。画面内に文字・ロゴは一切入れないでください。"
+        },
+        {
+          id: "care",
+          tag: "介護・医療／不動産",
+          name: "手書き記録・管理表の二重入力",
+          badge: "介護・医療 ロス診断",
+          hook: "メモ→記録簿→PC入力の\n「3度手間」、\n年間いくら分？",
+          hookSub: "現場の手書き転記コストを30秒試算",
+          cond1: "現場スタッフ・事務チーム：5名規模",
+          cond2: "手書きメモ→PCへ転記→申し送り表へ記入",
+          cond3: "1人あたり 1日1.0時間の二重入力モデル",
+          amount: 99,
+          amountPrefix: "年間 約",
+          amountUnit: "万円",
+          amountSub: "相当の時間価値ロス（モデル試算）",
+          metric: "不動産管理専用ページも同時公開中",
+          comment: "記録のために本来のケアや対応時間が\n削られていませんか？",
+          ctaTitle: "介護・医療／不動産の\n専用診断を30秒で試す",
+          url: "moyahodoku.com/care/",
+          fullUrl: "https://moyahodoku.com/care/",
+          xText: "「現場で手書きメモ → 戻ってPCに打ち直し」の二重入力、塵も積もれば年間数十〜百万円相当の時間ロスに。\n\n介護・医療向け／不動産管理向けの30秒無料診断はこちら（登録不要）👇\n介護・医療：https://moyahodoku.com/care/\n不動産管理：https://moyahodoku.com/realestate/",
+          videoCaption: "「手書きメモ → 戻ってPCへ転記 → 申し送り表に記入」の3度手間、年間いくら分？\n介護・医療向け／不動産管理向けの30秒無料診断はこちら👇 プロフ欄から！\n\n#介護 #医療事務 #不動産管理 #記録業務 #人手不足 #業務改善",
+          script: "【0〜3秒】現場で手書きメモ→戻ってPCへ転記→さらに申し送り表へ記入。\n【3〜10秒】5人のチームで毎日1時間の二重入力が続くと、年間 約99万円相当の時間価値ロス（モデル試算）。\n【10〜15秒】介護・医療／不動産専用の30秒診断あり。登録不要・無料「モヤほどく」。",
+          geminiPrompt: "縦長（9:16）のリアルなショート動画クリップを生成してください。日本の明るい介護施設やオフィスのカウンターデスク。手書きメモのノートとバインダーを見ながらパソコンに入力しているスタッフの手元。清潔で優しい自然光。画面内に文字・ロゴは一切入れないでください。"
+        }
+      ];
+
+      let currentPreset = PRESETS[0];
+      let state = { ...currentPreset };
+      let currentTime = 9.2;
+      let isPlaying = false;
+      let isExporting = false;
+      let activeTab = "x";
+      let rafId = null;
+      let lastTs = 0;
+
+      const canvas = document.getElementById("videoCanvas");
+      const ctx = canvas.getContext("2d");
+      const overlayCanvas = document.getElementById("overlayCanvas");
+      const overlayCtx = overlayCanvas.getContext("2d");
+
+      const timeSlider = document.getElementById("timeSlider");
+      const timeNow = document.getElementById("timeNow");
+      const playBtn = document.getElementById("playBtn");
+      const exportVideoBtn = document.getElementById("exportVideoBtn");
+      const exportPngBtn = document.getElementById("exportPngBtn");
+      const iphoneModeBtn = document.getElementById("iphoneModeBtn");
+      const statusNote = document.getElementById("statusNote");
+      const presetGrid = document.getElementById("presetGrid");
+      const copyContent = document.getElementById("copyContent");
+      const copyBtn = document.getElementById("copyBtn");
+      const openToolLink = document.getElementById("openToolLink");
+      const toast = document.getElementById("toast");
+
+      const recordOverlay = document.getElementById("recordOverlay");
+      const overlayControls = document.getElementById("overlayControls");
+      const overlayStartBtn = document.getElementById("overlayStartBtn");
+      const overlayCloseBtn = document.getElementById("overlayCloseBtn");
+      const countdownBadge = document.getElementById("countdownBadge");
+      const countdownNum = document.getElementById("countdownNum");
+
+      const fields = {
+        badge: document.getElementById("fBadge"),
+        url: document.getElementById("fUrl"),
+        hook: document.getElementById("fHook"),
+        cond1: document.getElementById("fCond1"),
+        cond2: document.getElementById("fCond2"),
+        cond3: document.getElementById("fCond3"),
+        amount: document.getElementById("fAmount"),
+        amountSub: document.getElementById("fAmountSub"),
+        metric: document.getElementById("fMetric"),
+        comment: document.getElementById("fComment")
+      };
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function easeOutCubic(x) {
+        const t = clamp(x, 0, 1);
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeOutBack(x) {
+        const t = clamp(x, 0, 1);
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.arcTo(x + w, y, x + w, y + h, radius);
+        c.arcTo(x + w, y + h, x, y + h, radius);
+        c.arcTo(x, y + h, x, y, radius);
+        c.arcTo(x, y, x + w, y, radius);
+        c.closePath();
+      }
+
+      function wrapLines(c, text, maxWidth) {
+        const rawLines = String(text || "").split("\n");
+        const out = [];
+        for (const raw of rawLines) {
+          if (!raw) {
+            out.push("");
+            continue;
+          }
+          let line = "";
+          for (const ch of raw) {
+            const test = line + ch;
+            if (c.measureText(test).width > maxWidth && line.length > 0) {
+              out.push(line);
+              line = ch;
+            } else {
+              line = test;
+            }
+          }
+          if (line) out.push(line);
+        }
+        return out;
+      }
+
+      function drawLogoMark(c, cx, cy, size) {
+        const r = size / 2;
+        c.save();
+        roundRect(c, cx - r, cy - r, size, size, size * 0.24);
+        c.fillStyle = "#0a7f89";
+        c.fill();
+        c.lineWidth = Math.max(3, size * 0.04);
+        c.strokeStyle = "rgba(255,255,255,0.45)";
+        c.stroke();
+
+        // 白い太め「モ」
+        c.fillStyle = "#ffffff";
+        c.font = `900 ${Math.round(size * 0.62)}px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif`;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("モ", cx - size * 0.03, cy + size * 0.04);
+
+        // オレンジ丸アクセント
+        c.beginPath();
+        c.arc(cx + size * 0.26, cy - size * 0.24, size * 0.11, 0, Math.PI * 2);
+        c.fillStyle = "#ff8a30";
+        c.fill();
+        c.restore();
+      }
+
+      function drawHeaderBar(c, badgeText, darkMode) {
+        c.save();
+        const y = 132;
+        drawLogoMark(c, 134, y, 74);
+
+        c.fillStyle = darkMode ? "#ffffff" : "#0b3b40";
+        c.font = "900 40px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "left";
+        c.textBaseline = "middle";
+        c.fillText("モヤほどく", 190, y - 2);
+
+        // 右上ピル
+        c.font = "700 28px 'Noto Sans JP', sans-serif";
+        const label = badgeText || "30秒 無料診断";
+        const tw = c.measureText(label).width;
+        const pw = Math.min(510, tw + 48);
+        const px = W - 84 - pw;
+        roundRect(c, px, y - 30, pw, 60, 30);
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.16)" : "#e3f5f3";
+        c.fill();
+        c.fillStyle = darkMode ? "#ffffff" : "#0a7f89";
+        c.textAlign = "center";
+        c.fillText(label, px + pw / 2, y + 1, pw - 28);
+        c.restore();
+      }
+
+      function drawProgressBar(c, t, darkMode) {
+        c.save();
+        const pad = 84;
+        const barW = W - pad * 2;
+        const y = H - 98;
+        roundRect(c, pad, y, barW, 12, 6);
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.22)" : "rgba(10,127,137,0.16)";
+        c.fill();
+
+        const ratio = clamp(t / DURATION, 0, 1);
+        roundRect(c, pad, y, Math.max(12, barW * ratio), 12, 6);
+        c.fillStyle = "#ff8a30";
+        c.fill();
+
+        c.font = "700 26px 'Inter', 'Noto Sans JP', sans-serif";
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.78)" : "#4b616b";
+        c.textAlign = "right";
+        c.textBaseline = "bottom";
+        c.fillText(state.url || "moyahodoku.com", W - pad, y - 14);
+        c.restore();
+      }
+
+      function drawScene1(c, t) {
+        // 0.0 - 3.2s: 冒頭つかみ
+        const p = clamp(t / 3.2, 0, 1);
+        const grad = c.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#0b3b40");
+        grad.addColorStop(0.55, "#0a7f89");
+        grad.addColorStop(1, "#0e9aa7");
+        c.fillStyle = grad;
+        c.fillRect(0, 0, W, H);
+
+        // 背景装飾円
+        c.save();
+        c.fillStyle = "rgba(60, 201, 176, 0.14)";
+        c.beginPath();
+        c.arc(920, 380, 320, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "rgba(255, 138, 48, 0.12)";
+        c.beginPath();
+        c.arc(140, 1520, 290, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        drawHeaderBar(c, state.badge, true);
+
+        // 上の問いかけバッジ
+        const pop1 = easeOutBack(t / 0.55);
+        c.save();
+        c.translate(W / 2, 470);
+        c.scale(pop1, pop1);
+        roundRect(c, -250, -44, 500, 88, 44);
+        c.fillStyle = "#ff8a30";
+        c.fill();
+        c.fillStyle = "#ffffff";
+        c.font = "900 38px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("ちょっと待って！", 0, 2);
+        c.restore();
+
+        // メインキャッチコピー
+        const pop2 = easeOutCubic((t - 0.18) / 0.5);
+        c.save();
+        c.globalAlpha = pop2;
+        const offsetY = (1 - pop2) * 50;
+        c.font = "900 76px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        const lines = wrapLines(c, state.hook, W - 150);
+        const lineH = 112;
+        const startY = 820 - ((lines.length - 1) * lineH) / 2 + offsetY;
+        c.fillStyle = "#ffffff";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.shadowColor = "rgba(6, 35, 39, 0.35)";
+        c.shadowBlur = 18;
+        c.shadowOffsetY = 8;
+        lines.forEach((line, idx) => {
+          c.fillText(line, W / 2, startY + idx * lineH);
+        });
+        c.restore();
+
+        // 下部サブカード
+        const pop3 = easeOutCubic((t - 0.75) / 0.5);
+        c.save();
+        c.globalAlpha = pop3;
+        const cardY = 1280 + (1 - pop3) * 40;
+        roundRect(c, 96, cardY, W - 192, 180, 36);
+        c.fillStyle = "rgba(255, 255, 255, 0.14)";
+        c.fill();
+        c.lineWidth = 3;
+        c.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        c.stroke();
+
+        c.fillStyle = "#9ef5e6";
+        c.font = "700 34px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("実はこれ、年間いくら分のムダ？", W / 2, cardY + 62);
+
+        c.fillStyle = "#ffffff";
+        c.font = "700 36px 'Noto Sans JP', sans-serif";
+        c.fillText(state.hookSub || "公的統計ベースで30秒試算", W / 2, cardY + 124, W - 250);
+        c.restore();
+
+        // 下向き矢印パルス
+        const bounce = Math.sin(p * Math.PI * 5) * 10;
+        c.save();
+        c.fillStyle = "#ffbe85";
+        c.font = "900 44px 'Inter', sans-serif";
+        c.textAlign = "center";
+        c.fillText("▼ 実際のモデル試算 ▼", W / 2, 1610 + bounce);
+        c.restore();
+
+        drawProgressBar(c, t, true);
+      }
+
+      function drawScene2(c, t) {
+        // 3.2 - 6.5s: 条件セット実演
+        const local = t - 3.2;
+        c.fillStyle = "#f4fbfa";
+        c.fillRect(0, 0, W, H);
+
+        // 上部帯
+        const topGrad = c.createLinearGradient(0, 0, W, 380);
+        topGrad.addColorStop(0, "#0e9aa7");
+        topGrad.addColorStop(1, "#3cc9b0");
+        c.fillStyle = topGrad;
+        c.fillRect(0, 0, W, 250);
+
+        drawHeaderBar(c, state.badge, true);
+
+        // ステップ見出し
+        c.save();
+        c.fillStyle = "#0a7f89";
+        c.font = "900 34px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("STEP 1 ｜ よくある条件で試算すると…", W / 2, 355);
+
+        c.fillStyle = "#14202d";
+        c.font = "900 58px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.fillText("たった3問タップするだけ", W / 2, 435);
+        c.restore();
+
+        const items = [
+          { num: "Q1", text: state.cond1, delay: 0.15 },
+          { num: "Q2", text: state.cond2, delay: 0.75 },
+          { num: "Q3", text: state.cond3, delay: 1.35 }
+        ];
+
+        items.forEach((item, idx) => {
+          const anim = easeOutCubic((local - item.delay) / 0.45);
+          const y = 550 + idx * 255 + (1 - anim) * 44;
+          c.save();
+          c.globalAlpha = anim;
+          roundRect(c, 84, y, W - 168, 210, 34);
+          c.fillStyle = "#ffffff";
+          c.shadowColor = "rgba(10, 127, 137, 0.12)";
+          c.shadowBlur = 24;
+          c.shadowOffsetY = 10;
+          c.fill();
+          c.shadowColor = "transparent";
+          c.lineWidth = 4;
+          c.strokeStyle = "#cbe8e4";
+          c.stroke();
+
+          // Qバッジ
+          roundRect(c, 120, y + 65, 110, 80, 24);
+          c.fillStyle = "#0a7f89";
+          c.fill();
+          c.fillStyle = "#ffffff";
+          c.font = "900 38px 'Inter', sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText(item.num, 175, y + 106);
+
+          // テキスト
+          c.fillStyle = "#14202d";
+          c.font = "700 42px 'Noto Sans JP', sans-serif";
+          c.textAlign = "left";
+          const lines = wrapLines(c, item.text, W - 380);
+          const lh = 56;
+          const sy = y + 105 - ((lines.length - 1) * lh) / 2;
+          lines.slice(0, 2).forEach((ln, i) => {
+            c.fillText(ln, 260, sy + i * lh);
+          });
+          c.restore();
+        });
+
+        // 試算ゲージ
+        const calcProg = easeOutCubic((local - 1.9) / 1.1);
+        c.save();
+        roundRect(c, 84, 1390, W - 168, 220, 34);
+        c.fillStyle = "#0b3b40";
+        c.fill();
+
+        c.fillStyle = "#8ef0df";
+        c.font = "700 34px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("公的統計ベースでモデル試算中…", W / 2, 1465);
+
+        roundRect(c, 150, 1515, W - 300, 36, 18);
+        c.fillStyle = "rgba(255,255,255,0.2)";
+        c.fill();
+
+        roundRect(c, 150, 1515, Math.max(36, (W - 300) * calcProg), 36, 18);
+        c.fillStyle = "#ff8a30";
+        c.fill();
+        c.restore();
+
+        drawProgressBar(c, t, false);
+      }
+
+      function drawScene3(c, t) {
+        // 6.5 - 11.5s: 金額ドン！（静止画PNGの主役フレーム）
+        const local = t - 6.5;
+        c.fillStyle = "#f4fbfa";
+        c.fillRect(0, 0, W, H);
+
+        // 上部ティールヒーロー
+        const topGrad = c.createLinearGradient(0, 0, W, 620);
+        topGrad.addColorStop(0, "#0b3b40");
+        topGrad.addColorStop(0.5, "#0a7f89");
+        topGrad.addColorStop(1, "#3cc9b0");
+        c.fillStyle = topGrad;
+        c.fillRect(0, 0, W, 640);
+
+        drawHeaderBar(c, state.badge, true);
+
+        // 見出し
+        c.save();
+        c.fillStyle = "#d9faf4";
+        c.font = "700 34px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("▼ モデル試算の結果（目安） ▼", W / 2, 325);
+
+        c.fillStyle = "#ffffff";
+        c.font = "900 50px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        const titleLines = wrapLines(c, state.name || state.badge, W - 140);
+        titleLines.slice(0, 2).forEach((ln, idx) => {
+          c.fillText(ln, W / 2, 405 + idx * 66);
+        });
+        c.restore();
+
+        // 白の特大結果カード
+        const cardAnim = easeOutBack(local / 0.5);
+        c.save();
+        c.translate(W / 2, 860);
+        const s = 0.92 + 0.08 * clamp(cardAnim, 0, 1.05);
+        c.scale(s, s);
+        roundRect(c, -456, -320, 912, 640, 44);
+        c.fillStyle = "#ffffff";
+        c.shadowColor = "rgba(11, 59, 64, 0.16)";
+        c.shadowBlur = 36;
+        c.shadowOffsetY = 16;
+        c.fill();
+        c.shadowColor = "transparent";
+        c.lineWidth = 5;
+        c.strokeStyle = "#b7e4de";
+        c.stroke();
+
+        // 上部オレンジ帯ピル
+        roundRect(c, -210, -268, 420, 68, 34);
+        c.fillStyle = "#fff3eb";
+        c.fill();
+        c.fillStyle = "#c85c1d";
+        c.font = "900 34px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(state.amountPrefix || "年間 約", 0, -233);
+
+        // カウントアップ数字
+        const countProg = easeOutCubic(local / 1.05);
+        const targetNum = parseFloat(state.amount) || 0;
+        const hasDecimal = String(state.amount).includes(".");
+        const currentVal = targetNum * countProg;
+        const formatted = hasDecimal ? currentVal.toFixed(1) : Math.round(currentVal).toLocaleString("ja-JP");
+
+        c.fillStyle = "#e8742f";
+        c.font = "900 176px 'Inter', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        const numWidth = c.measureText(formatted).width;
+
+        c.font = "900 72px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        const unitText = state.amountUnit || "万円";
+        const unitWidth = c.measureText(unitText).width;
+
+        const totalW = numWidth + 16 + unitWidth;
+        const startX = -totalW / 2;
+
+        c.font = "900 176px 'Inter', 'Noto Sans JP', sans-serif";
+        c.textAlign = "left";
+        c.fillText(formatted, startX, -42);
+
+        c.font = "900 72px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.fillStyle = "#c85c1d";
+        c.fillText(unitText, startX + numWidth + 16, -6);
+
+        // 直下説明
+        c.fillStyle = "#14202d";
+        c.font = "900 40px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText(state.amountSub || "相当の隠れロス（モデル試算）", 0, 108, 840);
+
+        // 補足チップ
+        roundRect(c, -400, 168, 800, 88, 24);
+        c.fillStyle = "#eaf8f6";
+        c.fill();
+        c.fillStyle = "#0a7f89";
+        c.font = "700 34px 'Noto Sans JP', sans-serif";
+        c.fillText(state.metric || "", 0, 214, 750);
+
+        c.restore();
+
+        // ひとこと共感ボックス
+        const cAnim = easeOutCubic((local - 0.85) / 0.55);
+        c.save();
+        c.globalAlpha = cAnim;
+        const boxY = 1245 + (1 - cAnim) * 32;
+        roundRect(c, 84, boxY, W - 168, 260, 34);
+        c.fillStyle = "#0b3b40";
+        c.fill();
+
+        c.fillStyle = "#7ee8d6";
+        c.font = "700 30px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("💡 ここがポイント", W / 2, boxY + 58);
+
+        c.fillStyle = "#ffffff";
+        c.font = "900 42px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        const comLines = wrapLines(c, state.comment, W - 240);
+        comLines.slice(0, 2).forEach((ln, i) => {
+          c.fillText(ln, W / 2, boxY + 132 + i * 62);
+        });
+        c.restore();
+
+        // 免責注記（誠実表現）
+        c.save();
+        c.fillStyle = "#526a73";
+        c.font = "500 24px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("※公的統計ベースのモデル試算です（現金支出の削減を保証するものではありません）", W / 2, 1665, W - 120);
+        c.restore();
+
+        drawProgressBar(c, t, false);
+      }
+
+      function drawScene4(c, t) {
+        // 11.5 - 15.0s: 行動喚起（CTA）
+        const local = t - 11.5;
+        const grad = c.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#0e9aa7");
+        grad.addColorStop(0.55, "#0a7f89");
+        grad.addColorStop(1, "#0b3b40");
+        c.fillStyle = grad;
+        c.fillRect(0, 0, W, H);
+
+        // 背景装飾
+        c.save();
+        c.fillStyle = "rgba(255,255,255,0.08)";
+        c.beginPath();
+        c.arc(540, 560, 420, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // 中央ロゴ
+        const pop = easeOutBack(local / 0.55);
+        c.save();
+        c.translate(W / 2, 390);
+        c.scale(pop, pop);
+        drawLogoMark(c, 0, 0, 176);
+        c.restore();
+
+        c.save();
+        c.fillStyle = "#ffffff";
+        c.font = "900 54px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("モヤほどく", W / 2, 550);
+
+        // CTA見出し
+        c.font = "900 68px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        const ctaLines = wrapLines(c, state.ctaTitle || "あなたの会社は\n年間いくら？", W - 140);
+        ctaLines.slice(0, 2).forEach((ln, idx) => {
+          c.fillText(ln, W / 2, 725 + idx * 96);
+        });
+        c.restore();
+
+        // 3つの安心バッジ
+        const badges = ["完全無料", "登録不要", "スマホ30秒"];
+        const bw = 276;
+        const gap = 28;
+        const startBx = (W - (bw * 3 + gap * 2)) / 2;
+        badges.forEach((b, idx) => {
+          const anim = easeOutCubic((local - 0.25 - idx * 0.12) / 0.35);
+          c.save();
+          c.globalAlpha = anim;
+          const bx = startBx + idx * (bw + gap);
+          const by = 965 + (1 - anim) * 24;
+          roundRect(c, bx, by, bw, 88, 44);
+          c.fillStyle = "rgba(255,255,255,0.18)";
+          c.fill();
+          c.lineWidth = 3;
+          c.strokeStyle = "rgba(255,255,255,0.5)";
+          c.stroke();
+
+          c.fillStyle = "#ffffff";
+          c.font = "900 36px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.fillText("✓ " + b, bx + bw / 2, by + 46);
+          c.restore();
+        });
+
+        // オレンジ特大CTAボタン
+        const pulse = 1 + Math.sin(local * 5.5) * 0.025;
+        c.save();
+        c.translate(W / 2, 1245);
+        c.scale(pulse, pulse);
+        roundRect(c, -420, -82, 840, 164, 82);
+        c.fillStyle = "#e8742f";
+        c.shadowColor = "rgba(11, 59, 64, 0.38)";
+        c.shadowBlur = 28;
+        c.shadowOffsetY = 12;
+        c.fill();
+        c.shadowColor = "transparent";
+
+        c.fillStyle = "#ffffff";
+        c.font = "900 46px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("プロフィールのリンクから診断 →", 0, -4);
+        c.restore();
+
+        // URLボックス
+        c.save();
+        roundRect(c, 130, 1410, W - 260, 110, 28);
+        c.fillStyle = "rgba(11, 59, 64, 0.45)";
+        c.fill();
+        c.fillStyle = "#9ef5e6";
+        c.font = "700 30px 'Noto Sans JP', sans-serif";
+        c.textAlign = "center";
+        c.fillText("「モヤほどく」で検索もOK", W / 2, 1450);
+
+        c.fillStyle = "#ffffff";
+        c.font = "800 34px 'Inter', sans-serif";
+        c.fillText(state.url || "moyahodoku.com", W / 2, 1496, W - 300);
+        c.restore();
+
+        drawProgressBar(c, t, true);
+      }
+
+      function renderFrame(targetCtx, t) {
+        targetCtx.clearRect(0, 0, W, H);
+        if (t < 3.2) {
+          drawScene1(targetCtx, t);
+        } else if (t < 6.5) {
+          drawScene2(targetCtx, t);
+        } else if (t < 11.5) {
+          drawScene3(targetCtx, t);
+        } else {
+          drawScene4(targetCtx, t);
+        }
+      }
+
+      function syncScenePills(t) {
+        const pills = document.querySelectorAll(".scene-pill");
+        let activeIdx = 0;
+        if (t >= 11.5) activeIdx = 3;
+        else if (t >= 6.5) activeIdx = 2;
+        else if (t >= 3.2) activeIdx = 1;
+        pills.forEach((p, idx) => p.classList.toggle("active", idx === activeIdx));
+      }
+
+      function drawAll(t) {
+        currentTime = clamp(t, 0, DURATION);
+        renderFrame(ctx, currentTime);
+        if (recordOverlay.classList.contains("open")) {
+          renderFrame(overlayCtx, currentTime);
+        }
+        timeSlider.value = currentTime.toFixed(2);
+        timeNow.textContent = currentTime.toFixed(1) + "s";
+        syncScenePills(currentTime);
+      }
+
+      function stopPlay() {
+        isPlaying = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        playBtn.textContent = "▶ 15秒プレビュー再生";
+      }
+
+      function startPlay(fromZero, onFinish) {
+        stopPlay();
+        if (fromZero) currentTime = 0;
+        isPlaying = true;
+        playBtn.textContent = "⏸ 一時停止";
+        lastTs = performance.now();
+
+        function step(now) {
+          if (!isPlaying) return;
+          const dt = (now - lastTs) / 1000;
+          lastTs = now;
+          const next = currentTime + dt;
+          if (next >= DURATION) {
+            drawAll(DURATION);
+            stopPlay();
+            if (typeof onFinish === "function") onFinish();
+            return;
+          }
+          drawAll(next);
+          rafId = requestAnimationFrame(step);
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      function populateFields() {
+        fields.badge.value = state.badge;
+        fields.url.value = state.url;
+        fields.hook.value = state.hook;
+        fields.cond1.value = state.cond1;
+        fields.cond2.value = state.cond2;
+        fields.cond3.value = state.cond3;
+        fields.amount.value = state.amount;
+        fields.amountSub.value = state.amountSub;
+        fields.metric.value = state.metric;
+        fields.comment.value = state.comment;
+        openToolLink.href = state.fullUrl || "https://moyahodoku.com/";
+      }
+
+      function updateCopyBox() {
+        let text = "";
+        if (activeTab === "x") text = state.xText;
+        else if (activeTab === "video") text = state.videoCaption;
+        else if (activeTab === "script") text = state.script;
+        else text = state.geminiPrompt;
+        copyContent.textContent = text;
+      }
+
+      function renderPresets() {
+        presetGrid.innerHTML = "";
+        PRESETS.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "preset-btn" + (p.id === currentPreset.id ? " active" : "");
+          btn.innerHTML = `
+            <span class="preset-tag">${idx + 1}. ${p.tag}</span>
+            <span class="preset-name">${p.name}</span>
+            <span class="preset-amount">${p.amountPrefix} ${p.amount}${p.amountUnit}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (isExporting) return;
+            stopPlay();
+            currentPreset = p;
+            state = { ...p };
+            renderPresets();
+            populateFields();
+            updateCopyBox();
+            drawAll(9.2);
+            statusNote.textContent = `「${p.name}」を読み込みました。再生または保存を押してください。`;
+          });
+          presetGrid.appendChild(btn);
+        });
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      // 入力変更を即反映
+      Object.entries(fields).forEach(([key, el]) => {
+        el.addEventListener("input", () => {
+          state[key] = key === "amount" ? (el.value || "0") : el.value;
+          drawAll(currentTime);
+        });
+      });
+
+      timeSlider.addEventListener("input", () => {
+        if (isExporting) return;
+        stopPlay();
+        drawAll(parseFloat(timeSlider.value));
+      });
+
+      document.querySelectorAll(".scene-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          if (isExporting) return;
+          stopPlay();
+          drawAll(parseFloat(pill.dataset.jump));
+        });
+      });
+
+      playBtn.addEventListener("click", () => {
+        if (isExporting) return;
+        if (isPlaying) {
+          stopPlay();
+        } else {
+          startPlay(currentTime >= DURATION - 0.1 || currentTime === 9.2);
+        }
+      });
+
+      // PNG保存（結果フレーム9.2sを描画して即保存）
+      exportPngBtn.addEventListener("click", () => {
+        if (isExporting) return;
+        stopPlay();
+        drawAll(9.2);
+        const link = document.createElement("a");
+        link.download = `moyahodoku-${state.id || "promo"}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        statusNote.textContent = "結果カード画像（PNG）を保存しました。X・Threadsにそのまま添付できます！";
+        showToast("PNG画像を保存しました！");
+      });
+
+      // 動画ファイル作成・保存（MediaRecorder）
+      exportVideoBtn.addEventListener("click", async () => {
+        if (isExporting) return;
+        stopPlay();
+
+        if (typeof MediaRecorder === "undefined" || typeof canvas.captureStream !== "function") {
+          statusNote.textContent = "お使いのブラウザは直接書き出し非対応です。「📱 iPhone画面収録用フル表示」をご利用ください。";
+          return;
+        }
+
+        const mimeCandidates = [
+          "video/mp4;codecs=avc1",
+          "video/mp4",
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm"
+        ];
+        const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+
+        isExporting = true;
+        exportVideoBtn.disabled = true;
+        playBtn.disabled = true;
+        exportPngBtn.disabled = true;
+        exportVideoBtn.textContent = "⏳ 15秒動画を録画中…（そのままお待ちください）";
+
+        try {
+          const stream = canvas.captureStream(30);
+          const chunks = [];
+          const recorder = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 }) : new MediaRecorder(stream);
+
+          recorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = resolve;
+          });
+
+          drawAll(0);
+          recorder.start(200);
+
+          const startMs = performance.now();
+          await new Promise((resolve) => {
+            function tick(now) {
+              const elapsed = (now - startMs) / 1000;
+              if (elapsed >= DURATION) {
+                drawAll(DURATION);
+                resolve();
+                return;
+              }
+              drawAll(elapsed);
+              const pct = Math.min(99, Math.round((elapsed / DURATION) * 100));
+              statusNote.textContent = `動画を作成しています… ${pct}%（${elapsed.toFixed(1)}秒 / 15.0秒）`;
+              requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+
+          recorder.stop();
+          await donePromise;
+
+          const ext = (recorder.mimeType || mimeType).includes("mp4") ? "mp4" : "webm";
+          const blob = new Blob(chunks, { type: recorder.mimeType || mimeType || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `moyahodoku-${state.id || "promo"}-15s.${ext}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+          statusNote.textContent = `動画ファイル（.${ext}）を保存しました！TikTok・YouTubeショート・リールへ投稿できます。`;
+          showToast("15秒動画を保存しました！");
+        } catch (err) {
+          statusNote.textContent = "直接保存に失敗しました。「📱 iPhone画面収録用フル表示」で録画をお試しください。";
+        } finally {
+          isExporting = false;
+          exportVideoBtn.disabled = false;
+          playBtn.disabled = false;
+          exportPngBtn.disabled = false;
+          exportVideoBtn.textContent = "🎬 動画ファイルを作成・保存（15秒）";
+        }
+      });
+
+      // iPhone画面収録モード
+      let countdownTimer = null;
+      iphoneModeBtn.addEventListener("click", () => {
+        if (isExporting) return;
+        stopPlay();
+        recordOverlay.classList.add("open");
+        recordOverlay.setAttribute("aria-hidden", "false");
+        overlayControls.classList.remove("hidden-during-rec");
+        countdownBadge.classList.remove("show");
+        drawAll(0);
+      });
+
+      overlayStartBtn.addEventListener("click", () => {
+        stopPlay();
+        clearInterval(countdownTimer);
+        overlayControls.classList.add("hidden-during-rec");
+        countdownBadge.classList.add("show");
+        let sec = 3;
+        countdownNum.textContent = String(sec);
+        drawAll(0);
+
+        countdownTimer = setInterval(() => {
+          sec -= 1;
+          if (sec <= 0) {
+            clearInterval(countdownTimer);
+            countdownBadge.classList.remove("show");
+            startPlay(true, () => {
+              setTimeout(() => {
+                overlayControls.classList.remove("hidden-during-rec");
+              }, 700);
+            });
+          } else {
+            countdownNum.textContent = String(sec);
+          }
+        }, 1000);
+      });
+
+      overlayCloseBtn.addEventListener("click", () => {
+        clearInterval(countdownTimer);
+        stopPlay();
+        countdownBadge.classList.remove("show");
+        overlayControls.classList.remove("hidden-during-rec");
+        recordOverlay.classList.remove("open");
+        recordOverlay.setAttribute("aria-hidden", "true");
+        drawAll(9.2);
+      });
+
+      // タブ切替
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          updateCopyBox();
+        });
+      });
+
+      // コピー
+      copyBtn.addEventListener("click", async () => {
+        const text = copyContent.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("コピーしました！");
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("コピーしました！");
+        }
+      });
+
+      // 初期描画（フォント読み込み完了後にも再描画）
+      renderPresets();
+      populateFields();
+      updateCopyBox();
+      drawAll(9.2);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => drawAll(currentTime));
+      }
+    })();
+  </script>
+</body>
+</html>
