@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#2c5f8a"/>
-  <!-- 絡まったモヤがほどけて1本の線になるイメージ（小サイズでも視認できる太さ・高コントラスト） -->
-  <path d="M12 43C12 31 22 25 25 33C28 41 18 45 17 37C16 28 24 20 32 25" fill="none" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M31 34C36 26 43 21 50 21" fill="none" stroke="#ff8a50" stroke-width="6.4" stroke-linecap="round"/>
-  <circle cx="50" cy="21" r="5.4" fill="#ff8a50"/>
+  <rect width="64" height="64" rx="14" fill="#0a7f89"/>
+  <!-- 「モ」を図形で描画（フォント非依存・小サイズでも読める太さ） -->
+  <g fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 25H44"/>
+    <path d="M16 35H44"/>
+    <path d="M30 14V42C30 48 36 49 46 46"/>
+  </g>
+  <circle cx="52" cy="13" r="7" fill="#ff8a30"/>
 </svg>
