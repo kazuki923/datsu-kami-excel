@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>製造・町工場の紙・FAX削減とツール選び｜モヤほどく</title>
+  <meta name="description" content="FAX注文書・紙の図面・作業日報・Excel在庫集計に追われる製造業・町工場向けに、規模別の直し方3タイプと費用相場、現場で定着しない失敗パターンの防ぎ方を分かりやすくまとめました。" />
+  <link rel="canonical" href="https://moyahodoku.com/guide/manufacturing-dx/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="製造・町工場の紙・FAX削減とツール選び｜モヤほどく" />
+  <meta property="og:description" content="FAX受注・紙図面・作業日報の負担を減らす製造業・町工場向けの3つの直し方と費用相場、現場定着のコツを整理。" />
+  <meta property="og:url" content="https://moyahodoku.com/guide/manufacturing-dx/" />
+  <meta property="og:site_name" content="モヤほどく" />
+  <meta property="og:image" content="https://moyahodoku.com/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="製造・町工場の紙・FAX削減とツール選び｜モヤほどく" />
+  <meta name="twitter:description" content="FAX受注・紙図面・作業日報の負担を減らす製造業・町工場向けの直し方3タイプと費用相場。" />
+  <meta name="twitter:image" content="https://moyahodoku.com/ogp.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "製造・町工場の紙・FAX削減とツール選び｜受発注・日報・図面の直し方",
+        "description": "FAX注文書・紙の図面・手書き作業日報・Excel在庫管理に追われる中小製造業・町工場向けに、規模別の直し方3タイプと費用相場、現場で失敗しない進め方を解説。",
+        "url": "https://moyahodoku.com/guide/manufacturing-dx/",
+        "inLanguage": "ja",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@type": "Organization",
+          "name": "モヤほどく 運営事務局",
+          "url": "https://moyahodoku.com/about"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "モヤほどく 運営事務局",
+          "url": "https://moyahodoku.com/about"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
+          { "@type": "ListItem", "position": 2, "name": "稟議・DX解説ガイド", "item": "https://moyahodoku.com/guide/" },
+          { "@type": "ListItem", "position": 3, "name": "製造・町工場の紙・FAX削減とツール選び", "item": "https://moyahodoku.com/guide/manufacturing-dx/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "取引先がFAX注文書をやめられない場合でもペーパーレス化できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。取引先の送り方はFAXのまま、自社側だけクラウドFAXを導入すれば、注文書や図面がそのままPDFでパソコン・スマホに届きます。紙の紛失や事務所へ戻って確認する手間を減らせます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "油や粉じんのある工場現場ではタブレット入力が難しいのですが？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最初から加工ライン全員にタブレット入力を配る必要はありません。まずは事務所側のFAX受信・図面検索・受注Excel転記の削減から進め、現場側はバーコード読取や工程完了ボタンだけなど最小限の操作から試すのが現実的です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "過去の紙図面がキャビネットに大量に溜まっています。自社でスキャンすべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "普段使わない過去図面まで自社社員がスキャンすると膨大な人件費がかかります。リピート注文の多い図面だけ優先してデータ化するか、まとめてスキャニング代行へ外注する方が短期間かつ低コストで済みやすいです。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/tailwind.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/responsive.css" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4fbfa;
+      color: #1e2f41;
+      overflow-x: clip;
+    }
+    h1, h2, h3 {
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body class="text-[#1e2f41] antialiased flex flex-col min-h-screen">
+  <div class="sticky top-0 z-40 bg-[#f4fbfa]/95 backdrop-blur-md border-b border-[#d3e9e6] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
+    ※本サイトにはプロモーション（広告）が含まれます
+  </div>
+
+  <header class="bg-[#0a7f89] text-white py-4 px-4 shadow-md">
+    <div class="mh-sim-shell mx-auto flex items-center justify-between gap-2">
+      <a href="../../" class="inline-flex items-center gap-2 font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8f7f5" stroke="#cfe5e2" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#0a7f89" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline"><span>モヤほどく</span><span class="ml-2 text-[11px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
+      <a href="../" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← 解説ガイド一覧</a>
+    </div>
+  </header>
+
+  <main class="flex-1 mh-sim-shell w-full mx-auto px-4 py-8 space-y-6">
+    <!-- 導入 -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-3">
+      <div class="inline-block bg-[#e8f7f5] text-[#0a7f89] text-xs font-black px-2.5 py-1 rounded">製造・町工場向けDXガイド</div>
+      <h1 class="text-2xl sm:text-3xl font-black text-[#1e2f41] leading-tight">
+        <span class="inline-block">製造・町工場の紙・FAX削減と</span><span class="inline-block">ツール選び</span>
+      </h1>
+      <p class="text-sm text-[#4a5a6b] leading-relaxed">
+        毎日届くFAX注文書の手入力、キャビネットから過去図面を探す時間、現場の手書き作業日報やExcel在庫表の集計に追われていませんか？このページでは、中小の製造業・町工場が無理なく手作業を減らすための<strong>3つの直し方と費用相場・現場で失敗しないコツ</strong>を中立にまとめました。
+      </p>
+      <div class="pt-1 flex flex-wrap gap-2">
+        <a href="../../manufacturing/" class="inline-flex items-center gap-1 bg-[#c8643c] hover:bg-[#b05430] text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+          まず製造・町工場シミュレーターで30秒試算 →
+        </a>
+        <a href="../zero-yen-dx/" class="inline-flex items-center gap-1 bg-[#e8f7f5] hover:bg-[#dfe9f2] text-[#0a7f89] text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition-colors">
+          お金をかけない0円DXから見る →
+        </a>
+      </div>
+    </section>
+
+    <!-- 1. 製造・町工場でムダが溜まりやすい3大作業 -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">1. 製造・町工場でムダが溜まりやすい<span class="inline-block">「3大アナログ作業」</span></h2>
+      <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">多品種少量・短納期になるほど、加工時間よりも「探す・転記する・確認する」事務時間が利益を圧迫します。まずは一番重い1か所を特定しましょう。</p>
+      <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-1.5">
+          <div class="font-black text-[#0a7f89]">① FAX受注・図面探し</div>
+          <p class="text-[#2f4257] leading-relaxed">取引先からのFAX注文書を紙で回し、リピート品の過去図面や見積控えをファイル棚から毎回探している状態。</p>
+        </div>
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-1.5">
+          <div class="font-black text-[#0a7f89]">② 手書き日報・工程確認</div>
+          <p class="text-[#2f4257] leading-relaxed">紙の作業日報や加工指示書を事務員がExcelへ転記しており、「今どの工程まで進んでいるか」を工場へ歩いて確認している状態。</p>
+        </div>
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-1.5">
+          <div class="font-black text-[#0a7f89]">③ 在庫集計・検査帳票</div>
+          <p class="text-[#2f4257] leading-relaxed">材料在庫や出荷数、検査成績書を紙とExcelで別々に管理しており、棚卸しや納品前の書類作成に残業が集中している状態。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 規模・状況別の直し方3タイプ -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">2. 規模・状況別の「直し方」3タイプと費用相場</h2>
+      <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">最初から数百万円の生産管理システムを入れると失敗しがちです。工場の規模と独自工程に合わせて次の3タイプから選ぶのが堅実です。</p>
+
+      <div class="grid grid-cols-1 gap-3.5">
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">タイプA｜FAX受信や過去図面の「紙を減らす」ことから単機能で始める</h3>
+            <span class="text-xs font-black text-[#0a7f89] bg-[#e8f7f5] px-2.5 py-1 rounded-md whitespace-nowrap">月額 数千円〜＋初期スキャン</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">クラウドFAXで注文書をPDF受信に変え、溜まった紙図面・検査成績書をデータ化しておく進め方です。現場の加工手順を変えずに「探す時間」と紛失リスクをすぐ減らせます。</p>
+          <p class="text-xs font-bold text-[#1e2f41]">向いている工場：<span class="font-medium text-[#4a5a6b]">3〜20名規模／まずは事務所のFAXと紙図面の山をスッキリさせたい</span></p>
+        </div>
+
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">タイプB｜受発注・工程・在庫を「自社仕様の小規模アプリ／開発」で整理</h3>
+            <span class="text-xs font-black text-[#0a7f89] bg-[#e8f7f5] px-2.5 py-1 rounded-md whitespace-nowrap">初期 30万〜300万円目安</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">既製の生産管理ソフトでは自社の加工工程や特殊単価に合わない場合に、ノーコードや小規模業務アプリ開発で「今使っているExcel台帳」をそのまま使いやすく置き換える方法です。</p>
+          <p class="text-xs font-bold text-[#1e2f41]">向いている工場：<span class="font-medium text-[#4a5a6b]">15〜80名規模／Excelファイルが限界に達し、工程進捗と原価を見える化したい</span></p>
+        </div>
+
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">タイプC｜日報集計・受注Excel入力・経理を「オンライン事務代行」へ任せる</h3>
+            <span class="text-xs font-black text-[#0a7f89] bg-[#e8f7f5] px-2.5 py-1 rounded-md whitespace-nowrap">月額 2万〜5万円台目安</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">事務員が1名しかおらず受注入力や請求処理がパンクしている場合に、定型データ入力や帳票整理だけを必要な時間分だけ外部のプロへ切り出す選択肢です。</p>
+          <p class="text-xs font-bold text-[#1e2f41]">向いている工場：<span class="font-medium text-[#4a5a6b]">事務員採用が難しい／社長や工場長が夜間に事務処理をしている</span></p>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-[#586b7e] leading-relaxed">
+        ※費用相場は中小製造業向けの一般的な目安レンジです。図面データ整備や並行運用の工数もあわせて比較してください（詳しくは<a href="../../data#cost-range" class="text-[#0a7f89] font-bold underline">導入アプローチ別の費用相場</a>）。
+      </p>
+    </section>
+
+    <!-- 3. 失敗パターン -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#c8643c] pl-3">3. 工場DXで起きやすい「3つの失敗パターン」と防ぎ方</h2>
+      <ol class="space-y-3 text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">
+        <li class="bg-[#fdf3ec] border border-[#e6cbb5] rounded-xl p-3.5">
+          <strong class="text-[#1e2f41] block mb-1">失敗①｜高額な汎用生産管理システムを入れたが、独自工程に合わず使われない</strong>
+          <span class="text-[#9c5132] font-bold">防ぎ方：</span>いきなり全部の工程を入れようとせず、「受注〜出荷」「図面管理」など一番困っている1領域だけからスモールスタートします。
+        </li>
+        <li class="bg-[#fdf3ec] border border-[#e6cbb5] rounded-xl p-3.5">
+          <strong class="text-[#1e2f41] block mb-1">失敗②｜図面や部品番号のファイル名ルールを決めずにデータ化し、探せなくなる</strong>
+          <span class="text-[#9c5132] font-bold">防ぎ方：</span>スキャンやPDF保存を始める前に「取引先名_図番_品名」のシンプルな命名ルールを1つだけ決めておくと検索が劇的に楽になります。
+        </li>
+        <li class="bg-[#fdf3ec] border border-[#e6cbb5] rounded-xl p-3.5">
+          <strong class="text-[#1e2f41] block mb-1">失敗③｜現場の声を聞かずにシステムを決め、入力が増えて紙日報に戻る</strong>
+          <span class="text-[#9c5132] font-bold">防ぎ方：</span>導入前に現場リーダー1〜2名に画面を見てもらい、「今より手が減るか」を確認しましょう。業者への確認項目は<a href="../#vendor-check" class="text-[#0a7f89] font-bold underline">質問チェックリスト6項目</a>が使えます。
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. 解決選択肢（PR） -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 id="guidePrHeading" class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">4. 自社に合う進め方を試算・確認する</h2>
+      <div id="guidePrContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- よくある質問（折りたたみ） -->
+    <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-3">
+      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">よくある質問</h2>
+      <details class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4">
+        <summary class="font-black text-xs sm:text-sm text-[#1e2f41] cursor-pointer flex items-center justify-between gap-2">
+          <span>Q. 取引先がFAX注文書をやめられない場合でもペーパーレス化できますか？</span>
+          <span class="text-[#0a7f89] shrink-0">＋</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">はい。取引先の送り方は変えず、自社側だけクラウドFAXを導入すれば、注文書や図面がPDFでパソコン・スマホに届きます。事務所へ戻って確認する手間や紛失リスクを減らせます。</p>
+      </details>
+      <details class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4">
+        <summary class="font-black text-xs sm:text-sm text-[#1e2f41] cursor-pointer flex items-center justify-between gap-2">
+          <span>Q. 油や粉じんのある現場でタブレット入力が続くか心配です。</span>
+          <span class="text-[#0a7f89] shrink-0">＋</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">最初は加工ラインを変えず、事務所側のFAX受信・図面検索・受注Excel転記の削減から進めるのが安全です。現場側は紙メモのまま事務代行へ入力を切り出す方法もあります。</p>
+      </details>
+      <details class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-4">
+        <summary class="font-black text-xs sm:text-sm text-[#1e2f41] cursor-pointer flex items-center justify-between gap-2">
+          <span>Q. 過去の紙図面が大量にあります。自社でスキャンすべきですか？</span>
+          <span class="text-[#0a7f89] shrink-0">＋</span>
+        </summary>
+        <p class="mt-2.5 text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">リピート注文の多い図面だけ優先してデータ化するか、まとめてスキャニング代行へ外注する方が社員の人件費を抑えられます。まずは<a href="../zero-yen-dx/" class="text-[#0a7f89] font-bold underline">0円DXの始め方</a>で不要な書類の棚卸しから行うのも効果的です。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="bg-[#0b3b40] text-[#7488a0] text-xs py-6 px-4 mt-8">
+    <div class="max-w-4xl mx-auto space-y-3 text-center">
+      <nav aria-label="フッターナビゲーション" class="space-y-2">
+        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../../" class="hover:text-white transition-colors">トップ</a> <a href="../../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
+        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../../analog-bleed-check/" class="hover:text-white transition-colors">請求書・宛名書きロス診断</a> <a href="../../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
+        <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">案内：</span><a href="../../cases/" class="hover:text-white transition-colors">モデルケース集</a> <a href="../" class="text-white font-bold">解説ガイド</a> <a href="../../data" class="hover:text-white transition-colors">統計データ一覧</a> <a href="../../faq" class="hover:text-white transition-colors">FAQ</a> <a href="../../media/" class="hover:text-white transition-colors">広告掲載</a> <a href="../../contact" class="hover:text-white transition-colors">お問い合わせ</a> <a href="../../about" class="hover:text-white transition-colors">運営者情報</a> <a href="../../privacy" class="hover:text-white transition-colors">プライバシーポリシー</a></div>
+      </nav>
+      <p class="text-[#586b7e] whitespace-nowrap">© 2026 モヤほどく（moyahodoku.com）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SOLUTIONS = [
+        {
+          id: "jfax",
+          enabled: true,
+          badgeLabel: "PR｜個人〜中小法人向け",
+          title: "FAX注文書・図面の送受信をスマホ・PCでペーパーレス化",
+          oneLineDesc: "工場のFAX機の前で紙を仕分けたり、外出先から事務所へ戻って確認したりする手間を減らしたい方向けです。メール感覚でFAXを受け取れます。",
+          microCopy: "工事不要・今すぐオンラインで確認できます",
+          ctaText: "クラウドFAXの詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※利用可能な市外局番・月額料金・最新条件は公式サイトでご確認ください。"
+        },
+        {
+          id: "fujikosan",
+          enabled: true,
+          badgeLabel: "PR｜事務丸投げ・人手不足対策",
+          title: "日報集計・Excel入力を必要な分だけオンライン外注",
+          oneLineDesc: "事務員を新規採用する前に、受注データ入力や請求・経理の定型作業だけを手放したい町工場・中小企業向けです。必要な時間だけ頼めます。",
+          microCopy: "まずは無料トライアルで対応範囲を試せます",
+          ctaText: "オンライン事務代行を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応業務の範囲・無料トライアル条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_scanning",
+          enabled: true,
+          badgeLabel: "PR｜法人向け・外注比較",
+          title: "紙の図面・検査成績書・帳票をまとめてデータ化代行",
+          oneLineDesc: "キャビネットに溜まった過去の図面や紙帳票を自社でスキャンする余裕がない法人向けです。条件に合うスキャニング代行会社を無料で一括比較できます。",
+          microCopy: "利用料無料・条件に合う代行会社を比較できます",
+          ctaText: "スキャニング代行を相談（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応エリアの詳細は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_app",
+          enabled: true,
+          badgeLabel: "PR｜法人向け・開発会社比較",
+          title: "自社の工程・受発注に合う業務アプリ開発会社を一括比較",
+          oneLineDesc: "既製の生産管理ソフトでは自社の工程や独自Excelに合わない法人向けです。要件・予算に合う開発会社の候補を無料で紹介してもらえます。",
+          microCopy: "利用料無料・要件に合う開発会社を比較できます",
+          ctaText: "業務アプリ開発を相談（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ323+87B1LM+2LHA+6A8XLE",
+          beaconUrl: "https://www19.a8.net/0.gif?a8mat=4BJ323+87B1LM+2LHA+6A8XLE",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応案件の詳細は公式サイトでご確認ください。"
+        }
+      ];
+
+      const container = document.getElementById("guidePrContainer");
+      const heading = document.getElementById("guidePrHeading");
+      const visible = SOLUTIONS.filter(function (s) { return s.enabled && s.url; });
+
+      if (visible.length && heading) {
+        heading.textContent = "4. 製造・町工場の事務負担を減らす選択肢（PR）";
+      }
+
+      visible.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "rounded-xl p-4 border border-[#d3e9e6] bg-[#f4fbfa] space-y-2.5";
+        const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+        const beaconHtml = item.beaconUrl ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />` : "";
+        const microHtml = item.microCopy ? `<p class="text-[11px] font-bold text-[#0a7f89] text-center">＼ ${item.microCopy} ／</p>` : "";
+        card.innerHTML = `
+          <span class="inline-block bg-[#0a7f89] text-white text-[11px] font-black px-2.5 py-0.5 rounded">${item.badgeLabel}</span>
+          <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">${item.oneLineDesc}</p>
+          <div class="space-y-1.5 pt-0.5">
+            ${microHtml}
+            <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition-colors whitespace-nowrap"><span>${item.ctaText}</span>${beaconHtml}</a>
+          </div>
+          <p class="text-[11px] text-[#586b7e] leading-snug">${item.defaultNote}</p>
+        `;
+        container.appendChild(card);
+      });
+
+      const nextBox = document.createElement("div");
+      nextBox.className = "bg-[#e8f7f5] border border-[#c8dedb] rounded-2xl p-4 sm:p-5 space-y-3";
+      nextBox.innerHTML = `
+        <p class="text-xs sm:text-sm font-bold text-[#1e2f41]">ツール検討や社内相談の前に、まずは自社の事務時間を数字にしておきましょう</p>
+        <div class="flex flex-wrap gap-2 text-xs font-black">
+          <a href="../../manufacturing/" class="inline-block bg-[#0a7f89] hover:bg-[#086a73] text-white px-4 py-2.5 rounded-xl transition-colors">製造・町工場シミュレーターで試算する →</a>
+          <a href="../#vendor-check" class="inline-block bg-[#ffffff] hover:bg-[#f4fbfa] border border-[#c8e0dd] text-[#0a7f89] px-4 py-2.5 rounded-xl transition-colors">業者へ聞く質問チェックリスト →</a>
+          <a href="../#share-templates" class="inline-block bg-[#ffffff] hover:bg-[#f4fbfa] border border-[#c8e0dd] text-[#0a7f89] px-4 py-2.5 rounded-xl transition-colors">社長・現場への相談文面をコピー →</a>
+        </div>
+      `;
+      container.appendChild(nextBox);
+    })();
+  </script>
+</body>
+</html>

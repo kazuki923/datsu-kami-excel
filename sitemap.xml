@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://moyahodoku.com/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
   <url><loc>https://moyahodoku.com/construction/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://moyahodoku.com/logistics/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/logistics/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://moyahodoku.com/data</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/cases/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/guide/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
@@ -10,15 +10,21 @@
   <url><loc>https://moyahodoku.com/guide/overtime-tools/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/guide/zero-yen-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/guide/construction-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/logistics-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/accounting-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/retail-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/manufacturing-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/care-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://moyahodoku.com/guide/realestate-dx/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/faq</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://moyahodoku.com/accounting/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://moyahodoku.com/manufacturing/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/accounting/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/manufacturing/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://moyahodoku.com/overtime/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://moyahodoku.com/analog-bleed-check/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://moyahodoku.com/tenka/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://moyahodoku.com/care/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://moyahodoku.com/realestate/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
-  <url><loc>https://moyahodoku.com/retail/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/care/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/realestate/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://moyahodoku.com/retail/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://moyahodoku.com/media/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://moyahodoku.com/about</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://moyahodoku.com/contact</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>

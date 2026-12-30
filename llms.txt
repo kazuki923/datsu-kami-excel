@@ -50,6 +50,18 @@
   - ツール導入前に「やめる」だけの0円改善3選・無料フォームやLINE等での試し方4パターン・有料ツールへ移る見極めライン
 - [建設業の紙・Excel削減とツール選び](https://moyahodoku.com/guide/construction-dx/)
   - 紙日報・Excel見積・グリーンサイト等の二重入力を減らす3タイプと費用相場・現場定着のコツ
+- [運送・物流の紙・FAX削減とツール選び](https://moyahodoku.com/guide/logistics-dx/)
+  - FAX配車・手書き点呼・運賃請求書の負担を減らす3タイプと費用相場・現場定着のコツ
+- [経理・事務の紙・Excel削減とツール選び](https://moyahodoku.com/guide/accounting-dx/)
+  - 紙請求書・経費精算・給与計算・電帳法対応の負担を減らす3タイプと費用相場
+- [飲食・小売のレジ締め削減とツール選び](https://moyahodoku.com/guide/retail-dx/)
+  - レジ締め・キャッシュレス決済・シフト作成・仕入れ整理の3タイプと費用相場
+- [製造・町工場の紙・FAX削減とツール選び](https://moyahodoku.com/guide/manufacturing-dx/)
+  - FAX注文書・紙図面・作業日報・在庫集計の負担を減らす3タイプと費用相場
+- [介護・医療の紙・FAX削減とツール選び](https://moyahodoku.com/guide/care-dx/)
+  - ケアマネ・病院とのFAX連絡・記録転記・電話取次ぎの負担を減らす3タイプと費用相場
+- [不動産管理の紙・FAX削減とツール選び](https://moyahodoku.com/guide/realestate-dx/)
+  - 賃貸契約・更新郵送・仲介FAX・物件台帳の負担を減らす3タイプと費用相場
 - [よくある質問（FAQ）](https://moyahodoku.com/faq)
 
 ## 各業界別シミュレーター（各20業態プリセット・A4印刷・URL共有対応）
