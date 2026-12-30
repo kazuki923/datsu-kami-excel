@@ -62,14 +62,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f3f8fc;
       color: #1e2f41;
       overflow-x: clip;
     }
-    section[id] {
-      scroll-margin-top: 44px;
+    section[id],
+    nav[id] {
+      scroll-margin-top: 52px;
+    }
+    details.mh-acc > summary {
+      list-style: none;
+    }
+    details.mh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.mh-acc > summary .mh-acc-chevron {
+      transition: transform 0.2s ease;
+    }
+    details.mh-acc[open] > summary .mh-acc-chevron {
+      transform: rotate(180deg);
+    }
+    details.mh-acc > summary .mh-acc-label-close {
+      display: none;
+    }
+    details.mh-acc[open] > summary .mh-acc-label-close {
+      display: inline;
+    }
+    details.mh-acc[open] > summary .mh-acc-label-open {
+      display: none;
+    }
+    @media print {
+      #floatingTocBtn {
+        display: none !important;
+      }
     }
   </style>
   <script src="/assets/analytics.js" defer></script>
@@ -106,28 +136,57 @@
     </section>
 
     <!-- 目次 -->
-    <nav aria-label="目次" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 shadow-sm">
-      <h2 class="flex items-center gap-1.5 text-xs font-black text-[#586b7e] uppercase tracking-wider mb-2.5">
-        <svg class="w-3.5 h-3.5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="8" y1="6" x2="21" y2="6"/>
-          <line x1="8" y1="12" x2="21" y2="12"/>
-          <line x1="8" y1="18" x2="21" y2="18"/>
-          <line x1="3" y1="6" x2="3.01" y2="6"/>
-          <line x1="3" y1="12" x2="3.01" y2="12"/>
-          <line x1="3" y1="18" x2="3.01" y2="18"/>
-        </svg>
-        <span>このページの目次</span>
-      </h2>
-      <ol class="space-y-1.5 text-sm font-bold text-[#2c5f8a]">
-        <li><a href="#ringi" class="hover:underline">1. 社内稟議を通すための3ステップ</a></li>
-        <li><a href="#cost" class="hover:underline">2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</a></li>
-        <li><a href="#tips" class="hover:underline">3. 現場に定着させるDXの進め方</a></li>
-        <li><a href="#subsidy" class="hover:underline">4. 補助金・助成金の「うちは使える？」早わかり</a></li>
-        <li><a href="#vendor-check" class="hover:underline">5. 無料お試し・業者に聞く前の「質問チェックリスト」</a></li>
-        <li><a href="#share-templates" class="hover:underline">6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方）</a></li>
-        <li><a href="#simulators" class="hover:underline">7. まずは自社の数字を試算する（業界別）</a></li>
-      </ol>
-      <div class="mt-4 pt-3.5 border-t border-[#d9e4ef]">
+    <nav id="toc" aria-label="目次" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-1.5 text-xs font-black text-[#586b7e] tracking-wider">
+          <svg class="w-4 h-4 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          <span>読みたいところから開く（目次）</span>
+        </h2>
+        <div class="flex items-center gap-1.5 text-[11px] font-black">
+          <button type="button" id="guideExpandAll" class="px-2.5 py-1 rounded-lg bg-[#eef3f7] hover:bg-[#dce8f2] text-[#2c5f8a] border border-[#cddae5] transition-colors cursor-pointer whitespace-nowrap">すべて開く</button>
+          <button type="button" id="guideCollapseAll" class="px-2.5 py-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] border border-[#d9e4ef] transition-colors cursor-pointer whitespace-nowrap">すべて閉じる</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs font-black">
+        <a href="#ringi" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">01</span>
+          <span class="leading-snug">稟議の3ステップ</span>
+        </a>
+        <a href="#cost" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">02</span>
+          <span class="leading-snug">費用相場と隠れコスト</span>
+        </a>
+        <a href="#tips" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">03</span>
+          <span class="leading-snug">定着させる進め方</span>
+        </a>
+        <a href="#subsidy" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">04</span>
+          <span class="leading-snug">補助金・助成金</span>
+        </a>
+        <a href="#vendor-check" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">05</span>
+          <span class="leading-snug">業者への質問6項目</span>
+        </a>
+        <a href="#share-templates" class="guide-toc-btn flex flex-col justify-center min-h-[52px] bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#1e2f41] transition-colors">
+          <span class="text-[11px] text-[#2c5f8a]">06</span>
+          <span class="leading-snug">コピペ文面・返し方</span>
+        </a>
+        <a href="#simulators" class="guide-toc-btn col-span-2 sm:col-span-1 lg:col-span-2 flex flex-col justify-center min-h-[52px] bg-[#eef3f7] hover:bg-[#dce8f2] border border-[#cddae5] hover:border-[#2c5f8a] rounded-xl px-3 py-2 text-[#2c5f8a] transition-colors">
+          <span class="text-[11px] text-[#c8643c]">07｜試算ツール</span>
+          <span class="leading-snug">まずは自社の数字を試算する →</span>
+        </a>
+      </div>
+
+      <div class="pt-3.5 border-t border-[#d9e4ef]">
         <p class="text-xs font-black text-[#4a5a6b] mb-2">テーマ別の比較・選び方ガイド</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <a href="invoice-dx/" class="block bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#d9e4ef] rounded-xl p-3 transition-colors">
@@ -151,285 +210,367 @@
     </nav>
 
     <!-- 1. 稟議を通す3ステップ -->
-    <section id="ringi" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
-        <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <path d="M14 2v6h6"/>
-          <path d="m9 15 2 2 4-4"/>
-        </svg>
-        <span>1. 社内稟議を通すための3ステップ</span>
-      </h2>
-      <div class="space-y-3 text-sm text-[#2f4257] leading-relaxed">
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
-          <h3 class="font-black text-[#1e2f41] mb-1">STEP 1｜「感覚」ではなく「時間と金額の3シナリオ」で共有する</h3>
-          <p>「毎日大変だから導入したい」だけでは優先度が伝わりにくくなります。関わる人数・1日の作業時間・月末処理時間を整理し、単一値ではなく<strong>保守的（生産性換算率50%）／標準／楽観</strong>のレンジで共有すると、過剰見積もりを疑われにくくなります。</p>
+    <section id="ringi" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc" open>
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <h2 class="flex items-center gap-2 text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+              <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="m9 15 2 2 4-4"/>
+              </svg>
+              <span>1. 社内稟議を通すための3ステップ</span>
+            </h2>
+            <p class="text-xs text-[#586b7e] pl-4">「感覚」ではなく控えめな数字で、小さく試す許可を取るコツ</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7] space-y-3 text-sm text-[#2f4257] leading-relaxed">
+          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
+            <h3 class="font-black text-[#1e2f41] mb-1">STEP 1｜「感覚」ではなく「時間と金額の3シナリオ」で共有する</h3>
+            <p>「毎日大変だから導入したい」だけでは優先度が伝わりにくくなります。関わる人数・1日の作業時間・月末処理時間を整理し、単一値ではなく<strong>保守的（生産性換算率50%）／標準／楽観</strong>のレンジで共有すると、過剰見積もりを疑われにくくなります。</p>
+          </div>
+          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
+            <h3 class="font-black text-[#1e2f41] mb-1">STEP 2｜「現金削減」と「時間再配分」を混同しない</h3>
+            <p>月給制・固定残業代制の場合、作業時間が減っても即座に現金支出（固定費）が減るわけではありません。稟議書では「60時間超残業（1.50倍）の抑制」「上限規制の遵守」「請求漏れ・ミス防止」「本来の営業・現場管理への時間再配分」といった現実的な期待効果として説明するのが効果的です。</p>
+          </div>
+          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
+            <h3 class="font-black text-[#1e2f41] mb-1">STEP 3｜確認・例外工数と初期負荷を含め、小さく比較検証する</h3>
+            <p>AI-OCRや自動化ツールを入れても誤読確認・例外処理（例：月2時間増・1件2分）は残り、導入初期はデータ移行・整備（全工数の30〜40%を占める場合あり）や二重運用で負荷が一時的に増えます。単月回収や100%削減を前提にせず、まずは「1〜2業務での無料トライアル・資料比較の許可」から取りましょう。</p>
+          </div>
         </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
-          <h3 class="font-black text-[#1e2f41] mb-1">STEP 2｜「現金削減」と「時間再配分」を混同しない</h3>
-          <p>月給制・固定残業代制の場合、作業時間が減っても即座に現金支出（固定費）が減るわけではありません。稟議書では「60時間超残業（1.50倍）の抑制」「上限規制の遵守」「請求漏れ・ミス防止」「本来の営業・現場管理への時間再配分」といった現実的な期待効果として説明するのが効果的です。</p>
-        </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4">
-          <h3 class="font-black text-[#1e2f41] mb-1">STEP 3｜確認・例外工数と初期負荷を含め、小さく比較検証する</h3>
-          <p>AI-OCRや自動化ツールを入れても誤読確認・例外処理（例：月2時間増・1件2分）は残り、導入初期はデータ移行・整備（全工数の30〜40%を占める場合あり）や二重運用で負荷が一時的に増えます。単月回収や100%削減を前提にせず、まずは「1〜2業務での無料トライアル・資料比較の許可」から取りましょう。</p>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- 2. 導入アプローチ別の費用相場 -->
-    <section id="cost" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
-        <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M9 10h6"/>
-          <path d="M9 14h6"/>
-          <path d="M12 10v7"/>
-          <path d="m9 7 3 3 3-3"/>
-        </svg>
-        <span>2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</span>
-      </h2>
-      <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        特定製品に依存しない、中小企業向けクラウド業務システム一般の費用レンジです。保守的シナリオの年間改善余地と見合う投資規模から選ぶのが鉄則です。
-      </p>
-      <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <div class="font-black text-[#1e2f41]">既製クラウドSaaS（勤怠・会計等）</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>0〜10万円程度（設定代行込 0〜30万円）</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>約300〜3,000円/人（会計系 1,000円〜5万円）</div>
+    <section id="cost" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc">
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <h2 class="flex items-center gap-2 text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+              <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9 10h6"/>
+                <path d="M9 14h6"/>
+                <path d="M12 10v7"/>
+                <path d="m9 7 3 3 3-3"/>
+              </svg>
+              <span>2. 導入アプローチ別の費用相場と見落としやすい隠れコスト</span>
+            </h2>
+            <p class="text-xs text-[#586b7e] pl-4">月300円〜の市販クラウドから自社開発まで、4パターンの目安</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7] space-y-4">
+          <p class="text-sm text-[#4a5a6b] leading-relaxed">
+            特定製品に依存しない、中小企業向けクラウド業務システム一般の費用レンジです。保守的シナリオの年間改善余地と見合う投資規模から選ぶのが鉄則です。
+          </p>
+          <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <div class="font-black text-[#1e2f41]">既製クラウドSaaS（勤怠・会計等）</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>0〜10万円程度（設定代行込 0〜30万円）</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>約300〜3,000円/人（会計系 1,000円〜5万円）</div>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <div class="font-black text-[#1e2f41]">ノーコード／小規模Webアプリ化</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>10〜80万円程度（自動化15〜50万 / Webアプリ30万〜）</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>数千円〜5万円程度（保守・実費）</div>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <div class="font-black text-[#1e2f41]">パッケージ＋開発／小〜中規模開発</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>50〜300万円（中規模 300〜1,000万円 / 中央値約184万円）</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">保守：</span>開発費の年10〜20%程度</div>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <div class="font-black text-[#1e2f41]">基幹システム（ERP）・フルスクラッチ</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>100〜1,000万円以上（大規模 1,000〜2,000万円超）</div>
+              <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>数万〜数十万円（保守・運用）</div>
+            </div>
+          </div>
+          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-3.5 text-xs text-[#2f4257] leading-relaxed">
+            <strong class="text-[#2c5f8a]">見積書に出にくい隠れコストに注意：</strong>表記ゆれ・重複整理を含むデータ移行、要件整理、社内マニュアル整備・教育、定着支援・並行運用の社内工数、さらに初年度割引終了後の2年目以降のランニングコスト増も事前に見積もっておきましょう。
+          </div>
         </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <div class="font-black text-[#1e2f41]">ノーコード／小規模Webアプリ化</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>10〜80万円程度（自動化15〜50万 / Webアプリ30万〜）</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>数千円〜5万円程度（保守・実費）</div>
-        </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <div class="font-black text-[#1e2f41]">パッケージ＋開発／小〜中規模開発</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>50〜300万円（中規模 300〜1,000万円 / 中央値約184万円）</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">保守：</span>開発費の年10〜20%程度</div>
-        </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <div class="font-black text-[#1e2f41]">基幹システム（ERP）・フルスクラッチ</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">初期：</span>100〜1,000万円以上（大規模 1,000〜2,000万円超）</div>
-          <div class="text-[#2f4257]"><span class="font-bold text-[#2c5f8a]">月額：</span>数万〜数十万円（保守・運用）</div>
-        </div>
-      </div>
-      <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-3.5 text-xs text-[#2f4257] leading-relaxed">
-        <strong class="text-[#2c5f8a]">見積書に出にくい隠れコストに注意：</strong>表記ゆれ・重複整理を含むデータ移行、要件整理、社内マニュアル整備・教育、定着支援・並行運用の社内工数、さらに初年度割引終了後の2年目以降のランニングコスト増も事前に見積もっておきましょう。
-      </div>
+      </details>
     </section>
 
     <!-- 3. 現場に定着させるコツ -->
-    <section id="tips" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
-        <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-        <span>3. 現場に定着させるDXの進め方</span>
-      </h2>
-      <ul class="space-y-2.5 text-sm text-[#2f4257] leading-relaxed list-disc pl-5">
-        <li><strong class="text-[#1e2f41]">一番面倒な「転記・集計」1つだけに絞る：</strong>最初から日報・見積・請求・勤怠をまとめて入れ替えようとすると現場が混乱します。最も負担が大きい1業務から着手します。</li>
-        <li><strong class="text-[#1e2f41]">スマホで完結するか・入力項目が少ないかを見る：</strong>現場スタッフにとって操作が複雑なツールは使われなくなりがちです。無料期間中に「実際に使う人」に触ってもらいましょう。</li>
-        <li><strong class="text-[#1e2f41]">「紙をやめる日」を先に決めず、短い並行運用で不安を減らす：</strong>トラブル時に戻れる安心感を用意しつつ、一定期間で二重入力を解消するスケジュールを共有します。</li>
-        <li><strong class="text-[#1e2f41]">自力運用が難しい場合は「一部外注」も選択肢に：</strong>社内にIT担当がいない場合は、ツール導入だけでなく定型事務・書類作成の代行を組み合わせる方法も有効です。</li>
-      </ul>
+    <section id="tips" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc">
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <h2 class="flex items-center gap-2 text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+              <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>3. 現場に定着させるDXの進め方</span>
+            </h2>
+            <p class="text-xs text-[#586b7e] pl-4">「一番つらい1業務だけ」「スマホ完結」で失敗を防ぐ4つのコツ</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7]">
+          <ul class="space-y-2.5 text-sm text-[#2f4257] leading-relaxed list-disc pl-5">
+            <li><strong class="text-[#1e2f41]">一番面倒な「転記・集計」1つだけに絞る：</strong>最初から日報・見積・請求・勤怠をまとめて入れ替えようとすると現場が混乱します。最も負担が大きい1業務から着手します。</li>
+            <li><strong class="text-[#1e2f41]">スマホで完結するか・入力項目が少ないかを見る：</strong>現場スタッフにとって操作が複雑なツールは使われなくなりがちです。無料期間中に「実際に使う人」に触ってもらいましょう。</li>
+            <li><strong class="text-[#1e2f41]">「紙をやめる日」を先に決めず、短い並行運用で不安を減らす：</strong>トラブル時に戻れる安心感を用意しつつ、一定期間で二重入力を解消するスケジュールを共有します。</li>
+            <li><strong class="text-[#1e2f41]">自力運用が難しい場合は「一部外注」も選択肢に：</strong>社内にIT担当がいない場合は、ツール導入だけでなく定型事務・書類作成の代行を組み合わせる方法も有効です。</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <!-- 4. 補助金・助成金の「うちは使える？」早わかり -->
-    <section id="subsidy" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
-        <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 21h18"/>
-          <path d="M5 21V7l7-4 7 4v14"/>
-          <path d="M9 21v-4h6v4"/>
-        </svg>
-        <span>4. 補助金・助成金の「うちは使える？」早わかり</span>
-      </h2>
-      <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        ITツールや業務改善の費用負担を抑える手段として、国や自治体の補助金・助成金が使える場合があります。「うちも対象？」「いくらくらい戻る？」の目安を整理しました。
-      </p>
-
-      <!-- 対象になるかの3つの目安 -->
-      <div class="bg-[#eef3f7]/80 border border-[#cddae5] rounded-xl p-4 space-y-2">
-        <div class="text-xs sm:text-sm font-black text-[#2c5f8a]">まず確認したい「対象の目安」3つ</div>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-[#2f4257] list-disc pl-5 leading-relaxed">
-          <li><strong>中小企業・小規模事業者（個人事業主・一人親方を含む制度あり）：</strong>業種ごとに従業員数や資本金の基準があり、多くの中小企業が当てはまります。</li>
-          <li><strong>対象になる業務の例：</strong>会計・請求書・受発注・勤怠管理・シフト・電子帳簿保存・労務管理などの効率化。</li>
-          <li><strong>採択（許可）の「あと」に契約・購入する：</strong>すでに契約済み・支払い済みのツールは原則として対象外です。</li>
-        </ul>
-      </div>
-
-      <!-- 代表的な3つの制度 -->
-      <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">もっとも代表的</span>
-          <h3 class="font-black text-[#1e2f41]">IT導入補助金</h3>
-          <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4程度<span class="text-[11px] font-normal text-[#586b7e]">（枠により異なる）</span></p>
-          <p class="text-[#4a5a6b] leading-relaxed">会計・請求・受発注・決済などの登録済みITツールが対象。販売業者（支援事業者）と一緒に申請するのが一般的です。</p>
-        </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">賃上げ・残業対策</span>
-          <h3 class="font-black text-[#1e2f41]">業務改善・働き方改革の助成金</h3>
-          <p class="text-[#2c5f8a] font-bold">戻りの目安：3/4前後など<span class="text-[11px] font-normal text-[#586b7e]">（要件あり）</span></p>
-          <p class="text-[#4a5a6b] leading-relaxed">事業場内最低賃金の引き上げや残業削減の取り組みとあわせて、勤怠管理・労務効率化ツールの費用を支援する制度があります。</p>
-        </div>
-        <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-          <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">業種別・地元</span>
-          <h3 class="font-black text-[#1e2f41]">介護ICT支援・自治体のDX補助金</h3>
-          <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4など<span class="text-[11px] font-normal text-[#586b7e]">（地域差あり）</span></p>
-          <p class="text-[#4a5a6b] leading-relaxed">介護事業所のICT導入支援や、都道府県・市区町村独自のDX補助金、商工会議所の無料相談窓口が用意されている場合があります。</p>
-        </div>
-      </div>
-
-      <!-- 申請前に知っておきたい3つの注意点（開閉式） -->
-      <details class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl overflow-hidden">
-        <summary class="flex items-center justify-between gap-2 px-4 py-3 text-xs sm:text-sm font-black text-[#1e2f41] cursor-pointer select-none list-none">
-          <span>申請前に知っておきたい「3つの注意点（落とし穴）」を見る</span>
-          <span class="text-[#2c5f8a] font-black shrink-0">＋</span>
+    <section id="subsidy" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc">
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <h2 class="flex items-center gap-2 text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+              <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-4h6v4"/>
+              </svg>
+              <span>4. 補助金・助成金の「うちは使える？」早わかり</span>
+            </h2>
+            <p class="text-xs text-[#586b7e] pl-4">IT導入補助金など代表3制度の戻り目安と、申請前の落とし穴</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-[#d9e4ef] space-y-2.5 text-xs sm:text-sm text-[#2f4257] leading-relaxed">
-          <p><strong class="text-[#c8643c]">① 原則「先払い（あとで振り込み）」：</strong>最初に自社で全額を支払い、実績報告が終わってから数か月後に補助金が入ります。手元資金の余裕を確認しましょう。</p>
-          <p><strong class="text-[#c8643c]">② 許可が出る前の契約はNG：</strong>「交付決定」の前に申し込んだり支払ったりすると、あとから申請しても対象になりません。</p>
-          <p><strong class="text-[#c8643c]">③ 月数千円のツールは「待たずに始める」のも手：</strong>申請書類の準備や審査待ちに数か月かかることもあります。月額3,000〜5,000円程度の単機能ツールなら、補助金を待たずにすぐ始めて1か月早く楽になる方が得な場合も多いです。</p>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7] space-y-4">
+          <p class="text-sm text-[#4a5a6b] leading-relaxed">
+            ITツールや業務改善の費用負担を抑える手段として、国や自治体の補助金・助成金が使える場合があります。「うちも対象？」「いくらくらい戻る？」の目安を整理しました。
+          </p>
+
+          <!-- 対象になるかの3つの目安 -->
+          <div class="bg-[#eef3f7]/80 border border-[#cddae5] rounded-xl p-4 space-y-2">
+            <div class="text-xs sm:text-sm font-black text-[#2c5f8a]">まず確認したい「対象の目安」3つ</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-[#2f4257] list-disc pl-5 leading-relaxed">
+              <li><strong>中小企業・小規模事業者（個人事業主・一人親方を含む制度あり）：</strong>業種ごとに従業員数や資本金の基準があり、多くの中小企業が当てはまります。</li>
+              <li><strong>対象になる業務の例：</strong>会計・請求書・受発注・勤怠管理・シフト・電子帳簿保存・労務管理などの効率化。</li>
+              <li><strong>採択（許可）の「あと」に契約・購入する：</strong>すでに契約済み・支払い済みのツールは原則として対象外です。</li>
+            </ul>
+          </div>
+
+          <!-- 代表的な3つの制度 -->
+          <div class="grid grid-cols-1 mh-grid-3-pc sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">もっとも代表的</span>
+              <h3 class="font-black text-[#1e2f41]">IT導入補助金</h3>
+              <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4程度<span class="text-[11px] font-normal text-[#586b7e]">（枠により異なる）</span></p>
+              <p class="text-[#4a5a6b] leading-relaxed">会計・請求・受発注・決済などの登録済みITツールが対象。販売業者（支援事業者）と一緒に申請するのが一般的です。</p>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">賃上げ・残業対策</span>
+              <h3 class="font-black text-[#1e2f41]">業務改善・働き方改革の助成金</h3>
+              <p class="text-[#2c5f8a] font-bold">戻りの目安：3/4前後など<span class="text-[11px] font-normal text-[#586b7e]">（要件あり）</span></p>
+              <p class="text-[#4a5a6b] leading-relaxed">事業場内最低賃金の引き上げや残業削減の取り組みとあわせて、勤怠管理・労務効率化ツールの費用を支援する制度があります。</p>
+            </div>
+            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+              <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">業種別・地元</span>
+              <h3 class="font-black text-[#1e2f41]">介護ICT支援・自治体のDX補助金</h3>
+              <p class="text-[#2c5f8a] font-bold">戻りの目安：1/2〜3/4など<span class="text-[11px] font-normal text-[#586b7e]">（地域差あり）</span></p>
+              <p class="text-[#4a5a6b] leading-relaxed">介護事業所のICT導入支援や、都道府県・市区町村独自のDX補助金、商工会議所の無料相談窓口が用意されている場合があります。</p>
+            </div>
+          </div>
+
+          <!-- 申請前に知っておきたい3つの注意点（開閉式） -->
+          <details class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl overflow-hidden">
+            <summary class="flex items-center justify-between gap-2 px-4 py-3 text-xs sm:text-sm font-black text-[#1e2f41] cursor-pointer select-none list-none">
+              <span>申請前に知っておきたい「3つの注意点（落とし穴）」を見る</span>
+              <span class="text-[#2c5f8a] font-black shrink-0">＋</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-[#d9e4ef] space-y-2.5 text-xs sm:text-sm text-[#2f4257] leading-relaxed">
+              <p><strong class="text-[#c8643c]">① 原則「先払い（あとで振り込み）」：</strong>最初に自社で全額を支払い、実績報告が終わってから数か月後に補助金が入ります。手元資金の余裕を確認しましょう。</p>
+              <p><strong class="text-[#c8643c]">② 許可が出る前の契約はNG：</strong>「交付決定」の前に申し込んだり支払ったりすると、あとから申請しても対象になりません。</p>
+              <p><strong class="text-[#c8643c]">③ 月数千円のツールは「待たずに始める」のも手：</strong>申請書類の準備や審査待ちに数か月かかることもあります。月額3,000〜5,000円程度の単機能ツールなら、補助金を待たずにすぐ始めて1か月早く楽になる方が得な場合も多いです。</p>
+            </div>
+          </details>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
+            <strong>ご注意：</strong>補助金・助成金の名称・公募期間・補助率・対象経費・交付要件は年度や回次によって変更されます。申請前には必ず各制度の<strong>公式サイト・最新公募要領</strong>をご確認ください。
+          </div>
         </div>
       </details>
-
-      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed">
-        <strong>ご注意：</strong>補助金・助成金の名称・公募期間・補助率・対象経費・交付要件は年度や回次によって変更されます。申請前には必ず各制度の<strong>公式サイト・最新公募要領</strong>をご確認ください。
-      </div>
     </section>
 
     <!-- 5. 無料お試し・業者に聞く前の「質問チェックリスト」 -->
-    <section id="vendor-check" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
-          <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-          <span>5. 無料お試し・業者に聞く前の「質問チェックリスト」</span>
-        </h2>
-        <span id="vendorCheckCount" class="text-xs font-black text-[#2c5f8a] bg-[#eef3f7] px-3 py-1 rounded-full">確認済み 0 / 6</span>
-      </div>
-      <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        「営業の人に何を聞けばいいか分からない」という方向けに、無料お試しや見積もり時にこれだけ聞けば安心な6項目をまとめました。タップしてチェックしながら使えます。
-      </p>
+    <section id="vendor-check" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc">
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="flex items-center gap-2 text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">
+                <svg class="w-5 h-5 text-[#2c5f8a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <span>5. 無料お試し・業者に聞く前の「質問チェックリスト」</span>
+              </h2>
+              <span id="vendorCheckCount" class="text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-0.5 rounded-full whitespace-nowrap">確認済み 0 / 6</span>
+            </div>
+            <p class="text-xs text-[#586b7e] pl-4">2年目以降の料金・解約条件など、商談前にこれだけ聞けば安心な6項目</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7] space-y-4">
+          <p class="text-sm text-[#4a5a6b] leading-relaxed">
+            「営業の人に何を聞けばいいか分からない」という方向けに、無料お試しや見積もり時にこれだけ聞けば安心な6項目をまとめました。タップしてチェックしながら使えます。
+          </p>
 
-      <div id="vendorChecklist" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">① 初期費用と「2年目以降の月額」の総額は？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">初年度だけ安いキャンペーンや、人数追加・オプション料金で2年目から高くなるケースを防ぎます。</span>
-          </span>
-        </label>
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">② 最低契約期間と「解約のしやすさ」は？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">「1年縛り」「途中解約は残月分を一括支払い」などの条件がないか、事前に確認しておきます。</span>
-          </span>
-        </label>
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">③ 現場スタッフが「スマホだけ」で使えるか？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">パソコンが苦手な人でも、無料お試し期間中に実際に3分で入力できるか触ってもらうのが確実です。</span>
-          </span>
-        </label>
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">④ やめるとき、データをExcel等で取り出せるか？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">自社で入力した顧客や日報のデータを取り出せるか確認しておくと、乗り換え時も安心です。</span>
-          </span>
-        </label>
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">⑤ 困ったときのサポート（電話・チャット）は無料？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">電話サポートが有料オプションのサービスも多いため、最初の設定や操作で誰に聞けるか確認します。</span>
-          </span>
-        </label>
-        <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
-          <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
-          <span class="space-y-1">
-            <strong class="block text-[#1e2f41]">⑥ 今の会計ソフト・Excel・紙と二重入力にならない？</strong>
-            <span class="block text-xs text-[#4a5a6b] leading-relaxed">新しいツールを入れたのに、結局Excelへ手打ちし直す羽目にならないか、データの流れを聞きます。</span>
-          </span>
-        </label>
-      </div>
+          <div id="vendorChecklist" class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">① 初期費用と「2年目以降の月額」の総額は？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">初年度だけ安いキャンペーンや、人数追加・オプション料金で2年目から高くなるケースを防ぎます。</span>
+              </span>
+            </label>
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">② 最低契約期間と「解約のしやすさ」は？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">「1年縛り」「途中解約は残月分を一括支払い」などの条件がないか、事前に確認しておきます。</span>
+              </span>
+            </label>
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">③ 現場スタッフが「スマホだけ」で使えるか？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">パソコンが苦手な人でも、無料お試し期間中に実際に3分で入力できるか触ってもらうのが確実です。</span>
+              </span>
+            </label>
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">④ やめるとき、データをExcel等で取り出せるか？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">自社で入力した顧客や日報のデータを取り出せるか確認しておくと、乗り換え時も安心です。</span>
+              </span>
+            </label>
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">⑤ 困ったときのサポート（電話・チャット）は無料？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">電話サポートが有料オプションのサービスも多いため、最初の設定や操作で誰に聞けるか確認します。</span>
+              </span>
+            </label>
+            <label class="vendor-check-item flex items-start gap-3 bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3.5 cursor-pointer hover:border-[#2c5f8a] transition-colors">
+              <input type="checkbox" class="vendor-checkbox mt-1 w-4 h-4 accent-[#2c5f8a] shrink-0" />
+              <span class="space-y-1">
+                <strong class="block text-[#1e2f41]">⑥ 今の会計ソフト・Excel・紙と二重入力にならない？</strong>
+                <span class="block text-xs text-[#4a5a6b] leading-relaxed">新しいツールを入れたのに、結局Excelへ手打ちし直す羽目にならないか、データの流れを聞きます。</span>
+              </span>
+            </label>
+          </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        <p class="text-xs text-[#586b7e]">商談メモやメールに貼り付けてそのまま使えます。</p>
-        <button type="button" id="copy-vendor-check-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-4 py-2 rounded-xl transition-colors cursor-pointer">
-          質問リスト6項目をコピーする
-        </button>
-      </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <p class="text-xs text-[#586b7e]">商談メモやメールに貼り付けてそのまま使えます。</p>
+            <button type="button" id="copy-vendor-check-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-4 py-2 rounded-xl transition-colors cursor-pointer">
+              質問リスト6項目をコピーする
+            </button>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- 6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方） -->
-    <section id="share-templates" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
-      <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方）</h2>
-      <p class="text-sm text-[#4a5a6b] leading-relaxed">
-        診断結果が出ても「いきなり高額な導入を提案する」と警戒されがちです。相手に合わせて角が立たない<strong>3種類のコピペ用文面（社長・現場・取引先）</strong>と、よくある反対意見への返し方を用意しました。
-      </p>
+    <section id="share-templates" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+      <details class="mh-acc">
+        <summary class="flex items-start sm:items-center justify-between gap-3 p-5 sm:p-7 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+          <div class="min-w-0 space-y-1">
+            <h2 class="text-base sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-3">6. 社内・取引先への伝え方（コピペ用文面3種・反対意見への返し方）</h2>
+            <p class="text-xs text-[#586b7e] pl-4">社長・現場・取引先向けの案内文コピーと、よくある反対意見への返し方</p>
+          </div>
+          <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5 sm:mt-0">
+            <span class="mh-acc-label-open">開く</span>
+            <span class="mh-acc-label-close">閉じる</span>
+            <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="px-5 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-[#eef3f7] space-y-5">
+          <p class="text-sm text-[#4a5a6b] leading-relaxed">
+            診断結果が出ても「いきなり高額な導入を提案する」と警戒されがちです。相手に合わせて角が立たない<strong>3種類のコピペ用文面（社長・現場・取引先）</strong>と、よくある反対意見への返し方を用意しました。
+          </p>
 
-      <!-- コピペ用テンプレート（3種タブ切替） -->
-      <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 sm:p-5 space-y-3">
-        <div class="mh-swipe-row flex flex-wrap gap-2" role="tablist" aria-label="案内文の相手を選ぶ">
-          <button type="button" data-guide-tpl="boss" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#2c5f8a] text-white border border-[#2c5f8a] cursor-pointer transition-colors">社長・上司向け</button>
-          <button type="button" data-guide-tpl="staff" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">現場スタッフ向け</button>
-          <button type="button" data-guide-tpl="client" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">取引先向け（請求書メール化）</button>
-        </div>
+          <!-- コピペ用テンプレート（3種タブ切替） -->
+          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="mh-swipe-row flex flex-wrap gap-2" role="tablist" aria-label="案内文の相手を選ぶ">
+              <button type="button" data-guide-tpl="boss" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#2c5f8a] text-white border border-[#2c5f8a] cursor-pointer transition-colors">社長・上司向け</button>
+              <button type="button" data-guide-tpl="staff" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">現場スタッフ向け</button>
+              <button type="button" data-guide-tpl="client" class="guide-tpl-tab mh-tap-target px-3.5 py-2 rounded-xl text-xs font-black bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] cursor-pointer transition-colors">取引先向け（請求書メール化）</button>
+            </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <h3 id="share-template-title" class="text-sm font-black text-[#1e2f41]">社長・上司へ送る共有メッセージ（LINE・メール用）</h3>
-          <button type="button" id="copy-share-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer">
-            文面をコピーする
-          </button>
-        </div>
-        <pre id="share-template-text" class="whitespace-pre-wrap text-xs sm:text-sm text-[#2f4257] bg-[#ffffff] border border-[#d9e4ef] rounded-lg p-3.5 leading-relaxed font-sans">お疲れさまです。〇〇（業務名：日報や請求書など）の作業時間について、公的データの基準でざっくり試算してみました。
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <h3 id="share-template-title" class="text-sm font-black text-[#1e2f41]">社長・上司へ送る共有メッセージ（LINE・メール用）</h3>
+              <button type="button" id="copy-share-btn" class="mh-tap-target text-xs font-black bg-[#2c5f8a] hover:bg-[#234d70] text-white px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer">
+                文面をコピーする
+              </button>
+            </div>
+            <pre id="share-template-text" class="whitespace-pre-wrap text-xs sm:text-sm text-[#2f4257] bg-[#ffffff] border border-[#d9e4ef] rounded-lg p-3.5 leading-relaxed font-sans">お疲れさまです。〇〇（業務名：日報や請求書など）の作業時間について、公的データの基準でざっくり試算してみました。
 
 ■ 今の作業時間の目安：月〇〇時間くらい
 ■ 人件費換算（控えめに見積もって半分で計算）：年間〇〇万円相当
 
 すぐに大きなシステムを入れる話ではなく、まずは「一番手間の大きい1作業」だけ、無料お試しや小規模なやり方でどれくらい楽になるか調べてみたいのですが、来週10分だけご相談できますでしょうか？</pre>
-      </div>
+          </div>
 
-      <!-- 反対意見への返し方Q&A -->
-      <div class="space-y-3">
-        <h3 class="text-sm font-black text-[#1e2f41]">よくある反対意見と、角が立たない返し方</h3>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">「うちは特殊だから、既製品では無理」</div>
-            <p class="text-[#2f4257] leading-relaxed">
-              <strong class="text-[#2c5f8a]">返し方：</strong>「たしかに全部を一気に合わせるのは難しいです。まずは特殊なルールが少ない『日報の提出』や『写真の共有』など<strong>1つだけ</strong>試してみて、合わなければ元に戻せる形で確認しませんか？」
-            </p>
-          </div>
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">「今は忙しくて、新しいことを覚える暇がない」</div>
-            <p class="text-[#2f4257] leading-relaxed">
-              <strong class="text-[#2c5f8a]">返し方：</strong>「忙しい今だからこそ、毎週〇〇時間とられている転記作業を減らしたいです。最初は<strong>私1人（または2人）</strong>で試して、使えそうならやり方を共有します。」
-            </p>
-          </div>
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">「ツールを入れても、人件費（給料）は減らないでしょ？」</div>
-            <p class="text-[#2f4257] leading-relaxed">
-              <strong class="text-[#2c5f8a]">返し方：</strong>「おっしゃる通り固定費はすぐには減りません。ただ、事務に取られていた月〇〇時間を<strong>見積作成・営業・現場チェック</strong>に回せるので、売上やミス防止に直結します。」
-            </p>
-          </div>
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">「ベテランがスマホやPCを嫌がると思う」</div>
-            <p class="text-[#2f4257] leading-relaxed">
-              <strong class="text-[#2c5f8a]">返し方：</strong>「いきなり全員に強制せず、まずは紙と併用しながら『入力する項目が3つだけ』のものから試します。実際のモデルケースもあわせて見てみてください。」
-            </p>
+          <!-- 反対意見への返し方Q&A -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-black text-[#1e2f41]">よくある反対意見と、角が立たない返し方</h3>
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">「うちは特殊だから、既製品では無理」</div>
+                <p class="text-[#2f4257] leading-relaxed">
+                  <strong class="text-[#2c5f8a]">返し方：</strong>「たしかに全部を一気に合わせるのは難しいです。まずは特殊なルールが少ない『日報の提出』や『写真の共有』など<strong>1つだけ</strong>試してみて、合わなければ元に戻せる形で確認しませんか？」
+                </p>
+              </div>
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">「今は忙しくて、新しいことを覚える暇がない」</div>
+                <p class="text-[#2f4257] leading-relaxed">
+                  <strong class="text-[#2c5f8a]">返し方：</strong>「忙しい今だからこそ、毎週〇〇時間とられている転記作業を減らしたいです。最初は<strong>私1人（または2人）</strong>で試して、使えそうならやり方を共有します。」
+                </p>
+              </div>
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">「ツールを入れても、人件費（給料）は減らないでしょ？」</div>
+                <p class="text-[#2f4257] leading-relaxed">
+                  <strong class="text-[#2c5f8a]">返し方：</strong>「おっしゃる通り固定費はすぐには減りません。ただ、事務に取られていた月〇〇時間を<strong>見積作成・営業・現場チェック</strong>に回せるので、売上やミス防止に直結します。」
+                </p>
+              </div>
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">「ベテランがスマホやPCを嫌がると思う」</div>
+                <p class="text-[#2f4257] leading-relaxed">
+                  <strong class="text-[#2c5f8a]">返し方：</strong>「いきなり全員に強制せず、まずは紙と併用しながら『入力する項目が3つだけ』のものから試します。実際のモデルケースもあわせて見てみてください。」
+                </p>
+              </div>
+            </div>
+            <div class="pt-1 text-xs">
+              <a href="../cases/" class="font-black text-[#2c5f8a] hover:underline">→ 他の会社の改善例・失敗パターン（モデルケース集）を見てみる</a>
+            </div>
           </div>
         </div>
-        <div class="pt-1 text-xs">
-          <a href="../cases/" class="font-black text-[#2c5f8a] hover:underline">→ 他の会社の改善例・失敗パターン（モデルケース集）を見てみる</a>
-        </div>
-      </div>
+      </details>
     </section>
 
     <!-- 7. 業界別シミュレーターへの導線 -->
@@ -475,6 +616,12 @@
       <p class="text-[#586b7e] whitespace-nowrap">© 2026 モヤほどく（moyahodoku.com）</p>
     </div>
   </footer>
+
+  <!-- 右下フローティング「目次へ」ボタン -->
+  <a id="floatingTocBtn" href="#toc" aria-label="目次へ戻る" class="fixed right-4 bottom-5 z-30 inline-flex items-center gap-1.5 bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs font-black px-3.5 py-2.5 rounded-full shadow-lg border border-white/25 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    <span>目次へ</span>
+  </a>
 
   <script>
     (function () {
@@ -587,6 +734,68 @@
           copyWithFeedback(pre.textContent.trim(), btn, 'コピーしました！');
         });
       }
+
+      // 目次・折りたたみ制御（すべて開く／閉じる・目次タップで自動展開・ハッシュ直リンク対応）
+      const chapterAccs = document.querySelectorAll('details.mh-acc');
+      const expandAllBtn = document.getElementById('guideExpandAll');
+      const collapseAllBtn = document.getElementById('guideCollapseAll');
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function () {
+          chapterAccs.forEach(function (d) { d.open = true; });
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function () {
+          chapterAccs.forEach(function (d) { d.open = false; });
+        });
+      }
+
+      function openSectionByHash(hash, shouldScroll) {
+        if (!hash || hash.length < 2) return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+        const acc = target.querySelector('details.mh-acc');
+        if (acc) acc.open = true;
+        if (shouldScroll) {
+          requestAnimationFrame(function () {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+
+      document.querySelectorAll('.guide-toc-btn').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            history.replaceState(null, '', href);
+            openSectionByHash(href, true);
+          }
+        });
+      });
+
+      if (window.location.hash) {
+        openSectionByHash(window.location.hash, true);
+      }
+      window.addEventListener('hashchange', function () {
+        openSectionByHash(window.location.hash, true);
+      });
+
+      // 右下の「目次へ」追従ボタン
+      const floatingBtn = document.getElementById('floatingTocBtn');
+      function updateFloatingBtn() {
+        if (!floatingBtn) return;
+        if (window.scrollY > 360) {
+          floatingBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          floatingBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          floatingBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+          floatingBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }
+      window.addEventListener('scroll', updateFloatingBtn, { passive: true });
+      updateFloatingBtn();
     })();
   </script>
 </body>

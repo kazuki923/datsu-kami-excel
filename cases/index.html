@@ -62,14 +62,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/responsive.css" />
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f3f8fc;
       color: #1e2f41;
       overflow-x: clip;
     }
-    section[id] {
-      scroll-margin-top: 44px;
+    section[id],
+    nav[id] {
+      scroll-margin-top: 52px;
+    }
+    details.mh-acc > summary {
+      list-style: none;
+    }
+    details.mh-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.mh-acc > summary .mh-acc-chevron {
+      transition: transform 0.2s ease;
+    }
+    details.mh-acc[open] > summary .mh-acc-chevron {
+      transform: rotate(180deg);
+    }
+    details.mh-acc > summary .mh-acc-label-close {
+      display: none;
+    }
+    details.mh-acc[open] > summary .mh-acc-label-close {
+      display: inline;
+    }
+    details.mh-acc[open] > summary .mh-acc-label-open {
+      display: none;
+    }
+    @media print {
+      #floatingTopBtn {
+        display: none !important;
+      }
     }
   </style>
   <script src="/assets/analytics.js" defer></script>
@@ -82,7 +112,7 @@
 
   <header class="bg-[#2c5f8a] text-white py-4 px-4 shadow-md">
     <div class="mh-sim-shell mx-auto flex items-center justify-between gap-2">
-      <a href="../" class="font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors"><span>モヤほどく</span><span class="ml-2 text-[11px] font-bold text-blue-200/90">moyahodoku.com</span></a>
+      <a href="../" class="inline-flex items-center gap-2 font-black text-base sm:text-lg tracking-tight hover:text-blue-200 transition-colors"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline"><span>モヤほどく</span><span class="ml-2 text-[11px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
       <a href="../" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">← トップへ戻る</a>
     </div>
   </header>
@@ -103,253 +133,349 @@
       </p>
     </section>
 
-    <!-- 業種絞り込みボタン -->
-    <div class="mh-swipe-row flex items-center gap-2 text-xs font-bold pb-1" role="tablist" aria-label="業種絞り込み">
-      <button type="button" data-cat="all" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#2c5f8a] text-white border border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">すべて（7件）</button>
-      <button type="button" data-cat="field" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">建設・物流</button>
-      <button type="button" data-cat="factory" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">製造・町工場</button>
-      <button type="button" data-cat="service" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">介護・店舗</button>
-      <button type="button" data-cat="office" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">経理・不動産</button>
-      <button type="button" data-cat="small" class="case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">5人以下・小規模</button>
-    </div>
+    <!-- 業種絞り込み＆クイック目次 -->
+    <nav id="caseNav" aria-label="業種絞り込みと目次" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-black text-[#586b7e]">業種で絞り込む・見たいところへ飛ぶ</span>
+        <div class="flex items-center gap-1.5 text-[11px] font-black">
+          <button type="button" id="caseExpandAll" class="px-2.5 py-1 rounded-lg bg-[#eef3f7] hover:bg-[#dce8f2] text-[#2c5f8a] border border-[#cddae5] transition-colors cursor-pointer whitespace-nowrap">すべて開く</button>
+          <button type="button" id="caseCollapseAll" class="px-2.5 py-1 rounded-lg bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#4a5a6b] border border-[#d9e4ef] transition-colors cursor-pointer whitespace-nowrap">すべて閉じる</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-bold" role="tablist" aria-label="業種絞り込み">
+        <button type="button" data-cat="all" class="case-tab px-3 py-2 rounded-full bg-[#2c5f8a] text-white border border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">すべて（7件）</button>
+        <button type="button" data-cat="field" class="case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">建設・物流</button>
+        <button type="button" data-cat="factory" class="case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">製造・町工場</button>
+        <button type="button" data-cat="service" class="case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">介護・店舗</button>
+        <button type="button" data-cat="office" class="case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">経理・不動産</button>
+        <button type="button" data-cat="small" class="case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer">5人以下・小規模</button>
+        <a href="#failures" id="jumpFailuresBtn" class="px-3 py-2 rounded-full bg-[#fdf3ec] hover:bg-[#fae6d7] text-[#c8643c] border border-[#f2ceb6] font-black whitespace-nowrap transition-colors">失敗パターン3選へ ↓</a>
+      </div>
+      <p id="caseFilterHint" class="text-[11px] text-[#586b7e]">※各事例をタップすると「改善前・改善後」の詳細が開きます。業種を選ぶと該当事例が自動で開きます。</p>
+    </nav>
 
     <!-- モデルケース一覧 -->
-    <div class="space-y-5">
+    <div class="space-y-4">
 
       <!-- CASE 1: 建設・工務店 -->
-      <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 01｜建設・工務店（従業員12名）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">現場からの帰社後日報と、写真のフォルダ整理が毎日1時間残業の原因に</h2>
+      <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc" open>
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 01｜建設・工務店（従業員12名）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">月25〜50時間相当を削減</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">現場からの帰社後日報と、写真のフォルダ整理が毎日1時間残業の原因に</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>現場から戻ったあと、紙の日報を手書きして事務員がExcelに転記</li>
+                  <li>現場写真はLINEやメールでバラバラに届き、月末の台帳整理に丸2日</li>
+                  <li>残業が増える一方、社長は「現場が忙しいから仕方ない」と諦めていた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>まずは「日報と写真共有」の1業務だけ、スマホ入力の市販サービスを試験導入</li>
+                  <li>現場移動中のスキマ時間に入力が終わり、帰社後の転記ゼロに</li>
+                  <li>保守的見積もりでも<strong>月25〜50時間相当</strong>の事務・残業余地が生まれ、見積作成に時間を回せるように</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：市販クラウド（月額数千円〜）</span>
+              <a href="../construction/" class="font-black text-[#2c5f8a] hover:underline">建設業シミュレーターで試算する →</a>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>現場から戻ったあと、紙の日報を手書きして事務員がExcelに転記</li>
-              <li>現場写真はLINEやメールでバラバラに届き、月末の台帳整理に丸2日</li>
-              <li>残業が増える一方、社長は「現場が忙しいから仕方ない」と諦めていた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>まずは「日報と写真共有」の1業務だけ、スマホ入力の市販サービスを試験導入</li>
-              <li>現場移動中のスキマ時間に入力が終わり、帰社後の転記ゼロに</li>
-              <li>保守的見積もりでも<strong>月25〜50時間相当</strong>の事務・残業余地が生まれ、見積作成に時間を回せるように</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：市販クラウド（月額数千円〜）</span>
-          <a href="../construction/" class="font-black text-[#2c5f8a] hover:underline">建設業シミュレーターで試算する →</a>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 2: 製造・町工場 -->
-      <article data-cat="factory" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 02｜製造・町工場（従業員18名）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">FAX注文書の転記ミスと「あの案件どこまで進んだ？」の電話対応</h2>
+      <article data-cat="factory" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 02｜製造・町工場（従業員18名）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">年60〜120万円相当を圧縮</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">FAX注文書の転記ミスと「あの案件どこまで進んだ？」の電話対応</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>取引先からのFAX注文を事務員が手打ちでExcelへ転記（1日40件）</li>
+                  <li>進捗確認のたびに工場長が現場へ歩いて聞きに行き、作業が中断</li>
+                  <li>型番の読み間違いによる再製作が年数回発生していた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>FAXは受信と同時に自動で画像保存・一覧化し、確認画面でチェックする形に変更</li>
+                  <li>生産状況は工場内のタブレットで「完了ボタン」を押すだけの仕組みに</li>
+                  <li>確認工数を差し引いても<strong>年間60〜120万円相当</strong>のロス圧縮と納期問い合わせの即答を実現</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：受発注・工程の簡易Web化</span>
+              <a href="../manufacturing/" class="font-black text-[#2c5f8a] hover:underline">製造・町工場シミュレーターで試算する →</a>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>取引先からのFAX注文を事務員が手打ちでExcelへ転記（1日40件）</li>
-              <li>進捗確認のたびに工場長が現場へ歩いて聞きに行き、作業が中断</li>
-              <li>型番の読み間違いによる再製作が年数回発生していた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>FAXは受信と同時に自動で画像保存・一覧化し、確認画面でチェックする形に変更</li>
-              <li>生産状況は工場内のタブレットで「完了ボタン」を押すだけの仕組みに</li>
-              <li>確認工数を差し引いても<strong>年間60〜120万円相当</strong>のロス圧縮と納期問い合わせの即答を実現</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：受発注・工程の簡易Web化</span>
-          <a href="../manufacturing/" class="font-black text-[#2c5f8a] hover:underline">製造・町工場シミュレーターで試算する →</a>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 3: 運送・物流 -->
-      <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 03｜運送・物流（車両10台規模）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">配車担当者の「頭の中」と紙の運行日報で、月末の請求処理が深夜まで</h2>
+      <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 03｜運送・物流（車両10台規模）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">60時間超の残業をほぼ解消</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">配車担当者の「頭の中」と紙の運行日報で、月末の請求処理が深夜まで</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>配車はホワイトボードとベテラン担当者の記憶頼みで休めない</li>
+                  <li>ドライバーの手書き日報を集めて運賃計算するため、月60時間超の残業が発生</li>
+                  <li>割増賃金（1.5倍）の負担が利益を圧迫していた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>配車予定を共有カレンダー＋定型入力に切り替え、請求データへそのまま繋がる形に</li>
+                  <li>月末の集計時間が半減し、<strong>60時間超の深夜残業（1.5倍）</strong>をほぼ解消</li>
+                  <li>担当者が休んでも別の社員が電話対応できる体制へ</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：配車・請求連携クラウド</span>
+              <a href="../logistics/" class="font-black text-[#2c5f8a] hover:underline">運送・物流シミュレーターで試算する →</a>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>配車はホワイトボードとベテラン担当者の記憶頼みで休めない</li>
-              <li>ドライバーの手書き日報を集めて運賃計算するため、月60時間超の残業が発生</li>
-              <li>割増賃金（1.5倍）の負担が利益を圧迫していた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>配車予定を共有カレンダー＋定型入力に切り替え、請求データへそのまま繋がる形に</li>
-              <li>月末の集計時間が半減し、<strong>60時間超の深夜残業（1.5倍）</strong>をほぼ解消</li>
-              <li>担当者が休んでも別の社員が電話対応できる体制へ</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：配車・請求連携クラウド</span>
-          <a href="../logistics/" class="font-black text-[#2c5f8a] hover:underline">運送・物流シミュレーターで試算する →</a>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 4: 介護・店舗 -->
-      <article data-cat="service" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 04｜介護・店舗（スタッフ20名・パート含む）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">手書き記録の転記と、毎月のシフト調整パズルで管理者が疲弊</h2>
+      <article data-cat="service" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 04｜介護・店舗（スタッフ20名・パート含む）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">1人あたり1日20〜30分圧縮</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">手書き記録の転記と、毎月のシフト調整パズルで管理者が疲弊</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>紙の連絡メモやレジ締めメモを、閉店後・サービス後にPCへ再入力</li>
+                  <li>パートスタッフの希望シフトをLINE・紙で集めてExcelに手組み</li>
+                  <li>人手不足の中、ベテランが事務作業で定時後に残る状態が続いていた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>まずは「シフト提出だけスマホ回収」に絞り、現場の負担が少ないところから開始</li>
+                  <li>次に記録の定型チェック化を進め、1人あたり<strong>1日20〜30分</strong>の事務を圧縮</li>
+                  <li>「利用者と向き合う時間」「接客のゆとり」を取り戻せた</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：シフト＋記録の段階導入</span>
+              <div class="flex gap-3">
+                <a href="../care/" class="font-black text-[#2c5f8a] hover:underline">介護・医療版 →</a>
+                <a href="../retail/" class="font-black text-[#2c5f8a] hover:underline">飲食・小売版 →</a>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>紙の連絡メモやレジ締めメモを、閉店後・サービス後にPCへ再入力</li>
-              <li>パートスタッフの希望シフトをLINE・紙で集めてExcelに手組み</li>
-              <li>人手不足の中、ベテランが事務作業で定時後に残る状態が続いていた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>まずは「シフト提出だけスマホ回収」に絞り、現場の負担が少ないところから開始</li>
-              <li>次に記録の定型チェック化を進め、1人あたり<strong>1日20〜30分</strong>の事務を圧縮</li>
-              <li>「利用者と向き合う時間」「接客のゆとり」を取り戻せた</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：シフト＋記録の段階導入</span>
-          <div class="flex gap-3">
-            <a href="../care/" class="font-black text-[#2c5f8a] hover:underline">介護・医療版 →</a>
-            <a href="../retail/" class="font-black text-[#2c5f8a] hover:underline">飲食・小売版 →</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 5: 経理・事務 -->
-      <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 05｜一般企業・経理（従業員15名・事務2名）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">紙の請求書・領収書と、社員ごとのバラバラなExcel精算書</h2>
+      <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 05｜一般企業・経理（従業員15名・事務2名）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">月次決算が3営業日短縮</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">紙の請求書・領収書と、社員ごとのバラバラなExcel精算書</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>毎月100枚以上の紙の請求書・領収書をホチキス止めしてファイリング</li>
+                  <li>営業が提出するExcel経費シートの計算式が壊れていて毎回差し戻し</li>
+                  <li>電子帳簿保存法への対応も曖昧なまま放置されていた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>既製のクラウド会計・経費ツールを導入し、スマホ撮影で領収書提出を統一</li>
+                  <li>二重チェックと差し戻しが激減し、月次決算の確定が3営業日早まった</li>
+                  <li>社長もリアルタイムで今月の支出を把握できるようになった</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：既製クラウドSaaS（電帳法対応）</span>
+              <a href="../accounting/" class="font-black text-[#2c5f8a] hover:underline">経理・事務シミュレーターで試算する →</a>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>毎月100枚以上の紙の請求書・領収書をホチキス止めしてファイリング</li>
-              <li>営業が提出するExcel経費シートの計算式が壊れていて毎回差し戻し</li>
-              <li>電子帳簿保存法への対応も曖昧なまま放置されていた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>既製のクラウド会計・経費ツールを導入し、スマホ撮影で領収書提出を統一</li>
-              <li>二重チェックと差し戻しが激減し、月次決算の確定が3営業日早まった</li>
-              <li>社長もリアルタイムで今月の支出を把握できるようになった</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：既製クラウドSaaS（電帳法対応）</span>
-          <a href="../accounting/" class="font-black text-[#2c5f8a] hover:underline">経理・事務シミュレーターで試算する →</a>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 6: 不動産管理 -->
-      <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 06｜不動産管理（賃貸管理・スタッフ8名）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">紙の入居申込書・FAX修繕手配と、月末の家賃消込Excelで残業続き</h2>
+      <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 06｜不動産管理（賃貸管理・スタッフ8名）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">月20〜40時間相当を削減</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">紙の入居申込書・FAX修繕手配と、月末の家賃消込Excelで残業続き</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>入居申込書や更新書類を郵送・FAXでやり取りし、台帳Excelへ手入力</li>
+                  <li>修繕依頼の進捗が担当者ごとのメモに散らばり、オーナーからの確認電話に即答できない</li>
+                  <li>月末の家賃入金チェックを通帳と見比べながら手作業で消込していた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>まずは「修繕受付の共有」と「銀行口座と連動した家賃消込」からデジタル化</li>
+                  <li>月末の消込・更新チェックの事務時間が<strong>月20〜40時間相当</strong>減り、更新漏れリスクも激減</li>
+                  <li>担当者が外出中でも、事務所の誰でも修繕状況を答えられるようになった</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：賃貸管理・入金消込クラウド</span>
+              <a href="../realestate/" class="font-black text-[#2c5f8a] hover:underline">不動産管理シミュレーターで試算する →</a>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>入居申込書や更新書類を郵送・FAXでやり取りし、台帳Excelへ手入力</li>
-              <li>修繕依頼の進捗が担当者ごとのメモに散らばり、オーナーからの確認電話に即答できない</li>
-              <li>月末の家賃入金チェックを通帳と見比べながら手作業で消込していた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>まずは「修繕受付の共有」と「銀行口座と連動した家賃消込」からデジタル化</li>
-              <li>月末の消込・更新チェックの事務時間が<strong>月20〜40時間相当</strong>減り、更新漏れリスクも激減</li>
-              <li>担当者が外出中でも、事務所の誰でも修繕状況を答えられるようになった</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：賃貸管理・入金消込クラウド</span>
-          <a href="../realestate/" class="font-black text-[#2c5f8a] hover:underline">不動産管理シミュレーターで試算する →</a>
-        </div>
+        </details>
       </article>
 
       <!-- CASE 7: 5人以下・一人親方／家族経営 -->
-      <article data-cat="small" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-7 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d9e4ef] pb-3">
-          <div class="space-y-1">
-            <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 07｜5人以下・一人親方／家族経営（スタッフ3名）</span>
-            <h2 class="text-base sm:text-lg font-black text-[#1e2f41]">昼は現場で手いっぱい、夜と休日に請求書づくりと領収書整理でぐったり</h2>
+      <article data-cat="small" class="case-card bg-[#ffffff] border border-[#d9e4ef] rounded-3xl shadow-sm overflow-hidden">
+        <details class="mh-acc case-acc">
+          <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f8fbfe] transition-colors">
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#eef3f7] text-[#2c5f8a]">CASE 07｜5人以下・一人親方／家族経営（スタッフ3名）</span>
+                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded bg-[#e8f4ef] text-[#1d6b4e]">夜間・休日事務を月10〜20時間削減</span>
+              </div>
+              <h2 class="text-base sm:text-lg font-black text-[#1e2f41] leading-snug">昼は現場で手いっぱい、夜と休日に請求書づくりと領収書整理でぐったり</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#eef3f7] px-2.5 py-1.5 rounded-full whitespace-nowrap mt-0.5">
+              <span class="mh-acc-label-open">開く</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-[#eef3f7] space-y-4">
+            <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>請求書をExcelで作って印刷・押印・宛名書き・ポスト投函まで全部自分で行っていた</li>
+                  <li>レシートや領収書が溜まり、確定申告や税理士渡しの前に毎回徹夜</li>
+                  <li>「うちは小さいからシステムなんて大げさ」と思い込んで我慢していた</li>
+                </ul>
+              </div>
+              <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
+                <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
+                <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
+                  <li>月額数千円のクラウド請求書を導入し、PDF送付＋紙希望の先だけ「郵送代行」に切替</li>
+                  <li>領収書はもらったその場でスマホ撮影するルールに変更</li>
+                  <li>夜間・休日の事務が<strong>月10〜20時間相当</strong>減り、本業の見積対応と休養に充てられるように</li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-[#586b7e] font-bold">使ったアプローチ：単機能クラウド（月額 無料〜数千円）</span>
+              <div class="flex gap-3">
+                <a href="../analog-bleed-check/" class="font-black text-[#2c5f8a] hover:underline">請求書ロス診断 →</a>
+                <a href="../" class="font-black text-[#2c5f8a] hover:underline">30秒試算 →</a>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-          <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#c8643c]">改善前（モヤモヤの原因）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>請求書をExcelで作って印刷・押印・宛名書き・ポスト投函まで全部自分で行っていた</li>
-              <li>レシートや領収書が溜まり、確定申告や税理士渡しの前に毎回徹夜</li>
-              <li>「うちは小さいからシステムなんて大げさ」と思い込んで我慢していた</li>
-            </ul>
-          </div>
-          <div class="bg-[#eef3f7]/70 border border-[#cddae5] rounded-xl p-4 space-y-1.5">
-            <div class="font-black text-[#2c5f8a]">改善後（構造のほどき方）</div>
-            <ul class="space-y-1 text-[#2f4257] list-disc pl-4 leading-relaxed">
-              <li>月額数千円のクラウド請求書を導入し、PDF送付＋紙希望の先だけ「郵送代行」に切替</li>
-              <li>領収書はもらったその場でスマホ撮影するルールに変更</li>
-              <li>夜間・休日の事務が<strong>月10〜20時間相当</strong>減り、本業の見積対応と休養に充てられるように</li>
-            </ul>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span class="text-[#586b7e] font-bold">使ったアプローチ：単機能クラウド（月額 無料〜数千円）</span>
-          <div class="flex gap-3">
-            <a href="../analog-bleed-check/" class="font-black text-[#2c5f8a] hover:underline">請求書ロス診断 →</a>
-            <a href="../" class="font-black text-[#2c5f8a] hover:underline">30秒試算 →</a>
-          </div>
-        </div>
+        </details>
       </article>
 
     </div>
 
     <!-- よくある失敗パターン3選と防ぎ方 -->
-    <section id="failures" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+    <section id="failures" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-5 sm:p-8 shadow-sm space-y-4">
       <div>
         <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded bg-[#fdf3ec] text-[#c8643c] mb-2">失敗しないための予習</span>
         <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#c8643c] pl-3">よくある失敗パターン3選と、そうならない防ぎ方</h2>
@@ -358,39 +484,69 @@
         </p>
       </div>
 
-      <div class="space-y-3.5">
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl p-4">
-          <div class="space-y-1">
-            <div class="font-black text-[#c8643c]">失敗① 多機能な高額システムを一気に入れた</div>
-            <p class="text-[#2f4257] leading-relaxed">「せっかくだから全部まとめて」と日報・見積・原価・請求・勤怠を一度に変えた結果、画面が難しすぎて現場が拒否。月額だけ払い続ける状態に。</p>
+      <div class="space-y-3">
+        <details class="mh-acc fail-acc bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl overflow-hidden" open>
+          <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-[#eaf2fa] transition-colors">
+            <span class="font-black text-xs sm:text-sm text-[#c8643c]">失敗① 多機能な高額システムを一気に入れた</span>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#ffffff] border border-[#d9e4ef] px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span class="mh-acc-label-open">防ぎ方を見る</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm px-4 pb-4 pt-2 border-t border-[#d9e4ef]">
+            <div class="space-y-1">
+              <div class="font-black text-[#c8643c]">なぜ失敗した？</div>
+              <p class="text-[#2f4257] leading-relaxed">「せっかくだから全部まとめて」と日報・見積・原価・請求・勤怠を一度に変えた結果、画面が難しすぎて現場が拒否。月額だけ払い続ける状態に。</p>
+            </div>
+            <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
+              <div class="font-black text-[#2c5f8a]">防ぎ方：まず「一番つらい1作業」だけ試す</div>
+              <p class="text-[#2f4257] leading-relaxed">最初は月額数千円の単機能ツールで無料お試し。実際に使う人が「スマホで3分以内に終わる」と感じてから本契約します。</p>
+            </div>
           </div>
-          <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
-            <div class="font-black text-[#2c5f8a]">防ぎ方：まず「一番つらい1作業」だけ試す</div>
-            <p class="text-[#2f4257] leading-relaxed">最初は月額数千円の単機能ツールで無料お試し。実際に使う人が「スマホで3分以内に終わる」と感じてから本契約します。</p>
-          </div>
-        </div>
+        </details>
 
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl p-4">
-          <div class="space-y-1">
-            <div class="font-black text-[#c8643c]">失敗② 紙とツールの「二重入力」が終わらない</div>
-            <p class="text-[#2f4257] leading-relaxed">現場への相談なしで導入し、「念のため紙も出して」と続けた結果、入力が2倍になって現場の不満が爆発。結局、元の紙に戻ってしまった。</p>
+        <details class="mh-acc fail-acc bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-[#eaf2fa] transition-colors">
+            <span class="font-black text-xs sm:text-sm text-[#c8643c]">失敗② 紙とツールの「二重入力」が終わらない</span>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#ffffff] border border-[#d9e4ef] px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span class="mh-acc-label-open">防ぎ方を見る</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm px-4 pb-4 pt-2 border-t border-[#d9e4ef]">
+            <div class="space-y-1">
+              <div class="font-black text-[#c8643c]">なぜ失敗した？</div>
+              <p class="text-[#2f4257] leading-relaxed">現場への相談なしで導入し、「念のため紙も出して」と続けた結果、入力が2倍になって現場の不満が爆発。結局、元の紙に戻ってしまった。</p>
+            </div>
+            <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
+              <div class="font-black text-[#2c5f8a]">防ぎ方：「並行期間」と「紙をやめる日」を決める</div>
+              <p class="text-[#2f4257] leading-relaxed">「最初の2週間だけ紙と併用し、問題なければ紙をやめる」と最初に合意。今の紙の項目を全部移さず、本当に必要な項目だけに絞ります。</p>
+            </div>
           </div>
-          <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
-            <div class="font-black text-[#2c5f8a]">防ぎ方：「並行期間」と「紙をやめる日」を決める</div>
-            <p class="text-[#2f4257] leading-relaxed">「最初の2週間だけ紙と併用し、問題なければ紙をやめる」と最初に合意。今の紙の項目を全部移さず、本当に必要な項目だけに絞ります。</p>
-          </div>
-        </div>
+        </details>
 
-        <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl p-4">
-          <div class="space-y-1">
-            <div class="font-black text-[#c8643c]">失敗③ 過去データの移行で力尽きて止まった</div>
-            <p class="text-[#2f4257] leading-relaxed">過去5〜10年分の顧客台帳やExcelファイルを全部きれいに整理してから始めようとして、本業が忙しくなり準備段階で頓挫してしまった。</p>
+        <details class="mh-acc fail-acc bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 px-4 py-3.5 cursor-pointer select-none hover:bg-[#eaf2fa] transition-colors">
+            <span class="font-black text-xs sm:text-sm text-[#c8643c]">失敗③ 過去データの移行で力尽きて止まった</span>
+            <span class="inline-flex items-center gap-1 shrink-0 text-[11px] font-black text-[#2c5f8a] bg-[#ffffff] border border-[#d9e4ef] px-2.5 py-1 rounded-full whitespace-nowrap">
+              <span class="mh-acc-label-open">防ぎ方を見る</span>
+              <span class="mh-acc-label-close">閉じる</span>
+              <svg class="mh-acc-chevron w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="grid grid-cols-1 mh-grid-2-pc sm:grid-cols-2 gap-3 text-xs sm:text-sm px-4 pb-4 pt-2 border-t border-[#d9e4ef]">
+            <div class="space-y-1">
+              <div class="font-black text-[#c8643c]">なぜ失敗した？</div>
+              <p class="text-[#2f4257] leading-relaxed">過去5〜10年分の顧客台帳やExcelファイルを全部きれいに整理してから始めようとして、本業が忙しくなり準備段階で頓挫してしまった。</p>
+            </div>
+            <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
+              <div class="font-black text-[#2c5f8a]">防ぎ方：「今月から動く案件だけ」新ツールへ</div>
+              <p class="text-[#2f4257] leading-relaxed">過去データは無理に移行せず「見るだけ用」として残し、今月スタートする案件・取引先から少しずつ新ツールへ入れ始めます。</p>
+            </div>
           </div>
-          <div class="bg-[#ffffff] border border-[#cddae5] rounded-xl p-3.5 space-y-1">
-            <div class="font-black text-[#2c5f8a]">防ぎ方：「今月から動く案件だけ」新ツールへ</div>
-            <p class="text-[#2f4257] leading-relaxed">過去データは無理に移行せず「見るだけ用」として残し、今月スタートする案件・取引先から少しずつ新ツールへ入れ始めます。</p>
-          </div>
-        </div>
+        </details>
       </div>
 
       <div class="pt-1 flex flex-wrap gap-3 text-xs">
@@ -423,24 +579,83 @@
     </div>
   </footer>
 
+  <!-- 右下フローティング「上へ」ボタン -->
+  <a id="floatingTopBtn" href="#caseNav" aria-label="業種絞り込みへ戻る" class="fixed right-4 bottom-5 z-30 inline-flex items-center gap-1.5 bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs font-black px-3.5 py-2.5 rounded-full shadow-lg border border-white/25 transition-all duration-200 opacity-0 pointer-events-none translate-y-2">
+    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    <span>絞り込みへ</span>
+  </a>
+
   <script>
     (function () {
       const tabs = document.querySelectorAll('.case-tab');
       const cards = document.querySelectorAll('.case-card');
+      const caseAccs = document.querySelectorAll('.case-acc');
+      const failAccs = document.querySelectorAll('.fail-acc');
+      const expandAllBtn = document.getElementById('caseExpandAll');
+      const collapseAllBtn = document.getElementById('caseCollapseAll');
+      const jumpFailuresBtn = document.getElementById('jumpFailuresBtn');
+
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
           const cat = tab.getAttribute('data-cat');
           tabs.forEach(function (t) {
             const active = t === tab;
             t.className = active
-              ? 'case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#2c5f8a] text-white border border-[#2c5f8a] whitespace-nowrap transition-colors'
-              : 'case-tab mh-tap-target px-3.5 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors';
+              ? 'case-tab px-3 py-2 rounded-full bg-[#2c5f8a] text-white border border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer'
+              : 'case-tab px-3 py-2 rounded-full bg-[#ffffff] text-[#2f4257] border border-[#d9e4ef] hover:border-[#2c5f8a] whitespace-nowrap transition-colors cursor-pointer';
           });
-          cards.forEach(function (card) {
-            card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'block' : 'none';
+          cards.forEach(function (card, idx) {
+            const match = (cat === 'all' || card.getAttribute('data-cat') === cat);
+            card.style.display = match ? 'block' : 'none';
+            const acc = card.querySelector('.case-acc');
+            if (acc && match) {
+              // 業種で絞り込んだら該当事例を自動で開いてすぐ読めるようにする
+              acc.open = (cat === 'all') ? (idx === 0) : true;
+            }
           });
         });
       });
+
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', function () {
+          caseAccs.forEach(function (d) { d.open = true; });
+          failAccs.forEach(function (d) { d.open = true; });
+        });
+      }
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', function () {
+          caseAccs.forEach(function (d) { d.open = false; });
+          failAccs.forEach(function (d) { d.open = false; });
+        });
+      }
+
+      function openFailures() {
+        failAccs.forEach(function (d) { d.open = true; });
+      }
+      if (jumpFailuresBtn) {
+        jumpFailuresBtn.addEventListener('click', openFailures);
+      }
+      if (window.location.hash === '#failures') {
+        openFailures();
+      }
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash === '#failures') openFailures();
+      });
+
+      // 右下の「絞り込みへ」追従ボタン
+      const floatingBtn = document.getElementById('floatingTopBtn');
+      function updateFloatingBtn() {
+        if (!floatingBtn) return;
+        if (window.scrollY > 360) {
+          floatingBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+          floatingBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          floatingBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+          floatingBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }
+      window.addEventListener('scroll', updateFloatingBtn, { passive: true });
+      updateFloatingBtn();
     })();
   </script>
 </body>
