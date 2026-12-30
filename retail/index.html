@@ -1315,7 +1315,7 @@
           id: "emeao_pos",
           enabled: true,
           minEmployees: 2,
-          maxEmployees: 150,
+          maxEmployees: 999,
           badgeLabel: "PR｜法人・店舗向け",
           title: "業態・店舗規模に合うPOSレジ・システム会社を一括比較",
           oneLineDesc: "レジ締めや日次売上集計、在庫・勤怠連携の手間を減らしたい飲食・小売法人向けです。条件に合うPOSレジ提供会社の候補を無料でピックアップしてもらえます。",
@@ -1325,6 +1325,36 @@
           beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ2A5+C08QQI+2LHA+HVFKY",
           referrerPolicy: "no-referrer-when-downgrade",
           defaultNote: "※法人向けの業者紹介サービスです。対象条件や対応業態の詳細は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_payment",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "PR｜法人向け・レジ締め効率化",
+          title: "キャッシュレス・決済代行の導入候補をまとめて一括比較",
+          oneLineDesc: "現金の数え間違いや毎日のレジ締め・釣銭準備の負担を減らしたい法人・店舗向けです。業態や手数料条件に合う決済代行会社を無料で比較できます。",
+          microCopy: "利用料無料・条件に合う決済代行会社を比較できます",
+          ctaText: "決済代行の無料相談をする（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ323+8GTZA2+2LHA+4SNX5E",
+          beaconUrl: "https://www19.a8.net/0.gif?a8mat=4BJ323+8GTZA2+2LHA+4SNX5E",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応決済手段の詳細は公式サイトでご確認ください。"
+        },
+        {
+          id: "fujikosan",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜個人店〜複数店舗向け",
+          title: "仕入れ集計・シフト整理・経理事務を必要な分だけオンライン外注",
+          oneLineDesc: "営業時間外のバックヤード事務や経理・発注データ整理に追われているオーナー・店長向けです。必要な時間だけ事務作業を依頼できます。",
+          microCopy: "まずは無料トライアルで対応範囲を試せます",
+          ctaText: "オンライン事務代行を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応業務の範囲・無料トライアル条件・最新料金は公式サイトでご確認ください。"
         }
       ];
 
@@ -1820,9 +1850,9 @@
         
         const introEl = document.getElementById("prIntroNote");
         if (introEl) {
-          if (visibleItems.length === 0 && emp === 1) {
+          if (visibleItems.length > 0 && emp === 1) {
             introEl.classList.remove("hidden");
-            introEl.innerHTML = `1名（個人運営）設定のため、<strong>法人向け紹介サービスを除き</strong>、小さく始めやすい導入アプローチをご案内しています。`;
+            introEl.innerHTML = `1名（個人運営）設定のため、<strong>法人限定の紹介サービスを除き、少人数から使いやすい選択肢</strong>を表示しています。`;
           } else {
             introEl.classList.add("hidden");
           }

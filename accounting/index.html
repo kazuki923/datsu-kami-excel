@@ -1356,6 +1356,66 @@
           beaconUrl: "https://www13.a8.net/0.gif?a8mat=4BJ2A5+8P61QY+2LHA+4YM976",
           referrerPolicy: "no-referrer-when-downgrade",
           defaultNote: "※法人向けの業者紹介サービスです。対象条件や対応エリアの詳細は公式サイトでご確認ください。"
+        },
+        {
+          id: "mf_cloud_solo",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 1,
+          badgeLabel: "PR｜個人事業主・1名向け",
+          title: "日々の記帳から確定申告までクラウド会計で自動化",
+          oneLineDesc: "銀行口座・クレカ明細の自動連携や仕訳入力の効率化で、手入力の経理作業を減らしたい個人事業主向けです。補助金活用プランの相談も可能です。",
+          microCopy: "通常プラン・補助金プランの条件を確認できます",
+          ctaText: "個人向けクラウド会計を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+BFEKKA+3SPO+C8MP3M",
+          beaconUrl: "https://www12.a8.net/0.gif?a8mat=4BJ32E+BFEKKA+3SPO+C8MP3M",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※個人事業主向けの案内です。対象機能・補助金条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "mf_cloud_corp",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "PR｜法人向け・バックオフィス効率化",
+          title: "会計・仕訳・決算の経理業務をクラウド会計で効率化",
+          oneLineDesc: "Excel転記や手作業の仕訳・月次締めをまとめて効率化したい法人向けです。銀行・カード連携やIT導入補助金を活用した導入も検討できます。",
+          microCopy: "補助金活用も含めて導入条件を確認できます",
+          ctaText: "法人向けクラウド会計を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+BB8JBU+3SPO+8RK61U",
+          beaconUrl: "https://www12.a8.net/0.gif?a8mat=4BJ32E+BB8JBU+3SPO+8RK61U",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※IT導入補助金の対象要件・対応機能・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "fujikosan",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜経理・事務のオンライン外注",
+          title: "記帳・請求・データ入力を必要な分だけオンライン事務代行",
+          oneLineDesc: "ツール導入だけでなく、毎月の経理補助や領収書整理そのものを手放したい方向けです。採用コストをかけずに必要な時間だけ頼めます。",
+          microCopy: "まずは無料トライアルで対応範囲を試せます",
+          ctaText: "オンライン事務代行を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応業務の範囲・無料トライアル条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_scanning",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "PR｜法人向け・電帳法対策",
+          title: "紙の領収書・請求書・契約書をまとめてデータ化代行",
+          oneLineDesc: "電子帳簿保存法対応や書庫の整理で溜まった大量の紙書類を自社でスキャンする余裕がない法人向けです。代行会社の候補を無料で比較できます。",
+          microCopy: "利用料無料・条件に合う代行会社を比較できます",
+          ctaText: "スキャニング代行を相談（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応エリアの詳細は公式サイトでご確認ください。"
         }
       ];
 
@@ -1853,7 +1913,7 @@
         if (introEl) {
           if (visibleItems.length > 0 && emp === 1) {
             introEl.classList.remove("hidden");
-            introEl.innerHTML = `1名（個人・ひとり社長）設定のため、<strong>少人数から使いやすいクラウドツール</strong>を表示しています。`;
+            introEl.innerHTML = `1名（個人・ひとり社長）設定のため、<strong>法人限定の紹介サービスを除き、個人・少人数から使いやすい選択肢</strong>を表示しています。`;
           } else {
             introEl.classList.add("hidden");
           }
@@ -1862,7 +1922,8 @@
         
         if (filterWrap) {
           filterWrap.innerHTML = "";
-          const catSet = new Set(visibleItems.map(item => (item.id === "emeao_payroll" ? "outsourcing" : "cloud")));
+          const isOutsourcing = (id) => id === "emeao_payroll" || id === "fujikosan" || id === "emeao_scanning";
+          const catSet = new Set(visibleItems.map(item => (isOutsourcing(item.id) ? "outsourcing" : "cloud")));
           if (visibleItems.length > 1 && catSet.size > 1) {
             const filters = [
               { key: "all", label: "すべて" },
@@ -1889,7 +1950,7 @@
         }
         const filteredItems = visibleItems.filter((item) => {
           if (currentPrFilter === "all") return true;
-          const cat = (item.id === "emeao_payroll" ? "outsourcing" : "cloud");
+          const cat = (item.id === "emeao_payroll" || item.id === "fujikosan" || item.id === "emeao_scanning") ? "outsourcing" : "cloud";
           return cat === currentPrFilter;
         });
 

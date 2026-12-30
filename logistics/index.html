@@ -1090,28 +1090,49 @@
 
       const SOLUTIONS = [
         {
-          id: "backoffice",
-          enabled: false,
-          minEmployees: 5,
-          maxEmployees: 999,
-          badgeLabel: "丸投げ・人手不足対策",
-          title: "オンライン事務代行・経理アウトソース",
-          oneLineDesc: "配車・請求の事務員を新規採用する前に、定型入力や請求書発行・データ整理だけを必要な分だけ外注できます。",
-          ctaText: "対応範囲・料金を確認する（PR）",
-          defaultNote: "※最新の料金・対象業務の範囲は必ず公式サイトでご確認ください。",
-          url: ""
-        },
-        {
-          id: "cloud_tool",
-          enabled: false,
+          id: "jfax",
+          enabled: true,
           minEmployees: 1,
           maxEmployees: 999,
-          badgeLabel: "単機能・スモールスタート",
-          title: "クラウド勤怠・請求・業務ツール",
-          oneLineDesc: "勤怠・残業管理や、紙の請求書・FAX受発注の電子化を月額数千円から小さく試せます。",
-          ctaText: "機能・料金を見る（PR）",
-          defaultNote: "※最新の料金・条件は必ず公式サイトでご確認ください。",
-          url: ""
+          badgeLabel: "PR｜個人〜中小法人向け",
+          title: "荷主からのFAX依頼書・配車連絡をスマホ・PCで確認",
+          oneLineDesc: "事務所のFAX機の前で配車依頼や送り状を仕分けする手間を減らしたい運送・物流事業者向けです。外出先でもPDFとして送受信できます。",
+          microCopy: "工事不要・今すぐオンラインで確認できます",
+          ctaText: "クラウドFAXの詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※利用可能な市外局番・月額料金・最新条件は公式サイトでご確認ください。"
+        },
+        {
+          id: "fujikosan",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜丸投げ・人手不足対策",
+          title: "運賃請求・点呼記録整理・経理を必要な分だけオンライン外注",
+          oneLineDesc: "配車・請求の事務員を新規採用する前に、定型入力や請求書発行・データ整理だけを必要な時間だけ外注したい事業者向けです。",
+          microCopy: "まずは無料トライアルで対応範囲を試せます",
+          ctaText: "オンライン事務代行を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応業務の範囲・無料トライアル条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_app",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "PR｜法人向け・開発会社比較",
+          title: "自社の配車・運行管理に合う業務アプリ開発会社を一括比較",
+          oneLineDesc: "既製の配車ソフトでは自社の独自ルールや協力会社管理に合わない法人向けです。要件・予算に合う開発会社の候補を無料で紹介してもらえます。",
+          microCopy: "利用料無料・要件に合う開発会社を比較できます",
+          ctaText: "業務アプリ開発を相談（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ323+87B1LM+2LHA+6A8XLE",
+          beaconUrl: "https://www19.a8.net/0.gif?a8mat=4BJ323+87B1LM+2LHA+6A8XLE",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応案件の詳細は公式サイトでご確認ください。"
         },
         {
           id: "paytoday",
@@ -1638,8 +1659,8 @@
           if (visibleItems.length > 0) {
             introEl.classList.remove("hidden");
             introEl.innerHTML = emp === 1
-              ? `1名（個人事業主）設定のため、<strong>個人事業主でも対象となる選択肢</strong>のみ表示しています。`
-              : `燃料・高速代の先払いと運賃入金サイトのギャップを埋めたい方向けの選択肢です（状況に合う方から公式サイトで条件確認できます）。`;
+              ? `1名（個人事業主）設定のため、<strong>法人限定の紹介サービスを除き、個人事業主でも対象となる選択肢</strong>を表示しています。`
+              : `日々のFAX・事務作業の負担を減らす選択肢と、運賃入金待ちの資金繰りを補う選択肢をまとめています（状況に合う方から公式サイトで確認できます）。`;
           } else {
             introEl.classList.add("hidden");
           }

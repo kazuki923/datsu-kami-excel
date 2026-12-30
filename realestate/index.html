@@ -1310,7 +1310,68 @@
         }
 ];
 
-      const SOLUTIONS = [];
+      const SOLUTIONS = [
+        {
+          id: "kanbei_sign",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜電子契約・補助金対応",
+          title: "賃貸・更新・修繕の契約手続きを電子契約でペーパーレス化",
+          oneLineDesc: "契約書の印刷・製本・押印・郵送や印紙代の負担を減らしたい不動産管理会社向けです。IT導入補助金の活用相談も含めて導入を検討できます。",
+          microCopy: "補助金活用も含めて導入条件を確認できます",
+          ctaText: "電子契約の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ323+81CPJU+3SPO+BETB4I",
+          beaconUrl: "https://www12.a8.net/0.gif?a8mat=4BJ323+81CPJU+3SPO+BETB4I",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※IT導入補助金の対象要件・採択条件や最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "jfax",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜個人〜中小法人向け",
+          title: "仲介会社・管理会社間のFAXやり取りをスマホ・PCで完結",
+          oneLineDesc: "物件案内や退去・修繕のFAX確認のために事務所へ戻る手間を減らしたい方向けです。外出先でもPDFとして送受信できます。",
+          microCopy: "工事不要・今すぐオンラインで確認できます",
+          ctaText: "クラウドFAXの詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+AHGV2Y+2IH8+NTJWY",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※利用可能な市外局番・月額料金・最新条件は公式サイトでご確認ください。"
+        },
+        {
+          id: "fujikosan",
+          enabled: true,
+          minEmployees: 1,
+          maxEmployees: 999,
+          badgeLabel: "PR｜事務丸投げ・繁忙期対策",
+          title: "物件情報入力・更新事務・経理を必要な分だけオンライン外注",
+          oneLineDesc: "入退去の繁忙期や毎月の入出金確認・書類作成で手が回らない不動産会社向けです。採用コストをかけずに必要な時間だけ事務を依頼できます。",
+          microCopy: "まずは無料トライアルで対応範囲を試せます",
+          ctaText: "オンライン事務代行を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ32E+F75EHM+3TWG+5YJRM",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※対応業務の範囲・無料トライアル条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "emeao_scanning",
+          enabled: true,
+          minEmployees: 2,
+          maxEmployees: 999,
+          badgeLabel: "PR｜法人向け・外注比較",
+          title: "紙の契約書・物件台帳・図面をまとめてデータ化代行",
+          oneLineDesc: "保管棚を圧迫している過去の賃貸契約書や入居者書類を電子化したい法人向けです。条件に合うスキャニング代行会社を無料で一括比較できます。",
+          microCopy: "利用料無料・条件に合う代行会社を比較できます",
+          ctaText: "スキャニング代行を相談（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          beaconUrl: "https://www14.a8.net/0.gif?a8mat=4BJ32E+B6H2HM+2LHA+5MFLEA",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けの業者紹介サービスです。対象条件・対応エリアの詳細は公式サイトでご確認ください。"
+        }
+      ];
 
       let currentMethod = "paper_excel";
       let shareMessage = "";
@@ -1803,7 +1864,14 @@
         if (approachDetails) approachDetails.open = !hasPr;
         
         const introEl = document.getElementById("prIntroNote");
-        if (introEl) introEl.classList.add("hidden");
+        if (introEl) {
+          if (visibleItems.length > 0 && emp === 1) {
+            introEl.classList.remove("hidden");
+            introEl.innerHTML = `1名（個人・ひとり社長）設定のため、<strong>法人限定の紹介サービスを除き、少人数から使いやすい選択肢</strong>を表示しています。`;
+          } else {
+            introEl.classList.add("hidden");
+          }
+        }
         
         
         if (filterWrap) {
