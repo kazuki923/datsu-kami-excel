@@ -1,0 +1,11 @@
+{
+  "name": "moyahodoku",
+  "private": true,
+  "description": "moyahodoku.com static CSS build configuration",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.input.css -o ./assets/tailwind.min.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
