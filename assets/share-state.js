@@ -98,7 +98,7 @@
     banner.className = "no-print";
     banner.style.cssText =
       "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;" +
-      "background:#eef4f8;border:1px solid #c5d8e8;border-radius:14px;padding:10px 14px;" +
+      "background:#e8f7f5;border:1px solid #c5d8e8;border-radius:14px;padding:10px 14px;" +
       "margin:0 auto 14px;font-size:12px;line-height:1.5;color:#1e3a5f;";
 
     const left = document.createElement("div");
@@ -113,7 +113,7 @@
       jump.type = "button";
       jump.textContent = "解決策を見る ↓";
       jump.style.cssText =
-        "background:#2c5f8a;color:#fff;border:none;border-radius:8px;padding:6px 10px;" +
+        "background:#0a7f89;color:#fff;border:none;border-radius:8px;padding:6px 10px;" +
         "font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;";
       jump.addEventListener("click", function () {
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -169,7 +169,7 @@
     btn.textContent = "試算結果つきURLをコピー（社長・社内へ共有）";
     btn.style.cssText =
       "width:100%;padding:10px 14px;border-radius:10px;border:1px solid #cbd5e1;" +
-      "background:#ffffff;color:#2c5f8a;font-size:12px;font-weight:800;cursor:pointer;" +
+      "background:#ffffff;color:#0a7f89;font-size:12px;font-weight:800;cursor:pointer;" +
       "line-height:1.4;transition:background-color .15s ease;";
 
     const status = document.createElement("div");

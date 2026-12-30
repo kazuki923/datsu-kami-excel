@@ -86,7 +86,7 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f3f8fc;
+      background-color: #f4fbfa;
       color: #14202d;
       overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
@@ -106,7 +106,7 @@
       appearance: none;
       width: 100%;
       height: 12px;
-      background: #d9e4ef;
+      background: #d3e9e6;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -147,21 +147,21 @@
       transition: background-color .18s ease, color .18s ease, border-color .18s ease;
     }
     .step-nav-btn.is-active {
-      background-color: #2c5f8a;
-      border-color: #2c5f8a;
+      background-color: #0a7f89;
+      border-color: #0a7f89;
       color: #ffffff;
       font-weight: 900;
       box-shadow: 0 2px 8px rgba(44, 95, 138, 0.22);
     }
     .step-nav-btn.is-done {
       background-color: #ffffff;
-      border-color: #c3d3e2;
-      color: #2c5f8a;
+      border-color: #bcd8d5;
+      color: #0a7f89;
       font-weight: 800;
     }
     .step-nav-btn.is-idle {
       background-color: #ffffff;
-      border-color: #c3d3e2;
+      border-color: #bcd8d5;
       color: #475a6d;
       font-weight: 700;
     }
@@ -172,8 +172,8 @@
       transition: color .15s ease, border-color .15s ease;
     }
     .step3-tab-btn.is-active {
-      border-bottom-color: #2c5f8a;
-      color: #2c5f8a;
+      border-bottom-color: #0a7f89;
+      color: #0a7f89;
       font-weight: 900;
     }
 
@@ -245,7 +245,7 @@
 <body class="text-[#1e2f41] antialiased">
 
   <!-- ファーストビュー最上部：PR表記固定（PR案件がある時のみ表示・印刷時は非表示） -->
-  <div id="topPrBar" class="no-print sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
+  <div id="topPrBar" class="no-print sticky top-0 z-40 bg-[#f4fbfa]/95 backdrop-blur-md border-b border-[#d3e9e6] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
     ※本ページにはプロモーション（広告）が含まれます
   </div>
 
@@ -258,15 +258,15 @@
     <div class="text-[16pt] font-black text-[#1e2f41] leading-tight">
       一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター 結果
     </div>
-    <p id="printConditionSummary" class="text-[9.5pt] font-bold text-[#2f4257] mt-1.5 bg-[#e6eff8] p-2 rounded"></p>
+    <p id="printConditionSummary" class="text-[9.5pt] font-bold text-[#2f4257] mt-1.5 bg-[#e0f2f0] p-2 rounded"></p>
   </div>
 
   <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 pb-12">
 
     <!-- ヘッダー（印刷時は非表示） -->
-    <header class="no-print bg-[#2c5f8a] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
+    <header class="no-print bg-[#0a7f89] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
       <div class="flex flex-wrap items-center gap-2 mb-2.5">
-        <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline gap-1.5"><span class="text-xs font-black">モヤほどく</span><span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
+        <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap"><svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e8f7f5" stroke="#cfe5e2" stroke-width="1.5"/><path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#0a7f89" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="15" r="2.2" fill="#c8643c"/></svg><span class="inline-flex items-baseline gap-1.5"><span class="text-xs font-black">モヤほどく</span><span class="text-[10px] font-bold text-blue-200/90">moyahodoku.com</span></span></a>
         <a href="../" class="text-[11px] font-bold text-blue-100 hover:text-white underline whitespace-nowrap">← トップへ</a>
         <div class="inline-flex items-center gap-1.5 bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -304,10 +304,10 @@
       <div id="stepPanel1" class="no-print space-y-4">
 
         <!-- 時短入力（業種・業態を選ぶと一発でステップ②の診断結果へ） -->
-        <section id="presetSelectorSection" class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-3.5 sm:p-4 shadow-sm">
+        <section id="presetSelectorSection" class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
+              <span class="shrink-0 bg-[#e8f7f5] text-[#0a7f89] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
               <span id="activePresetName" class="text-xs sm:text-sm font-extrabold text-[#2f4257] leading-snug">業態を選ぶと一発で結果へ</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0 ml-auto">
@@ -315,7 +315,7 @@
                 解除
               </button>
               <button type="button" id="openPresetDrawerBtn"
-                class="mh-tap-target bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
+                class="mh-tap-target bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap">
                 <span>20業態から選ぶ</span>
                 <svg id="presetChevronIcon" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -325,31 +325,31 @@
           </div>
 
           <!-- 代表4パターンのワンタップクイックチップ -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-[#e3edf6]">
-            <button type="button" data-quick-preset="solo-corp" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">ひとり社長</button>
-            <button type="button" data-quick-preset="small-office" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">小規模オフィス</button>
-            <button type="button" data-quick-preset="tax-office" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">税理士・士業</button>
-            <button type="button" data-quick-preset="mid-backoffice" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#c3d3e2]">中堅・電帳法</button>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5 pt-2.5 border-t border-[#d9efec]">
+            <button type="button" data-quick-preset="solo-corp" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#bcd8d5]">ひとり社長</button>
+            <button type="button" data-quick-preset="small-office" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#bcd8d5]">小規模オフィス</button>
+            <button type="button" data-quick-preset="tax-office" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#bcd8d5]">税理士・士業</button>
+            <button type="button" data-quick-preset="mid-backoffice" class="quick-chip-btn mh-tap-target py-2 px-1.5 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold truncate cursor-pointer border border-[#bcd8d5]">中堅・電帳法</button>
           </div>
 
           <!-- ボタンを押したときだけ開く20パターン選択ドロワー -->
-          <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-[#d9e4ef]">
+          <div id="presetDrawerBody" class="hidden mt-3 pt-3 border-t border-[#d3e9e6]">
             <div class="mh-swipe-row flex flex-wrap gap-1.5 mb-2.5" id="presetCategoryTabs">
-              <button type="button" data-cat="all" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer">すべて(20)</button>
-              <button type="button" data-cat="small" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">小規模・ベンチャー</button>
-              <button type="button" data-cat="backoffice" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">一般企業・オフィス</button>
-              <button type="button" data-cat="pro" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer">士業・中堅管理部</button>
+              <button type="button" data-cat="all" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#0a7f89] text-white cursor-pointer">すべて(20)</button>
+              <button type="button" data-cat="small" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer">小規模・ベンチャー</button>
+              <button type="button" data-cat="backoffice" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer">一般企業・オフィス</button>
+              <button type="button" data-cat="pro" class="cat-tab-btn mh-tap-target px-2.5 py-1 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer">士業・中堅管理部</button>
             </div>
             <div id="presetCardsGrid" class="max-h-60 overflow-y-auto pr-1 space-y-1.5"></div>
           </div>
         </section>
 
         <!-- 1問ずつ大きく入力するメインカード -->
-        <section id="inputFormSection" class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d9e4ef] shadow-md">
+        <section id="inputFormSection" class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d3e9e6] shadow-md">
 
           <!-- 進捗表示＋ライブ仮試算ピル -->
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span id="wizStepCounter" class="text-xs font-black text-[#2c5f8a] whitespace-nowrap">質問 1 / 5</span>
+            <span id="wizStepCounter" class="text-xs font-black text-[#0a7f89] whitespace-nowrap">質問 1 / 5</span>
             <span class="inline-flex items-center bg-[#fef4ee] border border-[#f2c8b4] text-[#b44e27] text-xs font-black px-3 py-1 rounded-full num-tabular whitespace-nowrap">
               今の仮試算：年間 約<span id="liveAnnualLoss">0.0</span>万円
             </span>
@@ -361,19 +361,19 @@
           <div class="wiz-q on" data-q-index="0">
             <div class="text-center mb-5">
               <label for="empRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
                 <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">全体の従業員数（全社）は？</span>
               </label>
               <div class="my-1.5">
-                <span id="empVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">15名</span>
+                <span id="empVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">15名</span>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="empRange" data-step-delta="-1" aria-label="従業員数を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="empRange" min="1" max="150" step="1" value="15" class="thumb-slider" />
               <button type="button" data-step-target="empRange" data-step-delta="1" aria-label="従業員数を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
           </div>
 
@@ -381,19 +381,19 @@
           <div class="wiz-q" data-q-index="1">
             <div class="text-center mb-5">
               <label for="usersRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
                 <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">経理・総務・バックオフィス担当は？</span>
               </label>
               <div class="my-1.5">
-                <span id="usersVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">3名</span>
+                <span id="usersVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">3名</span>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="usersRange" data-step-delta="-1" aria-label="担当人数を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="usersRange" min="1" max="50" step="1" value="3" class="thumb-slider" />
               <button type="button" data-step-target="usersRange" data-step-delta="1" aria-label="担当人数を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
           </div>
 
@@ -401,19 +401,19 @@
           <div class="wiz-q" data-q-index="2">
             <div class="text-center mb-5">
               <label for="dailyRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
                 <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">1人・1日の書類／転記作業は？</span>
               </label>
               <div class="my-1.5">
-                <span id="dailyVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">1.5時間</span>
+                <span id="dailyVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">1.5時間</span>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="dailyRange" data-step-delta="-0.5" aria-label="日常事務時間を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="dailyRange" min="0" max="4" step="0.5" value="1.5" class="thumb-slider" />
               <button type="button" data-step-target="dailyRange" data-step-delta="0.5" aria-label="日常事務時間を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
           </div>
 
@@ -421,19 +421,19 @@
           <div class="wiz-q" data-q-index="3">
             <div class="text-center mb-5">
               <label for="costRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
                 <span style="text-wrap:balance" class="text-lg sm:text-2xl font-black text-[#14202d] leading-snug">月末・月初・決算期の締め処理は？</span>
               </label>
               <div class="my-1.5">
-                <span id="costVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">24時間</span>
+                <span id="costVal" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">24時間</span>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="costRange" data-step-delta="-2" aria-label="月末処理時間を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="costRange" min="0" max="100" step="2" value="24" class="thumb-slider" />
               <button type="button" data-step-target="costRange" data-step-delta="2" aria-label="月末処理時間を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
           </div>
 
@@ -441,62 +441,62 @@
           <div class="wiz-q" data-q-index="4">
             <div class="text-center mb-5">
               <span class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">現在の主な管理方法は？</span>
               </span>
             </div>
             <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto">
               <button type="button" data-method="paper_excel"
-                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#2c5f8a] bg-[#eef3f7] text-[#2c5f8a] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
+                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#0a7f89] bg-[#e8f7f5] text-[#0a7f89] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
                 <span style="text-wrap:balance" class="block">紙・FAX・Excel中心</span>
                 <span class="inline-block mt-1.5 text-xs font-bold bg-[#ffffff] px-2.5 py-0.5 rounded-full whitespace-nowrap">削減目安 30%</span>
               </button>
               <button type="button" data-method="partial_app"
-                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#d9e4ef] bg-[#ffffff] text-[#4a5a6b] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
+                class="method-btn mh-tap-target flex-col items-center justify-center border-2 border-[#d3e9e6] bg-[#ffffff] text-[#4a5a6b] rounded-2xl py-5 px-2 text-center font-black text-[13px] sm:text-base cursor-pointer leading-snug">
                 <span style="text-wrap:balance" class="block"><span class="inline-block">一部会計・</span><span class="inline-block">勤怠ソフト併用</span></span>
-                <span class="inline-block mt-1.5 text-xs font-bold bg-[#e6eff8] px-2.5 py-0.5 rounded-full whitespace-nowrap">削減目安 15%</span>
+                <span class="inline-block mt-1.5 text-xs font-bold bg-[#e0f2f0] px-2.5 py-0.5 rounded-full whitespace-nowrap">削減目安 15%</span>
               </button>
             </div>
           </div>
 
           <!-- 戻る／次へボタン -->
           <div id="wizNav" class="flex gap-2.5 sm:gap-3 max-w-xl mx-auto mt-7">
-            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
+            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#bcd8d5] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
               ← 戻る
             </button>
-            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
+            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#0a7f89] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
               次へ（1/5） →
             </button>
           </div>
 
           <!-- 折りたたみ：時給目安・法定福利費 -->
-          <details id="advancedSettingsDetails" class="mt-5 pt-4 border-t border-[#e3edf6] text-xs text-[#4a5a6b] group">
+          <details id="advancedSettingsDetails" class="mt-5 pt-4 border-t border-[#d9efec] text-xs text-[#4a5a6b] group">
             <summary class="flex items-center justify-center gap-1.5 font-bold text-[#586b7e] hover:text-[#1e2f41] cursor-pointer select-none py-1 list-none text-center">
               <svg class="w-4 h-4 text-[#7488a0] group-open:rotate-90 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
               </svg>
               <span>時給目安・法定福利費の微調整（初期値：中小企業・経理目安）</span>
             </summary>
-            <div class="mt-3 p-3.5 bg-[#f3f8fc] rounded-2xl border border-[#d9e4ef] space-y-3 text-left">
+            <div class="mt-3 p-3.5 bg-[#f4fbfa] rounded-2xl border border-[#d3e9e6] space-y-3 text-left">
               <div class="flex justify-between items-center">
                 <label for="wageRange" class="font-extrabold text-[#2f4257]">時給目安（税抜・額面ベース）</label>
-                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#2c5f8a]">2,300円</span>
+                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#0a7f89]">2,300円</span>
               </div>
               <div class="flex items-center gap-2.5">
                 <button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
-                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#cddbe8] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">−</button>
+                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">−</button>
                 <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2300" class="thumb-slider" />
                 <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
-                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#cddbe8] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
+                  class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#cddbe8] hover:bg-[#eef3f7] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
               </div>
               <p class="text-[10px] text-[#586b7e] leading-snug">※公的統計参考：会計事務年収目安約512万円、学術研究・専門技術サービス業は所定内401.8千円・年収約714万円（10〜99人約566万円、国税庁区分567.9万円）、一般労働者所定内時給2,027円。</p>
               <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
-                <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#2c5f8a] rounded cursor-pointer" />
+                <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#0a7f89] rounded cursor-pointer" />
                 <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋15.34%目安）を加算して実質人件費で計算する</span>
               </label>
             </div>
@@ -508,17 +508,17 @@
            STEP 2：診断結果（1画面を結果だけに集中して大きく表示）
            ================================================================ -->
       <div id="stepPanel2" class="hidden">
-        <section id="lossResultCard" class="print-danger-card bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-8 shadow-md">
+        <section id="lossResultCard" class="print-danger-card bg-[#ffffff] border border-[#bcd8d5] rounded-3xl p-4 sm:p-8 shadow-md">
           <!-- 上部：試算条件チップ（押すとステップ①の該当質問へすぐ戻れる） -->
           <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-4">
             <div id="resultCondChips" class="flex flex-wrap gap-1.5"></div>
-            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#2c5f8a] underline cursor-pointer whitespace-nowrap">
+            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#0a7f89] underline cursor-pointer whitespace-nowrap">
               条件を修正
             </button>
           </div>
 
           <!-- ドーンと大きく見せる結果エリア -->
-          <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 sm:p-9 text-center mb-4">
+          <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 sm:p-9 text-center mb-4">
             <div id="annualLossMain" class="text-[13px] sm:text-base font-extrabold text-[#1e2f41] leading-snug">
               <div><span class="inline-block">紙とExcel運用で削減余地のある</span><span class="inline-block">年間コスト目安</span></div>
               <div class="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2">
@@ -528,7 +528,7 @@
             </div>
 
             <!-- 削減可能割合プログレスバー -->
-            <div class="mt-5 pt-3.5 border-t border-[#d3e0ec] max-w-lg mx-auto text-left">
+            <div class="mt-5 pt-3.5 border-t border-[#cfe5e2] max-w-lg mx-auto text-left">
               <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#2a3b4e] mb-1.5">
                 <span class="whitespace-nowrap">年間事務時間の削減目安</span>
                 <span id="reductionRatioLabel" class="text-[#c8643c] whitespace-nowrap">30%（削減可能）</span>
@@ -538,13 +538,13 @@
               </div>
             </div>
 
-            <div class="mt-4 bg-[#2c5f8a] text-white rounded-2xl py-3 px-3 text-[13px] sm:text-base font-black max-w-xl mx-auto">
+            <div class="mt-4 bg-[#0a7f89] text-white rounded-2xl py-3 px-3 text-[13px] sm:text-base font-black max-w-xl mx-auto">
               3年間累積：<span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-lg sm:text-2xl text-[#f6e3c5] underline decoration-2 mx-1">約0.0万円</span><span class="inline-block">の改善余地</span>
             </div>
 
             <!-- 3シナリオ表示（保守的・標準・楽観） -->
             <div class="mt-4 grid grid-cols-3 gap-1.5 sm:gap-3 max-w-xl mx-auto text-center">
-              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-2.5 px-1">
+              <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-2.5 px-1">
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">保守的(50%)</div>
                 <div id="scenarioConservative" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
               </div>
@@ -552,7 +552,7 @@
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#c8643c] whitespace-nowrap">標準(試算値)</div>
                 <div id="scenarioStandard" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#c8643c] mt-0.5">約0.0万円</div>
               </div>
-              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-2.5 px-1">
+              <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-2.5 px-1">
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">楽観(125%)</div>
                 <div id="scenarioOptimistic" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
               </div>
@@ -562,24 +562,24 @@
 
           <!-- 縦2段フル幅（変な改行が出ないゆったり設計） -->
           <div class="space-y-2.5 mb-6">
-            <div class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-[#f4fbfa] border border-[#bcd8d5] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-[#475a6d] whitespace-nowrap">適正投資目安</span>
-              <span id="budgetBadge" class="text-[13px] sm:text-sm font-black text-[#2c5f8a]">既製SaaS／ノーコード（初期10〜80万円）</span>
+              <span id="budgetBadge" class="text-[13px] sm:text-sm font-black text-[#0a7f89]">既製SaaS／ノーコード（初期10〜80万円）</span>
             </div>
 
-            <details class="bg-[#faf8f4] border border-[#c3d3e2] rounded-2xl px-4 py-3 text-left group">
+            <details class="bg-[#faf8f4] border border-[#bcd8d5] rounded-2xl px-4 py-3 text-left group">
               <summary class="flex items-center justify-between gap-2 cursor-pointer select-none list-none">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="bg-[#14202d] text-white text-[10px] font-black px-2 py-0.5 rounded shrink-0 whitespace-nowrap">両側の視点</span>
+                  <span class="bg-[#0b3b40] text-white text-[10px] font-black px-2 py-0.5 rounded shrink-0 whitespace-nowrap">両側の視点</span>
                   <span class="text-xs sm:text-sm font-black text-[#14202d]">経営者と現場で見えている景色の違いを見る</span>
                 </div>
                 <svg class="w-4 h-4 text-[#524d46] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                 </svg>
               </summary>
-              <div class="mt-3 pt-3 border-t border-[#d9e4ef] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="bg-[#eef3f7] border border-[#cddae5] rounded-xl p-3.5">
-                  <div class="text-xs font-black text-[#2c5f8a] mb-1">経営者から見たこの数字</div>
+              <div class="mt-3 pt-3 border-t border-[#d3e9e6] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-[#e8f7f5] border border-[#c8dedb] rounded-xl p-3.5">
+                  <div class="text-xs font-black text-[#0a7f89] mb-1">経営者から見たこの数字</div>
                   <p class="text-[11.5px] text-[#4a5a6b] leading-relaxed">
                     今すぐ通帳から現金が減るわけではありません。ただ、本来なら売上づくり・お客様対応・品質改善に使えるはずの時間が、転記や確認に静かに消えている目安です。
                   </p>
@@ -596,7 +596,7 @@
 
           <!-- ステップ③へ進むナビボタン -->
           <div class="no-print flex gap-2.5 sm:gap-3">
-            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
+            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#bcd8d5] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
               ← 条件を直す
             </button>
             <button type="button" id="goToStep3Btn" class="flex-1 py-4 px-2 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-[13px] sm:text-lg font-black shadow-lg cursor-pointer whitespace-nowrap">
@@ -610,10 +610,10 @@
            STEP 3：解決策・社内相談・他社相場（シンプルな下線3タブ）
            ================================================================ -->
       <div id="stepPanel3" class="hidden">
-        <section id="prSection" class="print-card-clean bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-7 shadow-md">
+        <section id="prSection" class="print-card-clean bg-[#ffffff] border border-[#bcd8d5] rounded-3xl p-4 sm:p-7 shadow-md">
 
           <!-- 下線3タブ（枠を重ねずスッキリ！） -->
-          <div class="no-print grid grid-cols-3 border-b border-[#d9e4ef] mb-6 -mx-1" role="tablist">
+          <div class="no-print grid grid-cols-3 border-b border-[#d3e9e6] mb-6 -mx-1" role="tablist">
             <button type="button" role="tab" id="step3TabPrBtn" data-step3-tab="pr" class="step3-tab-btn is-active pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
               解決策（PR）
             </button>
@@ -634,49 +634,49 @@
               <div id="prFilterChips" class="no-print flex items-center gap-1.5 text-xs"></div>
             </div>
 
-            <p id="prIntroNote" class="hidden no-print text-xs font-medium text-[#4a5a6b] leading-relaxed bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl px-3.5 py-2.5 mb-4"></p>
+            <p id="prIntroNote" class="hidden no-print text-xs font-medium text-[#4a5a6b] leading-relaxed bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl px-3.5 py-2.5 mb-4"></p>
 
             <div id="prCardsContainer" class="mb-5"></div>
 
             <!-- 導入アプローチ3選（PRあり時は閉じてスッキリ、PRゼロ時は自動で開いて表示） -->
-            <details id="approachGuideDetails" class="no-print bg-[#f3f8fc] border border-[#d9e4ef] rounded-2xl px-4 py-3 text-xs text-[#2a3b4e] mb-5 group">
+            <details id="approachGuideDetails" class="no-print bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl px-4 py-3 text-xs text-[#2a3b4e] mb-5 group">
               <summary class="flex items-center justify-between gap-2 font-extrabold cursor-pointer select-none list-none">
                 <span>3つの導入アプローチと費用相場を見る</span>
                 <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                 </svg>
               </summary>
-              <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-2.5">
+              <div class="mt-3 pt-3 border-t border-[#d3e9e6] space-y-2.5">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                  <div class="bg-[#ffffff] border border-[#d3e9e6] rounded-xl p-3">
                     <div class="font-black text-[#14202d] mb-1">① 請求書・経費のクラウド化</div>
-                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月数千円〜1万円台目安</div>
+                    <div class="inline-block text-[11px] font-bold text-[#0a7f89] bg-[#e8f7f5] px-2 py-0.5 rounded mb-1.5">月数千円〜1万円台目安</div>
                     <p class="text-[#475a6d] leading-relaxed">紙・PDF請求書の処理やExcel経費精算を自動化し、電帳法・インボイス対応の手間もまとめて減らす方法。</p>
                   </div>
-                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                  <div class="bg-[#ffffff] border border-[#d3e9e6] rounded-xl p-3">
                     <div class="font-black text-[#14202d] mb-1">② 勤怠・給与計算のクラウド連動</div>
-                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月数千円〜2万円台目安</div>
+                    <div class="inline-block text-[11px] font-bold text-[#0a7f89] bg-[#e8f7f5] px-2 py-0.5 rounded mb-1.5">月数千円〜2万円台目安</div>
                     <p class="text-[#475a6d] leading-relaxed">紙タイムカード集計や残業代・社会保険料計算、明細配布の二重入力をなくす方法。</p>
                   </div>
-                  <div class="bg-[#ffffff] border border-[#d9e4ef] rounded-xl p-3">
+                  <div class="bg-[#ffffff] border border-[#d3e9e6] rounded-xl p-3">
                     <div class="font-black text-[#14202d] mb-1">③ 定型記帳・給与計算のスポット外注</div>
-                    <div class="inline-block text-[11px] font-bold text-[#2c5f8a] bg-[#eef3f7] px-2 py-0.5 rounded mb-1.5">月1〜3万円台目安</div>
+                    <div class="inline-block text-[11px] font-bold text-[#0a7f89] bg-[#e8f7f5] px-2 py-0.5 rounded mb-1.5">月1〜3万円台目安</div>
                     <p class="text-[#475a6d] leading-relaxed">担当者が1〜2名で属人化が不安な会社や、まず月末の締め負担だけプロへ切り出したい法人向け。</p>
                   </div>
                 </div>
-                <p class="text-xs font-medium text-[#475a6d] leading-relaxed">関連ガイド：<a href="../guide/invoice-dx/" class="text-[#2c5f8a] font-bold underline">請求書電子化の3つの方法と費用相場</a> ・ <a href="../guide/overtime-tools/" class="text-[#2c5f8a] font-bold underline">勤怠・給与計算の見直しガイド</a></p>
+                <p class="text-xs font-medium text-[#475a6d] leading-relaxed">関連ガイド：<a href="../guide/invoice-dx/" class="text-[#0a7f89] font-bold underline">請求書電子化の3つの方法と費用相場</a> ・ <a href="../guide/overtime-tools/" class="text-[#0a7f89] font-bold underline">勤怠・給与計算の見直しガイド</a></p>
                 <p class="text-xs font-medium text-[#475a6d] leading-relaxed">
-                  詳しくは <a href="../guide/" class="text-[#2c5f8a] font-bold underline">稟議・DX解説ガイド</a> や <a href="../data#cost-range" class="text-[#2c5f8a] font-bold underline">導入アプローチ別の費用相場</a> もご覧ください。
+                  詳しくは <a href="../guide/" class="text-[#0a7f89] font-bold underline">稟議・DX解説ガイド</a> や <a href="../data#cost-range" class="text-[#0a7f89] font-bold underline">導入アプローチ別の費用相場</a> もご覧ください。
                 </p>
               </div>
             </details>
 
             <!-- 静かな切り替え案内（色を増やさない） -->
-            <div class="no-print pt-4 border-t border-[#e3edf6] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+            <div class="no-print pt-4 border-t border-[#d9efec] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
               <button type="button" id="prBackToStep2Btn" class="text-[#586b7e] hover:text-[#14202d] cursor-pointer">
                 ← 診断結果に戻る
               </button>
-              <button type="button" id="prGoToShareTabBtn" class="text-[#2c5f8a] hover:underline cursor-pointer">
+              <button type="button" id="prGoToShareTabBtn" class="text-[#0a7f89] hover:underline cursor-pointer">
                 次へ：社長・経理へ共有する（LINE・A4印刷） →
               </button>
             </div>
@@ -701,7 +701,7 @@
               </a>
 
               <button type="button" id="printReportBtn"
-                class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-sm sm:text-base py-4 px-3 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                class="mh-tap-target w-full bg-[#0a7f89] hover:bg-[#086a73] text-white font-black text-sm sm:text-base py-4 px-3 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                 </svg>
@@ -709,16 +709,16 @@
               </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 bg-[#f3f8fc] rounded-2xl text-xs font-bold text-[#2a3b4e] mb-4">
-              <button type="button" id="copyPcMemoBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 bg-[#f4fbfa] rounded-2xl text-xs font-bold text-[#2a3b4e] mb-4">
+              <button type="button" id="copyPcMemoBtn" class="hover:text-[#0a7f89] underline underline-offset-2 cursor-pointer">
                 メモ・PC用にコピー
               </button>
-              <span class="text-[#c3d3e2]">|</span>
-              <button type="button" id="copyUrlBtn" class="hover:text-[#2c5f8a] underline underline-offset-2 cursor-pointer">
+              <span class="text-[#bcd8d5]">|</span>
+              <button type="button" id="copyUrlBtn" class="hover:text-[#0a7f89] underline underline-offset-2 cursor-pointer">
                 試算URLをコピー
               </button>
-              <span class="text-[#c3d3e2]">|</span>
-              <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" class="hover:text-[#2c5f8a] underline underline-offset-2">
+              <span class="text-[#bcd8d5]">|</span>
+              <a id="shareXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" class="hover:text-[#0a7f89] underline underline-offset-2">
                 Xで匿名シェア
               </a>
             </div>
@@ -728,12 +728,12 @@
             </div>
 
             <!-- 社内への伝え方ガイドへの自然な誘導 -->
-            <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="text-sm font-black text-[#14202d]">社長・上司への切り出し方に迷ったら</div>
                 <p class="text-xs text-[#475a6d] mt-0.5">そのままコピペして使える相談文面と稟議のコツをまとめています。</p>
               </div>
-              <a href="../guide/#share-templates" class="bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">
+              <a href="../guide/#share-templates" class="bg-white hover:bg-[#f4fbfa] border border-[#0a7f89] text-[#0a7f89] text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">
                 社内への伝え方を見る →
               </a>
             </div>
@@ -746,26 +746,26 @@
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
-              <div class="bg-[#fafcfe] border border-[#d3e0ec] rounded-2xl p-5 flex flex-col">
-                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">20業態の相場データ</span>
+              <div class="bg-[#fafefd] border border-[#cfe5e2] rounded-2xl p-5 flex flex-col">
+                <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">20業態の相場データ</span>
                 <h3 class="text-base font-black text-[#14202d] mb-1.5">一般企業・経理20パターンの試算相場</h3>
                 <p class="text-xs text-[#475a6d] leading-relaxed mb-4">ひとり社長・少人数オフィス・士業事務所・中堅管理部など、規模別の相場一覧を確認してワンタップ再試算できます。</p>
-                <button type="button" id="openSeoModelListBtn" class="mt-auto w-full text-center py-2.5 rounded-xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-xs font-black cursor-pointer">
+                <button type="button" id="openSeoModelListBtn" class="mt-auto w-full text-center py-2.5 rounded-xl bg-[#0a7f89] hover:bg-[#086a73] text-white text-xs font-black cursor-pointer">
                   20業態の相場一覧を開く ↓
                 </button>
               </div>
 
-              <div class="bg-[#fafcfe] border border-[#d3e0ec] rounded-2xl p-5 flex flex-col">
-                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">他社の具体例</span>
+              <div class="bg-[#fafefd] border border-[#cfe5e2] rounded-2xl p-5 flex flex-col">
+                <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2">他社の具体例</span>
                 <h3 class="text-base font-black text-[#14202d] mb-1.5">紙・Excel削減のモデルケース集</h3>
                 <p class="text-xs text-[#475a6d] leading-relaxed mb-4">実際に他の会社がどの手順で手作業を減らしたか、失敗しにくい進め方を読めます。</p>
-                <a href="../cases/" class="mt-auto block w-full text-center py-2.5 rounded-xl bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] text-xs font-black">
+                <a href="../cases/" class="mt-auto block w-full text-center py-2.5 rounded-xl bg-white hover:bg-[#f4fbfa] border border-[#0a7f89] text-[#0a7f89] text-xs font-black">
                   モデルケース集を見る →
                 </a>
               </div>
             </div>
 
-            <button type="button" id="openFaqLogicBtn" class="w-full bg-[#f3f8fc] hover:bg-[#eef5fb] border border-[#d9e4ef] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
+            <button type="button" id="openFaqLogicBtn" class="w-full bg-[#f4fbfa] hover:bg-[#eaf7f5] border border-[#d3e9e6] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
               <span>公的統計参考値・3シナリオ・免責事項を見る</span>
               <span class="shrink-0 ml-2">↓</span>
             </button>
@@ -775,31 +775,31 @@
       </div>
 
       <!-- 印刷時専用フッター根拠表示 -->
-      <div class="print-only mt-4 pt-2 border-t border-[#cddbe8] text-[8.5pt] text-[#4a5a6b] leading-snug">
+      <div class="print-only mt-4 pt-2 border-t border-[#c8e0dd] text-[8.5pt] text-[#4a5a6b] leading-snug">
       <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
     </div>
 
       <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
     <section class="no-print mt-5">
-      <details id="seoModelDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
+      <details id="seoModelDetails" class="bg-[#ffffff] border border-[#d3e9e6] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
         <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none list-none">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">相場データ</span>
+            <span class="shrink-0 bg-[#e8f7f5] text-[#0a7f89] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">相場データ</span>
             <span class="truncate">一般企業・経理の20業態別・年間事務コスト試算相場一覧を見る</span>
           </div>
           <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
           </svg>
         </summary>
-        <div class="mt-3 pt-2.5 border-t border-[#d9e4ef]">
+        <div class="mt-3 pt-2.5 border-t border-[#d3e9e6]">
           <p class="text-[11px] text-[#586b7e] font-medium mb-2 leading-relaxed">
             一般企業・経理の代表的な20業態・規模における標準的な事務作業時間と年間削減目安です。「この条件で試算」を押すと上のシミュレーターに数値が自動セットされます。
           </p>
                     <div id="seoModelTabs" class="mh-swipe-row flex flex-wrap gap-1.5 mb-3">
-            <button type="button" data-seo-cat="small" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer transition-colors">小規模・ベンチャー</button>
-            <button type="button" data-seo-cat="backoffice" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">一般企業・オフィス</button>
-            <button type="button" data-seo-cat="pro" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">士業・中堅管理部</button>
-            <button type="button" data-seo-cat="all" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e6eff8] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">すべて(20)</button>
+            <button type="button" data-seo-cat="small" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#0a7f89] text-white cursor-pointer transition-colors">小規模・ベンチャー</button>
+            <button type="button" data-seo-cat="backoffice" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">一般企業・オフィス</button>
+            <button type="button" data-seo-cat="pro" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">士業・中堅管理部</button>
+            <button type="button" data-seo-cat="all" class="seo-cat-tab mh-tap-target px-3 py-1.5 rounded-full text-[11px] font-black bg-[#e0f2f0] text-[#2f4257] hover:bg-slate-200 cursor-pointer transition-colors">すべて(20)</button>
           </div>
           <div id="seoModelListContainer" class="mh-model-grid divide-y divide-slate-100 lg:divide-y-0">
             <article class="py-2.5 flex items-center justify-between gap-2.5">
@@ -807,140 +807,140 @@
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">01.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">ひとり社長・フリーランス法人（1名・担当1名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">本業の合間や週末に領収書スキャン・Excel請求書作成・振込作業を社長自身が抱えているモデル。（日次1.0h・月末14h → <span class="text-[#c8643c] font-black">年間削減目安 約30.5万円 / 122時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="solo-corp" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="solo-corp" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">02.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">少人数オフィス・家族経営（5名・担当2名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">ネットバンキングと会計ソフトが連携しておらず、通帳を見ながらExcelと会計ソフトへ二重入力しているモデル。（日次1.5h・月末20h → <span class="text-[#c8643c] font-black">年間削減目安 約73.1万円 / 288時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="small-office" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="small-office" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">03.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">スタートアップ・ベンチャー（12名・担当2名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">急成長で請求書・立替経費・契約書が増え、月末の締め作業に経理と役員が追われているモデル。（日次1.5h・月末26h → <span class="text-[#c8643c] font-black">年間削減目安 約46.5万円 / 155時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="startup-venture" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="startup-venture" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">04.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">Web制作・IT受託会社（15名・担当3名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">フリーランス・外注先からのPDF請求書回収と、案件別の粗利集計をスプレッドシートで行っているモデル。（日次1.5h・月末24h → <span class="text-[#c8643c] font-black">年間削減目安 約59.1万円 / 205時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="web-it-agency" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="web-it-agency" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">05.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">営業・代理店・商社オフィス（18名・担当4名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">営業担当の交通費・接待費の領収書回収と、入金消込の目視チェックに経理が疲弊しているモデル。（日次1.5h・月末28h → <span class="text-[#c8643c] font-black">年間削減目安 約147.5万円 / 533時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="sales-trading" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="sales-trading" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">06.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">人材派遣・紹介会社（20名・担当5名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">派遣スタッフごとの紙・FAXタイムシートを回収し、給与計算と請求書発行を毎月手作業で突合するモデル。（日次2.0h・月末36h → <span class="text-[#c8643c] font-black">年間削減目安 約117.6万円 / 425時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="hr-staffing" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="hr-staffing" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">07.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">広告・イベント企画会社（14名・担当3名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">イベント現場ごとの立替精算やスポット支払先が多く、インボイス登録番号確認と振込データ作成が重いモデル。（日次1.5h・月末26h → <span class="text-[#c8643c] font-black">年間削減目安 約118.1万円 / 418時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="ad-event" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="ad-event" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">08.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">卸売・BtoB商社（25名・担当5名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">仕入先から届く紙・PDFの請求書が月数百枚あり、電帳法保存と支払予定表の作成が属人化しているモデル。（日次2.0h・月末36h → <span class="text-[#c8643c] font-black">年間削減目安 約240.2万円 / 850時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="b2b-wholesale" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="b2b-wholesale" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">09.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">税理士・会計事務所（小規模）（6名・担当4名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">顧問先から届く紙の領収書・通帳コピーの仕訳入力に追われ、本来の財務相談に時間を割けないモデル。（日次2.0h・月末28h → <span class="text-[#c8643c] font-black">年間削減目安 約105.3万円 / 338時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="tax-office" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="tax-office" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">10.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">社労士・労務コンサル事務所（8名・担当5名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">複数顧問先の勤怠データ（紙・独自Excel）を毎月手作業で整形し、給与計算ソフトへ取り込んでいるモデル。（日次2.0h・月末32h → <span class="text-[#c8643c] font-black">年間削減目安 約127.8万円 / 418時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="labor-consultant" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="labor-consultant" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">11.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">行政書士・司法書士事務所（5名・担当3名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">登録免許税や印紙代などの立替実費集計と、報酬請求書の発行・入金確認がExcel台帳のモデル。（日次1.5h・月末20h → <span class="text-[#c8643c] font-black">年間削減目安 約118.8万円 / 396時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="legal-scrivener" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="legal-scrivener" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">12.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">法律・特許事務所（12名・担当4名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">弁護士・弁理士ごとのタイムチャージ集計と、期日管理・預り金精算の転記工数が大きいモデル。（日次1.5h・月末28h → <span class="text-[#c8643c] font-black">年間削減目安 約87.4万円 / 266時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="law-patent" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="law-patent" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">13.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">経営コンサル・研修会社（10名・担当3名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">外部講師への支払調書・報酬計算と、研修先との紙契約書・請求書のやり取りに手間がかかるモデル。（日次1.5h・月末24h → <span class="text-[#c8643c] font-black">年間削減目安 約65.0万円 / 205時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="consulting-firm" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="consulting-firm" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">14.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">地域NPO・一般社団法人（8名・担当3名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">会員ごとの年会費入金消込と、行政・助成金の事業報告書向けの証憑整理が紙ファイル中心のモデル。（日次1.5h・月末24h → <span class="text-[#c8643c] font-black">年間削減目安 約99.3万円 / 410時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="npo-association" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="npo-association" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">15.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">学校法人・学習塾本部（22名・担当5名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">生徒ごとの月謝・教材費請求と、非常勤講師のコマ給・交通費集計を毎月Excelで突合しているモデル。（日次1.5h・月末32h → <span class="text-[#c8643c] font-black">年間削減目安 約88.9万円 / 328時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="school-cram" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="school-cram" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">16.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">多拠点サービス業の本社経理（35名・担当6名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">各支店から郵送される領収書・日報を本社経理が開封・入力し、ミス確認の電話が毎月発生するモデル。（日次2.0h・月末42h → <span class="text-[#c8643c] font-black">年間削減目安 約286.8万円 / 1015時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="multi-site-hq" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="multi-site-hq" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">17.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">複数部門・プロジェクト管理企業（40名・担当7名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">紙の稟議書・押印回覧と、部門別損益レポート作成のための各部署Excel集約に1週間かかるモデル。（日次2.0h・月末46h → <span class="text-[#c8643c] font-black">年間削減目安 約179.4万円 / 587時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="project-mgmt" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="project-mgmt" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">18.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">上場準備・IPO準備企業（50名・担当8名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">監査法人対応の証憑突き合わせや承認履歴の整備に、管理部門の残業が常態化しているモデル。（日次2.0h・月末54h → <span class="text-[#c8643c] font-black">年間削減目安 約229.0万円 / 673時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="ipo-prep" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="ipo-prep" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">19.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">グループ子会社・関連会社経理（30名・担当5名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">自社システムから出した数値を親会社指定のExcel連結パッケージへ毎月手転記しているモデル。（日次1.5h・月末38h → <span class="text-[#c8643c] font-black">年間削減目安 約101.4万円 / 338時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="group-subsidiary" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="group-subsidiary" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
             <article class="hidden py-2.5 flex items-center justify-between gap-2.5">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5"><span class="text-[10px] font-black text-[#7488a0] num-tabular">20.</span><h3 class="text-xs font-black text-[#1e2f41] truncate">中堅企業（電帳法・内部統制）（80名・担当10名）</h3></div>
                 <p class="text-[11px] text-[#586b7e] mt-0.5 leading-snug">勤怠・経費・請求・給与のシステムがバラバラで、毎月CSV加工と目視チェックが欠かせないモデル。（日次2.0h・月末60h → <span class="text-[#c8643c] font-black">年間削減目安 約276.2万円 / 828時間</span>）</p>
               </div>
-              <button type="button" data-seo-preset="mid-backoffice" class="seo-apply-btn shrink-0 bg-[#e6eff8] hover:bg-[#eef3f7] text-[#2c5f8a] border border-[#d9e4ef] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
+              <button type="button" data-seo-preset="mid-backoffice" class="seo-apply-btn shrink-0 bg-[#e0f2f0] hover:bg-[#e8f7f5] text-[#0a7f89] border border-[#d3e9e6] text-[10px] font-black px-2.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap">この条件で試算</button>
             </article>
           </div>
         </div>
@@ -951,17 +951,17 @@
 
     <!-- アコーディオン②：よくある質問・算出根拠・公的統計データ -->
     <footer class="no-print mt-3">
-      <details id="faqLogicDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
+      <details id="faqLogicDetails" class="bg-[#ffffff] border border-[#d3e9e6] rounded-2xl p-3.5 text-xs text-[#4a5a6b] group">
         <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none list-none">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="shrink-0 bg-[#e6eff8] text-[#4a5a6b] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">算出根拠</span>
+            <span class="shrink-0 bg-[#e0f2f0] text-[#4a5a6b] text-[10px] font-black px-1.5 py-0.5 rounded whitespace-nowrap">算出根拠</span>
             <span class="truncate">公的統計参考値・3シナリオ・免責事項を見る</span>
           </div>
           <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
           </svg>
         </summary>
-        <div class="mt-3 pt-2.5 border-t border-[#d9e4ef] text-[11px] text-[#4a5a6b] space-y-2 leading-relaxed">
+        <div class="mt-3 pt-2.5 border-t border-[#d3e9e6] text-[11px] text-[#4a5a6b] space-y-2 leading-relaxed">
           <p>・初期値（時給2,300円・法定福利費+15.34%・月20日稼働・削減目安15〜30%）は中小企業共通モデル値です（士業・事務単体の時給・アナログ業務時間・業界平均削減率は公的統計が存在しません）。</p>
           <p>・公的統計参考値：会計事務年収目安約512万円、学術研究・専門技術サービス業は所定内給与月額401.8千円・年収約714万円（10〜99人約566万円、国税庁区分567.9万円）・年間総労働1,927時間。全産業一般労働者の所定内時給2,027円（賃金構造3年平均）、全国平均賞与込1,770h換算2,892円。自社の給与水準に合わせて時給を調整してください。</p>
           <p>・算出額は人件費相当の時間価値であり現金支出が直接減るものではありません。AI-OCRの誤読確認・例外処理工数やデータ整備初期負荷（全工数の30〜40%を占める場合あり）・並行運用負荷を踏まえ、保守的（生産性換算率50%）と併せてご判断ください。</p>
@@ -969,7 +969,7 @@
       </details>
 
       <!-- サイト内ナビゲーションフッター -->
-      <nav aria-label="フッターナビゲーション" class="mt-4 bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
+      <nav aria-label="フッターナビゲーション" class="mt-4 bg-[#0b3b40] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="text-white font-bold" aria-current="page">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
         <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="hover:text-white transition-colors">請求書・宛名書きロス診断</a> <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
@@ -988,21 +988,21 @@
         <span id="ringiModalDate" class="text-[11px] font-bold text-[#586b7e]"></span>
       </div>
       <h3 id="ringiModalHeading" class="text-base font-black text-[#1e2f41] mb-2">一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター</h3>
-      <div id="ringiModalCondition" class="bg-[#e6eff8] rounded-lg p-2.5 text-[11px] font-bold text-[#2f4257] leading-relaxed mb-3"></div>
-      <div class="border border-[#d8cfc0] bg-[#eef5fb] rounded-xl p-3 text-center mb-3">
+      <div id="ringiModalCondition" class="bg-[#e0f2f0] rounded-lg p-2.5 text-[11px] font-bold text-[#2f4257] leading-relaxed mb-3"></div>
+      <div class="border border-[#d8cfc0] bg-[#eaf7f5] rounded-xl p-3 text-center mb-3">
         <div class="text-xs font-black text-[#c8643c]">現状で削減余地のある事務コスト（年間目安）</div>
         <div id="ringiModalLoss" class="text-2xl font-black text-[#c8643c] my-1 num-tabular"></div>
         <div id="ringiModalThreeYear" class="text-xs font-black text-[#1e2f41]"></div>
-        <div id="ringiModalScenarios" class="mt-2 pt-2 border-t border-[#d3e0ec] text-[10.5px] font-bold text-[#2f4257] num-tabular"></div>
-        <div id="ringiModalBudget" class="mt-1 text-[11px] font-black text-[#2c5f8a]"></div>
+        <div id="ringiModalScenarios" class="mt-2 pt-2 border-t border-[#cfe5e2] text-[10.5px] font-bold text-[#2f4257] num-tabular"></div>
+        <div id="ringiModalBudget" class="mt-1 text-[11px] font-black text-[#0a7f89]"></div>
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
-      <div class="text-[10px] text-[#586b7e] bg-[#f3f8fc] p-2 rounded border border-[#d9e4ef] leading-snug mb-3">
+      <div class="text-[10px] text-[#586b7e] bg-[#f4fbfa] p-2 rounded border border-[#d3e9e6] leading-snug mb-3">
         <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
         ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="retryNativePrintBtn" class="bg-[#2c5f8a] text-white font-black text-xs py-3 rounded-xl cursor-pointer">
+        <button type="button" id="retryNativePrintBtn" class="bg-[#0a7f89] text-white font-black text-xs py-3 rounded-xl cursor-pointer">
           印刷ダイアログを開く
         </button>
         <button type="button" id="closeRingiModalBtn" class="bg-slate-200 text-[#1e2f41] font-black text-xs py-3 rounded-xl cursor-pointer">
@@ -1404,11 +1404,11 @@
         currentMethod = (method === "partial_app") ? "partial_app" : "paper_excel";
         document.querySelectorAll(".method-btn").forEach(b => {
           if (b.getAttribute("data-method") === currentMethod) {
-            b.classList.remove("border-[#d9e4ef]", "bg-[#ffffff]", "text-[#4a5a6b]");
-            b.classList.add("border-[#2c5f8a]", "bg-[#eef3f7]", "text-[#2c5f8a]");
+            b.classList.remove("border-[#d3e9e6]", "bg-[#ffffff]", "text-[#4a5a6b]");
+            b.classList.add("border-[#0a7f89]", "bg-[#e8f7f5]", "text-[#0a7f89]");
           } else {
-            b.classList.remove("border-[#2c5f8a]", "bg-[#eef3f7]", "text-[#2c5f8a]");
-            b.classList.add("border-[#d9e4ef]", "bg-[#ffffff]", "text-[#4a5a6b]");
+            b.classList.remove("border-[#0a7f89]", "bg-[#e8f7f5]", "text-[#0a7f89]");
+            b.classList.add("border-[#d3e9e6]", "bg-[#ffffff]", "text-[#4a5a6b]");
           }
         });
       }
@@ -1444,7 +1444,7 @@
         const dots = document.getElementById("wizDots");
         if (dots) {
           dots.innerHTML = Array.from(blocks).map((_, i) => {
-            const cls = i === currentQIndex ? "bg-[#2c5f8a]" : (i < currentQIndex ? "bg-[#9cc0de]" : "bg-[#d9e4ef]");
+            const cls = i === currentQIndex ? "bg-[#0a7f89]" : (i < currentQIndex ? "bg-[#9cc0de]" : "bg-[#d3e9e6]");
             return `<i class="flex-1 h-2 rounded-full ${cls}"></i>`;
           }).join("");
         }
@@ -1457,8 +1457,8 @@
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = i === currentQIndex
-              ? "text-xs font-black px-3 py-1 rounded-full bg-[#2c5f8a] text-white cursor-pointer"
-              : "text-xs font-bold px-3 py-1 rounded-full bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#e6eff8] cursor-pointer";
+              ? "text-xs font-black px-3 py-1 rounded-full bg-[#0a7f89] text-white cursor-pointer"
+              : "text-xs font-bold px-3 py-1 rounded-full bg-[#f4fbfa] border border-[#bcd8d5] text-[#2a3b4e] hover:bg-[#e0f2f0] cursor-pointer";
             btn.textContent = item.chip;
             btn.addEventListener("click", () => {
               currentQIndex = i;
@@ -1478,7 +1478,7 @@
           if (isLast) {
             nextBtn.className = "flex-1 py-4 px-3 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap";
           } else {
-            nextBtn.className = "flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap";
+            nextBtn.className = "flex-1 py-4 px-3 rounded-2xl bg-[#0a7f89] hover:bg-[#086a73] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap";
           }
         }
       }
@@ -1490,7 +1490,7 @@
         getQuestionSummaryList().forEach((item) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#f3f8fc] hover:bg-[#e6eff8] border border-[#c3d3e2] text-[#2a3b4e] cursor-pointer";
+          btn.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-[#f4fbfa] hover:bg-[#e0f2f0] border border-[#bcd8d5] text-[#2a3b4e] cursor-pointer";
           btn.textContent = item.short;
           btn.title = `${item.chip} を修正する`;
           btn.addEventListener("click", () => {
@@ -1584,7 +1584,7 @@
         const labelEl = document.getElementById("activePresetName");
         labelEl.textContent = `${preset.title}（${preset.emp}名）`;
         labelEl.classList.remove("text-[#2f4257]");
-        labelEl.classList.add("text-[#2c5f8a]");
+        labelEl.classList.add("text-[#0a7f89]");
         document.getElementById("clearPresetBtn").classList.remove("hidden");
 
         if (isPresetDrawerOpen) {
@@ -1593,11 +1593,11 @@
 
         document.querySelectorAll(".quick-chip-btn").forEach(chip => {
           if (chip.getAttribute("data-quick-preset") === preset.id) {
-            chip.classList.remove("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
-            chip.classList.add("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
+            chip.classList.remove("bg-[#f4fbfa]", "text-[#2a3b4e]", "border-[#bcd8d5]");
+            chip.classList.add("bg-[#e8f7f5]", "text-[#0a7f89]", "border-[#0a7f89]");
           } else {
-            chip.classList.remove("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
-            chip.classList.add("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
+            chip.classList.remove("bg-[#e8f7f5]", "text-[#0a7f89]", "border-[#0a7f89]");
+            chip.classList.add("bg-[#f4fbfa]", "text-[#2a3b4e]", "border-[#bcd8d5]");
           }
         });
 
@@ -1613,13 +1613,13 @@
         activePresetId = null;
         const labelEl = document.getElementById("activePresetName");
         labelEl.textContent = ACTIVE_PRESET_DEFAULT;
-        labelEl.classList.remove("text-[#2c5f8a]");
+        labelEl.classList.remove("text-[#0a7f89]");
         labelEl.classList.add("text-[#2f4257]");
         document.getElementById("clearPresetBtn").classList.add("hidden");
 
         document.querySelectorAll(".quick-chip-btn").forEach(chip => {
-          chip.classList.remove("bg-[#eef3f7]", "text-[#2c5f8a]", "border-[#2c5f8a]");
-          chip.classList.add("bg-[#f3f8fc]", "text-[#2a3b4e]", "border-[#c3d3e2]");
+          chip.classList.remove("bg-[#e8f7f5]", "text-[#0a7f89]", "border-[#0a7f89]");
+          chip.classList.add("bg-[#f4fbfa]", "text-[#2a3b4e]", "border-[#bcd8d5]");
         });
 
         renderPresetSelectorGrid();
@@ -1653,15 +1653,15 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = isSelected
-            ? "w-full text-left px-3 py-2 rounded-xl border border-[#2c5f8a] bg-[#eef3f7] flex items-center justify-between gap-2 cursor-pointer"
-            : "w-full text-left px-3 py-2 rounded-xl border border-[#d9e4ef] bg-[#f3f8fc]/60 hover:bg-[#eef3f7]/50 hover:border-[#cddbe8] flex items-center justify-between gap-2 cursor-pointer";
+            ? "w-full text-left px-3 py-2 rounded-xl border border-[#0a7f89] bg-[#e8f7f5] flex items-center justify-between gap-2 cursor-pointer"
+            : "w-full text-left px-3 py-2 rounded-xl border border-[#d3e9e6] bg-[#f4fbfa]/60 hover:bg-[#e8f7f5]/50 hover:border-[#c8e0dd] flex items-center justify-between gap-2 cursor-pointer";
 
           btn.innerHTML = `
             <div class="min-w-0">
               <div class="text-xs font-black text-[#1e2f41] truncate">${p.title}</div>
               <div class="text-[11px] font-medium text-[#586b7e] truncate">${p.shortDesc}</div>
             </div>
-            <span class="shrink-0 text-[10px] font-black ${isSelected ? 'bg-[#2c5f8a] text-white' : 'bg-[#ffffff] text-[#4a5a6b] border border-[#d9e4ef]'} px-2 py-0.5 rounded-md">
+            <span class="shrink-0 text-[10px] font-black ${isSelected ? 'bg-[#0a7f89] text-white' : 'bg-[#ffffff] text-[#4a5a6b] border border-[#d3e9e6]'} px-2 py-0.5 rounded-md">
               ${isSelected ? '選択中' : '結果へ'}
             </span>
           `;
@@ -1802,19 +1802,19 @@
         }
 
         const solWrap = document.getElementById("ringiModalSolutions");
-        solWrap.innerHTML = `<div class="font-black text-[#1e2f41] border-l-4 border-[#2c5f8a] pl-2">検討の方向性・関連サービス</div>`;
+        solWrap.innerHTML = `<div class="font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-2">検討の方向性・関連サービス</div>`;
         const emp = parseInt(document.getElementById("empRange").value, 10);
         const visible = SOLUTIONS.filter(s => s.enabled && emp >= (s.minEmployees || 1) && emp <= s.maxEmployees);
         if (visible.length) {
           visible.forEach((s, idx) => {
             const div = document.createElement("div");
-            div.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-lg p-2";
-            div.innerHTML = `<div class="font-black text-[#2c5f8a]">参考${CIRCLED_NUMS[idx] || idx + 1}：${s.title}（PR）</div><div class="text-[11px] text-[#4a5a6b] mt-0.5">${s.oneLineDesc}</div>`;
+            div.className = "bg-[#f4fbfa] border border-[#d3e9e6] rounded-lg p-2";
+            div.innerHTML = `<div class="font-black text-[#0a7f89]">参考${CIRCLED_NUMS[idx] || idx + 1}：${s.title}（PR）</div><div class="text-[11px] text-[#4a5a6b] mt-0.5">${s.oneLineDesc}</div>`;
             solWrap.appendChild(div);
           });
         } else {
           const div = document.createElement("div");
-          div.className = "bg-[#f3f8fc] border border-[#d9e4ef] rounded-lg p-2 text-[11px] text-[#4a5a6b]";
+          div.className = "bg-[#f4fbfa] border border-[#d3e9e6] rounded-lg p-2 text-[11px] text-[#4a5a6b]";
           div.textContent = "まずは既製クラウドSaaS（請求書・経費・給与計算）や業務範囲を絞った経理代行から、保守的試算額（年額）の範囲内で小さく検証を始めるのがおすすめです。";
           solWrap.appendChild(div);
         }
@@ -1874,8 +1874,8 @@
               btn.type = "button";
               const active = currentPrFilter === f.key;
               btn.className = active
-                ? "px-2.5 py-1 rounded-full font-black bg-[#eef5fb] text-[#2c5f8a] cursor-pointer whitespace-nowrap"
-                : "px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap";
+                ? "px-2.5 py-1 rounded-full font-black bg-[#eaf7f5] text-[#0a7f89] cursor-pointer whitespace-nowrap"
+                : "px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f4fbfa] cursor-pointer whitespace-nowrap";
               btn.textContent = f.label;
               btn.addEventListener("click", () => {
                 currentPrFilter = f.key;
@@ -1901,7 +1901,7 @@
 
         filteredItems.forEach((item) => {
           const card = document.createElement("div");
-          card.className = "pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]";
+          card.className = "pr-card flex flex-col rounded-2xl p-5 border border-[#cfe5e2] bg-[#fafefd]";
           const noteText = (emp === 1 && item.soloNote) ? item.soloNote : item.defaultNote;
           const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
           const beaconHtml = item.beaconUrl
@@ -1910,7 +1910,7 @@
           const microCopy = item.microCopy || microCopyMap[item.id] || "最新条件・対象範囲は公式サイトでご確認ください";
 
           card.innerHTML = `
-            <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+            <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
               ${item.badgeLabel}
             </span>
             <h3 style="text-wrap:balance" class="text-base font-black text-[#14202d] mb-2 leading-snug">${item.title}</h3>
@@ -2111,11 +2111,11 @@
           btn.addEventListener("click", function () {
             const cat = this.getAttribute("data-seo-cat");
             document.querySelectorAll(".seo-cat-tab").forEach(b => {
-              b.classList.remove("bg-[#2c5f8a]", "text-white");
-              b.classList.add("bg-[#e6eff8]", "text-[#2f4257]");
+              b.classList.remove("bg-[#0a7f89]", "text-white");
+              b.classList.add("bg-[#e0f2f0]", "text-[#2f4257]");
             });
-            this.classList.remove("bg-[#e6eff8]", "text-[#2f4257]");
-            this.classList.add("bg-[#2c5f8a]", "text-white");
+            this.classList.remove("bg-[#e0f2f0]", "text-[#2f4257]");
+            this.classList.add("bg-[#0a7f89]", "text-white");
             filterSeoModelList(cat);
           });
         });
@@ -2126,11 +2126,11 @@
           btn.addEventListener("click", function () {
             currentPresetCategory = this.getAttribute("data-cat");
             document.querySelectorAll(".cat-tab-btn").forEach(b => {
-              b.classList.remove("bg-[#2c5f8a]", "text-white");
-              b.classList.add("bg-[#e6eff8]", "text-[#2f4257]");
+              b.classList.remove("bg-[#0a7f89]", "text-white");
+              b.classList.add("bg-[#e0f2f0]", "text-[#2f4257]");
             });
-            this.classList.remove("bg-[#e6eff8]", "text-[#2f4257]");
-            this.classList.add("bg-[#2c5f8a]", "text-white");
+            this.classList.remove("bg-[#e0f2f0]", "text-[#2f4257]");
+            this.classList.add("bg-[#0a7f89]", "text-white");
             renderPresetSelectorGrid();
           });
         });

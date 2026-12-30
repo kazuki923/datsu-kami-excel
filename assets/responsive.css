@@ -14,7 +14,7 @@ body {
 }
 
 body {
-  background-color: #f3f8fc !important;
+  background-color: #f4fbfa !important;
   color: #14202d !important;
   font-size: 15px;
   line-height: 1.65;
@@ -26,12 +26,12 @@ body {
   background-color: #ffffff !important;
 }
 
-.border-\[\#d9e4ef\],
-.border-\[\#d9e4ef\]\/90,
-.border-\[\#d9e4ef\]\/80,
+.border-\[\#d3e9e6\],
+.border-\[\#d3e9e6\]\/90,
+.border-\[\#d3e9e6\]\/80,
 .border-\[\#d8cfc0\],
-.border-\[\#cddbe8\] {
-  border-color: #c3d3e2 !important;
+.border-\[\#c8e0dd\] {
+  border-color: #bcd8d5 !important;
 }
 
 .text-\[\#1e2f41\] {
@@ -53,21 +53,21 @@ body {
 }
 
 /* ダーク背景フッター内の文字は明るく保つ */
-footer nav.bg-\[\#0f172a\],
-footer nav.bg-\[\#0f172a\] a,
-footer.bg-\[\#1e2f41\] a {
-  color: #cbd5e1 !important;
+footer nav.bg-\[\#0b3b40\],
+footer nav.bg-\[\#0b3b40\] a,
+footer.bg-\[\#0b3b40\] a {
+  color: #d2ece9 !important;
 }
 
-footer nav.bg-\[\#0f172a\] a:hover,
-footer nav.bg-\[\#0f172a\] a[aria-current="page"],
-footer.bg-\[\#1e2f41\] a[aria-current="page"] {
+footer nav.bg-\[\#0b3b40\] a:hover,
+footer nav.bg-\[\#0b3b40\] a[aria-current="page"],
+footer.bg-\[\#0b3b40\] a[aria-current="page"] {
   color: #ffffff !important;
 }
 
-footer nav.bg-\[\#0f172a\] p,
-footer.bg-\[\#1e2f41\] p {
-  color: #94a3b8 !important;
+footer nav.bg-\[\#0b3b40\] p,
+footer.bg-\[\#0b3b40\] p {
+  color: #9fcdc8 !important;
 }
 
 /* 極小文字（10px/11px）を読みやすい最小サイズへ引き上げ */
@@ -163,10 +163,10 @@ details.rounded-xl {
   }
 
   .mh-model-grid > article {
-    border: 1px solid #c3d3e2 !important;
+    border: 1px solid #bcd8d5 !important;
     border-radius: 0.75rem;
     padding: 1rem !important;
-    background-color: #f3f8fc;
+    background-color: #f4fbfa;
   }
 
   #prCardsContainer {

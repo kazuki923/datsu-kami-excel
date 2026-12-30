@@ -103,7 +103,7 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f3f8fc;
+      background-color: #f4fbfa;
       color: #14202d;
       overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
@@ -122,7 +122,7 @@
       appearance: none;
       width: 100%;
       height: 12px;
-      background: #d9e4ef;
+      background: #d3e9e6;
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -158,21 +158,21 @@
       transition: background-color .18s ease, color .18s ease, border-color .18s ease;
     }
     .step-nav-btn.is-active {
-      background-color: #2c5f8a;
-      border-color: #2c5f8a;
+      background-color: #0a7f89;
+      border-color: #0a7f89;
       color: #ffffff;
       font-weight: 900;
       box-shadow: 0 2px 8px rgba(44, 95, 138, 0.22);
     }
     .step-nav-btn.is-done {
       background-color: #ffffff;
-      border-color: #c3d3e2;
-      color: #2c5f8a;
+      border-color: #bcd8d5;
+      color: #0a7f89;
       font-weight: 800;
     }
     .step-nav-btn.is-idle {
       background-color: #ffffff;
-      border-color: #c3d3e2;
+      border-color: #bcd8d5;
       color: #475a6d;
       font-weight: 700;
     }
@@ -183,8 +183,8 @@
       transition: color .15s ease, border-color .15s ease;
     }
     .step3-tab-btn.is-active {
-      border-bottom-color: #2c5f8a;
-      color: #2c5f8a;
+      border-bottom-color: #0a7f89;
+      color: #0a7f89;
       font-weight: 900;
     }
 
@@ -198,7 +198,7 @@
       gap: 4px;
       padding: 16px 12px;
       border-radius: 16px;
-      border: 2px solid #d9e4ef;
+      border: 2px solid #d3e9e6;
       background: #ffffff;
       color: #2a3b4e;
       cursor: pointer;
@@ -210,8 +210,8 @@
       pointer-events: none;
     }
     .radio-card.is-selected {
-      border-color: #2c5f8a;
-      background: #eef5fb;
+      border-color: #0a7f89;
+      background: #eaf7f5;
       color: #1e2f41;
       box-shadow: 0 2px 8px rgba(44, 95, 138, 0.12);
     }
@@ -223,7 +223,7 @@
       gap: 12px;
       padding: 14px 16px;
       border-radius: 16px;
-      border: 2px solid #d9e4ef;
+      border: 2px solid #d3e9e6;
       background: #ffffff;
       cursor: pointer;
       transition: border-color .16s ease, background-color .16s ease;
@@ -255,12 +255,12 @@
       opacity: 0;
     }
     .check-card.is-checked {
-      border-color: #2c5f8a;
-      background: #eef5fb;
+      border-color: #0a7f89;
+      background: #eaf7f5;
     }
     .check-card.is-checked .check-box-visual {
-      border-color: #2c5f8a;
-      background: #2c5f8a;
+      border-color: #0a7f89;
+      background: #0a7f89;
     }
     .check-card.is-checked .check-box-visual svg {
       opacity: 1;
@@ -286,19 +286,19 @@
 <body class="text-[#1e2f41] antialiased">
 
   <!-- 上部PR固定バー -->
-  <div class="no-print sticky top-0 z-40 bg-[#f3f8fc]/95 backdrop-blur-md border-b border-[#d9e4ef] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
+  <div class="no-print sticky top-0 z-40 bg-[#f4fbfa]/95 backdrop-blur-md border-b border-[#d3e9e6] text-center text-[11px] font-bold text-[#586b7e] py-1.5 px-2">
     ※本ページにはプロモーション（広告）が含まれます
   </div>
 
   <div id="mainContainer" class="mh-sim-shell mx-auto px-3.5 sm:px-6 pt-3.5 pb-12">
 
     <!-- ヘッダー（サイト統一の濃い青カード） -->
-    <header class="no-print bg-[#2c5f8a] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
+    <header class="no-print bg-[#0a7f89] text-white rounded-3xl p-4 sm:p-6 mb-4 shadow-lg">
       <div class="flex flex-wrap items-center gap-2 mb-2">
         <a href="../" class="inline-flex items-center gap-2 text-white hover:text-blue-200 transition-colors whitespace-nowrap">
           <svg class="w-6 h-6 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="40" height="40" rx="10" fill="#eef4f8" stroke="#d3e0ec" stroke-width="1.5"/>
-            <path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#2c5f8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect width="40" height="40" rx="10" fill="#e8f7f5" stroke="#cfe5e2" stroke-width="1.5"/>
+            <path d="M9 26c0-5 5-8 8-4s-3 8-5 5c-2-3 2-10 7-11 4-1 5 3 2 6" stroke="#0a7f89" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M21 22c3-4 6-7 11-7" stroke="#c8643c" stroke-width="2.8" stroke-linecap="round"/>
             <circle cx="32" cy="15" r="2.2" fill="#c8643c"/>
           </svg>
@@ -344,23 +344,23 @@
       <div id="stepPanel1" class="no-print space-y-4">
 
         <!-- 時短入力（代表3パターン） -->
-        <section class="bg-[#ffffff] border border-[#d9e4ef] rounded-3xl p-3.5 sm:p-4 shadow-sm">
+        <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-3.5 sm:p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="shrink-0 bg-[#eef3f7] text-[#2c5f8a] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
+              <span class="shrink-0 bg-[#e8f7f5] text-[#0a7f89] text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">時短入力</span>
               <span class="text-xs sm:text-sm font-extrabold text-[#2f4257] leading-snug">近い状況を選ぶと一発で結果へ</span>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button type="button" data-preset="small" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+            <button type="button" data-preset="small" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#bcd8d5] whitespace-nowrap">
               <span class="block">小規模（月30枚・手書き）</span>
               <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">5分/通・時給2,000円</span>
             </button>
-            <button type="button" data-preset="mid" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+            <button type="button" data-preset="mid" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#bcd8d5] whitespace-nowrap">
               <span class="block">中小企業（月50枚・二重管理）</span>
               <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">5分/通・印刷して郵送</span>
             </button>
-            <button type="button" data-preset="large" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#c3d3e2] whitespace-nowrap">
+            <button type="button" data-preset="large" class="preset-chip mh-tap-target flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] text-[#2a3b4e] text-xs font-extrabold cursor-pointer border border-[#bcd8d5] whitespace-nowrap">
               <span class="block">件数多め（月150枚・月末残業）</span>
               <span class="block text-[10.5px] font-bold text-[#586b7e] mt-0.5">6分/通・時給2,200円</span>
             </button>
@@ -368,11 +368,11 @@
         </section>
 
         <!-- 1問ずつ大きく入力するメインカード -->
-        <section class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d9e4ef] shadow-md">
+        <section class="bg-[#ffffff] rounded-3xl p-5 sm:p-8 border border-[#d3e9e6] shadow-md">
 
           <!-- 進捗表示＋ライブ仮試算ピル -->
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span id="wizStepCounter" class="text-xs font-black text-[#2c5f8a] whitespace-nowrap">質問 1 / 5</span>
+            <span id="wizStepCounter" class="text-xs font-black text-[#0a7f89] whitespace-nowrap">質問 1 / 5</span>
             <span class="inline-flex items-center bg-[#fef4ee] border border-[#f2c8b4] text-[#b44e27] text-xs font-black px-3 py-1 rounded-full num-tabular whitespace-nowrap">
               今の仮試算：年間 約<span id="liveAnnualLoss">18.4</span>万円
             </span>
@@ -384,20 +384,20 @@
           <div class="wiz-q on" data-q-index="0">
             <div class="text-center mb-5">
               <label for="invoiceCountRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q1</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">月の紙請求書は何枚ですか？</span>
               </label>
               <p class="text-xs text-[#586b7e] mb-2">印刷・封入・郵送している毎月の枚数目安</p>
               <div class="my-1.5">
-                <output id="invoiceCountOutput" for="invoiceCountRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">50枚/月</output>
+                <output id="invoiceCountOutput" for="invoiceCountRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">50枚/月</output>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="invoiceCountRange" data-step-delta="-10" aria-label="枚数を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="invoiceCountRange" min="10" max="500" step="10" value="50" class="thumb-slider" />
               <button type="button" data-step-target="invoiceCountRange" data-step-delta="10" aria-label="枚数を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
             <div class="flex justify-between text-[11px] font-bold text-[#586b7e] max-w-xl mx-auto mt-2 px-16">
               <span>10枚</span><span>250枚</span><span>500枚</span>
@@ -408,20 +408,20 @@
           <div class="wiz-q" data-q-index="1">
             <div class="text-center mb-5">
               <label for="minutesPerInvoiceRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q2</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">1通あたりの手作業時間は？</span>
               </label>
               <p class="text-xs text-[#586b7e] mb-2">宛名書き・印刷・三つ折り・封入・切手貼り・投函の合計</p>
               <div class="my-1.5">
-                <output id="minutesPerInvoiceOutput" for="minutesPerInvoiceRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">5分/通</output>
+                <output id="minutesPerInvoiceOutput" for="minutesPerInvoiceRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">5分/通</output>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="minutesPerInvoiceRange" data-step-delta="-1" aria-label="時間を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="minutesPerInvoiceRange" min="2" max="20" step="1" value="5" class="thumb-slider" />
               <button type="button" data-step-target="minutesPerInvoiceRange" data-step-delta="1" aria-label="時間を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
             <div class="flex justify-between text-[11px] font-bold text-[#586b7e] max-w-xl mx-auto mt-2 px-16">
               <span>2分</span><span>10分</span><span>20分</span>
@@ -432,30 +432,30 @@
           <div class="wiz-q" data-q-index="2">
             <div class="text-center mb-5">
               <label for="wageRange" class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q3</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">担当者の想定時給は？</span>
               </label>
               <p class="text-xs text-[#586b7e] mb-2">時間あたりの人件費目安（初期値：2,000円）</p>
               <div class="my-1.5">
-                <output id="wageOutput" for="wageRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#2c5f8a] bg-[#eaf3fb] border border-[#c3d3e2] px-7 py-2.5 rounded-2xl">2,000円</output>
+                <output id="wageOutput" for="wageRange" class="inline-block num-tabular whitespace-nowrap text-4xl sm:text-5xl font-black text-[#0a7f89] bg-[#e1f6f3] border border-[#bcd8d5] px-7 py-2.5 rounded-2xl">2,000円</output>
               </div>
             </div>
             <div class="flex items-center gap-3.5 max-w-xl mx-auto">
               <button type="button" data-step-target="wageRange" data-step-delta="-100" aria-label="時給を減らす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">−</button>
               <input type="range" id="wageRange" min="1200" max="4000" step="100" value="2000" class="thumb-slider" />
               <button type="button" data-step-target="wageRange" data-step-delta="100" aria-label="時給を増やす"
-                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f3f8fc] hover:bg-[#e6eff8] active:bg-slate-200 border-2 border-[#c3d3e2] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
+                class="step-btn w-14 h-14 shrink-0 rounded-2xl bg-[#f4fbfa] hover:bg-[#e0f2f0] active:bg-slate-200 border-2 border-[#bcd8d5] text-2xl font-black text-[#1e2f41] flex items-center justify-center select-none cursor-pointer">＋</button>
             </div>
             <div class="grid grid-cols-3 gap-2 max-w-xl mx-auto mt-4">
-              <button type="button" data-set-wage="1500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
-                <span>短時間目安</span><span class="font-black text-[#2c5f8a]">1,500円</span>
+              <button type="button" data-set-wage="1500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#bcd8d5] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>短時間目安</span><span class="font-black text-[#0a7f89]">1,500円</span>
               </button>
-              <button type="button" data-set-wage="2000" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
-                <span>一般事務目安</span><span class="font-black text-[#2c5f8a]">2,000円</span>
+              <button type="button" data-set-wage="2000" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#bcd8d5] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>一般事務目安</span><span class="font-black text-[#0a7f89]">2,000円</span>
               </button>
-              <button type="button" data-set-wage="2500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f3f8fc] hover:bg-[#eef3f7] border border-[#c3d3e2] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
-                <span>経理・管理目安</span><span class="font-black text-[#2c5f8a]">2,500円</span>
+              <button type="button" data-set-wage="2500" class="mh-tap-target flex-col items-center justify-center px-2 py-2 rounded-xl bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#bcd8d5] text-[11px] font-bold text-[#2f4257] cursor-pointer whitespace-nowrap">
+                <span>経理・管理目安</span><span class="font-black text-[#0a7f89]">2,500円</span>
               </button>
             </div>
           </div>
@@ -464,7 +464,7 @@
           <div class="wiz-q" data-q-index="3">
             <div class="text-center mb-5">
               <span id="mailingLabel" class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q4</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">宛名書き・郵送のやり方は？</span>
               </span>
               <p class="text-xs text-[#586b7e]">一番近いものを選んでください</p>
@@ -492,7 +492,7 @@
           <div class="wiz-q" data-q-index="4">
             <div class="text-center mb-4">
               <span class="inline-flex flex-wrap items-center justify-center gap-2 mb-1">
-                <span class="inline-flex items-center justify-center bg-[#14202d] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
+                <span class="inline-flex items-center justify-center bg-[#0b3b40] text-white text-xs font-black px-2.5 py-0.5 rounded-md">Q5</span>
                 <span class="text-lg sm:text-2xl font-black text-[#14202d]">当てはまるものはありますか？</span>
               </span>
               <p class="text-xs text-[#586b7e]">複数選択OK（なければそのまま結果へ進めます）</p>
@@ -534,10 +534,10 @@
 
           <!-- 戻る／次へボタン -->
           <div id="wizNav" class="flex gap-2.5 sm:gap-3 max-w-xl mx-auto mt-7">
-            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
+            <button type="button" id="wizBack" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#bcd8d5] text-sm sm:text-base font-black text-[#475a6d] cursor-pointer disabled:opacity-35 disabled:cursor-default whitespace-nowrap">
               ← 戻る
             </button>
-            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
+            <button type="button" id="wizNext" class="flex-1 py-4 px-3 rounded-2xl bg-[#0a7f89] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap">
               次へ（1/5） →
             </button>
           </div>
@@ -548,17 +548,17 @@
            STEP 2：診断結果（1画面を結果だけに集中して大きく表示）
            ================================================================ -->
       <div id="stepPanel2" class="hidden">
-        <section class="bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-8 shadow-md">
+        <section class="bg-[#ffffff] border border-[#bcd8d5] rounded-3xl p-4 sm:p-8 shadow-md">
           <!-- 上部：試算条件チップ -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div id="resultCondChips" class="flex flex-wrap gap-1.5"></div>
-            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#2c5f8a] underline cursor-pointer whitespace-nowrap">
+            <button type="button" id="backToStep1Link" class="text-xs font-black text-[#0a7f89] underline cursor-pointer whitespace-nowrap">
               条件を修正
             </button>
           </div>
 
           <!-- ドーンと大きく見せる結果エリア -->
-          <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-4 sm:p-8 text-center mb-4" aria-live="polite">
+          <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 sm:p-8 text-center mb-4" aria-live="polite">
             <div class="mb-2.5">
               <span id="statusBadge" class="inline-block text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                 紙発送の負担あり（Web切替余地）
@@ -573,23 +573,23 @@
             </div>
             <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-sm sm:text-lg font-black text-[#14202d] num-tabular">
               <span>年間作業時間：<span id="lossHoursDisplay">50</span>時間</span>
-              <span id="lossDaysDisplay" class="bg-[#ffffff] border border-[#c3d3e2] text-[#2c5f8a] text-xs sm:text-sm px-2.5 py-0.5 rounded-full">丸6.3営業日分</span>
+              <span id="lossDaysDisplay" class="bg-[#ffffff] border border-[#bcd8d5] text-[#0a7f89] text-xs sm:text-sm px-2.5 py-0.5 rounded-full">丸6.3営業日分</span>
             </div>
 
             <!-- 内訳2カード -->
             <div class="mt-5 grid grid-cols-2 gap-2.5 max-w-lg mx-auto text-center">
-              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-3 px-2">
+              <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-3 px-2">
                 <div class="text-[11px] font-bold text-[#475a6d]">手作業の時間価値</div>
                 <div id="laborCostDisplay" class="num-tabular whitespace-nowrap text-base sm:text-xl font-black text-[#14202d] mt-0.5">約10万円</div>
               </div>
-              <div class="bg-[#ffffff] border border-[#c3d3e2] rounded-xl py-3 px-2">
+              <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-3 px-2">
                 <div class="text-[11px] font-bold text-[#475a6d]">切手・封筒など実費</div>
                 <div id="postCostDisplay" class="num-tabular whitespace-nowrap text-base sm:text-xl font-black text-[#c8643c] mt-0.5">約8.4万円</div>
               </div>
             </div>
 
             <!-- 身近な換算 -->
-            <div id="realConversionBanner" class="mt-4 bg-[#2c5f8a] text-white rounded-2xl py-3 px-4 text-xs sm:text-sm font-bold leading-relaxed max-w-xl mx-auto text-left"></div>
+            <div id="realConversionBanner" class="mt-4 bg-[#0a7f89] text-white rounded-2xl py-3 px-4 text-xs sm:text-sm font-bold leading-relaxed max-w-xl mx-auto text-left"></div>
             <p id="tenYearNote" class="mt-2.5 text-xs font-extrabold text-[#475a6d] num-tabular"></p>
           </div>
 
@@ -600,21 +600,21 @@
           </div>
 
           <!-- 計算ロジック折りたたみ -->
-          <details class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl px-4 py-3 text-left mb-6 group">
+          <details class="bg-[#f4fbfa] border border-[#bcd8d5] rounded-2xl px-4 py-3 text-left mb-6 group">
             <summary class="flex items-center justify-between gap-2 cursor-pointer select-none text-xs font-extrabold text-[#2a3b4e]">
               <span>試算ロジック・算出前提を見る</span>
               <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
               </svg>
             </summary>
-            <div class="mt-2.5 pt-2.5 border-t border-[#d9e4ef] text-xs text-[#475a6d] leading-relaxed">
+            <div class="mt-2.5 pt-2.5 border-t border-[#d3e9e6] text-xs text-[#475a6d] leading-relaxed">
               年間作業時間 = (月の発行枚数 × 1通あたり作業分 ÷ 60) × 12ヶ月 ／ 営業日換算 = 年間作業時間 ÷ 8時間 ／ 年間人件費目安 = 年間作業時間 × 想定時給 ／ 年間郵送実費目安 = 月の発行枚数 × 12ヶ月 × 1通あたり140円（切手110円＋封筒・用紙代約30円、ラベル印刷時は130円）
             </div>
           </details>
 
           <!-- ステップ③へ進むボタン -->
           <div class="flex gap-2.5 sm:gap-3">
-            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#c3d3e2] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
+            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#bcd8d5] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
               ← 条件を直す
             </button>
             <button type="button" id="goToStep3Btn" class="flex-1 py-4 px-2 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-[13px] sm:text-lg font-black shadow-lg cursor-pointer whitespace-nowrap">
@@ -628,10 +628,10 @@
            STEP 3：解決策（PR）・社内共有・次の手順（シンプルな下線3タブ）
            ================================================================ -->
       <div id="stepPanel3" class="hidden">
-        <section id="factoring-pr-section" class="bg-[#ffffff] border border-[#c3d3e2] rounded-3xl p-4 sm:p-7 shadow-md">
+        <section id="factoring-pr-section" class="bg-[#ffffff] border border-[#bcd8d5] rounded-3xl p-4 sm:p-7 shadow-md">
 
           <!-- 下線3タブ -->
-          <div class="grid grid-cols-3 border-b border-[#d9e4ef] mb-6 -mx-1" role="tablist">
+          <div class="grid grid-cols-3 border-b border-[#d3e9e6] mb-6 -mx-1" role="tablist">
             <button type="button" role="tab" data-step3-tab="pr" class="step3-tab-btn is-active pb-3 px-1 text-[12px] sm:text-sm cursor-pointer whitespace-nowrap">
               解決策（PR）
             </button>
@@ -650,9 +650,9 @@
                 年間 <span id="prHeadingLoss" class="text-[#c8643c] num-tabular">約18.4万円</span> の負担を軽くする選択肢（PR）
               </h2>
               <div class="flex items-center gap-1.5 text-xs">
-                <button type="button" data-pr-filter="all" class="pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eef5fb] text-[#2c5f8a] cursor-pointer whitespace-nowrap">すべて</button>
-                <button type="button" data-pr-filter="invoice" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap">請求書電子化</button>
-                <button type="button" data-pr-filter="cashflow" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap">資金繰り</button>
+                <button type="button" data-pr-filter="all" class="pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eaf7f5] text-[#0a7f89] cursor-pointer whitespace-nowrap">すべて</button>
+                <button type="button" data-pr-filter="invoice" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f4fbfa] cursor-pointer whitespace-nowrap">請求書電子化</button>
+                <button type="button" data-pr-filter="cashflow" class="pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f4fbfa] cursor-pointer whitespace-nowrap">資金繰り</button>
               </div>
             </div>
 
@@ -661,8 +661,8 @@
               <p class="text-xs sm:text-sm text-[#475a6d] leading-relaxed mb-3">
                 毎月の印刷・封入・宛名書きと切手代の負担を減らしたい場合は、Web送付と郵送代行を使い分けられるクラウド請求書が現実的な第一歩になります。
               </p>
-              <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
-                <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+              <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#cfe5e2] bg-[#fafefd]">
+                <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
                   PR｜個人〜中小法人向け
                 </span>
                 <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug">見積書・請求書のWeb発行と郵送代行をクラウド化</h3>
@@ -688,8 +688,8 @@
                 「請求書を出してから入金までのタイムラグ」を埋めたい場合は、借りずに売掛債権を早期現金化できるファクタリングも選択肢になります。
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
-                  <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#cfe5e2] bg-[#fafefd]">
+                  <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
                     PR｜法人・個人事業主向け
                   </span>
                   <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug"><span class="inline-block">個人事業主もOK・</span><span class="inline-block">即日オンライン資金化</span></h3>
@@ -708,8 +708,8 @@
                   </div>
                 </div>
 
-                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#d3e0ec] bg-[#fafcfe]">
-                  <span class="self-start bg-[#e6f0fa] text-[#2c5f8a] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
+                <div class="pr-card flex flex-col rounded-2xl p-5 border border-[#cfe5e2] bg-[#fafefd]">
+                  <span class="self-start bg-[#e0f2f0] text-[#0a7f89] text-[11px] font-black px-2.5 py-0.5 rounded-full mb-2.5">
                     PR｜中小法人向け
                   </span>
                   <h3 class="text-base font-black text-[#14202d] mb-2 leading-snug"><span class="inline-block">中小法人向けの</span><span class="inline-block">売掛金・資金繰り相談</span></h3>
@@ -730,11 +730,11 @@
               </div>
             </div>
 
-            <div class="pt-4 border-t border-[#e3edf6] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+            <div class="pt-4 border-t border-[#d9efec] flex flex-wrap items-center justify-between gap-2 text-xs font-black">
               <button type="button" id="prBackToStep2Btn" class="text-[#586b7e] hover:text-[#14202d] cursor-pointer">
                 ← 診断結果に戻る
               </button>
-              <button type="button" id="prGoToShareTabBtn" class="text-[#2c5f8a] hover:underline cursor-pointer">
+              <button type="button" id="prGoToShareTabBtn" class="text-[#0a7f89] hover:underline cursor-pointer">
                 次へ：診断結果を共有・メモする →
               </button>
             </div>
@@ -749,17 +749,17 @@
               社内チャットやメモにそのまま貼り付けられる要約文と、条件つき共有URLを用意しています。
             </p>
 
-            <div id="sharePreview" class="bg-[#f3f8fc] border border-[#c3d3e2] rounded-2xl p-4 text-xs sm:text-sm font-bold text-[#14202d] leading-relaxed mb-4" aria-live="polite"></div>
+            <div id="sharePreview" class="bg-[#f4fbfa] border border-[#bcd8d5] rounded-2xl p-4 text-xs sm:text-sm font-bold text-[#14202d] leading-relaxed mb-4" aria-live="polite"></div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
-              <button type="button" id="copyBtn" class="mh-tap-target w-full bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+              <button type="button" id="copyBtn" class="mh-tap-target w-full bg-[#0a7f89] hover:bg-[#086a73] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
                 <span>結果をコピーする</span>
               </button>
-              <a id="xPostBtn" href="#" target="_blank" rel="noopener noreferrer" class="mh-tap-target w-full bg-[#14202d] hover:bg-[#24364a] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 no-underline">
+              <a id="xPostBtn" href="#" target="_blank" rel="noopener noreferrer" class="mh-tap-target w-full bg-[#0b3b40] hover:bg-[#24364a] text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 no-underline">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
@@ -773,28 +773,28 @@
 
           <!-- タブ3：次の手順・根拠 -->
           <div id="step3TabGuide" class="hidden">
-            <div class="bg-[#eef5fb] border border-[#c3d3e2] rounded-2xl p-5 mb-4">
-              <span id="ctaEyebrow" class="inline-block bg-[#2c5f8a] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-2">RECOMMENDED NEXT STEP</span>
+            <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-5 mb-4">
+              <span id="ctaEyebrow" class="inline-block bg-[#0a7f89] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-2">RECOMMENDED NEXT STEP</span>
               <h2 id="ctaTitle" class="text-base sm:text-xl font-black text-[#14202d] mb-1.5">宛名書きと紙発送の負担を軽くする</h2>
               <p id="ctaDesc" class="text-xs sm:text-sm text-[#475a6d] leading-relaxed mb-4">
                 まずは件数の多い取引先や定型請求からPDF送付・Web発行へ切り替え、月末の負担を減らしましょう。
               </p>
               <div class="space-y-2.5">
-                <a href="../accounting/" id="ctaButton" class="block w-full text-center bg-[#2c5f8a] hover:bg-[#234d70] text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-sm">
+                <a href="../accounting/" id="ctaButton" class="block w-full text-center bg-[#0a7f89] hover:bg-[#086a73] text-white font-black text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-sm">
                   「一般企業・経理版」でさらに詳しく試算する →
                 </a>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <a href="../guide/invoice-dx/" class="block w-full text-center bg-white hover:bg-[#f3f8fc] border border-[#2c5f8a] text-[#2c5f8a] font-black text-xs py-3 px-3 rounded-xl">
+                  <a href="../guide/invoice-dx/" class="block w-full text-center bg-white hover:bg-[#f4fbfa] border border-[#0a7f89] text-[#0a7f89] font-black text-xs py-3 px-3 rounded-xl">
                     請求書電子化の3つの方法と費用相場 →
                   </a>
-                  <a href="../guide/" class="block w-full text-center bg-white hover:bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] font-black text-xs py-3 px-3 rounded-xl">
+                  <a href="../guide/" class="block w-full text-center bg-white hover:bg-[#f4fbfa] border border-[#bcd8d5] text-[#2a3b4e] font-black text-xs py-3 px-3 rounded-xl">
                     失敗しない小さく試す手順（解説ガイド） →
                   </a>
                 </div>
               </div>
             </div>
 
-            <button type="button" id="openFaqDataBtn" class="w-full bg-[#f3f8fc] hover:bg-[#eef5fb] border border-[#d9e4ef] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
+            <button type="button" id="openFaqDataBtn" class="w-full bg-[#f4fbfa] hover:bg-[#eaf7f5] border border-[#d3e9e6] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">
               <span>公的根拠データ・よくある質問（4問）を開く</span>
               <span class="shrink-0 ml-2">↓</span>
             </button>
@@ -805,45 +805,45 @@
 
       <!-- 下部アコーディオン：公的根拠データ＆FAQ（SEO静的HTML維持） -->
       <section class="no-print mt-5 space-y-3">
-        <details id="sourcesDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
+        <details id="sourcesDetails" class="bg-[#ffffff] border border-[#d3e9e6] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
           <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none">
             <span>試算の公的根拠・参考データ（郵便料金・公的統計）を見る</span>
             <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-2.5 leading-relaxed">
-            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
-              <strong class="text-[#2c5f8a]">1. 郵便料金の改定（2024年10月〜）</strong><br>
+          <div class="mt-3 pt-3 border-t border-[#d3e9e6] space-y-2.5 leading-relaxed">
+            <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-3">
+              <strong class="text-[#0a7f89]">1. 郵便料金の改定（2024年10月〜）</strong><br>
               請求書等の郵送に使われる第一種定形郵便物（50g以下）は一律<strong>110円</strong>（25g以下は84円から+26円）に改定されました。本診断では切手110円に封筒・印刷用紙等の資材目安（20〜30円）を加え、1通130〜140円を実費目安としています。<br>
-              <span class="text-[11px] text-[#586b7e]">出典：日本郵便株式会社「<a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">郵便料金の改定・手紙の料金</a>」（2024年6月公開）</span>
+              <span class="text-[11px] text-[#586b7e]">出典：日本郵便株式会社「<a href="https://www.post.japanpost.jp/service/send/domestic/mail/letter/" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] underline">郵便料金の改定・手紙の料金</a>」（2024年6月公開）</span>
             </div>
-            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
-              <strong class="text-[#2c5f8a]">2. 中小企業の経理・事務負担の増加</strong><br>
+            <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-3">
+              <strong class="text-[#0a7f89]">2. 中小企業の経理・事務負担の増加</strong><br>
               インボイス制度等への対応により、中小企業の<strong>73.4％が事務負担の増加</strong>、<strong>45.8％がコストの増加</strong>（事務スタッフの残業代34.5％など）を回答しています。また、売上高1千万円以下の事業者の31.1％が経理事務を「全て社内で対応」しています。<br>
-              <span class="text-[11px] text-[#586b7e]">出典：日本商工会議所・東京商工会議所「<a href="https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">中小企業におけるインボイス制度等に関する実態調査結果</a>」（2025年9月公表）</span>
+              <span class="text-[11px] text-[#586b7e]">出典：日本商工会議所・東京商工会議所「<a href="https://www.jcci.or.jp/file/sangyo1/202509/20250909_invoice_survey.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] underline">中小企業におけるインボイス制度等に関する実態調査結果</a>」（2025年9月公表）</span>
             </div>
-            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
-              <strong class="text-[#2c5f8a]">3. 担当者の想定時給の公的目安</strong><br>
+            <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-3">
+              <strong class="text-[#0a7f89]">3. 担当者の想定時給の公的目安</strong><br>
               短時間労働者の1時間当たり賃金は男女計で<strong>1,518円</strong>、一般労働者の賃金月額は全企業平均<strong>340,600円</strong>（小企業10〜99人は<strong>305,600円</strong>、令和8年速報は348,500円）となっています。<br>
-              <span class="text-[11px] text-[#586b7e]">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" class="text-[#2c5f8a] underline">令和7年賃金構造基本統計調査の概況</a>」（2026年3月公表）／ <a href="../data" class="text-[#2c5f8a] underline font-bold">モヤほどく 統計データ一覧を見る →</a></span>
+              <span class="text-[11px] text-[#586b7e]">出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] underline">令和7年賃金構造基本統計調査の概況</a>」（2026年3月公表）／ <a href="../data" class="text-[#0a7f89] underline font-bold">モヤほどく 統計データ一覧を見る →</a></span>
             </div>
-            <div class="bg-[#f3f8fc] border border-[#d9e4ef] rounded-xl p-3">
-              <strong class="text-[#2c5f8a]">4. 紙請求書の発行割合と発送負担（民間実態調査）</strong><br>
+            <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-xl p-3">
+              <strong class="text-[#0a7f89]">4. 紙請求書の発行割合と発送負担（民間実態調査）</strong><br>
               従業員100名以下の企業では<strong>79.1％が主に紙で請求書を発行</strong>しており、紙発行企業の75.2％が課題（「郵送料・印刷費・封筒代」57.2％、「印刷や発送準備の手間」46.1％）を感じています。郵便料金値上げ後は62.9％が値上げをきっかけに電子化を検討・実施しています。<br>
               <span class="text-[11px] text-[#586b7e]">出典：Sansan株式会社「請求書の発行に関する実態調査」（2024年9月／2025年3月公開）</span>
             </div>
           </div>
         </details>
 
-        <details id="faqDetails" class="bg-[#ffffff] border border-[#d9e4ef] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
+        <details id="faqDetails" class="bg-[#ffffff] border border-[#d3e9e6] rounded-2xl p-4 text-xs text-[#4a5a6b] group">
           <summary class="flex items-center justify-between gap-2 font-extrabold text-[#2f4257] cursor-pointer select-none">
             <span>よくある質問（4問）を見る</span>
             <svg class="w-4 h-4 text-[#586b7e] group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </summary>
-          <div class="mt-3 pt-3 border-t border-[#d9e4ef] space-y-3 leading-relaxed">
+          <div class="mt-3 pt-3 border-t border-[#d3e9e6] space-y-3 leading-relaxed">
             <div>
               <p class="font-extrabold text-[#1e2f41]">Q. 月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？</p>
               <p class="mt-0.5">1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で<strong>年間約18.4万円相当</strong>の見えないロスになります。</p>
@@ -868,7 +868,7 @@
 
     <!-- 統一フッター -->
     <footer class="no-print mt-5">
-      <nav aria-label="フッターナビゲーション" class="bg-[#0f172a] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
+      <nav aria-label="フッターナビゲーション" class="bg-[#0b3b40] text-[#7488a0] text-xs rounded-3xl px-4 py-5 shadow-sm">
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">業種別：</span><a href="../" class="hover:text-white transition-colors">トップ</a> <a href="../construction/" class="hover:text-white transition-colors">建設業</a> <a href="../logistics/" class="hover:text-white transition-colors">運送・物流</a> <a href="../manufacturing/" class="hover:text-white transition-colors">製造・町工場</a> <a href="../care/" class="hover:text-white transition-colors">介護・医療</a> <a href="../accounting/" class="hover:text-white transition-colors">一般企業・経理</a> <a href="../retail/" class="hover:text-white transition-colors">飲食・小売</a> <a href="../realestate/" class="hover:text-white transition-colors">不動産管理</a></div>
           <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5"><span class="text-[11px] font-bold opacity-75">診断：</span><a href="../analog-bleed-check/" class="text-white font-bold" aria-current="page">請求書・宛名書きロス診断</a> <a href="../overtime/" class="hover:text-white transition-colors">残業1.5倍計算機</a> <a href="../tenka/" class="hover:text-white transition-colors">価格転嫁・利益防衛シミュレーター</a></div>
@@ -947,7 +947,7 @@
         const max = Number(input.max);
         const val = Number(input.value);
         const pct = ((val - min) / (max - min)) * 100;
-        input.style.background = `linear-gradient(to right, #2c5f8a 0%, #2c5f8a ${pct}%, #d9e4ef ${pct}%, #d9e4ef 100%)`;
+        input.style.background = `linear-gradient(to right, #0a7f89 0%, #0a7f89 ${pct}%, #d3e9e6 ${pct}%, #d3e9e6 100%)`;
       }
 
       function getSelectedMailingMethod() {
@@ -988,10 +988,10 @@
         if (dotsWrap) {
           dotsWrap.innerHTML = Array.from({ length: total }, (_, i) => {
             const cls = i === currentQIndex
-              ? 'flex-1 h-2 rounded-full bg-[#2c5f8a]'
+              ? 'flex-1 h-2 rounded-full bg-[#0a7f89]'
               : i < currentQIndex
                 ? 'flex-1 h-2 rounded-full bg-[#8fb3d4]'
-                : 'flex-1 h-2 rounded-full bg-[#d9e4ef]';
+                : 'flex-1 h-2 rounded-full bg-[#d3e9e6]';
             return `<span class="${cls}"></span>`;
           }).join('');
         }
@@ -1010,8 +1010,8 @@
           chipsWrap.innerHTML = chipsData.map((label, idx) => {
             const active = idx === currentQIndex;
             const cls = active
-              ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-[#2c5f8a] text-white cursor-pointer whitespace-nowrap'
-              : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#eef5fb] cursor-pointer whitespace-nowrap';
+              ? 'px-2.5 py-1 rounded-full text-[11px] font-black bg-[#0a7f89] text-white cursor-pointer whitespace-nowrap'
+              : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f4fbfa] border border-[#bcd8d5] text-[#2a3b4e] hover:bg-[#eaf7f5] cursor-pointer whitespace-nowrap';
             return `<button type="button" data-jump-q="${idx}" class="${cls}">${label}</button>`;
           }).join('');
           chipsWrap.querySelectorAll('[data-jump-q]').forEach((btn) => {
@@ -1025,7 +1025,7 @@
         const resultChips = document.getElementById('resultCondChips');
         if (resultChips) {
           resultChips.innerHTML = chipsData.map((label, idx) =>
-            `<button type="button" data-edit-q="${idx}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f3f8fc] border border-[#c3d3e2] text-[#2a3b4e] hover:bg-[#eef5fb] cursor-pointer whitespace-nowrap">${label}</button>`
+            `<button type="button" data-edit-q="${idx}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f4fbfa] border border-[#bcd8d5] text-[#2a3b4e] hover:bg-[#eaf7f5] cursor-pointer whitespace-nowrap">${label}</button>`
           ).join('');
           resultChips.querySelectorAll('[data-edit-q]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -1040,7 +1040,7 @@
         if (nextBtn) {
           if (currentQIndex < total - 1) {
             nextBtn.textContent = `次へ（${currentQIndex + 1}/${total}） →`;
-            nextBtn.className = 'flex-1 py-4 px-3 rounded-2xl bg-[#2c5f8a] hover:bg-[#234d70] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap';
+            nextBtn.className = 'flex-1 py-4 px-3 rounded-2xl bg-[#0a7f89] hover:bg-[#086a73] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap';
           } else {
             nextBtn.textContent = '診断結果を見る →';
             nextBtn.className = 'flex-1 py-4 px-3 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-base sm:text-lg font-black shadow-md cursor-pointer whitespace-nowrap';
@@ -1203,16 +1203,16 @@
         }
         if (isMonthEnd) {
           warnings.push({
-            style: 'bg-[#f3f8fc] border-[#c3d3e2]',
-            tagStyle: 'bg-[#e6f0fa] text-[#2c5f8a]',
+            style: 'bg-[#f4fbfa] border-[#bcd8d5]',
+            tagStyle: 'bg-[#e0f2f0] text-[#0a7f89]',
             tag: '月末・月初の残業と外出ロス',
             body: '月末・月初に請求書発送のため残業したり、郵便局へ持ち込んだりする時間は、本来のお客さま対応や営業・経理チェックの時間を圧迫する原因になります。'
           });
         }
         if (warnings.length === 0) {
           warnings.push({
-            style: 'bg-[#f3f8fc] border-[#c3d3e2]',
-            tagStyle: 'bg-[#e6f0fa] text-[#2c5f8a]',
+            style: 'bg-[#f4fbfa] border-[#bcd8d5]',
+            tagStyle: 'bg-[#e0f2f0] text-[#0a7f89]',
             tag: '概算診断サマリー',
             body: `月${monthlyCount}枚の紙請求書発送で、年間${annualTotalMan}万円（作業${annualHours.toLocaleString('ja-JP')}時間＋切手・封筒代${annualPostMan}万円）の目安です。まずは送付先が多い取引先からPDFメール送付などを打診するだけでも負担が大きく減ります。`
           });
@@ -1322,8 +1322,8 @@
           document.querySelectorAll('[data-pr-filter]').forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eef5fb] text-[#2c5f8a] cursor-pointer whitespace-nowrap'
-              : 'pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f3f8fc] cursor-pointer whitespace-nowrap';
+              ? 'pr-filter-btn px-2.5 py-1 rounded-full font-black bg-[#eaf7f5] text-[#0a7f89] cursor-pointer whitespace-nowrap'
+              : 'pr-filter-btn px-2.5 py-1 rounded-full font-bold text-[#586b7e] hover:bg-[#f4fbfa] cursor-pointer whitespace-nowrap';
           });
           document.querySelectorAll('[data-pr-cat]').forEach((block) => {
             const show = cat === 'all' || block.getAttribute('data-pr-cat') === cat;
