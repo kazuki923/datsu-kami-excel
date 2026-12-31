@@ -274,6 +274,15 @@
       </div>
     </section>
 
+    <!-- 5. 0円・無料体験から試しやすい選択肢（PR） -->
+    <section id="pr-solutions" class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <h2 id="guidePrHeading" class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">5. 0円・無料体験から試しやすい代表的な選択肢（PR）</h2>
+      <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">
+        無料プランや無料体験から使い心地を確かめられる代表的なクラウドツールです。法人・個人事業主の区分に合わせて選べます（最新条件は各公式サイトでご確認ください）。
+      </p>
+      <div id="guidePrContainer" class="space-y-3"></div>
+    </section>
+
     <!-- よくある質問（折りたたみ） -->
     <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-3">
       <h2 class="text-lg sm:text-xl font-black text-[#1e2f41] border-l-4 border-[#0a7f89] pl-3">よくある質問</h2>
@@ -352,6 +361,82 @@
       boxes.forEach(function (cb) {
         cb.addEventListener('change', updateCount);
       });
+
+      const SOLUTIONS = [
+        {
+          id: "xserver_drive",
+          enabled: true,
+          badgeLabel: "PR｜無料プランあり・ファイル共有",
+          title: "紙・Excel・写真を安全に共有できる法人向けクラウド保管庫",
+          oneLineDesc: "無料プランから始められ、個人スマホやメール添付に散らばった資料を会社の共有フォルダへ一元化したい中小企業向けです。",
+          microCopy: "無料プランからチーム共有を試せます",
+          ctaText: "クラウド共有の詳細を見る（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ3UN+5MFF8A+CO4+1THW9E",
+          beaconUrl: "https://www15.a8.net/0.gif?a8mat=4BJ3UN+5MFF8A+CO4+1THW9E",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※無料プランの容量・機能範囲や最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "yayoi_kaikei_next",
+          enabled: true,
+          badgeLabel: "PR｜法人向け・無料体験あり",
+          title: "法人の会計・請求書・経費精算を1つで試せるクラウド会計",
+          oneLineDesc: "帳簿・決算書づくりから請求書発行・経費精算までをまとめて効率化したい法人向けです。まずは無料体験で操作感を確かめられます。",
+          microCopy: "まずは無料体験で操作感を試せます",
+          ctaText: "法人クラウド会計を試す（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4CL1NE+35XE+6IP2Q",
+          beaconUrl: "https://www12.a8.net/0.gif?a8mat=4BJ2A5+4CL1NE+35XE+6IP2Q",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※法人向けのクラウド会計ソフトです。無料体験期間・対象条件・最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "yayoi_aoiro",
+          enabled: true,
+          badgeLabel: "PR｜個人事業主向け・青色申告",
+          title: "個人事業主の青色申告・帳簿入力をクラウドで自動化",
+          oneLineDesc: "日々の領収書入力や確定申告をExcel・手書きから卒業したい個人事業主向けです。まずは無料体験から使い勝手を確かめられます。",
+          microCopy: "個人事業主向け・無料体験から試せます",
+          ctaText: "青色申告クラウドを試す（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4CL1NE+35XE+609HU",
+          beaconUrl: "https://www13.a8.net/0.gif?a8mat=4BJ2A5+4CL1NE+35XE+609HU",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※個人事業主向けの青色申告ソフトです。無料体験・キャンペーン条件や最新料金は公式サイトでご確認ください。"
+        },
+        {
+          id: "yayoi_shiroiro",
+          enabled: true,
+          badgeLabel: "PR｜個人事業主向け・無料プランあり",
+          title: "まずは0円から始められる個人事業主向けの白色申告クラウド",
+          oneLineDesc: "費用をかけずに確定申告や日々の帳簿付けをクラウド化したい個人事業主向けです。ずっと使えるフリープランから試せます。",
+          microCopy: "ずっと使える無料プランから試せます",
+          ctaText: "白色申告クラウドを試す（PR）",
+          url: "https://px.a8.net/svt/ejp?a8mat=4BJ2A5+4CL1NE+35XE+601S2",
+          beaconUrl: "https://www13.a8.net/0.gif?a8mat=4BJ2A5+4CL1NE+35XE+601S2",
+          referrerPolicy: "no-referrer-when-downgrade",
+          defaultNote: "※個人事業主向けの白色申告ソフトです。フリープランの対象範囲や有料プランとの違いは公式サイトでご確認ください。"
+        }
+      ];
+
+      const prContainer = document.getElementById("guidePrContainer");
+      if (prContainer) {
+        SOLUTIONS.filter(function (s) { return s.enabled && s.url; }).forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "rounded-xl p-4 border border-[#d3e9e6] bg-[#f4fbfa] space-y-2.5";
+          const refAttr = item.referrerPolicy ? ` referrerpolicy="${item.referrerPolicy}"` : "";
+          const beaconHtml = item.beaconUrl ? `<img src="${item.beaconUrl}" width="1" height="1" border="0" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />` : "";
+          card.innerHTML = `
+            <span class="inline-block bg-[#0a7f89] text-white text-[11px] font-black px-2.5 py-0.5 rounded">${item.badgeLabel}</span>
+            <h3 class="text-sm sm:text-base font-black text-[#1e2f41]">${item.title}</h3>
+            <p class="text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">${item.oneLineDesc}</p>
+            <div class="space-y-1.5 pt-0.5">
+              <p class="text-[11px] font-bold text-[#0a7f89] text-center">＼ ${item.microCopy} ／</p>
+              <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener"${refAttr} data-pr-title="${item.title}" class="pr-cta-link relative flex items-center justify-center gap-1 w-full bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm transition-colors whitespace-nowrap"><span>${item.ctaText}</span>${beaconHtml}</a>
+            </div>
+            <p class="text-[11px] text-[#586b7e] leading-snug">${item.defaultNote}</p>
+          `;
+          prContainer.appendChild(card);
+        });
+      }
     })();
   </script>
 </body>
