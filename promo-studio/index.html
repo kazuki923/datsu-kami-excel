@@ -247,6 +247,66 @@
       border-color: var(--teal);
     }
 
+    /* デザイン着せ替えボタン（2x2） */
+    .theme-box {
+      width: 100%;
+      max-width: 300px;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #f3faf9;
+      border: 1px solid var(--line);
+    }
+
+    .theme-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .theme-btn {
+      border: 1.5px solid #cde5e2;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .theme-btn.active {
+      border-color: var(--teal);
+      background: #e3f5f3;
+      color: var(--teal-deep);
+      box-shadow: 0 0 0 2px rgba(10, 127, 137, 0.15);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
     .action-stack {
       width: 100%;
       max-width: 300px;
@@ -396,6 +456,173 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--orange-dark);
+    }
+
+    /* ネタ選びアコーディオン */
+    .preset-details {
+      border: 1.5px solid #9fd4cf;
+      border-radius: 16px;
+      background: #f5fbfa;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .preset-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .preset-summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .preset-summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .preset-summary-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .preset-summary-amt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    .preset-summary-toggle {
+      flex-shrink: 0;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .preset-details[open] .preset-summary-toggle::after {
+      content: " ▲";
+    }
+
+    .preset-details:not([open]) .preset-summary-toggle::after {
+      content: " ▼";
+    }
+
+    .preset-accordion-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Gemini文章作成＆自動反映パネル */
+    .gemini-details {
+      margin-top: 12px;
+      border: 1.5px solid #0a7f89;
+      border-radius: 16px;
+      background: #eef9f8;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .gemini-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--teal-deep);
+    }
+
+    .gemini-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .gemini-pill {
+      flex-shrink: 0;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .gemini-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #c3e4e0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gemini-prompt-box {
+      background: #ffffff;
+      border: 1px solid #c5e3df;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 180px;
+      overflow-y: auto;
+      color: var(--text);
+    }
+
+    .gemini-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gemini-btn-row .btn {
+      width: auto;
+      flex: 1 1 160px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .gemini-msg-ok {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #dcf5ec;
+      color: #0b5d4e;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .gemini-msg-err {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fff0ed;
+      color: #a82b17;
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
     /* 編集フォーム */
@@ -654,6 +881,7 @@
       .phone-frame,
       .scrubber-row,
       .scene-pills,
+      .theme-box,
       .action-stack,
       .status-note {
         max-width: min(320px, 100%);
@@ -733,6 +961,19 @@
           <button type="button" class="scene-pill" data-jump="13.2">④案内</button>
         </div>
 
+        <div class="theme-box" role="group" aria-label="デザイン着せ替え">
+          <div class="theme-box-label">
+            <span>🎨 デザインの着せ替え</span>
+            <span id="themeAutoHint">おすすめ自動連動</span>
+          </div>
+          <div class="theme-grid">
+            <button type="button" class="theme-btn active" data-theme="teal"><span class="theme-dot" style="background:#0a7f89;"></span>青緑モダン</button>
+            <button type="button" class="theme-btn" data-theme="paper"><span class="theme-dot" style="background:#F7F5EF;border-color:#1B4D54;"></span>紙レポート風</button>
+            <button type="button" class="theme-btn" data-theme="dark"><span class="theme-dot" style="background:#132436;"></span>夜のダーク風</button>
+            <button type="button" class="theme-btn" data-theme="alert"><span class="theme-dot" style="background:#d94f15;"></span>注意喚起オレンジ</button>
+          </div>
+        </div>
+
         <div class="action-stack">
           <button type="button" id="playBtn" class="btn btn-teal">▶ 15秒プレビュー再生</button>
           <button type="button" id="exportVideoBtn" class="btn btn-primary">🎬 動画ファイルを作成・保存（15秒）</button>
@@ -749,13 +990,61 @@
       <div>
         <section class="card">
           <h2 class="section-title"><span class="step-num">1</span>ネタ（全18テーマ・最新実測値）を選ぶ</h2>
-          <div class="filter-row" role="group" aria-label="カテゴリ絞り込み">
-            <button type="button" class="filter-btn active" data-cat="all">すべて(18)</button>
-            <button type="button" class="filter-btn" data-cat="diag">特化診断(5)</button>
-            <button type="button" class="filter-btn" data-cat="biz">業種別(8)</button>
-            <button type="button" class="filter-btn" data-cat="guide">ガイド(5)</button>
-          </div>
-          <div id="presetGrid" class="preset-grid"></div>
+
+          <details id="presetDetails" class="preset-details">
+            <summary>
+              <div class="preset-summary-main">
+                <span id="presetSummaryTag" class="preset-summary-label">選択中：1. 請求書ロス診断</span>
+                <span id="presetSummaryTitle" class="preset-summary-title">紙の請求書・手折り郵送</span>
+                <span id="presetSummaryAmt" class="preset-summary-amt">年間 約 18.4万円</span>
+              </div>
+              <span class="preset-summary-toggle">ネタ変更</span>
+            </summary>
+            <div class="preset-accordion-body">
+              <div class="filter-row" role="group" aria-label="カテゴリ絞り込み">
+                <button type="button" class="filter-btn active" data-cat="all">すべて(18)</button>
+                <button type="button" class="filter-btn" data-cat="diag">特化診断(5)</button>
+                <button type="button" class="filter-btn" data-cat="biz">業種別(8)</button>
+                <button type="button" class="filter-btn" data-cat="guide">ガイド(5)</button>
+              </div>
+              <div id="presetGrid" class="preset-grid"></div>
+            </div>
+          </details>
+
+          <details id="geminiTextDetails" class="gemini-details">
+            <summary>
+              <span>🤖 Geminiに15秒動画の文章を作ってもらう</span>
+              <span class="gemini-pill">自動反映つき ▾</span>
+            </summary>
+            <div class="gemini-body">
+              <div class="field">
+                <label for="gAngle">① 欲しい切り口・ターゲット（空欄でもOK）</label>
+                <input id="gAngle" type="text" placeholder="例：社長の本音寄りで／現場スタッフ目線で／月末の大変さを強調" />
+              </div>
+
+              <div class="field">
+                <label>② Geminiへ貼るプロンプト（選択中ネタの最新実測値を自動セット済み）</label>
+                <div id="videoGeminiPromptBox" class="gemini-prompt-box"></div>
+              </div>
+
+              <div class="gemini-btn-row">
+                <button type="button" id="btnCopyVideoGeminiPrompt" class="btn btn-teal">📋 Gemini用プロンプトをコピー</button>
+              </div>
+
+              <div class="field">
+                <label for="videoGeminiInput">③ Geminiの返答をここに丸ごと貼り付け</label>
+                <textarea id="videoGeminiInput" rows="5" placeholder="Geminiから返ってきた文章をそのまま全部コピーしてここに貼り付けてください（前後の会話文があっても自動で読み取ります）。"></textarea>
+              </div>
+
+              <div class="gemini-btn-row">
+                <button type="button" id="btnApplyVideoGemini" class="btn btn-primary">✨ 動画と編集欄へ一発反映する</button>
+                <button type="button" id="btnResetPresetText" class="btn btn-outline">↺ 元の文章に戻す</button>
+              </div>
+
+              <div id="videoGeminiOk" class="gemini-msg-ok"></div>
+              <div id="videoGeminiErr" class="gemini-msg-err"></div>
+            </div>
+          </details>
 
           <details class="edit-details">
             <summary>
@@ -1331,8 +1620,257 @@
         }
       ];
 
+      const THEMES = {
+        teal: {
+          name: "青緑モダン",
+          style: "modern",
+          logoBg: "#0a7f89",
+          logoDot: "#ff8a30",
+          s1Grad: ["#0b3b40", "#0a7f89", "#0e9aa7"],
+          s1Circle1: "rgba(60, 201, 176, 0.14)",
+          s1Circle2: "rgba(255, 138, 48, 0.12)",
+          s1PillBg: "#ff8a30",
+          s1PillText: "#ffffff",
+          s1PillLabel: "ちょっと待って！",
+          s1CardBg: "rgba(255, 255, 255, 0.14)",
+          s1CardStroke: "rgba(255, 255, 255, 0.35)",
+          s1CardLead: "#9ef5e6",
+          s1Arrow: "#ffbe85",
+          s2Bg: "#f4fbfa",
+          s2TopGrad: ["#0e9aa7", "#3cc9b0"],
+          s2StepColor: "#0a7f89",
+          s2Heading: "#14202d",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#cbe8e4",
+          s2CardShadow: "rgba(10, 127, 137, 0.12)",
+          s2QBg: "#0a7f89",
+          s2QText: "#ffffff",
+          s2ItemText: "#14202d",
+          s2CalcBg: "#0b3b40",
+          s2CalcLabel: "#8ef0df",
+          s2CalcBarBg: "rgba(255,255,255,0.2)",
+          s2CalcBarFill: "#ff8a30",
+          s2DarkProgress: false,
+          s3Bg: "#f4fbfa",
+          s3TopGrad: ["#0b3b40", "#0a7f89", "#3cc9b0"],
+          s3TopSub: "#d9faf4",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#b7e4de",
+          s3CardShadow: "rgba(11, 59, 64, 0.16)",
+          s3PrefixBg: "#fff3eb",
+          s3PrefixText: "#c85c1d",
+          s3NumColor: "#e8742f",
+          s3UnitColor: "#c85c1d",
+          s3SubText: "#14202d",
+          s3MetricBg: "#eaf8f6",
+          s3MetricText: "#0a7f89",
+          s3BoxBg: "#0b3b40",
+          s3BoxLabel: "#7ee8d6",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#526a73",
+          s3DarkProgress: false,
+          s4Grad: ["#0e9aa7", "#0a7f89", "#0b3b40"],
+          s4Circle: "rgba(255,255,255,0.08)",
+          s4CtaBg: "#e8742f",
+          s4UrlBoxBg: "rgba(11, 59, 64, 0.45)",
+          s4UrlSub: "#9ef5e6",
+          progressFill: "#ff8a30"
+        },
+        paper: {
+          name: "紙レポート風",
+          style: "paper",
+          logoBg: "#1B4D54",
+          logoDot: "#D96B27",
+          s1Grad: ["#13393E", "#1B4D54", "#1B4D54"],
+          s1Circle1: "rgba(247, 245, 239, 0.05)",
+          s1Circle2: "rgba(217, 107, 39, 0.10)",
+          s1PillBg: "#D96B27",
+          s1PillText: "#ffffff",
+          s1PillLabel: "構造レポート｜15秒解説",
+          s1CardBg: "#13393E",
+          s1CardStroke: "rgba(247, 245, 239, 0.28)",
+          s1CardLead: "#E8B794",
+          s1Arrow: "#F7F5EF",
+          s2Bg: "#F7F5EF",
+          s2TopGrad: ["#1B4D54", "#13393E"],
+          s2StepColor: "#1B4D54",
+          s2Heading: "#1C2324",
+          s2CardBg: "#FFFFFF",
+          s2CardStroke: "#D3CEC2",
+          s2CardShadow: "rgba(27, 77, 84, 0.08)",
+          s2QBg: "#1B4D54",
+          s2QText: "#F7F5EF",
+          s2ItemText: "#1C2324",
+          s2CalcBg: "#1B4D54",
+          s2CalcLabel: "#CFE0E2",
+          s2CalcBarBg: "rgba(247,245,239,0.22)",
+          s2CalcBarFill: "#D96B27",
+          s2DarkProgress: false,
+          s3Bg: "#F7F5EF",
+          s3TopGrad: ["#13393E", "#1B4D54", "#1B4D54"],
+          s3TopSub: "#CFE0E2",
+          s3TopTitle: "#F7F5EF",
+          s3CardBg: "#FFFFFF",
+          s3CardStroke: "#D96B27",
+          s3CardShadow: "rgba(27, 77, 84, 0.12)",
+          s3PrefixBg: "#F6E8DE",
+          s3PrefixText: "#D96B27",
+          s3NumColor: "#D96B27",
+          s3UnitColor: "#1C2324",
+          s3SubText: "#1C2324",
+          s3MetricBg: "#E4EDEE",
+          s3MetricText: "#1B4D54",
+          s3BoxBg: "#1B4D54",
+          s3BoxLabel: "#F3C3A2",
+          s3BoxText: "#F7F5EF",
+          s3Disclaimer: "#6A706F",
+          s3DarkProgress: false,
+          s4Grad: ["#1B4D54", "#163F45", "#13393E"],
+          s4Circle: "rgba(247,245,239,0.06)",
+          s4CtaBg: "#D96B27",
+          s4UrlBoxBg: "rgba(19, 57, 62, 0.72)",
+          s4UrlSub: "#CFE0E2",
+          progressFill: "#D96B27"
+        },
+        dark: {
+          name: "夜のダーク風",
+          style: "dark",
+          logoBg: "#0e7a85",
+          logoDot: "#ff8a30",
+          s1Grad: ["#09111a", "#0f1e2e", "#162d42"],
+          s1Circle1: "rgba(77, 232, 206, 0.10)",
+          s1Circle2: "rgba(255, 138, 48, 0.14)",
+          s1PillBg: "#ff7a1f",
+          s1PillText: "#ffffff",
+          s1PillLabel: "知っておきたい現実",
+          s1CardBg: "rgba(255, 255, 255, 0.07)",
+          s1CardStroke: "rgba(77, 232, 206, 0.42)",
+          s1CardLead: "#4de8ce",
+          s1Arrow: "#ff9b4f",
+          s2Bg: "#0c1622",
+          s2TopGrad: ["#0a131d", "#152a3f"],
+          s2StepColor: "#4de8ce",
+          s2Heading: "#ffffff",
+          s2CardBg: "#16283b",
+          s2CardStroke: "#2b4a66",
+          s2CardShadow: "rgba(0, 0, 0, 0.35)",
+          s2QBg: "#ff7a1f",
+          s2QText: "#ffffff",
+          s2ItemText: "#f0f7fa",
+          s2CalcBg: "#16283b",
+          s2CalcLabel: "#4de8ce",
+          s2CalcBarBg: "rgba(255,255,255,0.14)",
+          s2CalcBarFill: "#4de8ce",
+          s2DarkProgress: true,
+          s3Bg: "#0c1622",
+          s3TopGrad: ["#081018", "#122436", "#18334b"],
+          s3TopSub: "#4de8ce",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#15273a",
+          s3CardStroke: "#38b6a8",
+          s3CardShadow: "rgba(0, 0, 0, 0.42)",
+          s3PrefixBg: "rgba(255, 138, 48, 0.18)",
+          s3PrefixText: "#ffad6b",
+          s3NumColor: "#ff923b",
+          s3UnitColor: "#ffd0a6",
+          s3SubText: "#f1f8fa",
+          s3MetricBg: "rgba(77, 232, 206, 0.14)",
+          s3MetricText: "#6ef3dc",
+          s3BoxBg: "#1a3147",
+          s3BoxLabel: "#4de8ce",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#93aebd",
+          s3DarkProgress: true,
+          s4Grad: ["#0a1420", "#12273c", "#0b3b40"],
+          s4Circle: "rgba(77,232,206,0.08)",
+          s4CtaBg: "#ff7a1f",
+          s4UrlBoxBg: "rgba(255, 255, 255, 0.08)",
+          s4UrlSub: "#4de8ce",
+          progressFill: "#4de8ce"
+        },
+        alert: {
+          name: "注意喚起オレンジ",
+          style: "alert",
+          logoBg: "#2b170e",
+          logoDot: "#ff8a30",
+          s1Grad: ["#3d1607", "#8f320d", "#d9561a"],
+          s1Circle1: "rgba(255, 208, 130, 0.14)",
+          s1Circle2: "rgba(43, 23, 14, 0.24)",
+          s1PillBg: "#ffd24c",
+          s1PillText: "#2b170e",
+          s1PillLabel: "⚠ 放置すると損する構造",
+          s1CardBg: "rgba(43, 23, 14, 0.42)",
+          s1CardStroke: "rgba(255, 210, 76, 0.55)",
+          s1CardLead: "#ffd24c",
+          s1Arrow: "#ffe394",
+          s2Bg: "#fff8f2",
+          s2TopGrad: ["#6e2508", "#c84a14"],
+          s2StepColor: "#b8400d",
+          s2Heading: "#2b170e",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#f0cbb6",
+          s2CardShadow: "rgba(184, 64, 13, 0.10)",
+          s2QBg: "#d94f15",
+          s2QText: "#ffffff",
+          s2ItemText: "#2b170e",
+          s2CalcBg: "#2b170e",
+          s2CalcLabel: "#ffd24c",
+          s2CalcBarBg: "rgba(255,255,255,0.2)",
+          s2CalcBarFill: "#ff8a30",
+          s2DarkProgress: false,
+          s3Bg: "#fff8f2",
+          s3TopGrad: ["#3d1607", "#9a350c", "#d9561a"],
+          s3TopSub: "#ffe394",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#e8742f",
+          s3CardShadow: "rgba(154, 53, 12, 0.16)",
+          s3PrefixBg: "#fff0e2",
+          s3PrefixText: "#b8400d",
+          s3NumColor: "#d94f15",
+          s3UnitColor: "#2b170e",
+          s3SubText: "#2b170e",
+          s3MetricBg: "#fff1dc",
+          s3MetricText: "#8f320d",
+          s3BoxBg: "#2b170e",
+          s3BoxLabel: "#ffd24c",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#785848",
+          s3DarkProgress: false,
+          s4Grad: ["#4a1a08", "#8f320d", "#2b170e"],
+          s4Circle: "rgba(255,210,76,0.09)",
+          s4CtaBg: "#ff7a1f",
+          s4UrlBoxBg: "rgba(0, 0, 0, 0.35)",
+          s4UrlSub: "#ffd24c",
+          progressFill: "#d94f15"
+        }
+      };
+
+      const THEME_BY_PRESET = {
+        invoice: "paper",
+        overtime: "dark",
+        tenka: "alert",
+        hiring: "dark",
+        inshi: "alert",
+        top: "teal",
+        construction: "teal",
+        logistics: "paper",
+        accounting: "dark",
+        retail: "alert",
+        manufacturing: "teal",
+        care: "teal",
+        realestate: "paper",
+        guide_staff: "paper",
+        guide_fax: "paper",
+        guide_zero: "teal",
+        guide_subsidy: "alert",
+        guide_cashflow: "dark"
+      };
+
       let currentPreset = PRESETS[0];
       let activeCat = "all";
+      let activeThemeKey = THEME_BY_PRESET[currentPreset.id] || "teal";
       let state = { ...currentPreset };
       let currentTime = 9.2;
       let isPlaying = false;
@@ -1429,11 +1967,52 @@
         return out;
       }
 
+      function getTheme() {
+        return THEMES[activeThemeKey] || THEMES.teal;
+      }
+
+      function drawPaperPattern(c, darkBg) {
+        c.save();
+        c.strokeStyle = darkBg ? "rgba(247,245,239,0.045)" : "rgba(27,77,84,0.045)";
+        c.lineWidth = 1.5;
+        for (let x = 60; x < W; x += 60) {
+          c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+        }
+        for (let y = 60; y < H; y += 60) {
+          c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+        }
+        c.strokeStyle = darkBg ? "rgba(247,245,239,0.28)" : "#1B4D54";
+        c.lineWidth = 4;
+        c.strokeRect(36, 36, W - 72, H - 72);
+        c.restore();
+      }
+
+      function drawAlertStripe(c, yPos, height) {
+        c.save();
+        c.beginPath();
+        c.rect(0, yPos, W, height);
+        c.clip();
+        c.fillStyle = "#ffd24c";
+        c.fillRect(0, yPos, W, height);
+        c.fillStyle = "#2b170e";
+        for (let x = -height; x < W + height; x += 44) {
+          c.beginPath();
+          c.moveTo(x, yPos + height);
+          c.lineTo(x + 22, yPos + height);
+          c.lineTo(x + 22 + height, yPos);
+          c.lineTo(x + height, yPos);
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+
       function drawLogoMark(c, cx, cy, size) {
+        const th = getTheme();
         const r = size / 2;
         c.save();
         roundRect(c, cx - r, cy - r, size, size, size * 0.24);
-        c.fillStyle = "#0a7f89";
+        c.fillStyle = th.logoBg;
         c.fill();
         c.lineWidth = Math.max(3, size * 0.04);
         c.strokeStyle = "rgba(255,255,255,0.45)";
@@ -1449,7 +2028,7 @@
         // オレンジ丸アクセント
         c.beginPath();
         c.arc(cx + size * 0.26, cy - size * 0.24, size * 0.11, 0, Math.PI * 2);
-        c.fillStyle = "#ff8a30";
+        c.fillStyle = th.logoDot;
         c.fill();
         c.restore();
       }
@@ -1481,6 +2060,7 @@
       }
 
       function drawProgressBar(c, t, darkMode) {
+        const th = getTheme();
         c.save();
         const pad = 84;
         const barW = W - pad * 2;
@@ -1491,7 +2071,7 @@
 
         const ratio = clamp(t / DURATION, 0, 1);
         roundRect(c, pad, y, Math.max(12, barW * ratio), 12, 6);
-        c.fillStyle = "#ff8a30";
+        c.fillStyle = th.progressFill;
         c.fill();
 
         c.font = "700 26px 'Inter', 'Noto Sans JP', sans-serif";
@@ -1504,25 +2084,33 @@
 
       function drawScene1(c, t) {
         // 0.0 - 3.2s: 冒頭つかみ
+        const th = getTheme();
         const p = clamp(t / 3.2, 0, 1);
         const grad = c.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#0b3b40");
-        grad.addColorStop(0.55, "#0a7f89");
-        grad.addColorStop(1, "#0e9aa7");
+        grad.addColorStop(0, th.s1Grad[0]);
+        grad.addColorStop(0.55, th.s1Grad[1]);
+        grad.addColorStop(1, th.s1Grad[2]);
         c.fillStyle = grad;
         c.fillRect(0, 0, W, H);
 
-        // 背景装飾円
-        c.save();
-        c.fillStyle = "rgba(60, 201, 176, 0.14)";
-        c.beginPath();
-        c.arc(920, 380, 320, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = "rgba(255, 138, 48, 0.12)";
-        c.beginPath();
-        c.arc(140, 1520, 290, 0, Math.PI * 2);
-        c.fill();
-        c.restore();
+        // テーマ固有の背景演出
+        if (th.style === "paper") {
+          drawPaperPattern(c, true);
+        } else if (th.style === "alert") {
+          drawAlertStripe(c, 0, 26);
+          drawAlertStripe(c, H - 26, 26);
+        } else {
+          c.save();
+          c.fillStyle = th.s1Circle1;
+          c.beginPath();
+          c.arc(920, 380, 320, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = th.s1Circle2;
+          c.beginPath();
+          c.arc(140, 1520, 290, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
 
         drawHeaderBar(c, state.badge, true);
 
@@ -1531,29 +2119,38 @@
         c.save();
         c.translate(W / 2, 470);
         c.scale(pop1, pop1);
-        roundRect(c, -250, -44, 500, 88, 44);
-        c.fillStyle = "#ff8a30";
+        roundRect(c, -280, -44, 560, 88, 44);
+        c.fillStyle = th.s1PillBg;
         c.fill();
-        c.fillStyle = "#ffffff";
-        c.font = "900 38px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
+        c.fillStyle = th.s1PillText;
+        c.font = "900 36px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText("ちょっと待って！", 0, 2);
+        c.fillText(th.s1PillLabel, 0, 2, 510);
         c.restore();
 
-        // メインキャッチコピー
+        // メインキャッチコピー（1文字だけの不自然な折り返しを防ぐ自動サイズ調整）
         const pop2 = easeOutCubic((t - 0.18) / 0.5);
         c.save();
         c.globalAlpha = pop2;
         const offsetY = (1 - pop2) * 50;
-        c.font = "900 76px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
-        const lines = wrapLines(c, state.hook, W - 150);
-        const lineH = 112;
+        const rawHookLines = String(state.hook || "").split("\n");
+        let hookFontSize = 74;
+        const maxHookW = W - 136;
+        while (hookFontSize > 54) {
+          c.font = `900 ${hookFontSize}px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif`;
+          const fits = rawHookLines.every((r) => c.measureText(r).width <= maxHookW);
+          if (fits) break;
+          hookFontSize -= 2;
+        }
+        c.font = `900 ${hookFontSize}px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif`;
+        const lines = wrapLines(c, state.hook, maxHookW);
+        const lineH = Math.round(hookFontSize * 1.48);
         const startY = 820 - ((lines.length - 1) * lineH) / 2 + offsetY;
         c.fillStyle = "#ffffff";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.shadowColor = "rgba(6, 35, 39, 0.35)";
+        c.shadowColor = "rgba(0, 0, 0, 0.35)";
         c.shadowBlur = 18;
         c.shadowOffsetY = 8;
         lines.forEach((line, idx) => {
@@ -1566,18 +2163,18 @@
         c.save();
         c.globalAlpha = pop3;
         const cardY = 1280 + (1 - pop3) * 40;
-        roundRect(c, 96, cardY, W - 192, 180, 36);
-        c.fillStyle = "rgba(255, 255, 255, 0.14)";
+        roundRect(c, 96, cardY, W - 192, 180, th.style === "paper" ? 18 : 36);
+        c.fillStyle = th.s1CardBg;
         c.fill();
         c.lineWidth = 3;
-        c.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        c.strokeStyle = th.s1CardStroke;
         c.stroke();
 
-        c.fillStyle = "#9ef5e6";
+        c.fillStyle = th.s1CardLead;
         c.font = "700 34px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText("実はこれ、年間いくら分のムダ？", W / 2, cardY + 62);
+        c.fillText("実はこれ、いくら分の負担？", W / 2, cardY + 62);
 
         c.fillStyle = "#ffffff";
         c.font = "700 36px 'Noto Sans JP', sans-serif";
@@ -1587,7 +2184,7 @@
         // 下向き矢印パルス
         const bounce = Math.sin(p * Math.PI * 5) * 10;
         c.save();
-        c.fillStyle = "#ffbe85";
+        c.fillStyle = th.s1Arrow;
         c.font = "900 44px 'Inter', sans-serif";
         c.textAlign = "center";
         c.fillText("▼ 実際のモデル試算 ▼", W / 2, 1610 + bounce);
@@ -1598,27 +2195,31 @@
 
       function drawScene2(c, t) {
         // 3.2 - 6.5s: 条件セット実演
+        const th = getTheme();
         const local = t - 3.2;
-        c.fillStyle = "#f4fbfa";
+        c.fillStyle = th.s2Bg;
         c.fillRect(0, 0, W, H);
 
         // 上部帯
         const topGrad = c.createLinearGradient(0, 0, W, 380);
-        topGrad.addColorStop(0, "#0e9aa7");
-        topGrad.addColorStop(1, "#3cc9b0");
+        topGrad.addColorStop(0, th.s2TopGrad[0]);
+        topGrad.addColorStop(1, th.s2TopGrad[1]);
         c.fillStyle = topGrad;
         c.fillRect(0, 0, W, 250);
+
+        if (th.style === "paper") drawPaperPattern(c, false);
+        if (th.style === "alert") drawAlertStripe(c, 0, 20);
 
         drawHeaderBar(c, state.badge, true);
 
         // ステップ見出し
         c.save();
-        c.fillStyle = "#0a7f89";
+        c.fillStyle = th.s2StepColor;
         c.font = "900 34px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("STEP 1 ｜ よくある条件で試算すると…", W / 2, 355);
 
-        c.fillStyle = "#14202d";
+        c.fillStyle = th.s2Heading;
         c.font = "900 58px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.fillText("たった3問タップするだけ", W / 2, 435);
         c.restore();
@@ -1634,29 +2235,29 @@
           const y = 550 + idx * 255 + (1 - anim) * 44;
           c.save();
           c.globalAlpha = anim;
-          roundRect(c, 84, y, W - 168, 210, 34);
-          c.fillStyle = "#ffffff";
-          c.shadowColor = "rgba(10, 127, 137, 0.12)";
+          roundRect(c, 84, y, W - 168, 210, th.style === "paper" ? 18 : 34);
+          c.fillStyle = th.s2CardBg;
+          c.shadowColor = th.s2CardShadow;
           c.shadowBlur = 24;
           c.shadowOffsetY = 10;
           c.fill();
           c.shadowColor = "transparent";
           c.lineWidth = 4;
-          c.strokeStyle = "#cbe8e4";
+          c.strokeStyle = th.s2CardStroke;
           c.stroke();
 
           // Qバッジ
-          roundRect(c, 120, y + 65, 110, 80, 24);
-          c.fillStyle = "#0a7f89";
+          roundRect(c, 120, y + 65, 110, 80, th.style === "paper" ? 14 : 24);
+          c.fillStyle = th.s2QBg;
           c.fill();
-          c.fillStyle = "#ffffff";
+          c.fillStyle = th.s2QText;
           c.font = "900 38px 'Inter', sans-serif";
           c.textAlign = "center";
           c.textBaseline = "middle";
           c.fillText(item.num, 175, y + 106);
 
           // テキスト
-          c.fillStyle = "#14202d";
+          c.fillStyle = th.s2ItemText;
           c.font = "700 42px 'Noto Sans JP', sans-serif";
           c.textAlign = "left";
           const lines = wrapLines(c, item.text, W - 380);
@@ -1671,51 +2272,55 @@
         // 試算ゲージ
         const calcProg = easeOutCubic((local - 1.9) / 1.1);
         c.save();
-        roundRect(c, 84, 1390, W - 168, 220, 34);
-        c.fillStyle = "#0b3b40";
+        roundRect(c, 84, 1390, W - 168, 220, th.style === "paper" ? 18 : 34);
+        c.fillStyle = th.s2CalcBg;
         c.fill();
 
-        c.fillStyle = "#8ef0df";
+        c.fillStyle = th.s2CalcLabel;
         c.font = "700 34px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("公的統計ベースでモデル試算中…", W / 2, 1465);
 
         roundRect(c, 150, 1515, W - 300, 36, 18);
-        c.fillStyle = "rgba(255,255,255,0.2)";
+        c.fillStyle = th.s2CalcBarBg;
         c.fill();
 
         roundRect(c, 150, 1515, Math.max(36, (W - 300) * calcProg), 36, 18);
-        c.fillStyle = "#ff8a30";
+        c.fillStyle = th.s2CalcBarFill;
         c.fill();
         c.restore();
 
-        drawProgressBar(c, t, false);
+        drawProgressBar(c, t, th.s2DarkProgress);
       }
 
       function drawScene3(c, t) {
         // 6.5 - 11.5s: 金額ドン！（静止画PNGの主役フレーム）
+        const th = getTheme();
         const local = t - 6.5;
-        c.fillStyle = "#f4fbfa";
+        c.fillStyle = th.s3Bg;
         c.fillRect(0, 0, W, H);
 
-        // 上部ティールヒーロー
+        // 上部ヒーロー
         const topGrad = c.createLinearGradient(0, 0, W, 620);
-        topGrad.addColorStop(0, "#0b3b40");
-        topGrad.addColorStop(0.5, "#0a7f89");
-        topGrad.addColorStop(1, "#3cc9b0");
+        topGrad.addColorStop(0, th.s3TopGrad[0]);
+        topGrad.addColorStop(0.5, th.s3TopGrad[1]);
+        topGrad.addColorStop(1, th.s3TopGrad[2]);
         c.fillStyle = topGrad;
         c.fillRect(0, 0, W, 640);
+
+        if (th.style === "paper") drawPaperPattern(c, false);
+        if (th.style === "alert") drawAlertStripe(c, 0, 22);
 
         drawHeaderBar(c, state.badge, true);
 
         // 見出し
         c.save();
-        c.fillStyle = "#d9faf4";
+        c.fillStyle = th.s3TopSub;
         c.font = "700 34px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("▼ モデル試算の結果（目安） ▼", W / 2, 325);
 
-        c.fillStyle = "#ffffff";
+        c.fillStyle = th.s3TopTitle;
         c.font = "900 50px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         const titleLines = wrapLines(c, state.name || state.badge, W - 140);
         titleLines.slice(0, 2).forEach((ln, idx) => {
@@ -1723,32 +2328,32 @@
         });
         c.restore();
 
-        // 白の特大結果カード
+        // 特大結果カード
         const cardAnim = easeOutBack(local / 0.5);
         c.save();
         c.translate(W / 2, 860);
         const s = 0.92 + 0.08 * clamp(cardAnim, 0, 1.05);
         c.scale(s, s);
-        roundRect(c, -456, -320, 912, 640, 44);
-        c.fillStyle = "#ffffff";
-        c.shadowColor = "rgba(11, 59, 64, 0.16)";
+        roundRect(c, -456, -320, 912, 640, th.style === "paper" ? 20 : 44);
+        c.fillStyle = th.s3CardBg;
+        c.shadowColor = th.s3CardShadow;
         c.shadowBlur = 36;
         c.shadowOffsetY = 16;
         c.fill();
         c.shadowColor = "transparent";
         c.lineWidth = 5;
-        c.strokeStyle = "#b7e4de";
+        c.strokeStyle = th.s3CardStroke;
         c.stroke();
 
-        // 上部オレンジ帯ピル
-        roundRect(c, -210, -268, 420, 68, 34);
-        c.fillStyle = "#fff3eb";
+        // 上部帯ピル
+        roundRect(c, -220, -268, 440, 68, 34);
+        c.fillStyle = th.s3PrefixBg;
         c.fill();
-        c.fillStyle = "#c85c1d";
+        c.fillStyle = th.s3PrefixText;
         c.font = "900 34px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText(state.amountPrefix || "年間 約", 0, -233);
+        c.fillText(state.amountPrefix || "年間 約", 0, -233, 400);
 
         // カウントアップ数字
         const countProg = easeOutCubic(local / 1.05);
@@ -1760,7 +2365,7 @@
         const numFontSize = (formatted.length + unitText.length) >= 7 ? 132 : (formatted.length >= 4 ? 152 : 172);
         const unitFontSize = unitText.length >= 3 ? 58 : 70;
 
-        c.fillStyle = "#e8742f";
+        c.fillStyle = th.s3NumColor;
         c.font = `900 ${numFontSize}px 'Inter', 'Noto Sans JP', sans-serif`;
         c.textAlign = "center";
         c.textBaseline = "middle";
@@ -1777,20 +2382,20 @@
         c.fillText(formatted, startX, -42);
 
         c.font = `900 ${unitFontSize}px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif`;
-        c.fillStyle = "#c85c1d";
+        c.fillStyle = th.s3UnitColor;
         c.fillText(unitText, startX + numWidth + 14, -8);
 
         // 直下説明
-        c.fillStyle = "#14202d";
+        c.fillStyle = th.s3SubText;
         c.font = "900 40px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText(state.amountSub || "相当の隠れロス（モデル試算）", 0, 108, 840);
 
         // 補足チップ
         roundRect(c, -400, 168, 800, 88, 24);
-        c.fillStyle = "#eaf8f6";
+        c.fillStyle = th.s3MetricBg;
         c.fill();
-        c.fillStyle = "#0a7f89";
+        c.fillStyle = th.s3MetricText;
         c.font = "700 34px 'Noto Sans JP', sans-serif";
         c.fillText(state.metric || "", 0, 214, 750);
 
@@ -1801,16 +2406,16 @@
         c.save();
         c.globalAlpha = cAnim;
         const boxY = 1245 + (1 - cAnim) * 32;
-        roundRect(c, 84, boxY, W - 168, 260, 34);
-        c.fillStyle = "#0b3b40";
+        roundRect(c, 84, boxY, W - 168, 260, th.style === "paper" ? 18 : 34);
+        c.fillStyle = th.s3BoxBg;
         c.fill();
 
-        c.fillStyle = "#7ee8d6";
+        c.fillStyle = th.s3BoxLabel;
         c.font = "700 30px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("💡 ここがポイント", W / 2, boxY + 58);
 
-        c.fillStyle = "#ffffff";
+        c.fillStyle = th.s3BoxText;
         c.font = "900 42px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         const comLines = wrapLines(c, state.comment, W - 240);
         comLines.slice(0, 2).forEach((ln, i) => {
@@ -1820,32 +2425,39 @@
 
         // 免責注記（誠実表現）
         c.save();
-        c.fillStyle = "#526a73";
+        c.fillStyle = th.s3Disclaimer;
         c.font = "500 24px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("※公的統計ベースのモデル試算です（現金支出の削減を保証するものではありません）", W / 2, 1665, W - 120);
         c.restore();
 
-        drawProgressBar(c, t, false);
+        drawProgressBar(c, t, th.s3DarkProgress);
       }
 
       function drawScene4(c, t) {
         // 11.5 - 15.0s: 行動喚起（CTA）
+        const th = getTheme();
         const local = t - 11.5;
         const grad = c.createLinearGradient(0, 0, W, H);
-        grad.addColorStop(0, "#0e9aa7");
-        grad.addColorStop(0.55, "#0a7f89");
-        grad.addColorStop(1, "#0b3b40");
+        grad.addColorStop(0, th.s4Grad[0]);
+        grad.addColorStop(0.55, th.s4Grad[1]);
+        grad.addColorStop(1, th.s4Grad[2]);
         c.fillStyle = grad;
         c.fillRect(0, 0, W, H);
 
-        // 背景装飾
-        c.save();
-        c.fillStyle = "rgba(255,255,255,0.08)";
-        c.beginPath();
-        c.arc(540, 560, 420, 0, Math.PI * 2);
-        c.fill();
-        c.restore();
+        if (th.style === "paper") {
+          drawPaperPattern(c, true);
+        } else if (th.style === "alert") {
+          drawAlertStripe(c, 0, 24);
+          drawAlertStripe(c, H - 24, 24);
+        } else {
+          c.save();
+          c.fillStyle = th.s4Circle;
+          c.beginPath();
+          c.arc(540, 560, 420, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
 
         // 中央ロゴ
         const pop = easeOutBack(local / 0.55);
@@ -1881,10 +2493,10 @@
           const bx = startBx + idx * (bw + gap);
           const by = 965 + (1 - anim) * 24;
           roundRect(c, bx, by, bw, 88, 44);
-          c.fillStyle = "rgba(255,255,255,0.18)";
+          c.fillStyle = "rgba(255,255,255,0.16)";
           c.fill();
           c.lineWidth = 3;
-          c.strokeStyle = "rgba(255,255,255,0.5)";
+          c.strokeStyle = "rgba(255,255,255,0.45)";
           c.stroke();
 
           c.fillStyle = "#ffffff";
@@ -1895,14 +2507,14 @@
           c.restore();
         });
 
-        // オレンジ特大CTAボタン
+        // 特大CTAボタン
         const pulse = 1 + Math.sin(local * 5.5) * 0.025;
         c.save();
         c.translate(W / 2, 1245);
         c.scale(pulse, pulse);
         roundRect(c, -420, -82, 840, 164, 82);
-        c.fillStyle = "#e8742f";
-        c.shadowColor = "rgba(11, 59, 64, 0.38)";
+        c.fillStyle = th.s4CtaBg;
+        c.shadowColor = "rgba(0, 0, 0, 0.35)";
         c.shadowBlur = 28;
         c.shadowOffsetY = 12;
         c.fill();
@@ -1918,9 +2530,9 @@
         // URLボックス
         c.save();
         roundRect(c, 130, 1410, W - 260, 110, 28);
-        c.fillStyle = "rgba(11, 59, 64, 0.45)";
+        c.fillStyle = th.s4UrlBoxBg;
         c.fill();
-        c.fillStyle = "#9ef5e6";
+        c.fillStyle = th.s4UrlSub;
         c.font = "700 30px 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("「モヤほどく」で検索もOK", W / 2, 1450);
@@ -2023,6 +2635,176 @@
         copyContent.textContent = text;
       }
 
+      const themeAutoHint = document.getElementById("themeAutoHint");
+
+      function setTheme(themeKey, isAuto) {
+        activeThemeKey = THEMES[themeKey] ? themeKey : "teal";
+        document.querySelectorAll(".theme-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.theme === activeThemeKey);
+        });
+        if (themeAutoHint) {
+          themeAutoHint.textContent = isAuto
+            ? `おすすめ：${THEMES[activeThemeKey].name}`
+            : `選択中：${THEMES[activeThemeKey].name}`;
+        }
+        drawAll(currentTime);
+      }
+
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (isExporting) return;
+          setTheme(btn.dataset.theme, false);
+          statusNote.textContent = `デザインを「${THEMES[activeThemeKey].name}」に着せ替えました。`;
+        });
+      });
+
+      const presetDetails = document.getElementById("presetDetails");
+      const presetSummaryTag = document.getElementById("presetSummaryTag");
+      const presetSummaryTitle = document.getElementById("presetSummaryTitle");
+      const presetSummaryAmt = document.getElementById("presetSummaryAmt");
+      const gAngle = document.getElementById("gAngle");
+      const videoGeminiPromptBox = document.getElementById("videoGeminiPromptBox");
+      const videoGeminiInput = document.getElementById("videoGeminiInput");
+      const videoGeminiOk = document.getElementById("videoGeminiOk");
+      const videoGeminiErr = document.getElementById("videoGeminiErr");
+
+      function formatPresetAmount(p) {
+        if (p.id === "care" && Number(p.amount) === 86) return "86.0";
+        return String(p.amount);
+      }
+
+      function updatePresetSummary() {
+        const idx = PRESETS.findIndex((p) => p.id === currentPreset.id);
+        const num = idx >= 0 ? idx + 1 : 1;
+        if (presetSummaryTag) presetSummaryTag.textContent = `選択中：${num}. ${state.tag || currentPreset.tag}`;
+        if (presetSummaryTitle) presetSummaryTitle.textContent = state.name || currentPreset.name;
+        if (presetSummaryAmt) presetSummaryAmt.textContent = `${state.amountPrefix || ""} ${formatPresetAmount(state)}${state.amountUnit || ""}`;
+      }
+
+      function buildVideoGeminiPrompt() {
+        const amtStr = `${state.amountPrefix || "年間 約"} ${formatPresetAmount(state)}${state.amountUnit || "万円"}`;
+        const angle = (gAngle && gAngle.value.trim()) ? gAngle.value.trim() : "ターゲットの現場あるあるに寄り添う自然なトーン";
+        return `あなたは中小企業の業務改善サイト「モヤほどく（moyahodoku.com）」のSNS動画ライターです。
+以下のテーマと最新シミュレーター実測値を使って、15秒縦型ショート動画（YouTubeショート・TikTok・リール）＆X投稿用の新しい文章パターンを作成してください。
+
+【対象テーマ】
+・テーマ名：${currentPreset.name}（${currentPreset.tag}）
+・案内URL：${currentPreset.fullUrl}
+・今回の切り口：${angle}
+
+【重要：最新シミュレーター実測値（数字は必ずこのまま使い、勝手な数字を作らないこと）】
+・条件1：${currentPreset.cond1}
+・条件2：${currentPreset.cond2}
+・条件3：${currentPreset.cond3}
+・メイン数値：${amtStr}
+・補足：${currentPreset.metric}
+
+【絶対に守るルール】
+1. 優良誤認を避けるため、「必ず元が取れる」「絶対に儲かる」「確実に現金が浮く」など断定表現は禁止。「モデル試算」「目安」「相当」など中立で誠実な表現にする。
+2. 専門用語（SaaS、BPRなど）は避け、現場の人が1秒で理解できる言葉にする。
+3. hook（冒頭キャッチ）は3行以内・1行12文字前後、comment（ひとこと）は2行以内・各18文字以内にする。
+4. X本投稿（xText）にはURLを入れず、最後を「無料診断はリプ欄👇」等で終えること。
+5. 出力は必ず下のJSON形式のみ（コードブロック可）で返すこと。
+
+\`\`\`json
+{
+  "badge": "${currentPreset.badge}",
+  "hook": "冒頭3秒キャッチ\\n（2〜3行・各12文字前後）",
+  "hookSub": "冒頭サブ文（18文字以内）",
+  "cond1": "${currentPreset.cond1}",
+  "cond2": "${currentPreset.cond2}",
+  "cond3": "${currentPreset.cond3}",
+  "amount": ${currentPreset.amount},
+  "amountSub": "金額の直下説明（18文字以内）",
+  "metric": "${currentPreset.metric}",
+  "comment": "共感コメント1行目\\n共感コメント2行目",
+  "ctaTitle": "最後の呼びかけ1行目\\n最後の呼びかけ2行目",
+  "xText": "X本投稿（URLなし・2〜4行・最後にリプ欄誘導）",
+  "videoCaption": "YouTubeショート・TikTok・リール用の説明文＋ハッシュタグ5個",
+  "script": "【0〜3秒】...\\n【3〜10秒】...\\n【10〜15秒】..."
+}
+\`\`\``;
+      }
+
+      function updateVideoGeminiPrompt() {
+        if (videoGeminiPromptBox) videoGeminiPromptBox.textContent = buildVideoGeminiPrompt();
+      }
+
+      function extractJsonBlock(raw) {
+        const text = String(raw || "").trim();
+        const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        const candidate = fenced ? fenced[1].trim() : text;
+        const first = candidate.indexOf("{");
+        const last = candidate.lastIndexOf("}");
+        if (first === -1 || last === -1 || last <= first) {
+          throw new Error("データ（{ 〜 } の部分）が見つかりませんでした。Geminiの返答をもう一度ご確認ください。");
+        }
+        return JSON.parse(candidate.slice(first, last + 1));
+      }
+
+      if (gAngle) gAngle.addEventListener("input", updateVideoGeminiPrompt);
+
+      const btnCopyVideoGeminiPrompt = document.getElementById("btnCopyVideoGeminiPrompt");
+      if (btnCopyVideoGeminiPrompt) {
+        btnCopyVideoGeminiPrompt.addEventListener("click", async () => {
+          const text = videoGeminiPromptBox.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Gemini用プロンプトをコピーしました！");
+        });
+      }
+
+      const btnApplyVideoGemini = document.getElementById("btnApplyVideoGemini");
+      if (btnApplyVideoGemini) {
+        btnApplyVideoGemini.addEventListener("click", () => {
+          videoGeminiOk.style.display = "none";
+          videoGeminiErr.style.display = "none";
+          try {
+            const parsed = extractJsonBlock(videoGeminiInput.value);
+            const allowed = ["badge", "hook", "hookSub", "cond1", "cond2", "cond3", "amount", "amountSub", "metric", "comment", "ctaTitle", "xText", "videoCaption", "script"];
+            allowed.forEach((k) => {
+              if (parsed[k] !== undefined && parsed[k] !== null && String(parsed[k]).trim() !== "") {
+                state[k] = k === "amount" ? Number(parsed[k]) : String(parsed[k]);
+              }
+            });
+            populateFields();
+            updateCopyBox();
+            updatePresetSummary();
+            drawAll(currentTime);
+            videoGeminiOk.textContent = "Geminiの文章を動画と編集欄・投稿文へ一発反映しました！プレビュー再生してご確認ください。";
+            videoGeminiOk.style.display = "block";
+            statusNote.textContent = "Geminiの文章を反映しました。プレビュー再生や動画保存ができます！";
+            showToast("動画と編集欄へ反映しました！");
+          } catch (err) {
+            videoGeminiErr.textContent = "読み込みに失敗しました：" + (err && err.message ? err.message : "形式を確認してください。");
+            videoGeminiErr.style.display = "block";
+          }
+        });
+      }
+
+      const btnResetPresetText = document.getElementById("btnResetPresetText");
+      if (btnResetPresetText) {
+        btnResetPresetText.addEventListener("click", () => {
+          state = { ...currentPreset };
+          populateFields();
+          updateCopyBox();
+          updatePresetSummary();
+          updateVideoGeminiPrompt();
+          drawAll(currentTime);
+          videoGeminiOk.style.display = "none";
+          videoGeminiErr.style.display = "none";
+          showToast("元の文章に戻しました");
+        });
+      }
+
       function renderPresets() {
         presetGrid.innerHTML = "";
         PRESETS.forEach((p, idx) => {
@@ -2033,18 +2815,23 @@
           btn.innerHTML = `
             <span class="preset-tag">${idx + 1}. ${p.tag}</span>
             <span class="preset-name">${p.name}</span>
-            <span class="preset-amount">${p.amountPrefix} ${p.amount}${p.amountUnit}</span>
+            <span class="preset-amount">${p.amountPrefix} ${formatPresetAmount(p)}${p.amountUnit}</span>
           `;
           btn.addEventListener("click", () => {
             if (isExporting) return;
             stopPlay();
             currentPreset = p;
             state = { ...p };
+            const recTheme = THEME_BY_PRESET[p.id] || "teal";
             renderPresets();
             populateFields();
             updateCopyBox();
-            drawAll(9.2);
-            statusNote.textContent = `「${p.name}」を読み込みました。再生または保存を押してください。`;
+            updatePresetSummary();
+            updateVideoGeminiPrompt();
+            if (presetDetails) presetDetails.open = false;
+            currentTime = 9.2;
+            setTheme(recTheme, true);
+            statusNote.textContent = `「${p.name}」を読み込みました（おすすめデザイン：${THEMES[recTheme].name}）。`;
           });
           presetGrid.appendChild(btn);
         });
@@ -2269,7 +3056,10 @@
       renderPresets();
       populateFields();
       updateCopyBox();
-      drawAll(9.2);
+      updatePresetSummary();
+      updateVideoGeminiPrompt();
+      currentTime = 9.2;
+      setTheme(activeThemeKey, true);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => drawAll(currentTime));
       }
