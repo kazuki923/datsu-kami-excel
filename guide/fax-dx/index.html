@@ -35,7 +35,7 @@
         "url": "https://moyahodoku.com/guide/fax-dx/",
         "inLanguage": "ja",
         "datePublished": "2026-12-30",
-        "dateModified": "2026-12-30",
+        "dateModified": "2026-12-31",
         "author": {
           "@type": "Organization",
           "name": "モヤほどく 運営事務局",
@@ -104,6 +104,37 @@
       font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
     }
     details summary::-webkit-details-marker { display: none; }
+    .num-tabular { font-variant-numeric: tabular-nums; }
+    .fax-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #d3e9e6;
+      outline: none;
+      cursor: pointer;
+    }
+    .fax-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #c8643c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+    }
+    .fax-slider::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #c8643c;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      cursor: pointer;
+    }
   </style>
   <script src="/assets/analytics.js" defer></script>
 </head>
@@ -129,13 +160,158 @@
         「うちはペーパーレスにしたいけれど、荷主・元請け・取引先がFAXをやめてくれない」—— 建設・運送・製造・介護・不動産で最も多い悩みです。このページでは、<strong>取引先に一切お願いせず、自社側だけでFAXの紙・確認待ち・転記を減らす3つの方法</strong>と費用相場を中立にまとめました。
       </p>
       <div class="pt-1 flex flex-wrap gap-2">
-        <a href="../../" class="inline-flex items-center gap-1 bg-[#c8643c] hover:bg-[#b05430] text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl shadow-sm transition-colors">
-          まず手作業ロスを30秒試算 →
+        <a href="#fax-calc" class="inline-flex items-center gap-1 bg-[#c8643c] hover:bg-[#b05430] text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+          ▼ このページでFAXコストを30秒試算
         </a>
-        <a href="../zero-yen-dx/" class="inline-flex items-center gap-1 bg-[#e8f7f5] hover:bg-[#dfe9f2] text-[#0a7f89] text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition-colors">
-          お金をかけない0円DXから見る →
+        <a href="#guidePrHeading" class="inline-flex items-center gap-1 bg-[#e8f7f5] hover:bg-[#dfe9f2] text-[#0a7f89] text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl transition-colors">
+          対策の選択肢（PR）を見る ↓
         </a>
       </div>
+    </section>
+
+    <!-- FAXムダコスト 30秒ミニ計算機（公的統計ベース＋公式出典URL明記） -->
+    <section id="fax-calc" aria-label="FAXムダコスト 30秒ミニ計算機" class="bg-[#ffffff] border-2 border-[#0a7f89] rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block bg-[#0a7f89] text-white text-[11px] font-black px-2.5 py-0.5 rounded mb-1.5">登録不要・30秒試算</span>
+          <h2 class="text-lg sm:text-xl font-black text-[#14202d] leading-snug">紙FAXのムダコスト 30秒ミニ計算機</h2>
+        </div>
+        <span class="text-[11px] font-bold text-[#586b7e] whitespace-nowrap">公的統計ベース（令和8年度料率）</span>
+      </div>
+
+      <!-- ワンタップ規模プリセット -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-fax-preset="100,3" class="fax-preset-btn flex flex-col items-center justify-center rounded-xl border border-[#c8e0dd] bg-[#f4fbfa] hover:border-[#0a7f89] px-2 py-2.5 text-center cursor-pointer transition-colors">
+          <span class="text-xs sm:text-sm font-black text-[#14202d] whitespace-nowrap">少なめ</span>
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#586b7e] whitespace-nowrap mt-0.5">月100枚・3分</span>
+        </button>
+        <button type="button" data-fax-preset="300,4" class="fax-preset-btn flex flex-col items-center justify-center rounded-xl border-2 border-[#0a7f89] bg-[#e8f7f5] px-2 py-2.5 text-center cursor-pointer transition-colors">
+          <span class="text-xs sm:text-sm font-black text-[#0a7f89] whitespace-nowrap">標準</span>
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#0a7f89] whitespace-nowrap mt-0.5">月300枚・4分</span>
+        </button>
+        <button type="button" data-fax-preset="600,5" class="fax-preset-btn flex flex-col items-center justify-center rounded-xl border border-[#c8e0dd] bg-[#f4fbfa] hover:border-[#0a7f89] px-2 py-2.5 text-center cursor-pointer transition-colors">
+          <span class="text-xs sm:text-sm font-black text-[#14202d] whitespace-nowrap">多め</span>
+          <span class="text-[10.5px] sm:text-xs font-bold text-[#586b7e] whitespace-nowrap mt-0.5">月600枚・5分</span>
+        </button>
+      </div>
+
+      <!-- 3問スライダー -->
+      <div class="space-y-4">
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="faxSheets" class="text-xs sm:text-sm font-black text-[#14202d]">Q1. 月に届く紙FAXの枚数（目安）</label>
+            <span class="text-base sm:text-lg font-black text-[#0a7f89] num-tabular whitespace-nowrap"><span id="faxSheetsVal">300</span>枚/月</span>
+          </div>
+          <input id="faxSheets" type="range" min="20" max="1500" step="10" value="300" class="fax-slider" />
+          <div class="flex justify-between text-[11px] font-bold text-[#586b7e]"><span>20枚</span><span>750枚</span><span>1,500枚</span></div>
+        </div>
+
+        <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="faxMins" class="text-xs sm:text-sm font-black text-[#14202d]">Q2. 1枚あたりの手作業（確認・仕分け・転記）</label>
+            <span class="text-base sm:text-lg font-black text-[#0a7f89] num-tabular whitespace-nowrap"><span id="faxMinsVal">4</span>分/枚</span>
+          </div>
+          <input id="faxMins" type="range" min="1" max="15" step="1" value="4" class="fax-slider" />
+          <div class="flex justify-between text-[11px] font-bold text-[#586b7e]"><span>1分（確認のみ）</span><span>8分</span><span>15分（転記・電話）</span></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="faxConsumable" class="text-xs font-black text-[#14202d]">Q3. 紙・トナー代（1枚目安）</label>
+              <span class="text-sm sm:text-base font-black text-[#0a7f89] num-tabular whitespace-nowrap"><span id="faxConsumableVal">5</span>円/枚</span>
+            </div>
+            <input id="faxConsumable" type="range" min="0" max="15" step="1" value="5" class="fax-slider" />
+            <div class="flex justify-between text-[10.5px] font-bold text-[#586b7e]"><span>0円</span><span>5円（一般目安）</span><span>15円</span></div>
+          </div>
+
+          <div class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl p-4 space-y-2">
+            <label for="faxWageMode" class="block text-xs font-black text-[#14202d]">時給基準（公的統計ベース）</label>
+            <select id="faxWageMode" class="w-full border border-[#c8e0dd] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-[#14202d] bg-white focus:outline-none focus:border-[#0a7f89]">
+              <option value="2945" selected>2,945円（全国平均・法定福利費+16.537%込）</option>
+              <option value="2527">2,527円（全国平均・賞与込額面目安）</option>
+              <option value="1482">1,482円（全産業パート時給）</option>
+            </select>
+            <p class="text-[10.5px] text-[#586b7e] leading-snug">※厚労省・令和8年度社会保険料率にもとづく目安単価</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 試算結果表示ボックス -->
+      <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 sm:p-6 text-center space-y-3" aria-live="polite">
+        <div class="text-xs sm:text-sm font-extrabold text-[#2f4257]">
+          紙FAXの年間コスト目安（時間価値＋消耗品）
+        </div>
+        <div class="num-tabular whitespace-nowrap text-[28px] sm:text-[44px] leading-none font-black text-[#c8643c] tracking-tight">
+          年間 約<span id="faxTotalMan">72.5</span>万円
+        </div>
+        <div class="text-xs sm:text-sm font-bold text-[#14202d] num-tabular">
+          年間の手作業：<strong id="faxAnnualHours" class="text-[#0a7f89] font-black">240</strong>時間（月 <span id="faxMonthlyHours">20.0</span>時間）
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left sm:text-center pt-1">
+          <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl p-3">
+            <div class="text-[11px] font-bold text-[#475a6d]">① 手作業の時間価値（目安）</div>
+            <div class="text-base sm:text-lg font-black text-[#14202d] num-tabular whitespace-nowrap mt-0.5">約<span id="faxTimeMan">70.7</span>万円 / 年</div>
+            <div class="text-[10.5px] font-bold text-[#586b7e] mt-0.5">控えめ50%換算：約<span id="faxTimeConsMan">35.3</span>万円</div>
+          </div>
+          <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl p-3">
+            <div class="text-[11px] font-bold text-[#475a6d]">② 紙・トナー実費（目安）</div>
+            <div class="text-base sm:text-lg font-black text-[#14202d] num-tabular whitespace-nowrap mt-0.5">約<span id="faxPaperMan">1.8</span>万円 / 年</div>
+            <div class="text-[10.5px] font-bold text-[#586b7e] mt-0.5">月あたり 約<span id="faxPaperMonthYen">1,500</span>円</div>
+          </div>
+        </div>
+
+        <div class="bg-[#0a7f89] text-white rounded-xl py-2.5 px-3 text-xs sm:text-sm font-black">
+          3年間つづくと：<span id="faxThreeYearMan" class="num-tabular whitespace-nowrap text-base sm:text-lg text-[#f6e3c5] underline mx-1">約217.4万円</span>相当の目安
+        </div>
+        <p class="text-[10.5px] text-[#586b7e] leading-relaxed">
+          ※①は人件費の時間価値（モデル試算）であり、直ちに現金支出が減ることを保証するものではありません。②は紙・トナー単価の入力値にもとづく消耗品目安です。
+        </p>
+      </div>
+
+      <!-- 結果直下：PRセクションへの1タップ近道バー -->
+      <a href="#guidePrHeading" class="flex items-center justify-between gap-2 bg-[#fef4ee] hover:bg-[#fde9dd] border border-[#f2c8b4] hover:border-[#c8643c] rounded-2xl px-4 py-3 text-left transition-colors">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0 bg-[#c8643c] text-white text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">PR</span>
+          <span class="text-xs sm:text-sm font-black text-[#14202d] leading-snug">このFAX負担を減らす選択肢を見る</span>
+        </span>
+        <span class="shrink-0 text-xs sm:text-sm font-black text-[#c8643c] whitespace-nowrap">見る ↓</span>
+      </a>
+
+      <!-- 算出式・公的統計の出典URL一覧（折りたたみ） -->
+      <details class="bg-[#f4fbfa] border border-[#d3e9e6] rounded-2xl p-3.5 text-xs text-[#4a5a6b]">
+        <summary class="font-black text-[#0a7f89] cursor-pointer flex items-center justify-between gap-2 select-none">
+          <span>算出式・公的統計の出典URL（一次資料）を見る</span>
+          <span class="shrink-0">＋</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-[#d3e9e6] space-y-2.5 text-[11.5px] leading-relaxed">
+          <p>
+            <strong>【計算式】</strong><br />
+            ・年間手作業時間 ＝（月間FAX枚数 × 1枚あたりの分数 ÷ 60）× 12か月<br />
+            ・年間時間価値目安 ＝ 年間手作業時間 × 選択時給<br />
+            ・年間消耗品目安 ＝ 月間FAX枚数 × 1枚あたり紙・トナー単価 × 12か月
+          </p>
+          <div>
+            <strong>【時給・法定福利費の公的出典（一次資料）】</strong>
+            <ul class="list-disc pl-4 mt-1 space-y-1">
+              <li>共通モデル時給（額面 <strong>2,527円</strong>）：所定内給与329.8千円×12＋賞与957.8千円 ÷ 年間労働時間（162.1h×12）で試算。<br />
+                出典：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/chingin/kouzou/z2025/index.html" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">令和7年賃金構造基本統計調査</a>」／「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/25cr.html" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">毎月勤労統計調査 令和7年分結果確報</a>」
+              </li>
+              <li>全産業パート時給（<strong>1,482円</strong>）：厚生労働省「<a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r08/2610p/2610p.html" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">毎月勤労統計調査 2026年10月分結果速報</a>」</li>
+              <li>会社負担の法定福利費率（令和8年度 <strong>+16.537%</strong>・実質時給 <strong>2,945円</strong>）：
+                <a href="https://www.kyoukaikenpo.or.jp/news/r08_jan/2574.html" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">協会けんぽ令和8年度料率</a>・
+                <a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/20200825.files/R08ryougaku.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">日本年金機構 厚生年金料額表</a>・
+                <a href="https://www.cfa.go.jp/policies/kodomokosodateshienkinseido" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">こども家庭庁 支援金制度</a>・
+                <a href="https://www.mhlw.go.jp/content/001692566.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">厚労省 雇用保険料率</a>・
+                <a href="https://www.mhlw.go.jp/bunya/roudoukijun/roudouhokenpoint/dl/rousaihokenritu_r06.pdf" target="_blank" rel="noopener noreferrer" class="text-[#0a7f89] font-bold underline">労災保険率表</a>
+                （8項目内訳の詳細は <a href="../../data" class="text-[#0a7f89] font-bold underline">統計データ一覧</a>）
+              </li>
+              <li><strong>FAX枚数・1枚あたり作業時間・紙/トナー単価</strong>：公的統計が存在しないため、自社の実態に合わせて動かせるモデル入力値として設定しています。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
     </section>
 
     <section class="bg-[#ffffff] border border-[#d3e9e6] rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
@@ -335,6 +511,84 @@
         `;
         container.appendChild(card);
       });
+
+      // FAXムダコスト 30秒ミニ計算機
+      const sheetsEl = document.getElementById("faxSheets");
+      const minsEl = document.getElementById("faxMins");
+      const consEl = document.getElementById("faxConsumable");
+      const wageEl = document.getElementById("faxWageMode");
+      const presetBtns = document.querySelectorAll(".fax-preset-btn");
+
+      function updateFaxSliderFill(el) {
+        if (!el) return;
+        const min = parseFloat(el.min);
+        const max = parseFloat(el.max);
+        const val = parseFloat(el.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        el.style.background = `linear-gradient(to right, #c8643c 0%, #c8643c ${pct}%, #d3e9e6 ${pct}%, #d3e9e6 100%)`;
+      }
+
+      function highlightFaxPreset(sheets, mins) {
+        const key = `${sheets},${mins}`;
+        presetBtns.forEach(function (b) {
+          const active = b.getAttribute("data-fax-preset") === key;
+          b.className = active
+            ? "fax-preset-btn flex flex-col items-center justify-center rounded-xl border-2 border-[#0a7f89] bg-[#e8f7f5] px-2 py-2.5 text-center cursor-pointer transition-colors"
+            : "fax-preset-btn flex flex-col items-center justify-center rounded-xl border border-[#c8e0dd] bg-[#f4fbfa] hover:border-[#0a7f89] px-2 py-2.5 text-center cursor-pointer transition-colors";
+          const spans = b.querySelectorAll("span");
+          if (spans[0]) spans[0].className = active ? "text-xs sm:text-sm font-black text-[#0a7f89] whitespace-nowrap" : "text-xs sm:text-sm font-black text-[#14202d] whitespace-nowrap";
+          if (spans[1]) spans[1].className = active ? "text-[10.5px] sm:text-xs font-bold text-[#0a7f89] whitespace-nowrap mt-0.5" : "text-[10.5px] sm:text-xs font-bold text-[#586b7e] whitespace-nowrap mt-0.5";
+        });
+      }
+
+      function calcFaxCost() {
+        if (!sheetsEl || !minsEl || !consEl || !wageEl) return;
+        const sheets = parseInt(sheetsEl.value, 10) || 300;
+        const mins = parseInt(minsEl.value, 10) || 4;
+        const unitPaper = parseInt(consEl.value, 10) || 0;
+        const wage = parseInt(wageEl.value, 10) || 2945;
+
+        const monthlyHours = (sheets * mins) / 60;
+        const annualHours = monthlyHours * 12;
+        const annualTimeYen = annualHours * wage;
+        const annualPaperYen = sheets * unitPaper * 12;
+        const annualTotalYen = annualTimeYen + annualPaperYen;
+        const threeYearYen = annualTotalYen * 3;
+
+        document.getElementById("faxSheetsVal").textContent = sheets.toLocaleString("ja-JP");
+        document.getElementById("faxMinsVal").textContent = String(mins);
+        document.getElementById("faxConsumableVal").textContent = String(unitPaper);
+
+        document.getElementById("faxTotalMan").textContent = (annualTotalYen / 10000).toFixed(1);
+        document.getElementById("faxAnnualHours").textContent = Math.round(annualHours).toLocaleString("ja-JP");
+        document.getElementById("faxMonthlyHours").textContent = monthlyHours.toFixed(1);
+        document.getElementById("faxTimeMan").textContent = (annualTimeYen / 10000).toFixed(1);
+        document.getElementById("faxTimeConsMan").textContent = ((annualTimeYen * 0.5) / 10000).toFixed(1);
+        document.getElementById("faxPaperMan").textContent = (annualPaperYen / 10000).toFixed(1);
+        document.getElementById("faxPaperMonthYen").textContent = (sheets * unitPaper).toLocaleString("ja-JP");
+        document.getElementById("faxThreeYearMan").textContent = "約" + (threeYearYen / 10000).toFixed(1) + "万円";
+
+        updateFaxSliderFill(sheetsEl);
+        updateFaxSliderFill(minsEl);
+        updateFaxSliderFill(consEl);
+        highlightFaxPreset(sheets, mins);
+      }
+
+      if (sheetsEl) {
+        [sheetsEl, minsEl, consEl, wageEl].forEach(function (el) {
+          el.addEventListener("input", calcFaxCost);
+          el.addEventListener("change", calcFaxCost);
+        });
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const parts = (btn.getAttribute("data-fax-preset") || "300,4").split(",");
+            sheetsEl.value = parts[0];
+            minsEl.value = parts[1];
+            calcFaxCost();
+          });
+        });
+        calcFaxCost();
+      }
     })();
   </script>
 </body>
