@@ -27,9 +27,7 @@
       --orange-soft: #fff3eb;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -55,9 +53,7 @@
       line-height: 1.5;
     }
 
-    .topbar strong {
-      color: #7ee8d6;
-    }
+    .topbar strong { color: #7ee8d6; }
 
     .studio-nav {
       background: #0f4b52;
@@ -114,7 +110,7 @@
 
     .hero p {
       margin: 7px auto 0;
-      max-width: 680px;
+      max-width: 700px;
       font-size: 13px;
       line-height: 1.6;
       opacity: 0.96;
@@ -126,7 +122,6 @@
       padding: 16px 14px 52px;
     }
 
-    /* メイン3タブ */
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -156,13 +151,8 @@
       box-shadow: 0 6px 16px rgba(10, 127, 137, 0.2);
     }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     .book-grid {
       display: grid;
@@ -171,9 +161,7 @@
       align-items: start;
     }
 
-    .book-grid > * {
-      min-width: 0;
-    }
+    .book-grid > * { min-width: 0; }
 
     .card {
       background: var(--surface);
@@ -185,9 +173,7 @@
       max-width: 100%;
     }
 
-    .card + .card {
-      margin-top: 16px;
-    }
+    .card + .card { margin-top: 16px; }
 
     .section-title {
       display: flex;
@@ -214,7 +200,6 @@
       flex-shrink: 0;
     }
 
-    /* キャンバスプレビュー */
     .viewer-head {
       display: flex;
       justify-content: space-between;
@@ -330,9 +315,7 @@
       color: var(--teal);
     }
 
-    .dot.active.saved::after {
-      color: #fff;
-    }
+    .dot.active.saved::after { color: #fff; }
 
     .action-stack {
       display: flex;
@@ -358,14 +341,8 @@
       text-decoration: none;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--orange);
@@ -373,26 +350,10 @@
       box-shadow: 0 4px 12px rgba(232, 116, 47, 0.25);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background: var(--orange-dark);
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    .btn-soft {
-      background: #e8f7f5;
-      color: var(--teal-deep);
-      border: 1px solid #bde5e0;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--teal-deep);
-      border: 1.5px solid #9fd4cf;
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--orange-dark); }
+    .btn-teal { background: var(--teal); color: #ffffff; }
+    .btn-soft { background: #e8f7f5; color: var(--teal-deep); border: 1px solid #bde5e0; }
+    .btn-outline { background: #ffffff; color: var(--teal-deep); border: 1.5px solid #9fd4cf; }
 
     .status-note {
       margin-top: 8px;
@@ -404,7 +365,6 @@
       line-height: 1.55;
     }
 
-    /* 一覧サムネ表示 */
     .grid-view {
       display: none;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -412,9 +372,7 @@
       margin-top: 10px;
     }
 
-    .grid-view.active {
-      display: grid;
-    }
+    .grid-view.active { display: grid; }
 
     .thumb-card {
       background: #f7fcfb;
@@ -424,9 +382,7 @@
       cursor: pointer;
     }
 
-    .thumb-card:hover {
-      border-color: var(--orange);
-    }
+    .thumb-card:hover { border-color: var(--orange); }
 
     .thumb-card canvas {
       width: 100%;
@@ -444,10 +400,9 @@
       line-height: 1.3;
     }
 
-    /* 投稿文タブ */
     .sub-tabs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -463,6 +418,7 @@
       font-weight: 700;
       cursor: pointer;
       text-align: center;
+      line-height: 1.3;
     }
 
     .sub-tab.active {
@@ -497,7 +453,19 @@
       margin-bottom: 12px;
     }
 
-    /* フォーム要素 */
+    .fact-box {
+      background: #e8f7f5;
+      border: 1.5px solid #9fd4cf;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--teal-deep);
+      margin-bottom: 12px;
+    }
+
+    .fact-box strong { color: #0a636b; }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -512,9 +480,7 @@
       min-width: 0;
     }
 
-    .field.full {
-      grid-column: 1 / -1;
-    }
+    .field.full { grid-column: 1 / -1; }
 
     .field label {
       font-size: 12px;
@@ -580,16 +546,14 @@
       display: none;
     }
 
-    /* マグネットの一言リスト */
-    .cat-block + .cat-block {
-      margin-top: 18px;
-    }
+    .cat-block + .cat-block { margin-top: 18px; }
 
     .cat-head {
       display: flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .cat-badge {
@@ -682,7 +646,6 @@
       color: var(--teal-deep);
     }
 
-    /* iPhone長押し保存モーダル */
     .save-modal {
       position: fixed;
       inset: 0;
@@ -694,9 +657,7 @@
       overflow-y: auto;
     }
 
-    .save-modal.open {
-      display: flex;
-    }
+    .save-modal.open { display: flex; }
 
     .save-modal-inner {
       max-width: 560px;
@@ -773,66 +734,47 @@
     }
 
     @media (max-width: 880px) {
-      .book-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .magnet-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .book-grid { grid-template-columns: minmax(0, 1fr); }
+      .magnet-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 480px) {
-      .container {
-        padding: 12px 10px 44px;
-      }
-      .card {
-        padding: 14px 12px;
-      }
-      .main-tabs {
-        gap: 6px;
-      }
-      .main-tab {
-        padding: 9px 4px;
-        font-size: 11.5px;
-      }
-      .form-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .studio-nav a {
-        font-size: 12px;
-        padding: 6px 11px;
-      }
+      .container { padding: 12px 10px 44px; }
+      .card { padding: 14px 12px; }
+      .main-tabs { gap: 6px; }
+      .main-tab { padding: 9px 4px; font-size: 11.5px; }
+      .sub-tabs { grid-template-columns: minmax(0, 1fr); }
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .studio-nav a { font-size: 12px; padding: 6px 11px; }
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール</strong>（検索非表示・既存公開ページへの影響なし）
+    🔒 <strong>運営者専用・非公開ツール</strong>（検索非表示・既存公開ページへの影響なし・最新シミュレーター実測値同期済み）
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
-    <a href="../">🎬 15秒 動画メーカー</a>
+    <a href="../">🎬 15秒 動画メーカー（全18テーマ）</a>
     <a href="./" class="active">📖 10枚ショート本＆マグネット一言</a>
   </nav>
 
   <header class="hero">
     <div class="hero-badge">モヤほどく 公式プロモーション用</div>
     <h1>10枚ショート本 ＆ マグネット一言</h1>
-    <p>保存されやすい「10枚カルーセル（4:5縦長）」の画像保存、Geminiで作った新ネタの貼り付け自動画像化、X・Threads用のマグネット一言13本をすべて1画面にまとめました。</p>
+    <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、全30ページの最新実測値に自動連動したGeminiプロンプト・マグネット一言13本をまとめました。</p>
   </header>
 
   <main class="container">
-    <!-- メイン3タブ -->
     <div class="main-tabs" role="tablist">
       <button type="button" class="main-tab active" data-panel="panelBook">📖 10枚ショート本<br>（画像＆投稿文）</button>
-      <button type="button" class="main-tab" data-panel="panelGemini">🤖 Geminiで増やす<br>（自動画像化）</button>
+      <button type="button" class="main-tab" data-panel="panelGemini">🤖 Geminiで増やす<br>（全30ページ実測連動）</button>
       <button type="button" class="main-tab" data-panel="panelMagnet">🧲 マグネット一言<br>（13本＆量産）</button>
     </div>
 
     <!-- タブ①：10枚ショート本 -->
     <section id="panelBook" class="tab-panel active">
       <div class="book-grid">
-        <!-- 左：画像プレビュー＆書き出し -->
         <div class="card">
           <div class="viewer-head">
             <span id="activeBookLabel" class="book-pill">📘 運送・物流 構造レポート</span>
@@ -865,44 +807,42 @@
           </div>
 
           <div id="statusNote" class="status-note">
-            1080×1350px（4:5縦長）の高画質PNGで書き出されます。iPhoneは「長押し保存」が最も確実です。
+            1080×1350px（4:5縦長）の高画質PNG。X・Instagram・Threads・TikTokフォトすべてに10枚まとめてそのまま投稿できます。
           </div>
         </div>
 
-        <!-- 右：SNS投稿文＆使い分けガイド -->
         <div>
           <div class="card">
             <h2 class="section-title"><span class="step-num">1</span>SNS投稿文をコピー（自動生成）</h2>
 
             <div class="hint-box">
-              <strong>💡 Xと他SNSの使い分けコツ</strong><br />
-              ・<strong>X（無料版）</strong>：1投稿4枚までなので、下の<strong>①→②→③の3連スレッド</strong>で投稿します。<br />
+              <strong>💡 Xでクリック率を高める鉄板ワザ（実績あり）</strong><br />
+              ・<strong>X（無料会員も10枚一括投稿OK）</strong>：本投稿は<strong>10枚画像＋URLなし</strong>で出し、すぐ下の<strong>返信（リプ欄）にURL</strong>を貼ると表示が落ちにくくなります。<br />
               ・<strong>Instagram / Threads / TikTokフォト</strong>：10枚まとめて1投稿でそのまま使えます。
             </div>
 
             <div class="sub-tabs" role="tablist">
-              <button type="button" class="sub-tab active" data-post="x1">X①（1〜4枚目）</button>
-              <button type="button" class="sub-tab" data-post="x2">X②（5〜8枚目・返信）</button>
-              <button type="button" class="sub-tab" data-post="x3">X③（9〜10枚目・返信）</button>
-              <button type="button" class="sub-tab" data-post="ig">インスタ・Threads用</button>
+              <button type="button" class="sub-tab active" data-post="xMain">X 本投稿<br>（10枚・URLなし）</button>
+              <button type="button" class="sub-tab" data-post="xReply">X リプ欄<br>（URL案内用）</button>
+              <button type="button" class="sub-tab" data-post="ig">インスタ・Threads<br>（10枚まとめ）</button>
             </div>
 
             <div id="postCopyBox" class="copy-box"></div>
 
             <div class="btn-row">
               <button type="button" id="btnCopyPost" class="btn btn-teal">📋 この投稿文をコピー</button>
-              <button type="button" id="btnGoGemini" class="btn btn-outline">🤖 別テーマの10枚を作る →</button>
+              <button type="button" id="btnGoGemini" class="btn btn-outline">🤖 別ページの10枚を作る →</button>
             </div>
           </div>
 
           <div class="card">
             <h2 class="section-title"><span class="step-num">2</span>このショート本の切り替え・リセット</h2>
             <p style="font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 12px;">
-              「🤖 Geminiで増やす」タブから新しいテーマを貼り付けると、上の10枚画像と投稿文がすべて自動で切り替わります。
+              「🤖 Geminiで増やす」タブで全30ページから好きなページを選んで貼り付けると、上の10枚画像と投稿文がすべて最新実測値ベースで自動切替されます。
             </p>
             <div class="btn-row">
               <button type="button" id="btnResetDefault" class="btn btn-outline">↺ 元の「運送・物流」に戻す</button>
-              <a id="bookToolLink" href="https://moyahodoku.com/logistics/" target="_blank" rel="noopener noreferrer" class="btn btn-soft">🔗 付録の診断ページを開く</a>
+              <a id="bookToolLink" href="https://moyahodoku.com/logistics/" target="_blank" rel="noopener noreferrer" class="btn btn-soft">🔗 付録のページを開く</a>
             </div>
           </div>
         </div>
@@ -912,41 +852,29 @@
     <!-- タブ②：Geminiで新しいショート本を作る -->
     <section id="panelGemini" class="tab-panel">
       <div class="card">
-        <h2 class="section-title"><span class="step-num">1</span>Geminiに10枚ショート本を作ってもらう（プロンプトをコピー）</h2>
+        <h2 class="section-title"><span class="step-num">1</span>全30ページから選んでGeminiプロンプトをコピー</h2>
         <p style="font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 12px;">
-          作りたいテーマ名と、10枚目（付録）で案内したいページを選ぶだけで、Geminiにそのまま貼れる指示文が自動完成します。
+          案内したいページを選ぶだけで、<strong>実際の最新シミュレーター（またはガイド）の正確な根拠数字とURL</strong>がプロンプトへ自動反映されます。
         </p>
 
         <div class="form-grid">
-          <div class="field">
-            <label for="gTheme">作りたいテーマ（自由に書き換えOK）</label>
-            <input id="gTheme" type="text" value="建設業の安全書類・帰社後のExcel作業" placeholder="例：紙の請求書、残業1.5倍、源泉徴収と年末調整など" />
-          </div>
-          <div class="field">
-            <label for="gTargetPage">10枚目（付録）で案内する診断ページ</label>
-            <select id="gTargetPage">
-              <option value="https://moyahodoku.com/construction/|建設業専用 30秒診断">建設業専用（/construction/）</option>
-              <option value="https://moyahodoku.com/logistics/|運送・物流専用 30秒診断">運送・物流専用（/logistics/）</option>
-              <option value="https://moyahodoku.com/analog-bleed-check/|請求書の紙発送ロス診断">請求書ロス診断（/analog-bleed-check/）</option>
-              <option value="https://moyahodoku.com/overtime/|残業1.5倍・隠れコスト計算機">残業1.5倍計算機（/overtime/）</option>
-              <option value="https://moyahodoku.com/tenka/|価格転嫁・利益防衛シミュレーター">価格転嫁（/tenka/）</option>
-              <option value="https://moyahodoku.com/accounting/|一般企業・経理専用 30秒診断">一般・経理専用（/accounting/）</option>
-              <option value="https://moyahodoku.com/retail/|飲食・小売専用 30秒診断">飲食・小売専用（/retail/）</option>
-              <option value="https://moyahodoku.com/manufacturing/|製造・町工場専用 30秒診断">製造・町工場専用（/manufacturing/）</option>
-              <option value="https://moyahodoku.com/care/|介護・医療専用 30秒診断">介護・医療専用（/care/）</option>
-              <option value="https://moyahodoku.com/realestate/|不動産管理専用 30秒診断">不動産管理専用（/realestate/）</option>
-              <option value="https://moyahodoku.com/hiring-vs-dx/|事務員採用 vs ツール比較試算">事務員採用 vs DX（/hiring-vs-dx/）</option>
-              <option value="https://moyahodoku.com/inshi/|電子契約の印紙代・郵送代 節約計算機">印紙代計算機（/inshi/）</option>
-              <option value="https://moyahodoku.com/|モヤほどく 30秒実務コスト試算">トップページ汎用（/）</option>
-            </select>
-          </div>
           <div class="field full">
-            <label for="gExtra">追加したい切り口・数字メモ（空欄のままでもOK）</label>
-            <input id="gExtra" type="text" placeholder="例：5人規模・1日1.5時間で年間約149万円相当の目安／現場監督の負担に寄り添うトーンで" />
+            <label for="gTargetPage">案内したいページを選ぶ（全30ページ・最新実測値連動）</label>
+            <select id="gTargetPage"></select>
+          </div>
+          <div class="field">
+            <label for="gTheme">作りたいテーマ（ページ選択で自動入力・編集OK）</label>
+            <input id="gTheme" type="text" />
+          </div>
+          <div class="field">
+            <label for="gExtra">追加したい切り口（空欄でもOK）</label>
+            <input id="gExtra" type="text" placeholder="例：現場監督の本音に寄り添う切り口で／月末の大変さを中心に" />
           </div>
         </div>
 
-        <div id="bookPromptBox" class="copy-box" style="max-height:220px;"></div>
+        <div id="factPreviewBox" class="fact-box"></div>
+
+        <div id="bookPromptBox" class="copy-box" style="max-height:230px;"></div>
 
         <div class="btn-row">
           <button type="button" id="btnCopyBookPrompt" class="btn btn-teal">📋 このGemini用プロンプトをコピー</button>
@@ -996,7 +924,7 @@
         <div class="form-grid">
           <div class="field full">
             <label for="mTheme">切り口・テーマ（空欄のままでもOK）</label>
-            <input id="mTheme" type="text" placeholder="例：建設業の安全書類、紙の請求書、年末調整、中小企業のDX、残業あるある など" />
+            <input id="mTheme" type="text" placeholder="例：建設業の安全書類、紙の請求書、年末調整、事務員採用 vs DX、印紙代 など" />
           </div>
         </div>
 
@@ -1009,7 +937,6 @@
     </section>
   </main>
 
-  <!-- iPhone長押し保存用モーダル -->
   <div id="saveModal" class="save-modal" aria-hidden="true">
     <div class="save-modal-inner">
       <div class="save-modal-head">
@@ -1029,7 +956,7 @@
     (function () {
       const W = 1080;
       const H = 1350;
-      const STORAGE_BOOK_KEY = "mh_promo_shortbook_v1";
+      const STORAGE_BOOK_KEY = "mh_promo_shortbook_v2";
       const STORAGE_POSTED_KEY = "mh_promo_magnet_posted_v1";
 
       const C = {
@@ -1048,7 +975,528 @@
 
       const FONT = '"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif';
 
-      // デフォルト：いただいた「運送・物流 10枚カルーセル」完成版を忠実にデータ化
+      // 全29公開ページの最新ファクトチェック済み実測値マスタ（2026-12-31 e2b0270準拠）
+      const PAGE_CATALOG = [
+        // --- シミュレーター 13本 ---
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "construction",
+          label: "建設業専用 30秒診断（/construction/）",
+          boxTitle: "モヤほどく｜建設業専用 30秒診断",
+          url: "https://moyahodoku.com/construction/",
+          theme: "建設業の安全書類・帰社後のExcel作業",
+          condLabel: "モデル試算の条件（中小建設会社の初期モデル）",
+          condText: "現場・事務 3名 × 1日2時間 ＋ 月末20時間（時給2,450円）",
+          prefix: "年間 約",
+          number: "143.9",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、手作業に消えている計算",
+          threeYearText: "約 431.7 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込・月20日（年240日）の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "logistics",
+          label: "運送・物流専用 30秒診断（/logistics/）",
+          boxTitle: "モヤほどく｜運送・物流専用 30秒診断",
+          url: "https://moyahodoku.com/logistics/",
+          theme: "運送会社のFAX受注・紙の配車表と点呼簿",
+          condLabel: "モデル試算の条件（中小運送事務所の初期モデル）",
+          condText: "配車・事務 3名 × 1日2時間 ＋ 月末20時間（時給2,527円）",
+          prefix: "年間 約",
+          number: "148.4",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、手作業に消えている計算",
+          threeYearText: "約 445.3 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込・月20日（年240日）の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "accounting",
+          label: "一般企業・経理専用 30秒診断（/accounting/）",
+          boxTitle: "モヤほどく｜一般企業・経理専用 30秒診断",
+          url: "https://moyahodoku.com/accounting/",
+          theme: "月末に経理だけ帰れない手集計・紙の領収書処理",
+          condLabel: "モデル試算の条件（中小企業の経理・総務初期モデル）",
+          condText: "経理・総務 3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、手作業に消えている計算",
+          threeYearText: "約 362.2 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "retail",
+          label: "飲食・小売専用 30秒診断（/retail/）",
+          boxTitle: "モヤほどく｜飲食・小売専用 30秒診断",
+          url: "https://moyahodoku.com/retail/",
+          theme: "閉店後のレジ締め・紙のシフト表・手書き発注",
+          condLabel: "モデル試算の条件（飲食・小売店舗の初期モデル）",
+          condText: "店長・スタッフ 2名 × 1日1時間 ＋ 月末16時間（時給1,650円）",
+          prefix: "年間 約",
+          number: "38.8",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、裏方手作業に消えている計算",
+          threeYearText: "約 116.5 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "manufacturing",
+          label: "製造・町工場専用 30秒診断（/manufacturing/）",
+          boxTitle: "モヤほどく｜製造・町工場専用 30秒診断",
+          url: "https://moyahodoku.com/manufacturing/",
+          theme: "町工場の紙の作業日報・Excel転記と図面探し",
+          condLabel: "モデル試算の条件（中小製造・町工場の初期モデル）",
+          condText: "現場・事務 3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、転記・探し物に消えている計算",
+          threeYearText: "約 362.2 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "care",
+          label: "介護・医療専用 30秒診断（/care/）",
+          boxTitle: "モヤほどく｜介護・医療専用 30秒診断",
+          url: "https://moyahodoku.com/care/",
+          theme: "介護・医療現場の「メモ→記録簿→PC入力」二重作業",
+          condLabel: "モデル試算の条件（介護・医療事業所の初期モデル）",
+          condText: "スタッフ 4名 × 1日1時間 ＋ 月末20時間（時給2,050円）",
+          prefix: "年間 約",
+          number: "86.0",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、記録の転記に消えている計算",
+          threeYearText: "約 258.0 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "realestate",
+          label: "不動産管理専用 30秒診断（/realestate/）",
+          boxTitle: "モヤほどく｜不動産管理専用 30秒診断",
+          url: "https://moyahodoku.com/realestate/",
+          theme: "不動産管理の紙台帳・FAX物件確認・更新手続きの転記",
+          condLabel: "モデル試算の条件（不動産管理会社の初期モデル）",
+          condText: "管理・事務 3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、紙とExcelの転記に消えている計算",
+          threeYearText: "約 362.2 万円 相当の目安",
+          note: "削減率30%・法定福利費+16.537%込の最新シミュレーター初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "top",
+          label: "トップ汎用 30秒チェッカー（/）",
+          boxTitle: "モヤほどく｜30秒 実務コスト試算",
+          url: "https://moyahodoku.com/",
+          theme: "紙を見てExcelに打ち直す「タダの事務作業」の正体",
+          condLabel: "モデル試算の条件（全業種共通の初期モデル）",
+          condText: "事務・集計 3名 × 1日1.5時間（削減30%・時給2,527円）",
+          prefix: "年間 約",
+          number: "81.9",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "相当の時間価値が、手作業に消えている計算",
+          threeYearText: "約 245.6 万円 相当の目安",
+          note: "年240日・時給2,527円（全国平均モデル）・削減率30%の最新トップページ初期値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "invoice",
+          label: "請求書の紙発送ロス診断（/analog-bleed-check/）",
+          boxTitle: "モヤほどく｜請求書の紙発送ロス診断",
+          url: "https://moyahodoku.com/analog-bleed-check/",
+          theme: "月末の「紙の請求書・手折り封入郵送」の隠れコスト",
+          condLabel: "モデル試算の条件（紙請求書・郵送の初期モデル）",
+          condText: "月50通 × 1通5分の封入発送（時給2,000円＋切手・封筒）",
+          prefix: "年間 約",
+          number: "18.4",
+          unit: "万円",
+          heroBadge: "年間の紙発送コスト（目安）",
+          heroSub: "人件費約10万円＋紙・郵送代約8.4万円の合算",
+          threeYearText: "約 55.2 万円 相当の目安",
+          note: "月50通の最新シミュレーター初期値（月100通なら約2倍規模）。日本商工会議所調査では請求書の紙利用が依然48.3%。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "overtime",
+          label: "残業1.5倍・隠れコスト計算機（/overtime/）",
+          boxTitle: "モヤほどく｜残業1.5倍・隠れコスト計算機",
+          url: "https://moyahodoku.com/overtime/",
+          theme: "月60時間超の残業1.5倍と、社会保険の会社負担",
+          condLabel: "モデル試算の条件（月60時間超残業の初期モデル）",
+          condText: "3名 × 月70時間残業（基礎時給2,027円・法定福利費+16.537%込）",
+          prefix: "上乗せ 年約",
+          number: "18.2",
+          unit: "万円",
+          heroBadge: "月60h超（1.5倍化）の追加負担",
+          heroSub: "残業総額は年間 約656.8万円（法定福利費込）の目安",
+          threeYearText: "3年間の上乗せ増 約 54.6 万円 相当",
+          note: "月60時間超の1.25→1.5倍引上げ分だけで年約18.2万円増、残業総額は年約656.8万円の最新実測値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "tenka",
+          label: "価格転嫁・利益防衛シミュレーター（/tenka/）",
+          boxTitle: "モヤほどく｜価格転嫁・利益防衛シミュレーター",
+          url: "https://moyahodoku.com/tenka/",
+          theme: "原価が上がったのに売値を据え置くと利益はどう消えるか",
+          condLabel: "モデル試算の条件（価格転嫁不足の初期モデル）",
+          condText: "年商3,500万円・コスト+12%・粗利率25%・転嫁率55%",
+          prefix: "年間 粗利",
+          number: "-142",
+          unit: "万円",
+          heroBadge: "転嫁不足による年間粗利の減少目安",
+          heroSub: "忙しいのに利益だけが目減りしていく構造",
+          threeYearText: "3年間続くと 約 426 万円 相当の目減り目安",
+          note: "2026年9月調査の全体価格転嫁率は57.5%。初期条件（転嫁率55%）で年間粗利-142万円の最新実測値。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "hiring",
+          label: "事務員採用 vs ツール・外注比較（/hiring-vs-dx/）",
+          boxTitle: "モヤほどく｜事務員採用 vs ツール・外注比較",
+          url: "https://moyahodoku.com/hiring-vs-dx/",
+          theme: "「事務員を1人雇う」vs「ツール・外注」3年間の本当の固定費差",
+          condLabel: "モデル試算の条件（パート採用 vs 月5万円ツールの初期モデル）",
+          condText: "時給1,350円・月120h・採用費10万（社会保険込） vs 月5万円",
+          prefix: "3年間で 約",
+          number: "505",
+          unit: "万円差",
+          heroBadge: "3年間の総固定費の差額（目安）",
+          heroSub: "採用3年計 約690万円 vs ツール・外注 約185万円",
+          threeYearText: "採用初年度は 約 237 万円（法定福利費+16.537%込）",
+          note: "最新シミュレーター初期値：採用初年度約237万円・3年計約690万円 vs DX初年度約65万円・3年計約185万円（差額約505万円）。"
+        },
+        {
+          group: "シミュレーター（全13本・最新実測値）",
+          id: "inshi",
+          label: "電子契約の印紙代・郵送代 節約計算機（/inshi/）",
+          boxTitle: "モヤほどく｜電子契約の印紙代・郵送代 節約計算機",
+          url: "https://moyahodoku.com/inshi/",
+          theme: "紙の契約書に貼り続ける「収入印紙と郵送代」の正体",
+          condLabel: "モデル試算の条件（月8通の紙契約の初期モデル）",
+          condText: "月8通 × 印紙代＋郵送350円＋準備25分 vs 電子契約",
+          prefix: "年間 約",
+          number: "38.4",
+          unit: "万円減",
+          heroBadge: "印紙・郵送の年間現金支出の差（目安）",
+          heroSub: "紙契約 年約51.4万円 vs 電子契約 年約13.0万円",
+          threeYearText: "3年間で 約 115 万円減 ＋ 年約28時間の短縮目安",
+          note: "最新シミュレーター初期値：印紙代年48.0万円＋郵送3.4万円＝51.4万円に対し、電子契約なら年約38.4万円・3年約115万円の圧縮目安。"
+        },
+
+        // --- テーマ別解説ガイド 8本 ---
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_staff",
+          label: "現場が反発しないDXの伝え方ガイド（/guide/staff-dx/）",
+          boxTitle: "モヤほどく｜現場が反発しないDXの伝え方ガイド",
+          url: "https://moyahodoku.com/guide/staff-dx/",
+          theme: "社長が「DXしよう」と言うほど現場が反発する構造と言い換え術",
+          condLabel: "モデル試算の参考（すれ違いで放置される事務ロス例）",
+          condText: "3名 × 1日1.5時間の手作業が放置された場合（時給2,527円）",
+          prefix: "年間 約",
+          number: "81.9",
+          unit: "万円",
+          heroBadge: "すれ違いで放置される時間価値の目安",
+          heroSub: "「変えさせる」ではなく「少し楽にする」伝え方が鍵",
+          threeYearText: "現場向けコピペ文面4種・言い換え表を無料公開中",
+          note: "ガイド内に「NG発言→やわらかい言い換え表」「社長→現場コピペ文面4種」「反発への返し方」を収録。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_fax",
+          label: "取引先がFAXのままでも楽にする方法（/guide/fax-dx/）",
+          boxTitle: "モヤほどく｜FAXのままでも楽にするガイド",
+          url: "https://moyahodoku.com/guide/fax-dx/",
+          theme: "取引先に「FAXやめて」と言えない会社が自社だけ楽になる現実解",
+          condLabel: "モデル試算の参考（FAX手入力・転記の事務所例）",
+          condText: "配車・事務 3名 × 1日2時間 ＋ 月末20時間（時給2,527円）",
+          prefix: "年間 約",
+          number: "148.4",
+          unit: "万円",
+          heroBadge: "FAX・紙転記の年間時間価値ロス（目安）",
+          heroSub: "相手のやり方は変えず、自社の受け口だけデジタル化",
+          threeYearText: "3年間つづくと 約 445.3 万円 相当の目安",
+          note: "取引先を変えずに自社だけ楽にする3ステップ（クラウドFAX・スキャン・事務代行の使い分け）を解説。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_zero",
+          label: "0円DXの始め方ガイド（/guide/zero-yen-dx/）",
+          boxTitle: "モヤほどく｜0円DXの始め方ガイド",
+          url: "https://moyahodoku.com/guide/zero-yen-dx/",
+          theme: "高いシステムを買う前に「まず0円」で紙とExcelを減らす順番",
+          condLabel: "モデル試算の参考（まず減らせる身近な事務ロス例）",
+          condText: "3名 × 1日1.5時間の手作業（削減30%・時給2,527円）",
+          prefix: "年間 約",
+          number: "81.9",
+          unit: "万円",
+          heroBadge: "小さな手作業の積み上げ（年間目安）",
+          heroSub: "いきなり有料ツールを買わず、無料機能と棚卸しから",
+          threeYearText: "3年間で 約 245.6 万円 相当の時間価値目安",
+          note: "無料ツール・既存Excelの工夫・やめる業務の棚卸しから始める「0円DX」の現実的手順を解説。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_subsidy",
+          label: "IT導入補助金・助成金の落とし穴ガイド（/guide/subsidy/）",
+          boxTitle: "モヤほどく｜IT導入補助金・落とし穴ガイド",
+          url: "https://moyahodoku.com/guide/subsidy/",
+          theme: "「補助金が出るから」で高額システムを入れて後悔する4つの落とし穴",
+          condLabel: "モデル試算の参考（固定費比較の考え方）",
+          condText: "後払い・月額維持費・運用負荷を含めた3年トータル視点",
+          prefix: "3年間で 約",
+          number: "505",
+          unit: "万円差",
+          heroBadge: "補助金より大事なのは「3年間の固定費設計」",
+          heroSub: "補助金は後払い＆採択前購入NGなど注意点が多い",
+          threeYearText: "申請前に確認すべき4つの落とし穴を中立に解説",
+          note: "採択前契約NG・後払い資金繰り・毎年の報告義務・月額維持費の4つの落とし穴を中立に解説。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_cashflow",
+          label: "入金待ち・資金繰り対策ガイド（/guide/cashflow/）",
+          boxTitle: "モヤほどく｜入金待ち・資金繰り対策ガイド",
+          url: "https://moyahodoku.com/guide/cashflow/",
+          theme: "黒字なのに手元の現金が苦しくなる「入金サイトと支払いズレ」の構造",
+          condLabel: "モデル試算の参考（転嫁不足による利益目減り例）",
+          condText: "年商3,500万円・コスト+12%・転嫁率55%の場合",
+          prefix: "年間 粗利",
+          number: "-142",
+          unit: "万円",
+          heroBadge: "利益目減り＋入金待ちで資金が細る構造",
+          heroSub: "公的融資・後払い・価格転嫁など選択肢を中立比較",
+          threeYearText: "焦って高コスト手段を選ぶ前に、冷静な比較材料を",
+          note: "公的融資・カード後払い・ファクタリング・価格転嫁の特徴と注意点を中立に整理。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_invoice",
+          label: "請求書電子化・メール化ガイド（/guide/invoice-dx/）",
+          boxTitle: "モヤほどく｜請求書電子化ガイド",
+          url: "https://moyahodoku.com/guide/invoice-dx/",
+          theme: "取引先に角を立てずに「紙の請求書をメール化」する頼み方",
+          condLabel: "モデル試算の参考（紙請求書・郵送の初期モデル）",
+          condText: "月50通 × 1通5分（時給2,000円＋郵送・紙代）",
+          prefix: "年間 約",
+          number: "18.4",
+          unit: "万円",
+          heroBadge: "紙請求書の年間コスト目安（月50通）",
+          heroSub: "取引先へそのまま送れるメールお願い文を掲載中",
+          threeYearText: "3年間で 約 55.2 万円 相当（月100通なら約2倍）",
+          note: "取引先への丁寧な案内メール文例つき。日商調査48.3%・Sansan調査72.7%の根拠も整理。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_overtime",
+          label: "残業削減・勤怠管理ツール比較ガイド（/guide/overtime-tools/）",
+          boxTitle: "モヤほどく｜残業・勤怠管理ツール比較ガイド",
+          url: "https://moyahodoku.com/guide/overtime-tools/",
+          theme: "タイムカード手集計と残業1.5倍が会社に与える静かな負担",
+          condLabel: "モデル試算の参考（月60h超残業の初期モデル）",
+          condText: "3名 × 月70時間残業（基礎時給2,027円・法定福利費+16.537%込）",
+          prefix: "上乗せ 年約",
+          number: "18.2",
+          unit: "万円",
+          heroBadge: "月60h超（1.5倍化）の追加負担目安",
+          heroSub: "残業総額は年間 約656.8万円規模になりやすい",
+          threeYearText: "まずは勤怠の見える化と給与計算の自動化から",
+          note: "残業上限規制と法定福利費+16.537%を踏まえた勤怠・給与の選び方を中立解説。"
+        },
+        {
+          group: "テーマ別ガイド（全8本・SNS人気ネタ）",
+          id: "guide_main",
+          label: "総合解説ガイド（/guide/）",
+          boxTitle: "モヤほどく｜業務改善 総合解説ガイド",
+          url: "https://moyahodoku.com/guide/",
+          theme: "中小企業の業務改善で「最初にやるべき順番」と業者への質問リスト",
+          condLabel: "モデル試算の参考（全業種共通の初期モデル）",
+          condText: "3名 × 1日1.5時間の手作業（削減30%・時給2,527円）",
+          prefix: "年間 約",
+          number: "81.9",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "業者への質問チェックリスト6項目・社内相談文面つき",
+          threeYearText: "3年間で 約 245.6 万円 相当の時間価値目安",
+          note: "業者への質問チェックリスト6項目・社長/現場/取引先向けコピペ文面3種を収録。"
+        },
+
+        // --- 業種別DX解説ガイド 7本 ---
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_construction",
+          label: "建設業DX解説ガイド（/guide/construction-dx/）",
+          boxTitle: "モヤほどく｜建設業DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/construction-dx/",
+          theme: "建設業の紙・Excel・安全書類を現場に負担をかけず減らす手順",
+          condLabel: "建設業シミュレーター最新初期値",
+          condText: "3名 × 1日2時間 ＋ 月末20時間（時給2,450円・削減30%）",
+          prefix: "年間 約",
+          number: "143.9",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "建設業の平均残業は月12.8時間（令7毎勤確報）",
+          threeYearText: "3年間つづくと 約 431.7 万円 相当の目安",
+          note: "建設業特化の紙削減手順・電子契約や代行の選び方を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_logistics",
+          label: "運送・物流DX解説ガイド（/guide/logistics-dx/）",
+          boxTitle: "モヤほどく｜運送・物流DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/logistics-dx/",
+          theme: "運送・物流のFAX・配車・点呼を止めずに少しずつ楽にする順番",
+          condLabel: "運送・物流シミュレーター最新初期値",
+          condText: "3名 × 1日2時間 ＋ 月末20時間（時給2,527円・削減30%）",
+          prefix: "年間 約",
+          number: "148.4",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "運輸・郵便の平均残業は月20.6時間（令7毎勤確報）",
+          threeYearText: "3年間つづくと 約 445.3 万円 相当の目安",
+          note: "FAX受注・点呼・配車の現実的な改善手順を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_accounting",
+          label: "一般企業・経理DX解説ガイド（/guide/accounting-dx/）",
+          boxTitle: "モヤほどく｜一般企業・経理DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/accounting-dx/",
+          theme: "経理の月末パンクを終わらせる請求・給与・領収書の整理手順",
+          condLabel: "一般・経理シミュレーター最新初期値",
+          condText: "3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円・削減30%）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "法定福利費率+16.537%込の最新モデル試算",
+          threeYearText: "3年間つづくと 約 362.2 万円 相当の目安",
+          note: "経理・総務向けのクラウド会計・給与・事務代行の選び方を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_retail",
+          label: "飲食・小売DX解説ガイド（/guide/retail-dx/）",
+          boxTitle: "モヤほどく｜飲食・小売DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/retail-dx/",
+          theme: "店長の閉店後作業（レジ締め・シフト・発注）を減らす現実的な選び方",
+          condLabel: "飲食・小売シミュレーター最新初期値",
+          condText: "2名 × 1日1時間 ＋ 月末16時間（時給1,650円・削減30%）",
+          prefix: "年間 約",
+          number: "38.8",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "少人数店舗でも裏方作業の積み上げは大きい",
+          threeYearText: "3年間つづくと 約 116.5 万円 相当の目安",
+          note: "飲食・小売向けのレジ・決済・事務負担軽減の選び方を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_manufacturing",
+          label: "製造・町工場DX解説ガイド（/guide/manufacturing-dx/）",
+          boxTitle: "モヤほどく｜製造・町工場DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/manufacturing-dx/",
+          theme: "町工場の紙の日報・図面探し・在庫台帳を現場が嫌がらず変えるコツ",
+          condLabel: "製造・町工場シミュレーター最新初期値",
+          condText: "3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円・削減30%）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "製造業の平均残業は月13.4時間（令7毎勤確報）",
+          threeYearText: "3年間つづくと 約 362.2 万円 相当の目安",
+          note: "紙日報・図面スキャン・在庫転記の段階的な改善手順を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_care",
+          label: "介護・医療DX解説ガイド（/guide/care-dx/）",
+          boxTitle: "モヤほどく｜介護・医療DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/care-dx/",
+          theme: "介護・医療の手書き記録・申し送り二重入力を減らす現実的手順",
+          condLabel: "介護・医療シミュレーター最新初期値",
+          condText: "4名 × 1日1時間 ＋ 月末20時間（時給2,050円・削減30%）",
+          prefix: "年間 約",
+          number: "86.0",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "本来のケアに時間を取り戻すための業務整理",
+          threeYearText: "3年間つづくと 約 258.0 万円 相当の目安",
+          note: "手書き記録・請求・スキャン・事務代行の現実的な進め方を中立解説。"
+        },
+        {
+          group: "業種別DX解説ガイド（全7本）",
+          id: "gdx_realestate",
+          label: "不動産管理DX解説ガイド（/guide/realestate-dx/）",
+          boxTitle: "モヤほどく｜不動産管理DX 解説ガイド",
+          url: "https://moyahodoku.com/guide/realestate-dx/",
+          theme: "不動産管理の紙契約・物件台帳・更新通知の二度手間を減らす手順",
+          condLabel: "不動産管理シミュレーター最新初期値",
+          condText: "3名 × 1日1.5時間 ＋ 月末24時間（時給2,527円・削減30%）",
+          prefix: "年間 約",
+          number: "120.7",
+          unit: "万円",
+          heroBadge: "年間の時間価値ロス（目安）",
+          heroSub: "紙の保管・スキャンと電子契約から始めるのが現実的",
+          threeYearText: "3年間つづくと 約 362.2 万円 相当の目安",
+          note: "不動産管理の電子契約・紙台帳スキャン・事務整理の手順を中立解説。"
+        },
+
+        // --- 事例・根拠データ 2本 ---
+        {
+          group: "事例・根拠データ（2本）",
+          id: "cases",
+          label: "モデルケース集＆失敗パターン3選（/cases/）",
+          boxTitle: "モヤほどく｜モデルケース＆失敗パターン3選",
+          url: "https://moyahodoku.com/cases/",
+          theme: "中小企業のDXで「高額ツールを入れてExcelに戻る」失敗パターン3選",
+          condLabel: "全業種共通モデルの参考値",
+          condText: "3名 × 1日1.5時間（削減30%・時給2,527円）",
+          prefix: "年間 約",
+          number: "81.9",
+          unit: "万円",
+          heroBadge: "失敗を避けるための事前チェック目安",
+          heroSub: "7業種のモデルケースとよくある失敗3選を無料公開",
+          threeYearText: "3年間で 約 245.6 万円 相当のモデル試算",
+          note: "5人以下小規模から中堅までのモデルケース7件＋失敗パターン3選を収録。"
+        },
+        {
+          group: "事例・根拠データ（2本）",
+          id: "data",
+          label: "公的統計の根拠データ一覧（/data）",
+          boxTitle: "モヤほどく｜公的統計の根拠データ一覧",
+          url: "https://moyahodoku.com/data",
+          theme: "「なんとなく大変」を公的統計（厚労省・国税庁）で数字に変える根拠",
+          condLabel: "令和8年度・最新公的統計の統一基準",
+          condText: "共通モデル時給 2,527円 × 会社負担の法定福利費 +16.537%",
+          prefix: "会社負担 時給",
+          number: "2,945",
+          unit: "円",
+          heroBadge: "法定福利費込の1時間あたり目安（全国モデル）",
+          heroSub: "額面時給だけでなく会社負担16.537%まで見ることが重要",
+          threeYearText: "稼働日数 年240日・削減率30%の控えめ基準で統一",
+          note: "厚労省「賃金構造基本統計調査」「毎月勤労統計調査」・令和8年度社会保険料率（+16.537%）の公式出典を一覧公開。"
+        }
+      ];
+
+      // デフォルト：運送・物流（最新シミュレーター実測値：3名・2h・月末20h＝年148.4万円／3年445.3万円へ統一）
       const DEFAULT_BOOK = {
         id: "logistics",
         shortName: "運送・物流 構造レポート",
@@ -1063,7 +1511,7 @@
             ["02", "現場の風景｜止める怖さ"],
             ["03", "構造の罠｜多層構造の連鎖"],
             ["04", "見えない固定費という錯覚"],
-            ["05", "数字で見る年間159万円相当"],
+            ["05", "数字で見る年148.4万円相当"],
             ["06", "奪われている「考える時間」"],
             ["07", "高額システムが紙に戻る訳"],
             ["08", "導入の前に「見える化」"],
@@ -1113,17 +1561,17 @@
         },
         ch4: {
           tag: "第4章｜数字で見る現実",
-          headline: "4名・1日2時間の手作業は、\n年間いくらに相当するか？",
-          condLabel: "モデル試算の条件（よくある中小運送事務所の例）",
-          condText: "配車・事務スタッフ 4名 × 1人1日 2.0時間 の手作業",
+          headline: "3名・1日2時間＋月末20時間は、\n年間いくらに相当するか？",
+          condLabel: "モデル試算の条件（中小運送事務所・時給2,527円・削減30%）",
+          condText: "配車・事務 3名 × 1日2時間 ＋ 月末集計20時間（法定福利費込）",
           heroBadge: "年間の時間価値ロス（目安）",
           prefix: "年間 約",
-          number: "159",
+          number: "148.4",
           unit: "万円",
           heroSub: "相当の時間価値が、手作業に消えている計算",
           threeYearLabel: "もし、このまま何も変えずに3年間続くと…",
-          threeYearText: "約 477 万円 相当の目安",
-          disclaimer: "※公的統計ベースのモデル試算です。現金支出の削減を保証するものではありません。"
+          threeYearText: "約 445.3 万円 相当の目安",
+          disclaimer: "※公的統計ベース（法定福利費+16.537%込）のモデル試算です。現金支出の削減を保証するものではありません。"
         },
         ch5: {
           tag: "第5章｜奪われているもの",
@@ -1164,7 +1612,7 @@
           lead: "このレポートでお伝えしたかった3つの要点。",
           summaries: [
             { label: "まとめ 01｜構造", text: "FAXが消えないのは「多層構造」の結果である。自社の努力不足と捉えて焦る必要はない。" },
-            { label: "まとめ 02｜規模", text: "帳簿には載らない事務作業にも、4名・1日2時間のモデルで「年間約159万円相当」の規模がある。" },
+            { label: "まとめ 02｜規模", text: "帳簿に載らない事務作業にも、3名・1日2時間＋月末20時間のモデルで「年間約148.4万円相当」の規模がある。" },
             { label: "まとめ 03｜次の一手", text: "まずはシステム導入ではなく、「自社のロス額の目安」を客観的に掴むところからで十分。" }
           ],
           nextLine1: "次のページに、自社の条件で概算できる",
@@ -1184,7 +1632,6 @@
         }
       };
 
-      // いただいた「マグネットの一言」13本
       const MAGNET_CATEGORIES = [
         {
           id: "cat1",
@@ -1236,7 +1683,7 @@
       let book = loadSavedBook() || deepClone(DEFAULT_BOOK);
       let current = 0;
       let savedFlags = new Set();
-      let activePostTab = "x1";
+      let activePostTab = "xMain";
       let postedSet = loadPostedSet();
 
       const mainCanvas = document.getElementById("mainCanvas");
@@ -1253,9 +1700,7 @@
       const bookToolLink = document.getElementById("bookToolLink");
       const toast = document.getElementById("toast");
 
-      function deepClone(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
+      function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
       function loadSavedBook() {
         try {
@@ -1276,9 +1721,7 @@
       }
 
       function savePostedSet() {
-        try {
-          localStorage.setItem(STORAGE_POSTED_KEY, JSON.stringify([...postedSet]));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_POSTED_KEY, JSON.stringify([...postedSet])); } catch (e) {}
       }
 
       function showToast(msg) {
@@ -1303,7 +1746,7 @@
         }
       }
 
-      // ===== Canvas 描画ヘルパー（10.htmlの上品なレポート仕様） =====
+      // ===== Canvas 描画 =====
       function roundRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
         const rr = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -1373,12 +1816,8 @@
 
         ctx.strokeStyle = "rgba(27,77,84,0.035)";
         ctx.lineWidth = 1;
-        for (let x = 60; x < W; x += 60) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-        }
-        for (let y = 60; y < H; y += 60) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-        }
+        for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
         ctx.strokeStyle = C.teal;
         ctx.lineWidth = 3;
@@ -1400,15 +1839,8 @@
 
         ctx.strokeStyle = C.line;
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(74, 130);
-        ctx.lineTo(W - 74, 130);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(74, H - 112);
-        ctx.lineTo(W - 74, H - 112);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(74, 130); ctx.lineTo(W - 74, 130); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(74, H - 112); ctx.lineTo(W - 74, H - 112); ctx.stroke();
 
         ctx.fillStyle = C.muted;
         ctx.font = `600 20px ${FONT}`;
@@ -1466,7 +1898,6 @@
           const d = book.cover;
           ctx.fillStyle = C.teal;
           ctx.fillRect(0, 0, W, H);
-
           ctx.strokeStyle = "rgba(255,255,255,0.04)";
           ctx.lineWidth = 1;
           for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
@@ -1515,10 +1946,7 @@
 
           ctx.strokeStyle = "rgba(247,245,239,0.16)";
           ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(110, 892);
-          ctx.lineTo(W - 110, 892);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(110, 892); ctx.lineTo(W - 110, 892); ctx.stroke();
 
           (d.toc || []).slice(0, 8).forEach((item, i) => {
             const col = i < 4 ? 0 : 1;
@@ -1537,10 +1965,7 @@
 
           ctx.strokeStyle = "rgba(247,245,239,0.2)";
           ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(74, H - 112);
-          ctx.lineTo(W - 74, H - 112);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(74, H - 112); ctx.lineTo(W - 74, H - 112); ctx.stroke();
 
           ctx.fillStyle = "#B8CBCD";
           ctx.font = `600 20px ${FONT}`;
@@ -1574,16 +1999,13 @@
             ctx.fillText(c.tag || "", x + 101, y + 43, 138);
             ctx.textAlign = "left";
             ctx.textBaseline = "top";
-
             ctx.fillStyle = C.ink;
             ctx.font = `800 23px ${FONT}`;
             ctx.fillText(c.title || "", x + 26, y + 76, 396);
-
             ctx.fillStyle = C.muted;
             ctx.font = `600 20px ${FONT}`;
             wrapText(ctx, c.desc || "", x + 26, y + 114, 396, 32, 3);
           });
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 952, 210, C.teal, C.tealSoft);
           return;
         }
@@ -1640,7 +2062,6 @@
           ctx.fillText(d.loopText || "", W / 2, ry, 600);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 952, 210, C.orange, C.orangeSoft);
           return;
         }
@@ -1653,7 +2074,6 @@
           ctx.font = `600 24px ${FONT}`;
           wrapText(ctx, d.lead, 74, 344, W - 148, 40, 3);
 
-          // 左カード
           roundRect(ctx, 74, 476, 444, 446, 12, C.white, C.line, 2);
           roundRect(ctx, 74, 476, 444, 74, 12, C.teal, null);
           ctx.fillRect(74, 520, 444, 30);
@@ -1664,11 +2084,9 @@
           ctx.fillText(d.leftTitle || "", 296, 513, 400);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-
           ctx.fillStyle = C.ink;
           ctx.font = `700 24px ${FONT}`;
           (d.leftItems || []).slice(0, 4).forEach((t, i) => ctx.fillText(t, 104, 594 + i * 56, 384));
-
           roundRect(ctx, 104, 830, 384, 62, 8, C.tealSoft, null);
           ctx.fillStyle = C.teal;
           ctx.font = `800 21px ${FONT}`;
@@ -1676,7 +2094,6 @@
           ctx.textBaseline = "middle";
           ctx.fillText(d.leftFooter || "", 296, 861, 360);
 
-          // 右カード
           roundRect(ctx, 562, 476, 444, 446, 12, C.white, C.orange, 2.5);
           roundRect(ctx, 562, 476, 444, 74, 12, C.orange, null);
           ctx.fillRect(562, 520, 444, 30);
@@ -1687,11 +2104,9 @@
           ctx.fillText(d.rightTitle || "", 784, 513, 400);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-
           ctx.fillStyle = C.ink;
           ctx.font = `700 24px ${FONT}`;
           (d.rightItems || []).slice(0, 4).forEach((t, i) => ctx.fillText(t, 592, 594 + i * 56, 384));
-
           roundRect(ctx, 592, 830, 384, 62, 8, C.orangeSoft, null);
           ctx.fillStyle = C.orange;
           ctx.font = `800 21px ${FONT}`;
@@ -1700,7 +2115,6 @@
           ctx.fillText(d.rightFooter || "", 784, 861, 360);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 966, 196, C.teal, C.card);
           return;
         }
@@ -1715,46 +2129,43 @@
           ctx.font = `800 20px ${FONT}`;
           ctx.fillText(d.condLabel || "", 108, 370, W - 216);
           ctx.fillStyle = C.ink;
-          ctx.font = `700 26px ${FONT}`;
+          ctx.font = `700 25px ${FONT}`;
           ctx.fillText(d.condText || "", 108, 412, W - 216);
 
           roundRect(ctx, 74, 510, W - 148, 336, 14, C.white, C.orange, 3);
-          roundRect(ctx, W / 2 - 190, 548, 380, 46, 23, C.orangeSoft, null);
+          roundRect(ctx, W / 2 - 200, 548, 400, 46, 23, C.orangeSoft, null);
           ctx.fillStyle = C.orange;
           ctx.font = `800 21px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(d.heroBadge || "", W / 2, 571, 350);
+          ctx.fillText(d.heroBadge || "", W / 2, 571, 370);
 
-          // 数値の長さに合わせて中央揃えで自動配置
           const prefix = d.prefix || "年間 約";
           const numStr = String(d.number || "0");
           const unitStr = d.unit || "万円";
-          const numSize = numStr.length >= 5 ? 104 : (numStr.length >= 4 ? 120 : 138);
+          const numSize = numStr.length >= 5 ? 96 : (numStr.length >= 4 ? 116 : 134);
 
-          ctx.font = `700 32px ${FONT}`;
+          ctx.font = `700 30px ${FONT}`;
           const pw = ctx.measureText(prefix).width;
           ctx.font = `900 ${numSize}px 'Inter', ${FONT}`;
           const nw = ctx.measureText(numStr).width;
-          ctx.font = `800 42px ${FONT}`;
+          ctx.font = `800 40px ${FONT}`;
           const uw = ctx.measureText(unitStr).width;
 
-          const totalW = pw + 22 + nw + 16 + uw;
+          const totalW = pw + 20 + nw + 14 + uw;
           const sx = W / 2 - totalW / 2;
 
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
           ctx.fillStyle = C.muted;
-          ctx.font = `700 32px ${FONT}`;
+          ctx.font = `700 30px ${FONT}`;
           ctx.fillText(prefix, sx, 696);
-
           ctx.fillStyle = C.orange;
           ctx.font = `900 ${numSize}px 'Inter', ${FONT}`;
-          ctx.fillText(numStr, sx + pw + 22, 686);
-
+          ctx.fillText(numStr, sx + pw + 20, 686);
           ctx.fillStyle = C.ink;
-          ctx.font = `800 42px ${FONT}`;
-          ctx.fillText(unitStr, sx + pw + 22 + nw + 16, 704);
+          ctx.font = `800 40px ${FONT}`;
+          ctx.fillText(unitStr, sx + pw + 20 + nw + 14, 704);
 
           ctx.textAlign = "center";
           ctx.fillStyle = C.muted;
@@ -1768,12 +2179,12 @@
           ctx.font = `700 23px ${FONT}`;
           ctx.fillText(d.threeYearLabel || "", 112, 916, W - 224);
           ctx.fillStyle = C.white;
-          ctx.font = `900 52px ${FONT}`;
-          ctx.fillText(d.threeYearText || "", 112, 966, W - 224);
+          ctx.font = `900 48px ${FONT}`;
+          ctx.fillText(d.threeYearText || "", 112, 968, W - 224);
 
           ctx.fillStyle = C.muted;
           ctx.font = `500 20px ${FONT}`;
-          wrapText(ctx, d.disclaimer || "※公的統計ベースのモデル試算です。現金支出の削減を保証するものではありません。", 74, 1098, W - 148, 32, 3);
+          wrapText(ctx, d.disclaimer || "※公的統計ベース（法定福利費+16.537%込）のモデル試算です。現金支出の削減を保証するものではありません。", 74, 1098, W - 148, 32, 3);
           return;
         }
 
@@ -1781,7 +2192,6 @@
           const d = book.ch5;
           drawPageBase(ctx, 6, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 46);
-
           roundRect(ctx, 74, 360, W - 148, 560, 12, C.white, C.line, 2);
           ctx.fillStyle = C.teal;
           ctx.font = `800 22px ${FONT}`;
@@ -1795,7 +2205,6 @@
             { x: cx + rx, y: cy + ry, label: labels[2] || "", bg: C.orangeSoft, bd: C.orange },
             { x: cx - rx, y: cy + ry, label: labels[3] || "", bg: C.card, bd: C.muted }
           ];
-
           drawArrow(ctx, pts[0].x + nw / 2 + 12, pts[0].y, pts[1].x - nw / 2 - 12, pts[1].y, C.teal, 5, 14);
           drawArrow(ctx, pts[1].x, pts[1].y + nh / 2 + 12, pts[2].x, pts[2].y - nh / 2 - 12, C.orange, 5, 14);
           drawArrow(ctx, pts[2].x - nw / 2 - 12, pts[2].y, pts[3].x + nw / 2 + 12, pts[3].y, C.orange, 5, 14);
@@ -1818,7 +2227,6 @@
           ctx.fillText(d.centerLine2 || "", cx, cy + 18, 220);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 960, 202, C.orange, C.orangeSoft);
           return;
         }
@@ -1827,7 +2235,6 @@
           const d = book.ch6;
           drawPageBase(ctx, 7, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 46);
-
           const colors = [C.teal, C.orange, "#7A4220"];
           (d.steps || []).slice(0, 3).forEach((s, i) => {
             const y = 368 + i * 212;
@@ -1840,20 +2247,14 @@
             ctx.fillText(s.num || `STEP 0${i + 1}`, 172, y + 44, 124);
             ctx.textAlign = "left";
             ctx.textBaseline = "top";
-
             ctx.fillStyle = C.ink;
             ctx.font = `800 27px ${FONT}`;
             ctx.fillText(s.title || "", 260, y + 28, W - 360);
-
             ctx.fillStyle = C.muted;
             ctx.font = `600 22px ${FONT}`;
             wrapText(ctx, s.desc || "", 104, y + 82, W - 216, 35, 3);
-
-            if (i < 2) {
-              drawArrow(ctx, W / 2, y + 178, W / 2, y + 206, C.muted, 4, 12);
-            }
+            if (i < 2) drawArrow(ctx, W / 2, y + 178, W / 2, y + 206, C.muted, 4, 12);
           });
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 1014, 148, C.teal, C.tealSoft);
           return;
         }
@@ -1862,7 +2263,6 @@
           const d = book.ch7;
           drawPageBase(ctx, 8, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 46);
-
           ctx.fillStyle = C.muted;
           ctx.font = `600 24px ${FONT}`;
           ctx.fillText(d.lead || "", 74, 344, W - 148);
@@ -1878,16 +2278,13 @@
             ctx.fillText(p.num || `0${i + 1}`, 153, y + 86);
             ctx.textAlign = "left";
             ctx.textBaseline = "top";
-
             ctx.fillStyle = C.ink;
             ctx.font = `800 28px ${FONT}`;
             ctx.fillText(p.title || "", 232, y + 34, W - 336);
-
             ctx.fillStyle = C.muted;
             ctx.font = `600 22px ${FONT}`;
             wrapText(ctx, p.desc || "", 232, y + 84, W - 336, 35, 3);
           });
-
           drawCallout(ctx, d.pointLabel, d.pointBody, 1060, 118, C.orange, C.orangeSoft);
           return;
         }
@@ -1896,7 +2293,6 @@
           const d = book.ch8;
           drawPageBase(ctx, 9, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 50);
-
           ctx.fillStyle = C.muted;
           ctx.font = `600 24px ${FONT}`;
           ctx.fillText(d.lead || "", 74, 352, W - 148);
@@ -1909,7 +2305,7 @@
             ctx.font = `800 22px ${FONT}`;
             ctx.fillText(s.label || "", 110, y + 26, W - 220);
             ctx.fillStyle = C.ink;
-            ctx.font = `700 27px ${FONT}`;
+            ctx.font = `700 26px ${FONT}`;
             wrapText(ctx, s.text || "", 110, y + 68, W - 220, 40, 3);
           });
 
@@ -1929,7 +2325,6 @@
           const d = book.ch9;
           drawPageBase(ctx, 10, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 48);
-
           ctx.fillStyle = C.muted;
           ctx.font = `600 24px ${FONT}`;
           wrapText(ctx, d.lead || "", 74, 344, W - 148, 40, 3);
@@ -1955,7 +2350,6 @@
             ctx.fillText("✓", 132, y + 25);
             ctx.textAlign = "left";
             ctx.textBaseline = "top";
-
             ctx.fillStyle = C.ink;
             ctx.font = `800 25px ${FONT}`;
             ctx.fillText(f.title || "", 170, y + 4, W - 270);
@@ -1973,7 +2367,7 @@
         }
       }
 
-      // ===== SNS投稿文の自動生成 =====
+      // ===== SNS投稿文の自動生成（X 10枚一括投稿＋リプ欄URL対応） =====
       function buildPostTexts() {
         const titleOneLine = (book.cover.title || "").replace(/\n/g, "");
         const subOneLine = (book.cover.subtitle || "").replace(/\n/g, "");
@@ -1981,16 +2375,15 @@
         const url = book.toolUrl || "https://moyahodoku.com/";
 
         return {
-          x1: `${titleOneLine}\n\n${subOneLine}を、10枚のスライド（ショート本）にまとめました。\n\nまずは前半（1〜4枚目）：現場の風景と「見えない固定費」の正体👇\n（リプ欄に後半5〜10枚目が続きます）`,
-          x2: `【続き 5〜8枚目】\n帳簿に載らない手作業でも、モデル試算すると「${amt}相当」の規模になることも。\n\n高額システムを入れて紙に戻るよくある失敗と、「導入の前に見える化する」3つの原則👇`,
-          x3: `【完結 9〜10枚目＋付録】\n構造が分かれば、焦って一気に変える必要はありません。\n\n営業目的の資料請求や登録は不要です。自社の目安を静かに試算したい方だけ、こちらの無料ツール（付録）をお使いください👇\n${url}`,
-          ig: `${titleOneLine}\n\n「IT化が遅れている」で片付けられがちな現場の裏には、ちゃんと構造的な理由があります。\n\n10枚でサクッと読める構造レポートにまとめました。あとで見返したい方は【保存】してお使いください📌\n\n最後の10枚目（付録）にある無料30秒診断は、プロフィールのリンク（moyahodoku.com）から登録不要で試せます。\n\n#業務改善 #中小企業 #現場改善 #脱エクセル #モヤほどく`
+          xMain: `${titleOneLine}\n\n${subOneLine}を、10枚のスライド（ショート本）にまとめました。\n\nモデル試算では「${amt}相当」の規模になることも。スワイプで読めます👉\n\n登録不要・30秒で自社の目安を試算できる無料ツール（付録）はリプ欄👇`,
+          xReply: `こちらから無料で試算・確認できます（登録不要・30秒）\n${url}`,
+          ig: `${titleOneLine}\n\n「IT化が遅れている」で片付けられがちな現場の裏には、ちゃんと構造的な理由があります。\n\n10枚でサクッと読める構造レポートにまとめました。あとで見返したい方は【保存】してお使いください📌\n\n最後の10枚目（付録）にある無料ツールは、プロフィールのリンク（moyahodoku.com）から登録不要で試せます。\n\n#業務改善 #中小企業 #現場改善 #脱エクセル #モヤほどく`
         };
       }
 
       function updatePostCopyBox() {
         const texts = buildPostTexts();
-        postCopyBox.textContent = texts[activePostTab] || texts.x1;
+        postCopyBox.textContent = texts[activePostTab] || texts.xMain;
       }
 
       function renderDots() {
@@ -2001,10 +2394,7 @@
           b.className = "dot" + (i === current ? " active" : "") + (savedFlags.has(i) ? " saved" : "");
           b.textContent = String(i + 1).padStart(2, "0");
           b.title = SLIDE_NAMES[i];
-          b.addEventListener("click", () => {
-            current = i;
-            renderCurrent();
-          });
+          b.addEventListener("click", () => { current = i; renderCurrent(); });
           dotsEl.appendChild(b);
         }
       }
@@ -2015,19 +2405,14 @@
           const card = document.createElement("div");
           card.className = "thumb-card";
           const cv = document.createElement("canvas");
-          cv.width = W;
-          cv.height = H;
+          cv.width = W; cv.height = H;
           drawSlide(cv.getContext("2d"), i);
           const lbl = document.createElement("div");
           lbl.className = "thumb-label";
           lbl.textContent = SLIDE_NAMES[i];
           card.appendChild(cv);
           card.appendChild(lbl);
-          card.addEventListener("click", () => {
-            current = i;
-            setViewMode("single");
-            renderCurrent();
-          });
+          card.addEventListener("click", () => { current = i; setViewMode("single"); renderCurrent(); });
           gridView.appendChild(card);
         }
       }
@@ -2058,8 +2443,7 @@
 
       function downloadSlide(idx) {
         const tmp = document.createElement("canvas");
-        tmp.width = W;
-        tmp.height = H;
+        tmp.width = W; tmp.height = H;
         drawSlide(tmp.getContext("2d"), idx);
         const a = document.createElement("a");
         const slug = (book.id || "shortbook").replace(/[^a-zA-Z0-9_-]/g, "");
@@ -2070,15 +2454,54 @@
         renderDots();
       }
 
-      // ===== Gemini プロンプト自動生成（ショート本用） =====
-      const gTheme = document.getElementById("gTheme");
+      // ===== 全30ページプルダウン構築＆実測値自動連動 =====
       const gTargetPage = document.getElementById("gTargetPage");
+      const gTheme = document.getElementById("gTheme");
       const gExtra = document.getElementById("gExtra");
+      const factPreviewBox = document.getElementById("factPreviewBox");
       const bookPromptBox = document.getElementById("bookPromptBox");
 
+      function populatePageSelect() {
+        gTargetPage.innerHTML = "";
+        const groups = new Map();
+        PAGE_CATALOG.forEach((p) => {
+          if (!groups.has(p.group)) groups.set(p.group, []);
+          groups.get(p.group).push(p);
+        });
+        groups.forEach((items, gName) => {
+          const og = document.createElement("optgroup");
+          og.label = gName;
+          items.forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item.id;
+            opt.textContent = item.label;
+            og.appendChild(opt);
+          });
+          gTargetPage.appendChild(og);
+        });
+        gTargetPage.value = "construction";
+        syncFromSelectedPage();
+      }
+
+      function getSelectedPage() {
+        return PAGE_CATALOG.find((p) => p.id === gTargetPage.value) || PAGE_CATALOG[0];
+      }
+
+      function syncFromSelectedPage() {
+        const p = getSelectedPage();
+        gTheme.value = p.theme;
+        factPreviewBox.innerHTML = `
+          <strong>✅ プロンプトへ自動反映される最新実測値（サイト本体と100%一致）</strong><br />
+          ・条件：${p.condText}<br />
+          ・結果：<strong>${p.prefix} ${p.number}${p.unit}</strong>（${p.threeYearText}）<br />
+          ・補足：${p.note}
+        `;
+        updateBookPrompt();
+      }
+
       function buildBookPrompt() {
-        const theme = gTheme.value.trim() || "中小企業の紙・Excel業務";
-        const [tUrl, tTitle] = (gTargetPage.value || "https://moyahodoku.com/|モヤほどく 30秒診断").split("|");
+        const p = getSelectedPage();
+        const theme = gTheme.value.trim() || p.theme;
         const extra = gExtra.value.trim();
 
         return `あなたは中小企業の業務構造を中立・誠実に読み解く編集者です。
@@ -2088,22 +2511,28 @@
 ${theme}
 ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
 【10枚目（付録）の案内先】
-・タイトル：モヤほどく｜${tTitle}
-・URL：${tUrl}
+・タイトル：${p.boxTitle}
+・URL：${p.url}
+
+【重要：最新シミュレーター実測値（必ずこの数字をそのまま使い、別の数字を作らないこと）】
+・前提条件：${p.condText}
+・メイン数値：${p.prefix} ${p.number}${p.unit}
+・3年累積／補足：${p.threeYearText}
+・根拠メモ：${p.note}
 
 【絶対に守るルール】
-1. 宣伝チラシにしない。1〜9枚目は「現場への共感・構造の解説・冷静な数字・よくある失敗・発想の転換」の読み物として完結させ、10枚目だけに静かに【付録】として無料試算ツールを置く。
-2. 優良誤認を避けるため、「必ず元が取れる」「絶対に利益が増える」「確実に現金が浮く」などの断定表現は禁止。「モデル試算」「時間価値の目安」「相当」など中立で誠実な表現にする。
-3. 専門用語（SaaS、BPRなど）は避け、現場の人がスッと読める日本語にする。
-4. 各項目の文字数が長すぎると画像からはみ出すため、下の見本と近い文字数に収める。
+1. 宣伝チラシにしない。1〜9枚目は「現場への共感・構造の解説・冷静な数字・よくある失敗・発想の転換」の読み物として完結させ、10枚目だけに静かに【付録】を置く。
+2. 第4章（05枚目）および第8章（09枚目）の数字は、必ず上の【最新シミュレーター実測値】と完全一致させること。
+3. 優良誤認を避けるため、「必ず元が取れる」「絶対に利益が増える」「確実に現金が浮く」などの断定表現は禁止。「モデル試算」「時間価値の目安」「相当」など中立で誠実な表現にする。
+4. 専門用語（SaaS、BPRなど）は避け、現場の人がスッと読める日本語にする。
 5. 出力は必ず下のJSON形式のみ（コードブロック可）で返すこと。
 
 【出力JSON形式（このキー構造をそのまま守ってください）】
 \`\`\`json
 {
-  "id": "custom_topic",
+  "id": "${p.id}_book",
   "shortName": "〇〇 構造レポート（15文字以内）",
-  "toolUrl": "${tUrl}",
+  "toolUrl": "${p.url}",
   "footerLeft": "モヤほどく｜構造レポート",
   "cover": {
     "tag": "〇〇 構造レポート（15文字以内）",
@@ -2114,7 +2543,7 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
       ["02", "目次1（12文字以内）"],
       ["03", "目次2（12文字以内）"],
       ["04", "目次3（12文字以内）"],
-      ["05", "目次4（12文字以内）"],
+      ["05", "数字で見る${p.number}${p.unit}"],
       ["06", "目次5（12文字以内）"],
       ["07", "目次6（12文字以内）"],
       ["08", "目次7（12文字以内）"],
@@ -2165,16 +2594,16 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
   "ch4": {
     "tag": "第4章｜数字で見る現実",
     "headline": "見出し（2行・各15文字前後）",
-    "condLabel": "モデル試算の条件（〇〇の例）",
-    "condText": "人数 × 1日の手作業時間などの前提（26文字以内）",
-    "heroBadge": "年間の時間価値ロス（目安）",
-    "prefix": "年間 約",
-    "number": "149",
-    "unit": "万円",
-    "heroSub": "相当の時間価値が、手作業に消えている計算",
-    "threeYearLabel": "もし、このまま何も変えずに3年間続くと…",
-    "threeYearText": "約 447 万円 相当の目安",
-    "disclaimer": "※公的統計ベースのモデル試算です。現金支出の削減を保証するものではありません。"
+    "condLabel": "${p.condLabel}",
+    "condText": "${p.condText}",
+    "heroBadge": "${p.heroBadge}",
+    "prefix": "${p.prefix}",
+    "number": "${p.number}",
+    "unit": "${p.unit}",
+    "heroSub": "${p.heroSub}",
+    "threeYearLabel": "3年間・長期の視点で見ると…",
+    "threeYearText": "${p.threeYearText}",
+    "disclaimer": "※公的統計ベース（法定福利費+16.537%込）のモデル試算です。現金支出の削減を保証するものではありません。"
   },
   "ch5": {
     "tag": "第5章｜奪われているもの",
@@ -2215,21 +2644,21 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
     "lead": "このレポートでお伝えしたかった3つの要点。",
     "summaries": [
       { "label": "まとめ 01｜構造", "text": "要点1（45文字前後）" },
-      { "label": "まとめ 02｜規模", "text": "要点2（45文字前後）" },
+      { "label": "まとめ 02｜規模", "text": "モデル試算では「${p.prefix} ${p.number}${p.unit}」規模になる現実がある（45文字前後）" },
       { "label": "まとめ 03｜次の一手", "text": "要点3（45文字前後）" }
     ],
-    "nextLine1": "次のページに、自社の条件で概算できる",
-    "nextLine2": "無料の試算ツール（付録）を置いています →"
+    "nextLine1": "次のページに、自社の条件で確認できる",
+    "nextLine2": "無料の試算・解説ページ（付録）を置いています →"
   },
   "ch9": {
     "tag": "付録｜客観的に確かめる",
-    "headline": "【付録】自社のロス額を\\n30秒で試算してみる",
+    "headline": "【付録】自社の目安を\\n30秒で確認してみる",
     "lead": "営業目的の資料請求やメールアドレス登録は不要です。\\n現状の目安を静かに確認したい方だけ、お使いください。",
-    "boxTitle": "モヤほどく｜${tTitle}",
+    "boxTitle": "${p.boxTitle}",
     "features": [
-      { "title": "3問タップするだけ", "sub": "人数 ／ 手作業の種類 ／ 1日の時間" },
-      { "title": "完全無料・登録不要・スマホで完結", "sub": "個人情報の入力はありません" },
-      { "title": "公的統計ベースで年間・3年間の目安を算出", "sub": "社内で話すための客観的な材料に" }
+      { "title": "スマホで30秒・かんたん確認", "sub": "難しい専門用語なしで自分の条件を確認" },
+      { "title": "完全無料・登録不要・ブラウザ完結", "sub": "個人情報の入力はありません" },
+      { "title": "公的統計ベース（令和8年度料率対応）", "sub": "社内で話すための客観的な材料に" }
     ],
     "ctaText": "「モヤほどく」で検索 ／ プロフィール欄のリンクから開けます"
   }
@@ -2241,13 +2670,13 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
         bookPromptBox.textContent = buildBookPrompt();
       }
 
-      // ===== Gemini プロンプト自動生成（マグネットの一言 量産用） =====
+      // ===== マグネットの一言 =====
       const mTheme = document.getElementById("mTheme");
       const magnetPromptBox = document.getElementById("magnetPromptBox");
 
       function buildMagnetPrompt() {
         const theme = mTheme.value.trim();
-        return `あなたは中小企業の現場や業務構造を静かに観察するアカウント「モヤほどく」の中の⼈です。
+        return `あなたは中小企業の現場や業務構造を静かに観察するアカウント「モヤほどく」の中の人です。
 X（旧Twitter）やThreadsで、店先で思わず足を止めさせる「マグネットの何気ない一言」を10本作成してください。
 ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
 【4つのカテゴリにバランスよく分けて10本出すこと】
@@ -2269,11 +2698,8 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
 ・「DXが進まない一番の理由、システムが高いことじゃなくて『今のやり方でも一応回ってしまっていること』な気がする。」`;
       }
 
-      function updateMagnetPrompt() {
-        magnetPromptBox.textContent = buildMagnetPrompt();
-      }
+      function updateMagnetPrompt() { magnetPromptBox.textContent = buildMagnetPrompt(); }
 
-      // ===== マグネットの一言レンダリング =====
       function renderMagnets() {
         const wrap = document.getElementById("magnetList");
         wrap.innerHTML = "";
@@ -2301,9 +2727,7 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
               </div>
             `;
             card.querySelector(".magnet-text").textContent = item.text;
-            card.querySelector(".m-copy").addEventListener("click", () => {
-              copyText(item.text, "一言をコピーしました！");
-            });
+            card.querySelector(".m-copy").addEventListener("click", () => copyText(item.text, "一言をコピーしました！"));
             card.querySelector(".m-done").addEventListener("click", () => {
               if (postedSet.has(item.id)) postedSet.delete(item.id);
               else postedSet.add(item.id);
@@ -2316,7 +2740,6 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         });
       }
 
-      // ===== Gemini出力の賢い抽出＆適用 =====
       function extractJsonObject(raw) {
         const text = String(raw || "").trim();
         const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -2342,22 +2765,16 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         return merged;
       }
 
-      // ===== イベント登録 =====
       function switchMainTab(panelId) {
         document.querySelectorAll(".main-tab").forEach((b) => b.classList.toggle("active", b.dataset.panel === panelId));
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === panelId));
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      document.querySelectorAll(".main-tab").forEach((btn) => {
-        btn.addEventListener("click", () => switchMainTab(btn.dataset.panel));
-      });
-
+      document.querySelectorAll(".main-tab").forEach((btn) => btn.addEventListener("click", () => switchMainTab(btn.dataset.panel)));
       document.getElementById("btnGoGemini").addEventListener("click", () => switchMainTab("panelGemini"));
-
       document.getElementById("btnViewSingle").addEventListener("click", () => setViewMode("single"));
       document.getElementById("btnViewGrid").addEventListener("click", () => setViewMode("grid"));
-
       btnPrev.addEventListener("click", () => { if (current > 0) { current--; renderCurrent(); } });
       btnNext.addEventListener("click", () => { if (current < 9) { current++; renderCurrent(); } });
 
@@ -2382,11 +2799,10 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
           await new Promise((r) => setTimeout(r, 420));
         }
         btn.disabled = false;
-        statusNote.textContent = "全10枚のPNG保存が完了しました！Xは3連スレッド、インスタ・Threadsは10枚まとめて投稿できます。";
+        statusNote.textContent = "全10枚のPNG保存が完了しました！X・Instagram・Threads・TikTokフォトへそのまま10枚まとめて投稿できます。";
         showToast("全10枚を保存しました！");
       });
 
-      // iPhone用：長押し保存ギャラリー
       const saveModal = document.getElementById("saveModal");
       const saveGallery = document.getElementById("saveGallery");
 
@@ -2394,8 +2810,7 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         saveGallery.innerHTML = "";
         for (let i = 0; i < 10; i++) {
           const tmp = document.createElement("canvas");
-          tmp.width = W;
-          tmp.height = H;
+          tmp.width = W; tmp.height = H;
           drawSlide(tmp.getContext("2d"), i);
           const item = document.createElement("div");
           item.className = "save-item";
@@ -2425,9 +2840,7 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         });
       });
 
-      document.getElementById("btnCopyPost").addEventListener("click", () => {
-        copyText(postCopyBox.textContent, "投稿文をコピーしました！");
-      });
+      document.getElementById("btnCopyPost").addEventListener("click", () => copyText(postCopyBox.textContent, "投稿文をコピーしました！"));
 
       document.getElementById("btnResetDefault").addEventListener("click", () => {
         book = deepClone(DEFAULT_BOOK);
@@ -2435,23 +2848,17 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         current = 0;
         try { localStorage.removeItem(STORAGE_BOOK_KEY); } catch (e) {}
         refreshBookUI();
-        statusNote.textContent = "元の「運送・物流 構造レポート」に戻しました。";
+        statusNote.textContent = "元の「運送・物流 構造レポート（最新実測値：年148.4万円）」に戻しました。";
         showToast("元のテーマに戻しました");
       });
 
+      gTargetPage.addEventListener("change", syncFromSelectedPage);
       gTheme.addEventListener("input", updateBookPrompt);
-      gTargetPage.addEventListener("change", updateBookPrompt);
       gExtra.addEventListener("input", updateBookPrompt);
       mTheme.addEventListener("input", updateMagnetPrompt);
 
-      document.getElementById("btnCopyBookPrompt").addEventListener("click", () => {
-        copyText(bookPromptBox.textContent, "Gemini用プロンプトをコピーしました！");
-      });
-
-      document.getElementById("btnCopyMagnetPrompt").addEventListener("click", () => {
-        copyText(magnetPromptBox.textContent, "マグネット量産プロンプトをコピーしました！");
-      });
-
+      document.getElementById("btnCopyBookPrompt").addEventListener("click", () => copyText(bookPromptBox.textContent, "Gemini用プロンプトをコピーしました！"));
+      document.getElementById("btnCopyMagnetPrompt").addEventListener("click", () => copyText(magnetPromptBox.textContent, "マグネット量産プロンプトをコピーしました！"));
       document.getElementById("btnLoadSampleJson").addEventListener("click", () => {
         document.getElementById("jsonInput").value = JSON.stringify(book, null, 2);
         showToast("現在のデータを表示しました");
@@ -2479,8 +2886,7 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         }
       });
 
-      // 初期描画
-      updateBookPrompt();
+      populatePageSelect();
       updateMagnetPrompt();
       renderMagnets();
       refreshBookUI();
