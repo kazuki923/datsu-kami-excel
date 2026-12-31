@@ -97,4 +97,98 @@
   }
   document.addEventListener("input", markSimulatorInteraction, { passive: true });
   document.addEventListener("change", markSimulatorInteraction, { passive: true });
+
+  // シミュレーターのステップ到達（②結果・③解決策）＆PR枠表示の自動計測（各ページ1回）
+  function isVisibleElement(el) {
+    if (!el || el.hidden) return false;
+    if (el.classList && el.classList.contains("hidden")) return false;
+    try {
+      const style = window.getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    } catch (_) {
+      return el.offsetParent !== null;
+    }
+  }
+
+  function hasPrLinkInside(el) {
+    if (!el || !el.querySelector) return false;
+    return !!el.querySelector('a[rel*="sponsored"], a.pr-cta-link, a.pr-cta-btn, a.factoring-cta');
+  }
+
+  function setupFunnelTracking() {
+    const fired = { step2: false, step3: false, prSection: false };
+
+    function watchPanelVisibility(el, key, eventName, extraParams, requirePrLink, extraWatchTargets) {
+      if (!el) return;
+      function check() {
+        if (fired[key]) return true;
+        if (!isVisibleElement(el)) return false;
+        if (requirePrLink && !hasPrLinkInside(el)) return false;
+        fired[key] = true;
+        sendEvent(eventName, extraParams);
+        return true;
+      }
+      if (check()) return;
+      if (typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(function () {
+          if (check()) {
+            observer.disconnect();
+          }
+        });
+        observer.observe(el, {
+          attributes: true,
+          attributeFilter: ["class", "style", "hidden"],
+          childList: !!requirePrLink,
+          subtree: !!requirePrLink
+        });
+        if (extraWatchTargets && extraWatchTargets.length) {
+          for (let i = 0; i < extraWatchTargets.length; i++) {
+            if (extraWatchTargets[i]) {
+              observer.observe(extraWatchTargets[i], {
+                attributes: true,
+                attributeFilter: ["class", "style", "hidden"]
+              });
+            }
+          }
+        }
+      }
+    }
+
+    const step2El = document.getElementById("stepPanel2");
+    const step3El = document.getElementById("stepPanel3");
+    const step3PrEl = document.getElementById("step3TabPr");
+
+    watchPanelVisibility(step2El, "step2", "step2_view", { funnel_step: "result" }, false, null);
+    watchPanelVisibility(step3El, "step3", "step3_view", { funnel_step: "solution_share" }, false, null);
+    watchPanelVisibility(step3PrEl, "prSection", "pr_section_view", { view_type: "simulator_step3" }, true, [step3El]);
+
+    // 解説ガイドのPR枠スクロール到達を計測
+    const guidePrEl = document.getElementById("guidePrContainer") || document.getElementById("guide-pr-solutions");
+    if (guidePrEl && !fired.prSection) {
+      if (typeof IntersectionObserver !== "undefined") {
+        const io = new IntersectionObserver(
+          function (entries) {
+            for (let i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting && !fired.prSection && hasPrLinkInside(guidePrEl)) {
+                fired.prSection = true;
+                sendEvent("pr_section_view", { view_type: "guide_scroll" });
+                io.disconnect();
+                break;
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        io.observe(guidePrEl);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupFunnelTracking);
+  } else {
+    setupFunnelTracking();
+  }
 })();
