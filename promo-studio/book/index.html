@@ -536,6 +536,33 @@
       white-space: nowrap;
     }
 
+    .char-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .char-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: #e6f7f2;
+      color: #0b5d4e;
+    }
+
+    .char-badge.over {
+      background: #ffe9e4;
+      color: #b42318;
+    }
+
     .copy-box {
       background: #f5fbfa;
       border: 1px solid var(--line);
@@ -549,6 +576,21 @@
       margin-bottom: 10px;
       max-height: 300px;
       overflow-y: auto;
+    }
+
+    textarea.copy-box {
+      width: 100%;
+      font-family: inherit;
+      border: 1.5px solid var(--line);
+      resize: vertical;
+      min-height: 190px;
+      max-height: none;
+    }
+
+    textarea.copy-box:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: #ffffff;
     }
 
     .hint-box {
@@ -861,7 +903,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール（v2.3）</strong>｜X 10枚一括投稿・SNS別URL目印・エッジ投稿文対応
+    🔒 <strong>運営者専用・非公開ツール（v2.5）</strong>｜X 10枚一括投稿・SNS別URL目印・エッジ投稿文対応
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
@@ -870,7 +912,7 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.3</div>
+    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.5</div>
     <h1>10枚ショート本 ＆ マグネット一言</h1>
     <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、SNS別URL目印＆エッジ強め投稿文・全30ページ実測連動Geminiプロンプトをまとめました。</p>
   </header>
@@ -944,7 +986,11 @@
               <button type="button" class="tone-btn" data-tone="num">📊 数字ストレート</button>
             </div>
 
-            <div id="postCopyBox" class="copy-box"></div>
+            <div class="char-bar">
+              <span id="postCharBadge" class="char-badge">X文字数：0 / 140（OK）</span>
+              <span>そのまま書き換えOK</span>
+            </div>
+            <textarea id="postCopyBox" class="copy-box" rows="7" aria-label="SNS投稿文（そのまま編集できます）"></textarea>
 
             <div class="btn-row">
               <button type="button" id="btnCopyPost" class="btn btn-teal">📋 この投稿文をコピー</button>
@@ -2538,15 +2584,16 @@
         const threadsUrl = buildTrackedUrl(book.toolUrl, "threads");
         const custom = (book.social && typeof book.social === "object") ? book.social : null;
 
-        const hookEdge = (ch1Head && ch1Head.length <= 36)
-          ? ch1Head.replace(/[？?]$/, "") + "——本当の原因は別にある。"
-          : "「うちはIT化が遅れてるだけ」じゃない。";
-        const subHookEdge = ch2Head || titleOneLine;
+        const shortCh1 = (ch1Head || "「IT化が遅れている」で片付けていいのか").replace(/[？?]$/, "");
+        const hookEdge = shortCh1.length <= 24 ? `${shortCh1}——原因は別にある。` : "「うちはIT化が遅れてるだけ」じゃない。";
+        const shortLoop = loopText.length <= 26 ? loopText : "1社だけデジタル化しても紙に戻る構造。";
+        const shortTitle = titleOneLine.length <= 36 ? titleOneLine : titleOneLine.slice(0, 35) + "…";
+        const shortThree = threeYear.length <= 22 ? threeYear : "";
 
         const xMainByTone = {
-          edge: (custom && custom.xEdge) ? custom.xEdge : `${hookEdge}\n\n${subHookEdge}\n\n・タダに見える手作業＝${amt}相当\n・${loopText}\n・${ch6Head}\n\n誰も悪くないのに損し続ける構造、10枚で丸裸にしました👉\n（登録不要・30秒の無料診断はリプ欄👇）`,
-          real: (custom && custom.xReal) ? custom.xReal : `${titleOneLine}\n\n外からは「古い」の一言で片付けられがちだけど、現場が紙を止められないのには切実な理由がある。\n\nでも静かに積み上がると、モデル試算で「${amt}相当」。\n現場を責めずに詰まりをほどく10枚、保存して読んでください👉\n\n（自社の目安を30秒で出せる無料ツールはリプ欄👇）`,
-          num: (custom && custom.xNum) ? custom.xNum : `【数字で見る現実】\nタダに見える手作業、モデル試算では「${amt}相当」。${threeYear ? `\n${threeYear}。` : ""}\n\n通帳から直接引き落とされないから誰も止めないだけで、実質“見えない固定費”。\n\nなぜ消えないのか・どこから手をつけるべきか、10枚に整理しました👉\n（30秒で自社試算できる無料ツールはリプ欄👇）`
+          edge: (custom && custom.xEdge) ? custom.xEdge : `${hookEdge}\n\n・タダに見える手作業＝${amt}相当\n・${shortLoop}\n・帳簿に出ないから誰も止められない\n\n10枚で構造を整理しました👉\n30秒無料診断はリプ欄👇`,
+          real: (custom && custom.xReal) ? custom.xReal : `${shortTitle}\n\n「古い」の一言で片付けられがちだけど、止めたら今日が回らないから変えられないだけ。\n\nでもモデル試算では「${amt}相当」。\n現場を責めずに詰まりをほどく10枚👉\n無料診断はリプ欄👇`,
+          num: (custom && custom.xNum) ? custom.xNum : `タダに見える手作業、モデル試算では「${amt}相当」${shortThree ? `（${shortThree}）` : ""}。\n\n通帳から直接引かれないから放置される、実質“見えない固定費”。\n\nなぜ消えないのか10枚で整理しました👉\n30秒無料診断はリプ欄👇`
         };
 
         const replyLead = (custom && custom.xReplyLead)
@@ -2573,13 +2620,47 @@
         };
       }
 
+      const postCharBadge = document.getElementById("postCharBadge");
+
+      function calcXWeight(text) {
+        const normalized = String(text || "").replace(/https?:\/\/\S+/g, "X".repeat(23));
+        let w = 0;
+        for (const ch of normalized) {
+          w += ch.codePointAt(0) <= 0x7f ? 1 : 2;
+        }
+        return w;
+      }
+
+      function updatePostCounter() {
+        if (!postCharBadge) return;
+        const text = postCopyBox.value || "";
+        if (activePostTab === "xMain" || activePostTab === "xReply") {
+          const w = calcXWeight(text);
+          const chars = (w / 2).toFixed(w % 2 ? 1 : 0);
+          if (w > 280) {
+            const over = Math.ceil((w - 280) / 2);
+            postCharBadge.classList.add("over");
+            postCharBadge.textContent = `⚠️ X上限オーバー：${chars} / 140（あと${over}文字削る）`;
+          } else {
+            postCharBadge.classList.remove("over");
+            postCharBadge.textContent = `X文字数：${chars} / 140（OK）`;
+          }
+        } else {
+          postCharBadge.classList.remove("over");
+          postCharBadge.textContent = `文字数：${text.length}文字`;
+        }
+      }
+
       function updatePostCopyBox() {
         const texts = buildPostTexts();
-        postCopyBox.textContent = texts[activePostTab] || texts.xMain;
+        postCopyBox.value = texts[activePostTab] || texts.xMain;
+        updatePostCounter();
         if (toneRow) {
           toneRow.style.display = activePostTab === "xReply" ? "none" : "grid";
         }
       }
+
+      postCopyBox.addEventListener("input", updatePostCounter);
 
       function renderDots() {
         dotsEl.innerHTML = "";
@@ -2859,10 +2940,10 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
     "ctaText": "「モヤほどく」で検索 ／ プロフィール欄のリンクから開けます"
   },
   "social": {
-    "xEdge": "1行目で指が止まるエッジの効いたX本投稿（URLなし・『〜をまとめました』等のモワッとした言い回し禁止・箇条書き3点＋最後にリプ欄誘導👇）",
-    "xReal": "現場の本音に寄り添い保存したくなるX本投稿（URLなし・最後にリプ欄誘導👇）",
-    "xNum": "数字の衝撃から入る経営者・経理向けX本投稿（URLなし・最新実測値使用・最後にリプ欄誘導👇）",
-    "xReplyLead": "リプ欄URLの直前に置く短い1行案内（例：▼ 登録不要・30秒で自社の目安を試算（無料・保存なし））"
+    "xEdge": "【必ず全角115文字以内（X上限140文字厳守）】1行目で指が止まるエッジの効いたX本投稿（URLなし・モワッとした説明禁止・短く3〜4行＋最後にリプ欄👇）",
+    "xReal": "【必ず全角115文字以内（X上限140文字厳守）】現場の本音に寄り添うX本投稿（URLなし・最後にリプ欄👇）",
+    "xNum": "【必ず全角115文字以内（X上限140文字厳守）】数字の衝撃から入る経営者向けX本投稿（URLなし・最新実測値使用・最後にリプ欄👇）",
+    "xReplyLead": "リプ欄URL直前の短い1行（30文字以内・例：▼ 登録不要・30秒で自社試算（無料））"
   }
 }
 \`\`\``;
@@ -3066,7 +3147,7 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         btnCopyUtmUrl.addEventListener("click", () => copyText(utmUrlCode.textContent, "目印つきURLをコピーしました！"));
       }
 
-      document.getElementById("btnCopyPost").addEventListener("click", () => copyText(postCopyBox.textContent, "投稿文をコピーしました！"));
+      document.getElementById("btnCopyPost").addEventListener("click", () => copyText(postCopyBox.value, "投稿文をコピーしました！"));
 
       document.getElementById("btnResetDefault").addEventListener("click", () => {
         book = deepClone(DEFAULT_BOOK);
