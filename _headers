@@ -1,0 +1,4 @@
+/promo-studio/*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+  Pragma: no-cache
+  X-Robots-Tag: noindex, nofollow, noarchive

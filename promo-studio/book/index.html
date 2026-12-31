@@ -402,7 +402,7 @@
 
     .sub-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -425,6 +425,115 @@
       border-color: var(--teal);
       background: #e7f7f5;
       color: var(--teal-deep);
+    }
+
+    .tone-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tone-btn {
+      border: 1.5px solid #f0cdb7;
+      background: #fffaf6;
+      color: #7c3f1c;
+      border-radius: 999px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .tone-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .utm-panel {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #eef9f8;
+      border: 1px solid #bde5e0;
+    }
+
+    .utm-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+
+    .utm-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .utm-pill {
+      border: 1.5px solid #b5ded9;
+      background: #ffffff;
+      color: var(--teal-deep);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .utm-pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .utm-url-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .utm-url-code {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid #c5e3df;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--teal-deep);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .utm-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: var(--teal);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .copy-box {
@@ -743,7 +852,8 @@
       .card { padding: 14px 12px; }
       .main-tabs { gap: 6px; }
       .main-tab { padding: 9px 4px; font-size: 11.5px; }
-      .sub-tabs { grid-template-columns: minmax(0, 1fr); }
+      .sub-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .utm-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-grid { grid-template-columns: minmax(0, 1fr); }
       .studio-nav a { font-size: 12px; padding: 6px 11px; }
     }
@@ -751,7 +861,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール</strong>（検索非表示・既存公開ページへの影響なし・最新シミュレーター実測値同期済み）
+    🔒 <strong>運営者専用・非公開ツール（v2.3）</strong>｜X 10枚一括投稿・SNS別URL目印・エッジ投稿文対応
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
@@ -760,9 +870,9 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-badge">モヤほどく 公式プロモーション用</div>
+    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.3</div>
     <h1>10枚ショート本 ＆ マグネット一言</h1>
-    <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、全30ページの最新実測値に自動連動したGeminiプロンプト・マグネット一言13本をまとめました。</p>
+    <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、SNS別URL目印＆エッジ強め投稿文・全30ページ実測連動Geminiプロンプトをまとめました。</p>
   </header>
 
   <main class="container">
@@ -807,24 +917,31 @@
           </div>
 
           <div id="statusNote" class="status-note">
-            1080×1350px（4:5縦長）の高画質PNG。X・Instagram・Threads・TikTokフォトすべてに10枚まとめてそのまま投稿できます。
+            1080×1350px（4:5縦長）の高画質PNG。X（無料会員も10枚一括OK）・Instagram・Threads・TikTokフォトすべてに10枚まとめてそのまま投稿できます。
           </div>
         </div>
 
         <div>
           <div class="card">
-            <h2 class="section-title"><span class="step-num">1</span>SNS投稿文をコピー（自動生成）</h2>
+            <h2 class="section-title"><span class="step-num">1</span>SNS投稿文をコピー（自動生成・URL目印つき）</h2>
 
             <div class="hint-box">
-              <strong>💡 Xでクリック率を高める鉄板ワザ（実績あり）</strong><br />
-              ・<strong>X（無料会員も10枚一括投稿OK）</strong>：本投稿は<strong>10枚画像＋URLなし</strong>で出し、すぐ下の<strong>返信（リプ欄）にURL</strong>を貼ると表示が落ちにくくなります。<br />
-              ・<strong>Instagram / Threads / TikTokフォト</strong>：10枚まとめて1投稿でそのまま使えます。
+              <strong>💡 X 10枚一括投稿＆計測のコツ</strong><br />
+              ・<strong>X（無料会員も10枚一括OK）</strong>：本投稿は<strong>10枚画像＋URLなし</strong>で出し、すぐ下の<strong>リプ欄に「X用URL目印つき」</strong>を貼ると表示が落ちにくく効果も測れます。<br />
+              ・<strong>Threads / インスタ / TikTok</strong>：10枚まとめて1投稿OK。どのSNSから来たかGA4で自動判別できます。
             </div>
 
             <div class="sub-tabs" role="tablist">
               <button type="button" class="sub-tab active" data-post="xMain">X 本投稿<br>（10枚・URLなし）</button>
-              <button type="button" class="sub-tab" data-post="xReply">X リプ欄<br>（URL案内用）</button>
-              <button type="button" class="sub-tab" data-post="ig">インスタ・Threads<br>（10枚まとめ）</button>
+              <button type="button" class="sub-tab" data-post="xReply">X リプ欄<br>（X用URL目印）</button>
+              <button type="button" class="sub-tab" data-post="threads">Threads用<br>（10枚＋URL目印）</button>
+              <button type="button" class="sub-tab" data-post="ig">インスタ・TikTok<br>（10枚まとめ）</button>
+            </div>
+
+            <div id="toneRow" class="tone-row" aria-label="投稿文のキレ味切替">
+              <button type="button" class="tone-btn active" data-tone="edge">🔥 エッジ強め</button>
+              <button type="button" class="tone-btn" data-tone="real">💬 現場の本音</button>
+              <button type="button" class="tone-btn" data-tone="num">📊 数字ストレート</button>
             </div>
 
             <div id="postCopyBox" class="copy-box"></div>
@@ -832,6 +949,24 @@
             <div class="btn-row">
               <button type="button" id="btnCopyPost" class="btn btn-teal">📋 この投稿文をコピー</button>
               <button type="button" id="btnGoGemini" class="btn btn-outline">🤖 別ページの10枚を作る →</button>
+            </div>
+
+            <!-- SNS別URL目印（プロフィール・リンクまとめ用ワンタップコピー） -->
+            <div class="utm-panel">
+              <div class="utm-panel-head">
+                <span>🔗 SNS別URL目印（GA4計測用リンク）</span>
+                <span style="font-size:11px;font-weight:700;color:var(--muted);">プロフ・リプ欄にそのまま貼れます</span>
+              </div>
+              <div class="utm-pills" role="tablist">
+                <button type="button" class="utm-pill active" data-utm="x">Xリプ用</button>
+                <button type="button" class="utm-pill" data-utm="threads">Threads用</button>
+                <button type="button" class="utm-pill" data-utm="instagram">インスタ用</button>
+                <button type="button" class="utm-pill" data-utm="tiktok">TikTok用</button>
+              </div>
+              <div class="utm-url-row">
+                <div id="utmUrlCode" class="utm-url-code"></div>
+                <button type="button" id="btnCopyUtmUrl" class="utm-copy-btn">URLコピー</button>
+              </div>
             </div>
           </div>
 
@@ -1684,6 +1819,8 @@
       let current = 0;
       let savedFlags = new Set();
       let activePostTab = "xMain";
+      let activePostTone = "edge";
+      let activeUtmSource = "x";
       let postedSet = loadPostedSet();
 
       const mainCanvas = document.getElementById("mainCanvas");
@@ -1697,6 +1834,8 @@
       const statusNote = document.getElementById("statusNote");
       const activeBookLabel = document.getElementById("activeBookLabel");
       const postCopyBox = document.getElementById("postCopyBox");
+      const toneRow = document.getElementById("toneRow");
+      const utmUrlCode = document.getElementById("utmUrlCode");
       const bookToolLink = document.getElementById("bookToolLink");
       const toast = document.getElementById("toast");
 
@@ -2367,23 +2506,79 @@
         }
       }
 
-      // ===== SNS投稿文の自動生成（X 10枚一括投稿＋リプ欄URL対応） =====
+      // ===== SNS別URL目印（UTM）自動付与 =====
+      function buildTrackedUrl(baseUrl, source) {
+        const cleanBase = (baseUrl || "https://moyahodoku.com/").split("?")[0].split("#")[0];
+        const slug = (book.id || "shortbook").replace(/[^a-zA-Z0-9_-]/g, "") || "shortbook";
+        const campaign = slug.startsWith("book_") ? slug : `book_${slug}`;
+        const params = new URLSearchParams({
+          utm_source: source,
+          utm_medium: "social",
+          utm_campaign: campaign
+        });
+        return `${cleanBase}?${params.toString()}`;
+      }
+
+      function updateUtmPanel() {
+        if (!utmUrlCode) return;
+        utmUrlCode.textContent = buildTrackedUrl(book.toolUrl, activeUtmSource);
+      }
+
+      // ===== SNS投稿文の自動生成（X 10枚一括・エッジ3トーン・SNS別URL目印対応） =====
       function buildPostTexts() {
-        const titleOneLine = (book.cover.title || "").replace(/\n/g, "");
-        const subOneLine = (book.cover.subtitle || "").replace(/\n/g, "");
-        const amt = `${book.ch4.prefix || "年間 約"}${book.ch4.number || ""}${book.ch4.unit || "万円"}`;
-        const url = book.toolUrl || "https://moyahodoku.com/";
+        const titleOneLine = (book.cover.title || "").replace(/\n/g, "").trim();
+        const ch1Head = (book.ch1 && book.ch1.headline ? book.ch1.headline : "").replace(/\n/g, "").trim();
+        const ch2Head = (book.ch2 && book.ch2.headline ? book.ch2.headline : "").replace(/\n/g, "").trim();
+        const loopText = (book.ch2 && book.ch2.loopText ? book.ch2.loopText : "紙や手作業が残る限り、再入力は終わらない").trim();
+        const amt = `${book.ch4.prefix || "年間 約"}${book.ch4.number || ""}${book.ch4.unit || "万円"}`.replace(/\s+/g, " ").trim();
+        const threeYear = (book.ch4 && book.ch4.threeYearText ? book.ch4.threeYearText : "").trim();
+        const ch6Head = (book.ch6 && book.ch6.headline ? book.ch6.headline : "高額ソフトほど現場で紙に戻る罠").replace(/\n/g, "").trim();
+
+        const xUrl = buildTrackedUrl(book.toolUrl, "x");
+        const threadsUrl = buildTrackedUrl(book.toolUrl, "threads");
+        const custom = (book.social && typeof book.social === "object") ? book.social : null;
+
+        const hookEdge = (ch1Head && ch1Head.length <= 36)
+          ? ch1Head.replace(/[？?]$/, "") + "——本当の原因は別にある。"
+          : "「うちはIT化が遅れてるだけ」じゃない。";
+        const subHookEdge = ch2Head || titleOneLine;
+
+        const xMainByTone = {
+          edge: (custom && custom.xEdge) ? custom.xEdge : `${hookEdge}\n\n${subHookEdge}\n\n・タダに見える手作業＝${amt}相当\n・${loopText}\n・${ch6Head}\n\n誰も悪くないのに損し続ける構造、10枚で丸裸にしました👉\n（登録不要・30秒の無料診断はリプ欄👇）`,
+          real: (custom && custom.xReal) ? custom.xReal : `${titleOneLine}\n\n外からは「古い」の一言で片付けられがちだけど、現場が紙を止められないのには切実な理由がある。\n\nでも静かに積み上がると、モデル試算で「${amt}相当」。\n現場を責めずに詰まりをほどく10枚、保存して読んでください👉\n\n（自社の目安を30秒で出せる無料ツールはリプ欄👇）`,
+          num: (custom && custom.xNum) ? custom.xNum : `【数字で見る現実】\nタダに見える手作業、モデル試算では「${amt}相当」。${threeYear ? `\n${threeYear}。` : ""}\n\n通帳から直接引き落とされないから誰も止めないだけで、実質“見えない固定費”。\n\nなぜ消えないのか・どこから手をつけるべきか、10枚に整理しました👉\n（30秒で自社試算できる無料ツールはリプ欄👇）`
+        };
+
+        const replyLead = (custom && custom.xReplyLead)
+          ? custom.xReplyLead
+          : "▼ 登録不要・30秒で自社の目安を試算（無料・保存なし）";
+
+        const threadsByTone = {
+          edge: `${hookEdge}\n\n${titleOneLine}\n\n・タダに見える手作業＝${amt}相当\n・${loopText}\n・帳簿に出ないから、誰も止められない\n\n10枚で構造を整理しました👉\n自社の数字を30秒で確かめたい方はこちら（登録不要・無料）👇\n${threadsUrl}`,
+          real: `${titleOneLine}\n\n「現場のITリテラシーが低いから」じゃない。\n止めたら今日が回らないから、変えられないだけ。\n\nでもモデル試算では「${amt}相当」の見えない負担。\n10枚でスッと読めるように整理しました📌\n\n30秒で自社の目安を確認（無料・登録不要）👇\n${threadsUrl}`,
+          num: `タダに見える手作業＝モデル試算で「${amt}相当」${threeYear ? `（${threeYear}）` : ""}。\n\n請求書が届かないだけで、実質“見えない固定費”です。\nなぜ減らないのか10枚にまとめました👉\n\n自社の条件で30秒試算（無料・登録不要）👇\n${threadsUrl}`
+        };
+
+        const igByTone = {
+          edge: `${hookEdge}\n\n「${titleOneLine}」\n\n・タダに見える手作業＝${amt}相当\n・${loopText}\n・${ch6Head}\n\n誰も悪くないのに損し続ける構造を、10枚で丸裸にしました。\nあとで社内で見返したい方は【保存】してお使いください📌\n\n10枚目の無料診断ツールはプロフィールのリンク（moyahodoku.com）から登録不要・30秒で試せます。\n\n#業務改善 #中小企業 #現場改善 #脱エクセル #モヤほどく`,
+          real: `${titleOneLine}\n\n「古いやり方を続けている」と外から言われがちだけど、現場が紙を手放せないのには理由がある。\n\nでも静かに積み上がると、モデル試算で「${amt}相当」。\n現場と経営のすれ違いをほどく10枚にまとめました📌\n\n自社の目安を30秒で出せる無料ツールはプロフィールのリンクから（登録不要）。\n\n#業務改善 #中小企業 #現場改善 #脱エクセル #モヤほどく`,
+          num: `【数字で見る現実】\nタダに見える手作業、モデル試算では「${amt}相当」。${threeYear ? `\n${threeYear}。` : ""}\n\nなぜ減らないのか・高額ツールが失敗する理由・まずやるべき一歩を10枚に整理しました📌\n\n自分の会社の数字は、プロフィールのリンク（moyahodoku.com）から30秒で無料試算できます。\n\n#業務改善 #中小企業 #コスト削減 #脱エクセル #モヤほどく`
+        };
 
         return {
-          xMain: `${titleOneLine}\n\n${subOneLine}を、10枚のスライド（ショート本）にまとめました。\n\nモデル試算では「${amt}相当」の規模になることも。スワイプで読めます👉\n\n登録不要・30秒で自社の目安を試算できる無料ツール（付録）はリプ欄👇`,
-          xReply: `こちらから無料で試算・確認できます（登録不要・30秒）\n${url}`,
-          ig: `${titleOneLine}\n\n「IT化が遅れている」で片付けられがちな現場の裏には、ちゃんと構造的な理由があります。\n\n10枚でサクッと読める構造レポートにまとめました。あとで見返したい方は【保存】してお使いください📌\n\n最後の10枚目（付録）にある無料ツールは、プロフィールのリンク（moyahodoku.com）から登録不要で試せます。\n\n#業務改善 #中小企業 #現場改善 #脱エクセル #モヤほどく`
+          xMain: xMainByTone[activePostTone] || xMainByTone.edge,
+          xReply: `${replyLead}\n${xUrl}`,
+          threads: threadsByTone[activePostTone] || threadsByTone.edge,
+          ig: igByTone[activePostTone] || igByTone.edge
         };
       }
 
       function updatePostCopyBox() {
         const texts = buildPostTexts();
         postCopyBox.textContent = texts[activePostTab] || texts.xMain;
+        if (toneRow) {
+          toneRow.style.display = activePostTab === "xReply" ? "none" : "grid";
+        }
       }
 
       function renderDots() {
@@ -2431,6 +2626,7 @@
         renderCurrent();
         renderThumbGrid();
         updatePostCopyBox();
+        updateUtmPanel();
       }
 
       function setViewMode(mode) {
@@ -2661,6 +2857,12 @@ ${extra ? `\n【追加条件・メモ】\n${extra}\n` : ""}
       { "title": "公的統計ベース（令和8年度料率対応）", "sub": "社内で話すための客観的な材料に" }
     ],
     "ctaText": "「モヤほどく」で検索 ／ プロフィール欄のリンクから開けます"
+  },
+  "social": {
+    "xEdge": "1行目で指が止まるエッジの効いたX本投稿（URLなし・『〜をまとめました』等のモワッとした言い回し禁止・箇条書き3点＋最後にリプ欄誘導👇）",
+    "xReal": "現場の本音に寄り添い保存したくなるX本投稿（URLなし・最後にリプ欄誘導👇）",
+    "xNum": "数字の衝撃から入る経営者・経理向けX本投稿（URLなし・最新実測値使用・最後にリプ欄誘導👇）",
+    "xReplyLead": "リプ欄URLの直前に置く短い1行案内（例：▼ 登録不要・30秒で自社の目安を試算（無料・保存なし））"
   }
 }
 \`\`\``;
@@ -2762,6 +2964,9 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
             merged[sec] = { ...merged[sec], ...input[sec] };
           }
         });
+        if (input.social && typeof input.social === "object") {
+          merged.social = { ...input.social };
+        }
         return merged;
       }
 
@@ -2839,6 +3044,27 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
           updatePostCopyBox();
         });
       });
+
+      document.querySelectorAll(".tone-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePostTone = btn.dataset.tone || "edge";
+          document.querySelectorAll(".tone-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          updatePostCopyBox();
+        });
+      });
+
+      document.querySelectorAll(".utm-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeUtmSource = btn.dataset.utm || "x";
+          document.querySelectorAll(".utm-pill").forEach((b) => b.classList.toggle("active", b === btn));
+          updateUtmPanel();
+        });
+      });
+
+      const btnCopyUtmUrl = document.getElementById("btnCopyUtmUrl");
+      if (btnCopyUtmUrl) {
+        btnCopyUtmUrl.addEventListener("click", () => copyText(utmUrlCode.textContent, "目印つきURLをコピーしました！"));
+      }
 
       document.getElementById("btnCopyPost").addEventListener("click", () => copyText(postCopyBox.textContent, "投稿文をコピーしました！"));
 
