@@ -480,24 +480,23 @@
             <div class="mt-3 p-3.5 bg-[#f4fbfa] rounded-2xl border border-[#d3e9e6] space-y-3 text-left">
               <div class="flex justify-between items-center">
                 <label for="wageRange" class="font-extrabold text-[#2f4257]">時給目安（税抜・額面ベース）</label>
-                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#0a7f89]">2,300円</span>
+                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#0a7f89]">2,527円</span>
               </div>
               <div class="flex items-center gap-2.5">
                 <button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
                   class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">−</button>
-                <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2300" class="thumb-slider" />
+                <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2527" class="thumb-slider" />
                 <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
                   class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2527;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均・賞与込目安 2,527円</button>
               </div>
-              <p class="text-[10px] text-[#586b7e] leading-snug">※全産業の公的統計参考：一般労働者の所定内時給2,027円（賃金構造3年平均・月額329.8千円）、パート時給1,482円（毎勤2026年10月速報）、全国平均2,892円、月平均残業10.0時間。</p>
+              <p class="text-[10px] text-[#586b7e] leading-snug">※全産業の公的統計参考：一般労働者の所定内時給2,027円（賃金構造3年平均・月額329.8千円）、パート時給1,482円（毎勤2026年10月速報）、全国平均・賞与込目安2,527円、月平均残業10.0時間（令6毎勤）。</p>
               <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
                 <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#0a7f89] rounded cursor-pointer" />
-                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋15.34%目安）を加算して実質人件費で計算する</span>
+                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋16.537%目安）を加算して実質人件費で計算する</span>
               </label>
             </div>
           </details>
@@ -785,7 +784,7 @@
 
       <!-- 印刷時専用フッター根拠表示 -->
       <div class="print-only mt-4 pt-2 border-t border-[#c8e0dd] text-[8.5pt] text-[#4a5a6b] leading-snug">
-      <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
+      <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」、国税庁「民間給与実態統計調査」の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+16.537%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
     </div>
 
       <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
@@ -971,9 +970,9 @@
           </svg>
         </summary>
         <div class="mt-3 pt-2.5 border-t border-[#d3e9e6] text-[11px] text-[#4a5a6b] space-y-2 leading-relaxed">
-          <p>・初期値（時給2,300円・法定福利費+15.34%・月20日稼働・削減目安15〜30%）は中小企業共通モデル値です（公的統計に「業種別の法定福利費込み時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。</p>
-          <p>・全産業の公的統計参考値：一般労働者の所定内時給2,027円（厚労省「賃金構造基本統計調査」3年平均・月額329.8千円）、全産業パート時給1,482円（毎勤統計2026年10月速報）、全国平均賞与込1,770h換算2,892円、全産業月平均残業10.0時間（令6毎勤）。企業規模や雇用形態（国税庁：正社員559万円 vs 正社員以外210万円）に合わせて時給を調整してください。</p>
-          <p>・算出額は人件費相当の時間価値であり現金支出が直接減るものではなく、誤読確認・例外処理工数やデータ移行・整備（全工数の30〜40%を占める場合あり）・並行運用負荷も未控除のため、保守的（生産性換算率50%）と併せてご判断ください。</p>
+          <p>・初期値（時給2,527円・法定福利費+16.537%・月20日稼働・削減目安15〜30%）は全国平均・賞与込目安を用いたモデル値です（公的統計に「業種別の法定福利費込み時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。</p>
+          <p>・全産業の公的統計参考値：一般労働者の所定内時給2,027円（厚労省「賃金構造基本統計調査」3年平均・月額329.8千円）、全産業パート時給1,482円（毎勤統計2026年10月速報）、全国平均・賞与込目安2,527円、全産業月平均残業10.0時間（令6毎勤）。企業規模や雇用形態（国税庁：正社員559万円 vs 正社員以外210万円）に合わせて時給を調整してください。</p>
+          <p>・算出額は人件費相当の時間価値であり現金支出が直接減るものではなく、誤読確認・例外処理工数や導入初期のデータ移行・整備・並行運用負荷も未控除のため、保守的（生産性換算率50%）と併せてご判断ください。</p>
         </div>
       </details>
 
@@ -1025,7 +1024,7 @@
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
       <div class="text-[10px] text-[#586b7e] bg-[#f4fbfa] p-2 rounded border border-[#d3e9e6] leading-snug mb-3">
-        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
+        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+16.537%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
         ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
       </div>
       <div class="grid grid-cols-2 gap-2">
@@ -1042,8 +1041,8 @@
   <script>
     (function () {
       const PUBLIC_STATS = {
-        HOURLY_WAGE_BASE: 2300,
-        SOCIAL_INSURANCE_RATE: 1.1534,
+        HOURLY_WAGE_BASE: 2527,
+        SOCIAL_INSURANCE_RATE: 1.16537,
         WORKING_DAYS_PER_MONTH: 20,
         REDUCTION_PAPER_EXCEL: 0.3,
         REDUCTION_PARTIAL_APP: 0.15

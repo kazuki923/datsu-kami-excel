@@ -480,12 +480,12 @@
             <div class="mt-3 p-3.5 bg-[#f4fbfa] rounded-2xl border border-[#d3e9e6] space-y-3 text-left">
               <div class="flex justify-between items-center">
                 <label for="wageRange" class="font-extrabold text-[#2f4257]">時給目安（税抜・額面ベース）</label>
-                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#0a7f89]">2,300円</span>
+                <span id="wageVal" class="num-tabular whitespace-nowrap text-base font-black text-[#0a7f89]">2,527円</span>
               </div>
               <div class="flex items-center gap-2.5">
                 <button type="button" data-step-target="wageRange" data-step-delta="-50" aria-label="時給を減らす"
                   class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">−</button>
-                <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2300" class="thumb-slider" />
+                <input type="range" id="wageRange" min="1500" max="5000" step="1" value="2527" class="thumb-slider" />
                 <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
                   class="step-btn w-11 h-11 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
               </div>
@@ -495,13 +495,12 @@
                 <button type="button" data-step-target="wageRange" data-step-delta="50" aria-label="時給を増やす"
               class="step-btn w-10 h-10 shrink-0 rounded-xl bg-[#ffffff] border border-[#c8e0dd] text-lg font-black text-[#2f4257] flex items-center justify-center cursor-pointer">＋</button>
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2527;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均・賞与込目安 2,527円</button>
               </div>
-              <p class="text-[10px] text-[#586b7e] leading-snug">※運輸業参考：平均年収482.5万円（賞与60万円）、ドライバー大型485万円・中小型438万円、月残業19.8時間、1運行拘束11時間46分。</p>
+              <p class="text-[10px] text-[#586b7e] leading-snug">※運輸業参考：所定内304.7千円（令6賃金）、平均年収482.5万円（賞与60万円・令7民間給与）、月残業20.6時間（令7毎勤確報）。</p>
               <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
                 <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#0a7f89] rounded cursor-pointer" />
-                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（会社負担の社会保険料等：＋15.34%目安）を加算する</span>
+                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（会社負担の社会保険料等：＋16.537%目安）を加算する</span>
               </label>
             </div>
           </details>
@@ -992,25 +991,24 @@
             <strong>【算出ロジック（計算式）】</strong><br>
             ・月間事務時間 ＝（配車・点呼・請求担当人数 × 1日の事務時間 × 20営業日）＋ 月末処理時間<br>
             ・年間削減可能時間 ＝（月間事務時間 × 12ヶ月）× 削減目安率（紙・Excel中心：30%、一部アプリ併用：15%）<br>
-            ・実質時給 ＝ 額面時給 × 1.1534（法定福利費加算ONの場合）<br>
+            ・実質時給 ＝ 額面時給 × 1.16537（法定福利費加算ONの場合）<br>
             ・年間削減目安額 ＝ 年間削減可能時間 × 実質時給（3年間累積額 ＝ 年間額 × 3）
           </p>
           <p>
             <strong>【時給・稼働日数の試算根拠と公的統計参考値（運輸業・郵便業）】</strong><br>
-            初期値の時給目安（2,300円）は中小企業共通基準によるモデル値です（公的統計に「法定福利費込みの業種別時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。<br>
-            ・参考統計（運輸業，郵便業）：所定内給与月額 304.7千円（令6賃金構造）／平均年収 482.5万円・賞与60万円（令7民間給与）・約506万円（令7賃金構造）／ドライバー年収 大型485万円・中小型438万円／月平均残業 19.8時間（令6毎勤、賃金統計ベース超過労働 月23時間）／年間総労働時間 2,130時間（大型2,544h・中小型2,508h）／1運行平均拘束時間 11時間46分（令6トラック実態調査）。
+            初期値の時給目安（2,527円）は全国平均・賞与込目安（厚労省「賃金構造基本統計調査」3年平均＋毎勤2026年10月速報より算出）を採用しています（公的統計に「法定福利費込みの業種別時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。<br>
+            ・参考統計（運輸業，郵便業）：所定内給与月額 304.7千円（令6賃金構造）／平均年収 482.5万円・賞与60万円（令7民間給与）／月平均残業 20.6時間（令7毎勤確報）。
           </p>
           <p>
             <strong>【2024年問題・業界特殊要因および過剰見積もり防止の注記】</strong><br>
-            2024年4月より自動車運転業務に年960時間の時間外労働上限規制が適用されており、2022〜2023年時点の過去統計は規制後の実態と乖離する場合があります。運輸業は運転時間に加えて「荷待ち時間」「荷役時間」「拘束時間（改善基準告示）」という特有の制約があるため、単純な残業削減×時給モデルだけでは測れない点にご留意ください。また月給制・固定残業代制では算出額が直ちに現金支出減となるものではなく、誤読確認・例外処理工数やデータ整備（全工数の30〜40%を占める場合あり）・並行運用負荷を見込んだ保守的（生産性換算率50%）を含む3シナリオでご判断ください。
+            2024年4月より自動車運転業務に特別条項年960時間（休日除く）の時間外労働上限規制が適用されています（月45h超年6回・単月100h未満の適用なし／別途「拘束時間」規制あり）。運輸業は運転時間に加えて「荷待ち時間」「荷役時間」「拘束時間（改善基準告示）」という特有の制約があるため、単純な残業削減×時給モデルだけでは測れない点にご留意ください。また月給制・固定残業代制では算出額が直ちに現金支出減となるものではなく、誤読確認・例外処理工数やデータ整備・並行運用負荷を見込んだ保守的（生産性換算率50%）を含む3シナリオでご判断ください。
           </p>
           <p>
             <strong>【参考文献・一次資料出典一覧】</strong><br>
             ・国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）<br>
             ・厚生労働省「令和6年・令和7年賃金構造基本統計調査」（3年平均含む）<br>
-            ・厚生労働省「毎月勤労統計調査 令和6年分結果確報／2022年データ」<br>
-            ・国土交通省「国土交通白書」「トラック輸送状況の実態調査（令和6年度）」<br>
-            ・全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率（+15.34%）」
+            ・厚生労働省「毎月勤労統計調査 令和6年分・令和7年分結果確報／2026年10月分速報」<br>
+            ・全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率（+16.537%）」
           </p>
         </div>
       </details>
@@ -1063,7 +1061,7 @@
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
       <div class="text-[10px] text-[#586b7e] bg-[#f4fbfa] p-2 rounded border border-[#d3e9e6] leading-snug mb-3">
-        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
+        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+16.537%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
         ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
       </div>
       <div class="grid grid-cols-2 gap-2">
@@ -1080,8 +1078,8 @@
   <script>
     (function () {
       const PUBLIC_STATS = {
-        HOURLY_WAGE_BASE: 2300,
-        SOCIAL_INSURANCE_RATE: 1.1534,
+        HOURLY_WAGE_BASE: 2527,
+        SOCIAL_INSURANCE_RATE: 1.16537,
         WORKING_DAYS_PER_MONTH: 20,
         REDUCTION_PAPER_EXCEL: 0.30,
         REDUCTION_PARTIAL_APP: 0.15

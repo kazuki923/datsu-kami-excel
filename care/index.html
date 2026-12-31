@@ -492,12 +492,12 @@
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=1482;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">パート目安 1,482円</button>
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2050;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">介護目安 2,050円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2527;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均・賞与込目安 2,527円</button>
               </div>
-              <p class="text-[10px] text-[#586b7e] leading-snug">※公的統計参考（医療・介護・福祉）：平均年収424.0万円（民間給与）／介護職員約388万円・看護師約525万円（賃金構造）、パート時給1,482円（全産業毎勤2026年10月速報）、月残業6.0時間。</p>
+              <p class="text-[10px] text-[#586b7e] leading-snug">※公的統計参考（医療・介護・福祉）：所定内306.4千円（令6賃金）、平均年収424.0万円（賞与53万円・令7民間給与）、全産業パート時給1,482円（毎勤2026年10月速報）、月残業4.9時間（令7毎勤確報）。</p>
               <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
                 <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#0a7f89] rounded cursor-pointer" />
-                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋15.34%目安）を加算して実質人件費で計算する</span>
+                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（＋16.537%目安）を加算して実質人件費で計算する</span>
               </label>
             </div>
           </details>
@@ -785,7 +785,7 @@
 
       <!-- 印刷時専用フッター根拠表示 -->
       <div class="print-only mt-4 pt-2 border-t border-[#c8e0dd] text-[8.5pt] text-[#4a5a6b] leading-snug">
-      <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」「介護サービス事業における生産性向上に資するガイドライン」等の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
+      <strong>【試算根拠・注記】</strong>厚生労働省「賃金構造基本統計調査」「毎月勤労統計調査」「介護サービス事業における生産性向上に資するガイドライン」等の公的統計参考値とモデル削減率に基づく試算です（月20日・年間240日稼働換算、法定福利費+16.537%目安）。算出額は時間価値であり現金支出が直接減るものではありません。
     </div>
 
       <!-- アコーディオン①：業界モデルケース・20パターンの年間事務コスト試算相場一覧 -->
@@ -971,9 +971,9 @@
           </svg>
         </summary>
         <div class="mt-3 pt-2.5 border-t border-[#d3e9e6] text-[11px] text-[#4a5a6b] space-y-2 leading-relaxed">
-          <p>・初期値（時給2,050円・法定福利費+15.34%・月20日稼働・削減目安15〜25%）は実務モデル値です（公的統計に「業種別の法定福利費込み時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。</p>
-          <p>・公的統計参考値（医療・介護・福祉）：所定内給与月額306.4千円（令6賃金構造）、平均年収424.0万円・賞与53万円（令7民間給与）／約479万円（令7賃金構造：10〜99人約422万円、介護職員約388万円［賞与込月収31.4万円］、看護師約525万円）、パート月収134,914円（2026年10月速報）、月平均残業6.0時間（令6毎勤）、年間総労働時間1,873時間、病院常勤医の週労働41.4〜49.2時間。</p>
-          <p>・シフト制中心の現場では所定外時間が短く出やすく、医師は宿日直許可の有無で労働時間算入が変わります。また算出額は時間価値であり現金支出が直接減るものではなく、誤読確認・例外工数やデータ整備初期負荷（全工数の30〜40%を占める場合あり）を含め保守的（生産性換算率50%）目安と併せてご判断ください。</p>
+          <p>・初期値（時給2,050円・法定福利費+16.537%・月20日稼働・削減目安15〜30%）は実務モデル値です（公的統計に「業種別の法定福利費込み時給」「アナログ業務の平均時間」「業界平均削減率」は存在しません）。</p>
+          <p>・公的統計参考値（医療・介護・福祉）：所定内給与月額306.4千円（令6賃金構造）、平均年収424.0万円・賞与53万円（令7民間給与）、全産業パート時給1,482円（毎勤2026年10月速報）、月平均残業4.9時間（令7毎勤確報）。</p>
+          <p>・シフト制中心の現場では所定外時間が短く出やすく、医師は宿日直許可の有無で労働時間算入が変わります。また算出額は時間価値であり現金支出が直接減るものではなく、誤読確認・例外工数や導入初期のデータ整備負荷を含め保守的（生産性換算率50%）目安と併せてご判断ください。</p>
         </div>
       </details>
 
@@ -1025,7 +1025,7 @@
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
       <div class="text-[10px] text-[#586b7e] bg-[#f4fbfa] p-2 rounded border border-[#d3e9e6] leading-snug mb-3">
-        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+15.34%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
+        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（法定福利費+16.537%目安）。算出額は時間価値であり現金支出が直接減るものではありません。<br>
         ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
       </div>
       <div class="grid grid-cols-2 gap-2">
@@ -1043,9 +1043,9 @@
     (function () {
       const PUBLIC_STATS = {
         HOURLY_WAGE_BASE: 2050,
-        SOCIAL_INSURANCE_RATE: 1.1534,
+        SOCIAL_INSURANCE_RATE: 1.16537,
         WORKING_DAYS_PER_MONTH: 20,
-        REDUCTION_PAPER_EXCEL: 0.25,
+        REDUCTION_PAPER_EXCEL: 0.30,
         REDUCTION_PARTIAL_APP: 0.15
       };
 

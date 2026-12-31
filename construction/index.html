@@ -506,14 +506,13 @@
               </div>
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2027;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">一般労働者所定内 2,027円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2300;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">小規模目安 2,300円</button>
                 <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2450;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">建設業目安 2,450円</button>
-                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2892;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均 2,892円</button>
+                <button type="button" onclick="const w=document.getElementById('wageRange');w.value=2527;w.dispatchEvent(new Event('input'));" class="px-2 py-1 rounded bg-[#ffffff] border border-[#c8e0dd] hover:bg-[#e8f7f5] text-[10px] font-bold text-[#2f4257] cursor-pointer">全国平均・賞与込目安 2,527円</button>
               </div>
-              <p class="text-[10px] text-[#586b7e] leading-snug">※建設業参考：平均年収590.3万円（賞与87万円）、10〜99人規模約495万円（1,000人以上約854万円）、生産労働者432万円、月残業14.0時間。</p>
+              <p class="text-[10px] text-[#586b7e] leading-snug">※建設業参考：所定内352.6千円（令6賃金）、平均年収590.3万円（賞与87万円・令7民間給与）、10〜99人規模約464万円（1,000人以上約661万円・令7賃金）、月残業12.8時間（令7毎勤）。</p>
               <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
                 <input type="checkbox" id="socInsCheck" checked class="w-5 h-5 mt-0.5 accent-[#0a7f89] rounded cursor-pointer" />
-                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（会社負担の社会保険料等：＋15.34%目安）を加算する</span>
+                <span class="font-bold text-[#2f4257] leading-snug">法定福利費（会社負担の社会保険料等：＋16.537%目安）を加算する</span>
               </label>
             </div>
           </details>
@@ -1010,25 +1009,24 @@
             <strong>【算出ロジック（計算式）】</strong><br>
             ・月間事務時間 ＝（日報・見積担当人数 × 1日の事務時間 × 20営業日）＋ 月末処理時間<br>
             ・年間削減可能時間 ＝（月間事務時間 × 12ヶ月）× 削減目安率（紙・Excel中心：30%、一部アプリ併用：15%）<br>
-            ・実質時給 ＝ 額面時給 × 1.1534（法定福利費加算ONの場合）<br>
+            ・実質時給 ＝ 額面時給 × 1.16537（法定福利費加算ONの場合）<br>
             ・年間削減目安額 ＝ 年間削減可能時間 × 実質時給（3年間累積額 ＝ 年間額 × 3）
           </p>
           <p>
             <strong>【時給・稼働日数の試算根拠と公的統計参考値（建設業）】</strong><br>
             平均時給の初期値（2,450円）は、厚生労働省「毎月勤労統計調査（2026年10月分速報・建設業・就業形態計）」の現金給与総額（396,436円）÷総実労働時間（161.7時間）から編集部が試算した目安額面です（公的統計に「法定福利費込みの業種別時給」は存在しません）。<br>
-            ・参考統計（建設業）：所定内給与月額 352.6千円（令6賃金構造）／平均年収 590.3万円・賞与87万円（令7民間給与）・約592万円（令7賃金構造、10〜99人規模 約495万円 vs 1,000人以上 約854万円）／生産労働者 432万円・建築技術者 約679万円・土木作業 約435万円／月平均残業 14.0時間（令6毎勤）／年間総労働時間 2,021時間（毎勤2022年）・2,018時間（令5国交白書）。
+            ・参考統計（建設業）：所定内給与月額 352.6千円（令6賃金構造）／平均年収 590.3万円・賞与87万円（令7民間給与）／規模別目安（令7賃金構造：10〜99人規模 約464万円 vs 1,000人以上 約661万円）／月平均残業 12.8時間（令7毎勤確報）。
           </p>
           <p>
             <strong>【業務時間・削減率のモデル値および過剰見積もり防止の注記】</strong><br>
-            「アナログ業務の平均時間」「デジタル化による業界平均削減率」は公的統計が存在しないため、実務モデル値（紙・Excel30%、一部アプリ15%）として設定しています。月給制・固定残業代制では算出額が直ちに現金支出の減少となるものではなく、時間外労働上限規制（2024年4月〜原則月45h/年360h・例外年720h）の遵守やコア業務への時間再配分としての経済価値です。AI-OCR・自動化後も誤読確認・例外処理工数（例：月2時間増・1件2分）が残り、導入初期はデータ整備（全工数の30〜40%を占める場合あり）や並行運用負荷が生じるため、保守的（生産性換算率50%）・標準・楽観の3シナリオでご判断ください。また2022〜2023年時点の過去統計は規制適用後の実態と乖離する点にご留意ください。
+            「アナログ業務の平均時間」「デジタル化による業界平均削減率」は公的統計が存在しないため、実務モデル値（紙・Excel30%、一部アプリ15%）として設定しています。月給制・固定残業代制では算出額が直ちに現金支出の減少となるものではなく、時間外労働上限規制（2024年4月〜原則月45h/年360h・特別条項年720h・月45h超年6回・単月100h未満 ※災害復旧は単月/複数月平均の除外あり）の遵守やコア業務への時間再配分としての経済価値です。AI-OCR・自動化後も誤読確認・例外処理工数が残り、導入初期はデータ整備や並行運用負荷が生じるため、保守的（生産性換算率50%）・標準・楽観の3シナリオでご判断ください。
           </p>
           <p>
             <strong>【参考文献・一次資料出典一覧】</strong><br>
             ・国税庁「令和7年分民間給与実態統計調査」（2026年9月公表）<br>
             ・厚生労働省「令和6年・令和7年賃金構造基本統計調査」（3年平均含む）<br>
-            ・厚生労働省「毎月勤労統計調査 令和6年分結果確報／令和7年度分結果確報／2026年10月分速報／2022年データ」<br>
-            ・国土交通省「国土交通白書（令和5年度データ）」「建設業における働き方改革推進のための事例集」「働き方改革モデル事業事例集」<br>
-            ・全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率（+15.34%）」
+            ・厚生労働省「毎月勤労統計調査 令和6年分・令和7年分結果確報／2026年10月分速報」<br>
+            ・全国健康保険協会・日本年金機構・厚生労働省「令和8年度 社会保険料率・労働保険料率（+16.537%）」
           </p>
         </div>
       </details>
@@ -1081,7 +1079,7 @@
       </div>
       <div id="ringiModalSolutions" class="space-y-2 mb-3 text-xs"></div>
       <div class="text-[10px] text-[#586b7e] bg-[#f4fbfa] p-2 rounded border border-[#d3e9e6] leading-snug mb-3">
-        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（月20日・年間240日・法定福利費+15.34%目安）。<br>
+        <strong>【算出根拠】</strong>厚生労働省「毎月勤労統計調査」「賃金構造基本統計調査」、国税庁「民間給与実態統計調査」等に基づくモデル試算（月20日・年間240日・法定福利費+16.537%目安）。<br>
         ※通常のブラウザ（Safari / Chrome）では印刷ダイアログからA4印刷・PDF保存が可能です。
       </div>
       <div class="grid grid-cols-2 gap-2">
@@ -1099,7 +1097,7 @@
     (function () {
       const PUBLIC_STATS = {
         HOURLY_WAGE_BASE: 2450,
-        SOCIAL_INSURANCE_RATE: 1.1534,
+        SOCIAL_INSURANCE_RATE: 1.16537,
         WORKING_DAYS_PER_MONTH: 20,
         REDUCTION_PAPER_EXCEL: 0.30,
         REDUCTION_PARTIAL_APP: 0.15
