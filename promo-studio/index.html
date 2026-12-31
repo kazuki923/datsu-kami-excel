@@ -1004,6 +1004,133 @@
       white-space: nowrap;
     }
 
+    .png-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(11, 59, 64, 0.92);
+      display: none;
+      flex-direction: column;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .png-modal.open {
+      display: flex;
+    }
+
+    .png-modal-inner {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .png-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 2;
+    }
+
+    .png-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .png-mode-btn {
+      border: 1.5px solid #b5ded9;
+      background: #f5fbfa;
+      color: var(--teal-deep);
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .png-mode-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .png-single-wrap {
+      text-align: center;
+    }
+
+    .png-single-wrap img {
+      width: min(280px, 82%);
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      border: 2px solid #c9e3e0;
+      box-shadow: 0 8px 20px rgba(11, 59, 64, 0.16);
+      -webkit-touch-callout: default;
+    }
+
+    .png-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .png-grid-card {
+      background: #f5fbfa;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .png-grid-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      -webkit-touch-callout: default;
+    }
+
+    .png-grid-card span {
+      display: block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+
+    .png-modal-tip {
+      background: #fff8f2;
+      border: 1px solid #f5d6be;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #6b3b18;
+      margin-bottom: 10px;
+    }
+
+    .png-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     @media (max-width: 480px) {
       .utm-pills {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1013,7 +1140,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール（v2.3）</strong>｜SNS別URL目印・エッジ強め投稿文・4デザイン着せ替え対応
+    🔒 <strong>運営者専用・非公開ツール（v2.4）</strong>｜SNS別URL目印・エッジ投稿文・iPhone画像保存シート対応
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
@@ -1022,7 +1149,7 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.3</div>
+    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.4</div>
     <h1>15秒 宣伝動画メーカー</h1>
     <p>テーマを選んでボタンを押すだけで、TikTok・YouTubeショート・リール用の縦動画と、SNS別URL目印つき投稿文をまとめて作成できます。</p>
   </header>
@@ -1064,7 +1191,7 @@
         <div class="action-stack">
           <button type="button" id="playBtn" class="btn btn-teal">▶ 15秒プレビュー再生</button>
           <button type="button" id="exportVideoBtn" class="btn btn-primary">🎬 動画ファイルを作成・保存（15秒）</button>
-          <button type="button" id="exportPngBtn" class="btn btn-soft">📷 X投稿用の結果画像を保存（PNG）</button>
+          <button type="button" id="exportPngBtn" class="btn btn-soft">📷 いま表示中の場面を画像保存（PNG）</button>
           <button type="button" id="iphoneModeBtn" class="btn btn-outline">📱 iPhone画面収録用フル表示</button>
         </div>
 
@@ -1239,6 +1366,40 @@
     <div id="overlayControls" class="overlay-controls">
       <button type="button" id="overlayStartBtn" class="ov-start">▶ 3秒後に15秒スタート</button>
       <button type="button" id="overlayCloseBtn" class="ov-close">✕ 閉じる</button>
+    </div>
+  </div>
+
+  <!-- 画像保存シート（iPhone長押し・共有保存＆4場面まとめ対応） -->
+  <div id="pngSaveModal" class="png-modal" aria-hidden="true">
+    <div class="png-modal-inner">
+      <div class="png-modal-head">
+        <div>
+          <strong style="font-size:15px;color:var(--teal-deep);">📷 画像を保存（X・Threads用）</strong>
+          <div id="pngModalSub" style="font-size:11.5px;color:var(--muted);margin-top:2px;">いま表示中の場面をそのまま画像化しました</div>
+        </div>
+        <button type="button" id="btnClosePngModal" class="btn btn-teal" style="width:auto;padding:7px 12px;font-size:12px;white-space:nowrap;flex-shrink:0;">✕ 閉じる</button>
+      </div>
+
+      <div class="png-mode-tabs" role="tablist">
+        <button type="button" id="pngModeSingle" class="png-mode-btn active">いまの1枚</button>
+        <button type="button" id="pngModeFour" class="png-mode-btn">4場面まとめ（①〜④）</button>
+      </div>
+
+      <div class="png-modal-tip">
+        <strong>📱 iPhoneでの保存方法（どちらもOK）</strong><br />
+        ・下のオレンジボタン「写真に保存 / 共有」→「画像を保存」<br />
+        ・または<strong>画像を長押し →「“写真”に保存」</strong>でカメラロールに入ります
+      </div>
+
+      <div id="pngSingleWrap" class="png-single-wrap">
+        <img id="pngSingleImg" src="" alt="保存用プレビュー画像" />
+        <div class="png-modal-actions">
+          <button type="button" id="btnSharePng" class="btn btn-primary">📤 iPhoneの“写真”へ保存 / 共有</button>
+          <button type="button" id="btnDownloadPngDirect" class="btn btn-outline">⬇ ファイルとしてダウンロード（PC向け）</button>
+        </div>
+      </div>
+
+      <div id="pngGridWrap" class="png-grid-4" style="display:none;"></div>
     </div>
   </div>
 
@@ -3037,18 +3198,167 @@
         }
       });
 
-      // PNG保存（結果フレーム9.2sを描画して即保存）
+      // PNG保存（いま表示中の場面をそのまま画像化・iPhoneは長押し/共有保存シートを表示）
+      const pngSaveModal = document.getElementById("pngSaveModal");
+      const pngModalSub = document.getElementById("pngModalSub");
+      const pngModeSingle = document.getElementById("pngModeSingle");
+      const pngModeFour = document.getElementById("pngModeFour");
+      const pngSingleWrap = document.getElementById("pngSingleWrap");
+      const pngSingleImg = document.getElementById("pngSingleImg");
+      const pngGridWrap = document.getElementById("pngGridWrap");
+      const btnSharePng = document.getElementById("btnSharePng");
+      const btnDownloadPngDirect = document.getElementById("btnDownloadPngDirect");
+      const btnClosePngModal = document.getElementById("btnClosePngModal");
+
+      let lastPngDataUrl = "";
+      let lastPngFilename = "moyahodoku-promo.png";
+      let lastCapturedTime = 9.2;
+
+      function isMobileOrIOS() {
+        const ua = navigator.userAgent || "";
+        return /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+
+      function getSceneNameByTime(t) {
+        if (t < 3.2) return "①つかみ";
+        if (t < 6.5) return "②条件";
+        if (t < 11.5) return "③金額ドン";
+        return "④案内";
+      }
+
+      function renderFrameToDataUrl(t) {
+        const tmp = document.createElement("canvas");
+        tmp.width = W;
+        tmp.height = H;
+        const tmpCtx = tmp.getContext("2d");
+        renderFrame(tmpCtx, clamp(t, 0, DURATION));
+        return tmp.toDataURL("image/png");
+      }
+
+      function triggerDirectPngDownload(dataUrl, filename) {
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function setPngModalMode(mode) {
+        const isFour = mode === "four";
+        pngModeSingle.classList.toggle("active", !isFour);
+        pngModeFour.classList.toggle("active", isFour);
+        pngSingleWrap.style.display = isFour ? "none" : "block";
+        pngGridWrap.style.display = isFour ? "grid" : "none";
+
+        if (isFour) {
+          pngGridWrap.innerHTML = "";
+          const scenes = [
+            { t: 1.6, label: "① つかみ（1.6s）" },
+            { t: 5.2, label: "② 条件（5.2s）" },
+            { t: 9.2, label: "③ 金額ドン（9.2s）" },
+            { t: 13.2, label: "④ 案内（13.2s）" }
+          ];
+          scenes.forEach((sc) => {
+            const card = document.createElement("div");
+            card.className = "png-grid-card";
+            const img = document.createElement("img");
+            img.src = renderFrameToDataUrl(sc.t);
+            img.alt = sc.label;
+            const lbl = document.createElement("span");
+            lbl.textContent = sc.label;
+            card.appendChild(img);
+            card.appendChild(lbl);
+            pngGridWrap.appendChild(card);
+          });
+        }
+      }
+
+      function openPngSaveModal() {
+        lastCapturedTime = currentTime;
+        const sceneLabel = getSceneNameByTime(lastCapturedTime);
+        const secStr = lastCapturedTime.toFixed(1).replace(".", "_");
+        lastPngFilename = `moyahodoku-${state.id || "promo"}-${secStr}s.png`;
+        lastPngDataUrl = renderFrameToDataUrl(lastCapturedTime);
+
+        pngSingleImg.src = lastPngDataUrl;
+        pngModeSingle.textContent = `いまの1枚（${sceneLabel}）`;
+        pngModalSub.textContent = `表示中の「${sceneLabel}（${lastCapturedTime.toFixed(1)}s）」をそのまま画像化しました`;
+        setPngModalMode("single");
+
+        pngSaveModal.classList.add("open");
+        pngSaveModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closePngSaveModal() {
+        pngSaveModal.classList.remove("open");
+        pngSaveModal.setAttribute("aria-hidden", "true");
+      }
+
       exportPngBtn.addEventListener("click", () => {
         if (isExporting) return;
         stopPlay();
-        drawAll(9.2);
-        const link = document.createElement("a");
-        link.download = `moyahodoku-${state.id || "promo"}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        statusNote.textContent = "結果カード画像（PNG）を保存しました。X・Threadsにそのまま添付できます！";
-        showToast("PNG画像を保存しました！");
+        // いま表示中の場面をそのまま保持して書き出し（勝手に9.2sへ戻さない）
+        const sceneLabel = getSceneNameByTime(currentTime);
+        if (isMobileOrIOS()) {
+          openPngSaveModal();
+          statusNote.textContent = `「${sceneLabel}（${currentTime.toFixed(1)}s）」の保存シートを開きました。ボタンまたは長押しで「写真」へ保存できます。`;
+          return;
+        }
+        const secStr = currentTime.toFixed(1).replace(".", "_");
+        const filename = `moyahodoku-${state.id || "promo"}-${secStr}s.png`;
+        const dataUrl = renderFrameToDataUrl(currentTime);
+        triggerDirectPngDownload(dataUrl, filename);
+        statusNote.textContent = `いま表示中の「${sceneLabel}（${currentTime.toFixed(1)}s）」をPNG保存しました！`;
+        showToast(`${sceneLabel}のPNGを保存しました！`);
       });
+
+      if (pngModeSingle) pngModeSingle.addEventListener("click", () => setPngModalMode("single"));
+      if (pngModeFour) pngModeFour.addEventListener("click", () => setPngModalMode("four"));
+      if (btnClosePngModal) btnClosePngModal.addEventListener("click", closePngSaveModal);
+      if (pngSaveModal) {
+        pngSaveModal.addEventListener("click", (e) => {
+          if (e.target === pngSaveModal) closePngSaveModal();
+        });
+      }
+
+      if (btnDownloadPngDirect) {
+        btnDownloadPngDirect.addEventListener("click", () => {
+          if (!lastPngDataUrl) return;
+          triggerDirectPngDownload(lastPngDataUrl, lastPngFilename);
+          showToast("PNGをダウンロードしました！");
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(",");
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      if (btnSharePng) {
+        btnSharePng.addEventListener("click", async () => {
+          if (!lastPngDataUrl) return;
+          try {
+            const blob = dataUrlToBlob(lastPngDataUrl);
+            const file = new File([blob], lastPngFilename, { type: "image/png" });
+            if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+              await navigator.share({
+                files: [file],
+                title: "モヤほどく 投稿用画像"
+              });
+              showToast("共有メニューを開きました！");
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+          showToast("上の画像を長押し →「“写真”に保存」してください");
+        });
+      }
 
       // 動画ファイル作成・保存（MediaRecorder）
       exportVideoBtn.addEventListener("click", async () => {
