@@ -317,6 +317,81 @@
 
     .dot.active.saved::after { color: #fff; }
 
+    /* デザイン着せ替え（全8色） */
+    .theme-box {
+      margin-top: 12px;
+      padding: 9px;
+      border-radius: 14px;
+      background: #f3faf9;
+      border: 1px solid var(--line);
+    }
+
+    .theme-box-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal-deep);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-box-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .theme-sub-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 8px 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .theme-btn {
+      border: 1.5px solid #cde5e2;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 5px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .theme-btn.active {
+      border-color: var(--teal);
+      background: #e3f5f3;
+      color: var(--teal-deep);
+      box-shadow: 0 0 0 2px rgba(10, 127, 137, 0.15);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
     .action-stack {
       display: flex;
       flex-direction: column;
@@ -903,7 +978,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール（v2.5）</strong>｜X 10枚一括投稿・SNS別URL目印・エッジ投稿文対応
+    🔒 <strong>運営者専用・非公開ツール（v2.6）</strong>｜全8色着せ替え・X 10枚一括投稿・SNS別URL目印・エッジ投稿文対応
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
@@ -912,9 +987,9 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.5</div>
+    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.6</div>
     <h1>10枚ショート本 ＆ マグネット一言</h1>
-    <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、SNS別URL目印＆エッジ強め投稿文・全30ページ実測連動Geminiプロンプトをまとめました。</p>
+    <p>X・Instagram・Threads・TikTokすべてに10枚まとめて投稿できるカルーセル画像と、全8色着せ替え・SNS別URL目印＆エッジ強め投稿文・全30ページ実測連動Geminiプロンプトをまとめました。</p>
   </header>
 
   <main class="container">
@@ -951,6 +1026,26 @@
           </div>
 
           <div id="gridView" class="grid-view"></div>
+
+          <div class="theme-box" role="group" aria-label="デザイン着せ替え">
+            <div class="theme-box-label">
+              <span>🎨 デザイン着せ替え（全8色）</span>
+              <span id="bookThemeName" class="theme-box-hint">紙レポート風</span>
+            </div>
+            <div class="theme-grid">
+              <button type="button" class="theme-btn active" data-book-theme="paper"><span class="theme-dot" style="background:#F7F5EF;border-color:#1B4D54;"></span>紙レポート風</button>
+              <button type="button" class="theme-btn" data-book-theme="teal"><span class="theme-dot" style="background:#0a7f89;"></span>青緑モダン</button>
+              <button type="button" class="theme-btn" data-book-theme="dark"><span class="theme-dot" style="background:#132436;"></span>夜のダーク風</button>
+              <button type="button" class="theme-btn" data-book-theme="alert"><span class="theme-dot" style="background:#d94f15;"></span>注意オレンジ</button>
+            </div>
+            <div class="theme-sub-label">✨ 事務員さん・忙しい社長向け</div>
+            <div class="theme-grid">
+              <button type="button" class="theme-btn" data-book-theme="sakura"><span class="theme-dot" style="background:#d96b8d;"></span>さくらピンク</button>
+              <button type="button" class="theme-btn" data-book-theme="beige"><span class="theme-dot" style="background:#e9d6be;border-color:#6b4b3a;"></span>手帳ベージュ</button>
+              <button type="button" class="theme-btn" data-book-theme="navy"><span class="theme-dot" style="background:#1b365d;"></span>社長ネイビー</button>
+              <button type="button" class="theme-btn" data-book-theme="yellow"><span class="theme-dot" style="background:#f6c945;border-color:#181b1f;"></span>現場イエロー</button>
+            </div>
+          </div>
 
           <div class="action-stack">
             <button type="button" id="btnDownloadOne" class="btn btn-teal">📷 いま表示中の1枚をPNG保存</button>
@@ -1139,20 +1234,308 @@
       const H = 1350;
       const STORAGE_BOOK_KEY = "mh_promo_shortbook_v2";
       const STORAGE_POSTED_KEY = "mh_promo_magnet_posted_v1";
+      const STORAGE_THEME_KEY = "mh_promo_shortbook_theme_v1";
 
-      const C = {
-        teal: "#1B4D54",
-        tealDark: "#13393E",
-        tealSoft: "#E4EDEE",
-        paper: "#F7F5EF",
-        ink: "#1C2324",
-        muted: "#6A706F",
-        line: "#D3CEC2",
-        card: "#ECE9E1",
-        orange: "#D96B27",
-        orangeSoft: "#F6E8DE",
-        white: "#FFFFFF"
+      const BOOK_THEMES = {
+        paper: {
+          name: "紙レポート風",
+          teal: "#1B4D54",
+          tealDark: "#13393E",
+          tealSoft: "#E4EDEE",
+          paper: "#F7F5EF",
+          surface: "#FFFFFF",
+          ink: "#1C2324",
+          muted: "#6A706F",
+          line: "#D3CEC2",
+          card: "#ECE9E1",
+          orange: "#D96B27",
+          orangeSoft: "#F6E8DE",
+          white: "#FFFFFF",
+          gridLine: "rgba(27,77,84,0.035)",
+          onTeal: "#F7F5EF",
+          onOrange: "#FFFFFF",
+          bannerBg: "#1B4D54",
+          bannerSub: "#CFE0E2",
+          bannerText: "#FFFFFF",
+          step3Color: "#7A4220",
+          coverBg: "#1B4D54",
+          coverCardBg: "#13393E",
+          coverText: "#F7F5EF",
+          coverSub: "#CFE0E2",
+          coverFooter: "#B8CBCD",
+          coverCardText: "#F7F5EF",
+          coverAccent: "#D96B27",
+          coverCardAccent: "#D96B27",
+          coverGrid: "rgba(255,255,255,0.04)",
+          coverFrame: "rgba(247,245,239,0.28)",
+          coverDivider: "rgba(247,245,239,0.2)",
+          coverPillBg: "rgba(247,245,239,0.14)",
+          coverPillStroke: "rgba(247,245,239,0.35)",
+          coverPillText: "#F7F5EF"
+        },
+        teal: {
+          name: "青緑モダン",
+          teal: "#0A7F89",
+          tealDark: "#085E66",
+          tealSoft: "#E5F6F5",
+          paper: "#F4FBFA",
+          surface: "#FFFFFF",
+          ink: "#14202D",
+          muted: "#4B616B",
+          line: "#C9E4E1",
+          card: "#EAF7F5",
+          orange: "#E8742F",
+          orangeSoft: "#FFF1E6",
+          white: "#FFFFFF",
+          gridLine: "rgba(10,127,137,0.045)",
+          onTeal: "#FFFFFF",
+          onOrange: "#FFFFFF",
+          bannerBg: "#0B3B40",
+          bannerSub: "#8EF0DF",
+          bannerText: "#FFFFFF",
+          step3Color: "#0B3B40",
+          coverBg: "#0A7F89",
+          coverCardBg: "#0B3B40",
+          coverText: "#FFFFFF",
+          coverSub: "#D8FAF4",
+          coverFooter: "#B3EBE3",
+          coverCardText: "#FFFFFF",
+          coverAccent: "#FF8A30",
+          coverCardAccent: "#FF8A30",
+          coverGrid: "rgba(255,255,255,0.05)",
+          coverFrame: "rgba(255,255,255,0.3)",
+          coverDivider: "rgba(255,255,255,0.22)",
+          coverPillBg: "rgba(255,255,255,0.16)",
+          coverPillStroke: "rgba(255,255,255,0.42)",
+          coverPillText: "#FFFFFF"
+        },
+        dark: {
+          name: "夜のダーク風",
+          teal: "#4DE8CE",
+          tealDark: "#132638",
+          tealSoft: "rgba(77,232,206,0.14)",
+          paper: "#0C1622",
+          surface: "#15273A",
+          ink: "#F1F7FA",
+          muted: "#9FB7C9",
+          line: "#2A4763",
+          card: "#1A3046",
+          orange: "#FF8A30",
+          orangeSoft: "rgba(255,138,48,0.18)",
+          white: "#FFFFFF",
+          gridLine: "rgba(77,232,206,0.05)",
+          onTeal: "#0A1722",
+          onOrange: "#1A1008",
+          bannerBg: "#1A324A",
+          bannerSub: "#4DE8CE",
+          bannerText: "#FFFFFF",
+          step3Color: "#2B5B78",
+          coverBg: "#0C1622",
+          coverCardBg: "#15273A",
+          coverText: "#FFFFFF",
+          coverSub: "#9EC2D9",
+          coverFooter: "#80A1B8",
+          coverCardText: "#F1F7FA",
+          coverAccent: "#FF8A30",
+          coverCardAccent: "#4DE8CE",
+          coverGrid: "rgba(77,232,206,0.05)",
+          coverFrame: "rgba(77,232,206,0.34)",
+          coverDivider: "rgba(77,232,206,0.22)",
+          coverPillBg: "rgba(77,232,206,0.16)",
+          coverPillStroke: "rgba(77,232,206,0.45)",
+          coverPillText: "#4DE8CE"
+        },
+        alert: {
+          name: "注意オレンジ",
+          teal: "#9E350C",
+          tealDark: "#4A1604",
+          tealSoft: "#FFF0E4",
+          paper: "#FFF8F2",
+          surface: "#FFFFFF",
+          ink: "#2B170E",
+          muted: "#75584A",
+          line: "#ECC9B5",
+          card: "#FBECE0",
+          orange: "#D94F15",
+          orangeSoft: "#FFEAD9",
+          white: "#FFFFFF",
+          gridLine: "rgba(158,53,12,0.04)",
+          onTeal: "#FFFFFF",
+          onOrange: "#FFFFFF",
+          bannerBg: "#2B170E",
+          bannerSub: "#FFD24C",
+          bannerText: "#FFFFFF",
+          step3Color: "#5E2107",
+          coverBg: "#7D2808",
+          coverCardBg: "#3B1304",
+          coverText: "#FFFFFF",
+          coverSub: "#FFE4C9",
+          coverFooter: "#F2C7A2",
+          coverCardText: "#FFF8F2",
+          coverAccent: "#FFD24C",
+          coverCardAccent: "#FFD24C",
+          coverGrid: "rgba(255,210,76,0.06)",
+          coverFrame: "rgba(255,210,76,0.42)",
+          coverDivider: "rgba(255,210,76,0.25)",
+          coverPillBg: "#FFD24C",
+          coverPillStroke: "#FFD24C",
+          coverPillText: "#2B170E"
+        },
+        sakura: {
+          name: "さくらピンク",
+          teal: "#A84465",
+          tealDark: "#782944",
+          tealSoft: "#FCEAF0",
+          paper: "#FFF7F9",
+          surface: "#FFFFFF",
+          ink: "#332229",
+          muted: "#755A64",
+          line: "#EED0DA",
+          card: "#FDEEF3",
+          orange: "#D96652",
+          orangeSoft: "#FFF0EC",
+          white: "#FFFFFF",
+          gridLine: "rgba(168,68,101,0.04)",
+          onTeal: "#FFFFFF",
+          onOrange: "#FFFFFF",
+          bannerBg: "#7D2D48",
+          bannerSub: "#FFD9E6",
+          bannerText: "#FFFFFF",
+          step3Color: "#6B2740",
+          coverBg: "#9E3D5E",
+          coverCardBg: "#752843",
+          coverText: "#FFF9FB",
+          coverSub: "#FFE0EB",
+          coverFooter: "#F5C6D7",
+          coverCardText: "#FFF9FB",
+          coverAccent: "#FFD6A5",
+          coverCardAccent: "#FFD6A5",
+          coverGrid: "rgba(255,255,255,0.05)",
+          coverFrame: "rgba(255,235,242,0.36)",
+          coverDivider: "rgba(255,235,242,0.24)",
+          coverPillBg: "#FFF1F5",
+          coverPillStroke: "#FFF1F5",
+          coverPillText: "#8A2F4D"
+        },
+        beige: {
+          name: "手帳ベージュ",
+          teal: "#634636",
+          tealDark: "#442E22",
+          tealSoft: "#F2E9DD",
+          paper: "#FBF6EE",
+          surface: "#FFFFFF",
+          ink: "#33251D",
+          muted: "#736358",
+          line: "#DED1BE",
+          card: "#F3EADB",
+          orange: "#CF6A1E",
+          orangeSoft: "#FBECE0",
+          white: "#FFFFFF",
+          gridLine: "rgba(99,70,54,0.045)",
+          onTeal: "#FBF6EE",
+          onOrange: "#FFFFFF",
+          bannerBg: "#5B4031",
+          bannerSub: "#F3D8BC",
+          bannerText: "#FBF6EE",
+          step3Color: "#855233",
+          coverBg: "#5B4031",
+          coverCardBg: "#422C20",
+          coverText: "#FBF6EE",
+          coverSub: "#EFE0CE",
+          coverFooter: "#D9C3AC",
+          coverCardText: "#FBF6EE",
+          coverAccent: "#E89242",
+          coverCardAccent: "#F2AE5C",
+          coverGrid: "rgba(251,246,238,0.05)",
+          coverFrame: "rgba(251,246,238,0.3)",
+          coverDivider: "rgba(251,246,238,0.2)",
+          coverPillBg: "rgba(251,246,238,0.16)",
+          coverPillStroke: "rgba(251,246,238,0.38)",
+          coverPillText: "#FBF6EE"
+        },
+        navy: {
+          name: "社長ネイビー",
+          teal: "#1B365D",
+          tealDark: "#102440",
+          tealSoft: "#E6EEF8",
+          paper: "#F7F9FC",
+          surface: "#FFFFFF",
+          ink: "#142033",
+          muted: "#56657A",
+          line: "#CBD6E6",
+          card: "#ECF1F8",
+          orange: "#C62828",
+          orangeSoft: "#FDECEC",
+          white: "#FFFFFF",
+          gridLine: "rgba(27,54,93,0.04)",
+          onTeal: "#FFFFFF",
+          onOrange: "#FFFFFF",
+          bannerBg: "#1B365D",
+          bannerSub: "#C3D8F2",
+          bannerText: "#FFFFFF",
+          step3Color: "#3D5578",
+          coverBg: "#1B365D",
+          coverCardBg: "#102440",
+          coverText: "#FFFFFF",
+          coverSub: "#C9DCF2",
+          coverFooter: "#A8C0DC",
+          coverCardText: "#FFFFFF",
+          coverAccent: "#E53935",
+          coverCardAccent: "#FF7B7B",
+          coverGrid: "rgba(255,255,255,0.045)",
+          coverFrame: "rgba(214,226,242,0.32)",
+          coverDivider: "rgba(214,226,242,0.22)",
+          coverPillBg: "#C62828",
+          coverPillStroke: "#C62828",
+          coverPillText: "#FFFFFF"
+        },
+        yellow: {
+          name: "現場イエロー",
+          teal: "#181B1F",
+          tealDark: "#181B1F",
+          tealSoft: "#FFF3BD",
+          paper: "#FFFDF3",
+          surface: "#FFFFFF",
+          ink: "#181B1F",
+          muted: "#5C543E",
+          line: "#E5D38E",
+          card: "#FFF6D1",
+          orange: "#C94400",
+          orangeSoft: "#FFEAD6",
+          white: "#FFFFFF",
+          gridLine: "rgba(24,27,31,0.045)",
+          onTeal: "#FFD646",
+          onOrange: "#FFFFFF",
+          bannerBg: "#181B1F",
+          bannerSub: "#FFD646",
+          bannerText: "#FFFFFF",
+          step3Color: "#5C4700",
+          coverBg: "#F6C945",
+          coverCardBg: "#181B1F",
+          coverText: "#181B1F",
+          coverSub: "#3D310A",
+          coverFooter: "#3D310A",
+          coverCardText: "#FFFFFF",
+          coverAccent: "#181B1F",
+          coverCardAccent: "#FFD646",
+          coverGrid: "rgba(24,27,31,0.055)",
+          coverFrame: "rgba(24,27,31,0.38)",
+          coverDivider: "rgba(24,27,31,0.25)",
+          coverPillBg: "#181B1F",
+          coverPillStroke: "#181B1F",
+          coverPillText: "#FFD646"
+        }
       };
+
+      let activeBookThemeKey = (function () {
+        try {
+          const saved = localStorage.getItem(STORAGE_THEME_KEY);
+          if (saved && BOOK_THEMES[saved]) return saved;
+        } catch (e) {}
+        return "paper";
+      })();
+
+      let C = BOOK_THEMES[activeBookThemeKey];
 
       const FONT = '"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif';
 
@@ -1947,6 +2330,7 @@
 
       function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 10) {
         const chars = String(text || "").split("");
+        const kinsokuHead = /^[）)」』】、。！？!?・：:]/;
         let line = "";
         let curY = y;
         let lineCount = 0;
@@ -1961,8 +2345,15 @@
           }
           const testLine = line + ch;
           if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
-            if (lineCount < maxLines) ctx.fillText(line, x, curY);
-            line = ch;
+            if (kinsokuHead.test(ch) && line.length >= 2) {
+              const carry = line.slice(-1);
+              const trimmed = line.slice(0, -1);
+              if (lineCount < maxLines) ctx.fillText(trimmed, x, curY);
+              line = carry + ch;
+            } else {
+              if (lineCount < maxLines) ctx.fillText(line, x, curY);
+              line = ch;
+            }
             curY += lineHeight;
             lineCount++;
           } else {
@@ -1999,7 +2390,7 @@
         ctx.fillStyle = C.paper;
         ctx.fillRect(0, 0, W, H);
 
-        ctx.strokeStyle = "rgba(27,77,84,0.035)";
+        ctx.strokeStyle = C.gridLine || "rgba(27,77,84,0.035)";
         ctx.lineWidth = 1;
         for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
         for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -2081,55 +2472,55 @@
 
         if (index === 0) {
           const d = book.cover;
-          ctx.fillStyle = C.teal;
+          ctx.fillStyle = C.coverBg;
           ctx.fillRect(0, 0, W, H);
-          ctx.strokeStyle = "rgba(255,255,255,0.04)";
+          ctx.strokeStyle = C.coverGrid;
           ctx.lineWidth = 1;
           for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
           for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-          ctx.strokeStyle = "rgba(247,245,239,0.28)";
+          ctx.strokeStyle = C.coverFrame;
           ctx.lineWidth = 3;
           ctx.strokeRect(42, 42, W - 84, H - 84);
 
-          ctx.fillStyle = C.orange;
+          ctx.fillStyle = C.coverAccent;
           ctx.fillRect(74, 78, 12, 30);
-          ctx.fillStyle = C.paper;
+          ctx.fillStyle = C.coverText;
           ctx.font = `700 22px ${FONT}`;
           ctx.textBaseline = "middle";
           ctx.fillText(d.tag || "", 100, 94, 700);
 
-          ctx.fillStyle = "rgba(247,245,239,0.85)";
+          ctx.fillStyle = C.coverSub;
           ctx.font = `800 24px ${FONT}`;
           ctx.textAlign = "right";
           ctx.fillText("01 / 10", W - 74, 94);
           ctx.textAlign = "left";
 
-          roundRect(ctx, 74, 180, 300, 48, 24, "rgba(247,245,239,0.14)", "rgba(247,245,239,0.35)", 1.5);
-          ctx.fillStyle = C.paper;
+          roundRect(ctx, 74, 180, 300, 48, 24, C.coverPillBg, C.coverPillStroke, 1.5);
+          ctx.fillStyle = C.coverPillText;
           ctx.font = `700 21px ${FONT}`;
           ctx.textAlign = "center";
           ctx.fillText(d.badge || "10枚で読む・ショート本", 224, 204, 270);
           ctx.textAlign = "left";
 
-          ctx.fillStyle = C.paper;
+          ctx.fillStyle = C.coverText;
           ctx.font = `900 56px ${FONT}`;
           ctx.textBaseline = "top";
           wrapText(ctx, d.title || "", 74, 282, W - 148, 84, 4);
 
-          ctx.fillStyle = C.orange;
+          ctx.fillStyle = C.coverAccent;
           ctx.fillRect(74, 578, 120, 6);
 
-          ctx.fillStyle = "#CFE0E2";
+          ctx.fillStyle = C.coverSub;
           ctx.font = `700 30px ${FONT}`;
           wrapText(ctx, d.subtitle || "", 74, 616, W - 148, 48, 3);
 
-          roundRect(ctx, 74, 816, W - 148, 356, 12, C.tealDark, "rgba(247,245,239,0.2)", 2);
-          ctx.fillStyle = C.orange;
+          roundRect(ctx, 74, 816, W - 148, 356, 12, C.coverCardBg, C.coverDivider, 2);
+          ctx.fillStyle = C.coverCardAccent;
           ctx.font = `800 22px ${FONT}`;
           ctx.fillText("INDEX｜目次（第1章〜第8章）", 110, 852);
 
-          ctx.strokeStyle = "rgba(247,245,239,0.16)";
+          ctx.strokeStyle = "rgba(255,255,255,0.16)";
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(110, 892); ctx.lineTo(W - 110, 892); ctx.stroke();
 
@@ -2140,24 +2531,24 @@
             const y = 924 + row * 56;
             const num = Array.isArray(item) ? item[0] : String(i + 2).padStart(2, "0");
             const txt = Array.isArray(item) ? item[1] : String(item);
-            ctx.fillStyle = C.orange;
+            ctx.fillStyle = C.coverCardAccent;
             ctx.font = `800 22px ${FONT}`;
             ctx.fillText(num, x, y);
-            ctx.fillStyle = C.paper;
+            ctx.fillStyle = C.coverCardText;
             ctx.font = `600 21px ${FONT}`;
             ctx.fillText(txt, x + 42, y, 370);
           });
 
-          ctx.strokeStyle = "rgba(247,245,239,0.2)";
+          ctx.strokeStyle = C.coverDivider;
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(74, H - 112); ctx.lineTo(W - 74, H - 112); ctx.stroke();
 
-          ctx.fillStyle = "#B8CBCD";
+          ctx.fillStyle = C.coverFooter;
           ctx.font = `600 20px ${FONT}`;
           ctx.textBaseline = "middle";
           ctx.fillText(book.footerLeft || "モヤほどく｜構造レポート", 74, H - 78, 520);
           ctx.textAlign = "right";
-          ctx.fillStyle = C.paper;
+          ctx.fillStyle = C.coverText;
           ctx.fillText("スワイプで読む →", W - 74, H - 78);
           return;
         }
@@ -2175,7 +2566,7 @@
             const row = Math.floor(i / 2);
             const x = col === 0 ? 74 : 558;
             const y = 472 + row * 224;
-            roundRect(ctx, x, y, 448, 198, 10, C.white, C.line, 2);
+            roundRect(ctx, x, y, 448, 198, 10, C.surface, C.line, 2);
             roundRect(ctx, x + 26, y + 26, 150, 34, 6, C.tealSoft, null);
             ctx.fillStyle = C.teal;
             ctx.font = `800 18px ${FONT}`;
@@ -2203,7 +2594,7 @@
           ctx.font = `600 24px ${FONT}`;
           wrapText(ctx, d.lead, 74, 344, W - 148, 40, 3);
 
-          roundRect(ctx, 74, 476, W - 148, 428, 12, C.white, C.line, 2);
+          roundRect(ctx, 74, 476, W - 148, 428, 12, C.surface, C.line, 2);
           ctx.fillStyle = C.teal;
           ctx.font = `800 22px ${FONT}`;
           ctx.fillText(d.diagramTitle || "", 110, 512, W - 220);
@@ -2240,7 +2631,7 @@
           drawArrow(ctx, startX + boxW / 2, ny + boxH + 34, startX + boxW / 2, ny + boxH + 10, C.orange, 5, 14);
 
           roundRect(ctx, 220, ry - 24, 640, 48, 24, C.orange, null);
-          ctx.fillStyle = C.white;
+          ctx.fillStyle = C.onOrange;
           ctx.font = `800 20px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -2259,10 +2650,10 @@
           ctx.font = `600 24px ${FONT}`;
           wrapText(ctx, d.lead, 74, 344, W - 148, 40, 3);
 
-          roundRect(ctx, 74, 476, 444, 446, 12, C.white, C.line, 2);
+          roundRect(ctx, 74, 476, 444, 446, 12, C.surface, C.line, 2);
           roundRect(ctx, 74, 476, 444, 74, 12, C.teal, null);
           ctx.fillRect(74, 520, 444, 30);
-          ctx.fillStyle = C.white;
+          ctx.fillStyle = C.onTeal;
           ctx.font = `800 25px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -2279,10 +2670,10 @@
           ctx.textBaseline = "middle";
           ctx.fillText(d.leftFooter || "", 296, 861, 360);
 
-          roundRect(ctx, 562, 476, 444, 446, 12, C.white, C.orange, 2.5);
+          roundRect(ctx, 562, 476, 444, 446, 12, C.surface, C.orange, 2.5);
           roundRect(ctx, 562, 476, 444, 74, 12, C.orange, null);
           ctx.fillRect(562, 520, 444, 30);
-          ctx.fillStyle = C.white;
+          ctx.fillStyle = C.onOrange;
           ctx.font = `800 25px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -2317,7 +2708,7 @@
           ctx.font = `700 25px ${FONT}`;
           ctx.fillText(d.condText || "", 108, 412, W - 216);
 
-          roundRect(ctx, 74, 510, W - 148, 336, 14, C.white, C.orange, 3);
+          roundRect(ctx, 74, 510, W - 148, 336, 14, C.surface, C.orange, 3);
           roundRect(ctx, W / 2 - 200, 548, 400, 46, 23, C.orangeSoft, null);
           ctx.fillStyle = C.orange;
           ctx.font = `800 21px ${FONT}`;
@@ -2359,11 +2750,11 @@
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
 
-          roundRect(ctx, 74, 884, W - 148, 174, 12, C.teal, null);
-          ctx.fillStyle = "#CFE0E2";
+          roundRect(ctx, 74, 884, W - 148, 174, 12, C.bannerBg, null);
+          ctx.fillStyle = C.bannerSub;
           ctx.font = `700 23px ${FONT}`;
           ctx.fillText(d.threeYearLabel || "", 112, 916, W - 224);
-          ctx.fillStyle = C.white;
+          ctx.fillStyle = C.bannerText;
           ctx.font = `900 48px ${FONT}`;
           ctx.fillText(d.threeYearText || "", 112, 968, W - 224);
 
@@ -2377,7 +2768,7 @@
           const d = book.ch5;
           drawPageBase(ctx, 6, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 46);
-          roundRect(ctx, 74, 360, W - 148, 560, 12, C.white, C.line, 2);
+          roundRect(ctx, 74, 360, W - 148, 560, 12, C.surface, C.line, 2);
           ctx.fillStyle = C.teal;
           ctx.font = `800 22px ${FONT}`;
           ctx.fillText(d.diagramTitle || "", 110, 396, W - 220);
@@ -2420,12 +2811,13 @@
           const d = book.ch6;
           drawPageBase(ctx, 7, 10, d.tag);
           drawHeadline(ctx, d.headline, 178, 46);
-          const colors = [C.teal, C.orange, "#7A4220"];
+          const colors = [C.teal, C.orange, C.step3Color];
+          const textColors = [C.onTeal, C.onOrange, "#FFFFFF"];
           (d.steps || []).slice(0, 3).forEach((s, i) => {
             const y = 368 + i * 212;
-            roundRect(ctx, 74, y, W - 148, 174, 12, C.white, C.line, 2);
+            roundRect(ctx, 74, y, W - 148, 174, 12, C.surface, C.line, 2);
             roundRect(ctx, 104, y + 26, 136, 36, 6, colors[i] || C.teal, null);
-            ctx.fillStyle = C.white;
+            ctx.fillStyle = textColors[i] || "#FFFFFF";
             ctx.font = `800 18px ${FONT}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -2454,9 +2846,9 @@
 
           (d.principles || []).slice(0, 3).forEach((p, i) => {
             const y = 416 + i * 212;
-            roundRect(ctx, 74, y, W - 148, 182, 12, C.white, C.line, 2);
+            roundRect(ctx, 74, y, W - 148, 182, 12, C.surface, C.line, 2);
             roundRect(ctx, 104, y + 36, 98, 98, 16, C.teal, null);
-            ctx.fillStyle = C.paper;
+            ctx.fillStyle = C.onTeal;
             ctx.font = `900 44px 'Inter', ${FONT}`;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -2514,10 +2906,10 @@
           ctx.font = `600 24px ${FONT}`;
           wrapText(ctx, d.lead || "", 74, 344, W - 148, 40, 3);
 
-          roundRect(ctx, 74, 480, W - 148, 520, 14, C.white, C.teal, 3);
-          roundRect(ctx, 74, 480, W - 148, 90, 14, C.teal, null);
+          roundRect(ctx, 74, 480, W - 148, 520, 14, C.surface, C.teal, 3);
+          roundRect(ctx, 74, 480, W - 148, 90, 14, C.bannerBg, null);
           ctx.fillRect(74, 536, W - 148, 34);
-          ctx.fillStyle = C.paper;
+          ctx.fillStyle = C.bannerText;
           ctx.font = `800 27px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -2544,7 +2936,7 @@
           });
 
           roundRect(ctx, 74, 1044, W - 148, 108, 12, C.orange, null);
-          ctx.fillStyle = C.white;
+          ctx.fillStyle = C.onOrange;
           ctx.font = `800 26px ${FONT}`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -3193,9 +3585,39 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         }
       });
 
+      const bookThemeNameEl = document.getElementById("bookThemeName");
+
+      function syncBookThemeButtons() {
+        document.querySelectorAll("[data-book-theme]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.bookTheme === activeBookThemeKey);
+        });
+        if (bookThemeNameEl && C && C.name) {
+          bookThemeNameEl.textContent = C.name;
+        }
+      }
+
+      function applyBookTheme(themeKey, notify) {
+        if (!BOOK_THEMES[themeKey]) return;
+        activeBookThemeKey = themeKey;
+        C = BOOK_THEMES[themeKey];
+        try { localStorage.setItem(STORAGE_THEME_KEY, themeKey); } catch (e) {}
+        syncBookThemeButtons();
+        renderCurrent();
+        renderThumbGrid();
+        if (notify) {
+          statusNote.textContent = `デザインを「${C.name}」に着せ替えました！10枚すべてに反映済みです。`;
+          showToast(`「${C.name}」に着せ替えました！`);
+        }
+      }
+
+      document.querySelectorAll("[data-book-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => applyBookTheme(btn.dataset.bookTheme, true));
+      });
+
       populatePageSelect();
       updateMagnetPrompt();
       renderMagnets();
+      syncBookThemeButtons();
       refreshBookUI();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => refreshBookUI());

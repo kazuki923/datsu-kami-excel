@@ -274,14 +274,24 @@
       gap: 6px;
     }
 
+    .theme-sub-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 8px 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .theme-btn {
       border: 1.5px solid #cde5e2;
       background: #ffffff;
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 6px;
+      padding: 7px 5px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -1175,7 +1185,7 @@
 </head>
 <body>
   <div class="topbar">
-    🔒 <strong>運営者専用・非公開ツール（v2.6）</strong>｜SNS別URL目印・エッジ投稿文・iPhone画像保存シート対応
+    🔒 <strong>運営者専用・非公開ツール（v2.7）</strong>｜全8色着せ替え・SNS別URL目印・エッジ投稿文・iPhone画像保存対応
   </div>
 
   <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
@@ -1184,7 +1194,7 @@
   </nav>
 
   <header class="hero">
-    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.6</div>
+    <div class="hero-badge">モヤほどく 公式プロモーション用 v2.7</div>
     <h1>15秒 宣伝動画メーカー</h1>
     <p>テーマを選んでボタンを押すだけで、TikTok・YouTubeショート・リール用の縦動画と、SNS別URL目印つき投稿文をまとめて作成できます。</p>
   </header>
@@ -1212,14 +1222,21 @@
 
         <div class="theme-box" role="group" aria-label="デザイン着せ替え">
           <div class="theme-box-label">
-            <span>🎨 デザインの着せ替え</span>
+            <span>🎨 デザイン着せ替え（全8色）</span>
             <span id="themeAutoHint">おすすめ自動連動</span>
           </div>
           <div class="theme-grid">
             <button type="button" class="theme-btn active" data-theme="teal"><span class="theme-dot" style="background:#0a7f89;"></span>青緑モダン</button>
             <button type="button" class="theme-btn" data-theme="paper"><span class="theme-dot" style="background:#F7F5EF;border-color:#1B4D54;"></span>紙レポート風</button>
             <button type="button" class="theme-btn" data-theme="dark"><span class="theme-dot" style="background:#132436;"></span>夜のダーク風</button>
-            <button type="button" class="theme-btn" data-theme="alert"><span class="theme-dot" style="background:#d94f15;"></span>注意喚起オレンジ</button>
+            <button type="button" class="theme-btn" data-theme="alert"><span class="theme-dot" style="background:#d94f15;"></span>注意オレンジ</button>
+          </div>
+          <div class="theme-sub-label">✨ 事務員さん・忙しい社長向け</div>
+          <div class="theme-grid">
+            <button type="button" class="theme-btn" data-theme="sakura"><span class="theme-dot" style="background:#d96b8d;"></span>さくらピンク</button>
+            <button type="button" class="theme-btn" data-theme="beige"><span class="theme-dot" style="background:#e9d6be;border-color:#6b4b3a;"></span>手帳ベージュ</button>
+            <button type="button" class="theme-btn" data-theme="navy"><span class="theme-dot" style="background:#1b365d;"></span>社長ネイビー</button>
+            <button type="button" class="theme-btn" data-theme="yellow"><span class="theme-dot" style="background:#f6c945;border-color:#181b1f;"></span>現場イエロー</button>
           </div>
         </div>
 
@@ -2150,28 +2167,257 @@
           s4UrlBoxBg: "rgba(0, 0, 0, 0.35)",
           s4UrlSub: "#ffd24c",
           progressFill: "#d94f15"
+        },
+        sakura: {
+          name: "さくらピンク",
+          style: "modern",
+          logoBg: "#a84465",
+          logoDot: "#f7b267",
+          s1Grad: ["#782a45", "#a34163", "#c96686"],
+          s1Circle1: "rgba(255, 224, 234, 0.16)",
+          s1Circle2: "rgba(247, 178, 103, 0.14)",
+          s1PillBg: "#fff1f5",
+          s1PillText: "#8a2f4d",
+          s1PillLabel: "事務のモヤモヤ整理",
+          s1CardBg: "rgba(255, 248, 250, 0.16)",
+          s1CardStroke: "rgba(255, 232, 240, 0.48)",
+          s1CardLead: "#ffdce8",
+          s1Arrow: "#ffe3ed",
+          s2Bg: "#fff7f9",
+          s2TopGrad: ["#9e3d5e", "#c96686"],
+          s2StepColor: "#a84465",
+          s2Heading: "#332229",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#f0cdd9",
+          s2CardShadow: "rgba(168, 68, 101, 0.10)",
+          s2QBg: "#c24e73",
+          s2QText: "#ffffff",
+          s2ItemText: "#332229",
+          s2CalcBg: "#7d2d48",
+          s2CalcLabel: "#ffd9e6",
+          s2CalcBarBg: "rgba(255,255,255,0.22)",
+          s2CalcBarFill: "#f7b267",
+          s2DarkProgress: false,
+          s3Bg: "#fff7f9",
+          s3TopGrad: ["#782a45", "#a34163", "#c96686"],
+          s3TopSub: "#ffe0ea",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#e6adc0",
+          s3CardShadow: "rgba(168, 68, 101, 0.14)",
+          s3PrefixBg: "#fdebf0",
+          s3PrefixText: "#a3385b",
+          s3NumColor: "#c2426b",
+          s3UnitColor: "#782a45",
+          s3SubText: "#332229",
+          s3MetricBg: "#fdf2f6",
+          s3MetricText: "#8a2f4d",
+          s3BoxBg: "#7d2d48",
+          s3BoxLabel: "#ffd6a5",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#785a64",
+          s3DarkProgress: false,
+          s4Grad: ["#8a304f", "#b04b6d", "#6e243d"],
+          s4Circle: "rgba(255,230,238,0.10)",
+          s4CtaBg: "#e06d53",
+          s4UrlBoxBg: "rgba(75, 22, 41, 0.48)",
+          s4UrlSub: "#ffdce8",
+          progressFill: "#c24e73"
+        },
+        beige: {
+          name: "手帳ベージュ",
+          style: "paper",
+          logoBg: "#634636",
+          logoDot: "#de8431",
+          s1Grad: ["#473125", "#5f4333", "#775542"],
+          s1Circle1: "rgba(251, 246, 238, 0.08)",
+          s1Circle2: "rgba(222, 132, 49, 0.14)",
+          s1PillBg: "#de8431",
+          s1PillText: "#ffffff",
+          s1PillLabel: "現場メモ｜かんたん試算",
+          s1CardBg: "#473125",
+          s1CardStroke: "rgba(251, 246, 238, 0.34)",
+          s1CardLead: "#f2cba3",
+          s1Arrow: "#fbf6ee",
+          s2Bg: "#fbf6ee",
+          s2TopGrad: ["#5f4333", "#473125"],
+          s2StepColor: "#6e4b37",
+          s2Heading: "#33251d",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#dfd2c0",
+          s2CardShadow: "rgba(95, 67, 51, 0.09)",
+          s2QBg: "#6b4b3a",
+          s2QText: "#fbf6ee",
+          s2ItemText: "#33251d",
+          s2CalcBg: "#5b4031",
+          s2CalcLabel: "#f3d8bc",
+          s2CalcBarBg: "rgba(251,246,238,0.24)",
+          s2CalcBarFill: "#de8431",
+          s2DarkProgress: false,
+          s3Bg: "#fbf6ee",
+          s3TopGrad: ["#473125", "#5f4333", "#6f4e3c"],
+          s3TopSub: "#f3d8bc",
+          s3TopTitle: "#fbf6ee",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#d89558",
+          s3CardShadow: "rgba(95, 67, 51, 0.12)",
+          s3PrefixBg: "#f9ece0",
+          s3PrefixText: "#b85f1c",
+          s3NumColor: "#cf6a1e",
+          s3UnitColor: "#473125",
+          s3SubText: "#33251d",
+          s3MetricBg: "#f3eadf",
+          s3MetricText: "#5b4031",
+          s3BoxBg: "#5b4031",
+          s3BoxLabel: "#f7cfa6",
+          s3BoxText: "#fbf6ee",
+          s3Disclaimer: "#75655a",
+          s3DarkProgress: false,
+          s4Grad: ["#5b4031", "#4b3428", "#3d291f"],
+          s4Circle: "rgba(251,246,238,0.07)",
+          s4CtaBg: "#d47224",
+          s4UrlBoxBg: "rgba(45, 29, 21, 0.65)",
+          s4UrlSub: "#f3d8bc",
+          progressFill: "#cf6a1e"
+        },
+        navy: {
+          name: "社長ネイビー",
+          style: "paper",
+          logoBg: "#1b365d",
+          logoDot: "#d32f2f",
+          s1Grad: ["#0e1f38", "#1b365d", "#244778"],
+          s1Circle1: "rgba(255, 255, 255, 0.06)",
+          s1Circle2: "rgba(211, 47, 47, 0.14)",
+          s1PillBg: "#c62828",
+          s1PillText: "#ffffff",
+          s1PillLabel: "経営の数字メモ",
+          s1CardBg: "#0e1f38",
+          s1CardStroke: "rgba(214, 226, 242, 0.36)",
+          s1CardLead: "#a7c4e8",
+          s1Arrow: "#f0f5fc",
+          s2Bg: "#f7f9fc",
+          s2TopGrad: ["#1b365d", "#0e1f38"],
+          s2StepColor: "#1b365d",
+          s2Heading: "#142033",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#ccd7e6",
+          s2CardShadow: "rgba(27, 54, 93, 0.09)",
+          s2QBg: "#1b365d",
+          s2QText: "#ffffff",
+          s2ItemText: "#142033",
+          s2CalcBg: "#1b365d",
+          s2CalcLabel: "#c3d8f2",
+          s2CalcBarBg: "rgba(255,255,255,0.22)",
+          s2CalcBarFill: "#e53935",
+          s2DarkProgress: false,
+          s3Bg: "#f7f9fc",
+          s3TopGrad: ["#0e1f38", "#1b365d", "#244778"],
+          s3TopSub: "#c3d8f2",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#c62828",
+          s3CardShadow: "rgba(27, 54, 93, 0.14)",
+          s3PrefixBg: "#fdecec",
+          s3PrefixText: "#b71c1c",
+          s3NumColor: "#c62828",
+          s3UnitColor: "#142033",
+          s3SubText: "#142033",
+          s3MetricBg: "#e8eef6",
+          s3MetricText: "#1b365d",
+          s3BoxBg: "#1b365d",
+          s3BoxLabel: "#ffd580",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#5b697a",
+          s3DarkProgress: false,
+          s4Grad: ["#1b365d", "#142947", "#0e1f38"],
+          s4Circle: "rgba(255,255,255,0.06)",
+          s4CtaBg: "#c62828",
+          s4UrlBoxBg: "rgba(10, 22, 40, 0.68)",
+          s4UrlSub: "#b9d2f0",
+          progressFill: "#c62828"
+        },
+        yellow: {
+          name: "現場イエロー",
+          style: "alert",
+          logoBg: "#181b1f",
+          logoDot: "#f6c945",
+          s1DarkText: true,
+          s1Grad: ["#f8d24c", "#f4c430", "#e9b11a"],
+          s1Circle1: "rgba(24, 27, 31, 0.06)",
+          s1Circle2: "rgba(255, 255, 255, 0.18)",
+          s1PillBg: "#181b1f",
+          s1PillText: "#ffd646",
+          s1PillLabel: "⚡ 忙しい社長ほど要確認",
+          s1CardBg: "#ffffff",
+          s1CardStroke: "#181b1f",
+          s1CardLead: "#b85000",
+          s1CardText: "#181b1f",
+          s1Arrow: "#181b1f",
+          s2Bg: "#fffdf3",
+          s2TopGrad: ["#181b1f", "#2b3038"],
+          s2StepColor: "#9c5600",
+          s2Heading: "#181b1f",
+          s2CardBg: "#ffffff",
+          s2CardStroke: "#e6d28a",
+          s2CardShadow: "rgba(24, 27, 31, 0.09)",
+          s2QBg: "#181b1f",
+          s2QText: "#ffd646",
+          s2ItemText: "#181b1f",
+          s2CalcBg: "#181b1f",
+          s2CalcLabel: "#ffd646",
+          s2CalcBarBg: "rgba(255,255,255,0.22)",
+          s2CalcBarFill: "#f4c430",
+          s2DarkProgress: false,
+          s3Bg: "#fffdf3",
+          s3TopGrad: ["#181b1f", "#262b33", "#181b1f"],
+          s3TopSub: "#ffd646",
+          s3TopTitle: "#ffffff",
+          s3CardBg: "#ffffff",
+          s3CardStroke: "#181b1f",
+          s3CardShadow: "rgba(24, 27, 31, 0.15)",
+          s3PrefixBg: "#fff2bd",
+          s3PrefixText: "#181b1f",
+          s3NumColor: "#c94400",
+          s3UnitColor: "#181b1f",
+          s3SubText: "#181b1f",
+          s3MetricBg: "#fff4c9",
+          s3MetricText: "#181b1f",
+          s3BoxBg: "#181b1f",
+          s3BoxLabel: "#ffd646",
+          s3BoxText: "#ffffff",
+          s3Disclaimer: "#665f4d",
+          s3DarkProgress: false,
+          s4DarkText: true,
+          s4Grad: ["#f8d24c", "#f4c430", "#e6ae17"],
+          s4Circle: "rgba(255,255,255,0.18)",
+          s4CtaBg: "#181b1f",
+          s4CtaText: "#ffd646",
+          s4UrlBoxBg: "rgba(255, 255, 255, 0.85)",
+          s4UrlSub: "#8f4b00",
+          s4UrlText: "#181b1f",
+          progressFill: "#181b1f"
         }
       };
 
       const THEME_BY_PRESET = {
-        invoice: "paper",
+        invoice: "sakura",
         overtime: "dark",
-        tenka: "alert",
-        hiring: "dark",
-        inshi: "alert",
+        tenka: "navy",
+        hiring: "beige",
+        inshi: "yellow",
         top: "teal",
-        construction: "teal",
+        construction: "yellow",
         logistics: "paper",
-        accounting: "dark",
-        retail: "alert",
-        manufacturing: "teal",
-        care: "teal",
+        accounting: "sakura",
+        retail: "beige",
+        manufacturing: "navy",
+        care: "sakura",
         realestate: "paper",
-        guide_staff: "paper",
-        guide_fax: "paper",
+        guide_staff: "beige",
+        guide_fax: "yellow",
         guide_zero: "teal",
         guide_subsidy: "alert",
-        guide_cashflow: "dark"
+        guide_cashflow: "navy"
       };
 
       let currentPreset = PRESETS[0];
@@ -2345,7 +2591,7 @@
         const y = 132;
         drawLogoMark(c, 134, y, 74);
 
-        c.fillStyle = darkMode ? "#ffffff" : "#0b3b40";
+        c.fillStyle = darkMode ? "#ffffff" : "#181b1f";
         c.font = "900 40px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "left";
         c.textBaseline = "middle";
@@ -2358,9 +2604,9 @@
         const pw = Math.min(510, tw + 48);
         const px = W - 84 - pw;
         roundRect(c, px, y - 30, pw, 60, 30);
-        c.fillStyle = darkMode ? "rgba(255,255,255,0.16)" : "#e3f5f3";
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.16)" : "rgba(24,27,31,0.12)";
         c.fill();
-        c.fillStyle = darkMode ? "#ffffff" : "#0a7f89";
+        c.fillStyle = darkMode ? "#ffffff" : "#181b1f";
         c.textAlign = "center";
         c.fillText(label, px + pw / 2, y + 1, pw - 28);
         c.restore();
@@ -2373,7 +2619,7 @@
         const barW = W - pad * 2;
         const y = H - 98;
         roundRect(c, pad, y, barW, 12, 6);
-        c.fillStyle = darkMode ? "rgba(255,255,255,0.22)" : "rgba(10,127,137,0.16)";
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.22)" : "rgba(24,27,31,0.16)";
         c.fill();
 
         const ratio = clamp(t / DURATION, 0, 1);
@@ -2382,7 +2628,7 @@
         c.fill();
 
         c.font = "700 26px 'Inter', 'Noto Sans JP', sans-serif";
-        c.fillStyle = darkMode ? "rgba(255,255,255,0.78)" : "#4b616b";
+        c.fillStyle = darkMode ? "rgba(255,255,255,0.78)" : "#333940";
         c.textAlign = "right";
         c.textBaseline = "bottom";
         c.fillText(state.url || "moyahodoku.com", W - pad, y - 14);
@@ -2392,6 +2638,7 @@
       function drawScene1(c, t) {
         // 0.0 - 3.2s: 冒頭つかみ
         const th = getTheme();
+        const isLightS1 = Boolean(th.s1DarkText);
         const p = clamp(t / 3.2, 0, 1);
         const grad = c.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, th.s1Grad[0]);
@@ -2419,7 +2666,7 @@
           c.restore();
         }
 
-        drawHeaderBar(c, state.badge, true);
+        drawHeaderBar(c, state.badge, !isLightS1);
 
         // 上の問いかけバッジ
         const pop1 = easeOutBack(t / 0.55);
@@ -2454,12 +2701,12 @@
         const lines = wrapLines(c, state.hook, maxHookW);
         const lineH = Math.round(hookFontSize * 1.48);
         const startY = 820 - ((lines.length - 1) * lineH) / 2 + offsetY;
-        c.fillStyle = "#ffffff";
+        c.fillStyle = isLightS1 ? "#181b1f" : "#ffffff";
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.shadowColor = "rgba(0, 0, 0, 0.35)";
-        c.shadowBlur = 18;
-        c.shadowOffsetY = 8;
+        c.shadowColor = isLightS1 ? "rgba(255, 255, 255, 0.45)" : "rgba(0, 0, 0, 0.35)";
+        c.shadowBlur = isLightS1 ? 8 : 18;
+        c.shadowOffsetY = isLightS1 ? 3 : 8;
         lines.forEach((line, idx) => {
           c.fillText(line, W / 2, startY + idx * lineH);
         });
@@ -2473,7 +2720,7 @@
         roundRect(c, 96, cardY, W - 192, 180, th.style === "paper" ? 18 : 36);
         c.fillStyle = th.s1CardBg;
         c.fill();
-        c.lineWidth = 3;
+        c.lineWidth = isLightS1 ? 4 : 3;
         c.strokeStyle = th.s1CardStroke;
         c.stroke();
 
@@ -2483,7 +2730,7 @@
         c.textBaseline = "middle";
         c.fillText("実はこれ、いくら分の負担？", W / 2, cardY + 62);
 
-        c.fillStyle = "#ffffff";
+        c.fillStyle = th.s1CardText || "#ffffff";
         c.font = "700 36px 'Noto Sans JP', sans-serif";
         c.fillText(state.hookSub || "公的統計ベースで30秒試算", W / 2, cardY + 124, W - 250);
         c.restore();
@@ -2498,7 +2745,7 @@
         c.fillText(isReadGuide ? "▼ 押さえる3つの要点 ▼" : "▼ 実際のモデル試算 ▼", W / 2, 1610 + bounce);
         c.restore();
 
-        drawProgressBar(c, t, true);
+        drawProgressBar(c, t, !isLightS1);
       }
 
       function drawScene2(c, t) {
@@ -2763,6 +3010,7 @@
       function drawScene4(c, t) {
         // 11.5 - 15.0s: 行動喚起（CTA）
         const th = getTheme();
+        const isLightS4 = Boolean(th.s4DarkText);
         const local = t - 11.5;
         const grad = c.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, th.s4Grad[0]);
@@ -2794,7 +3042,7 @@
         c.restore();
 
         c.save();
-        c.fillStyle = "#ffffff";
+        c.fillStyle = isLightS4 ? "#181b1f" : "#ffffff";
         c.font = "900 54px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.fillText("モヤほどく", W / 2, 550);
@@ -2820,13 +3068,13 @@
           const bx = startBx + idx * (bw + gap);
           const by = 965 + (1 - anim) * 24;
           roundRect(c, bx, by, bw, 88, 44);
-          c.fillStyle = "rgba(255,255,255,0.16)";
+          c.fillStyle = isLightS4 ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.16)";
           c.fill();
           c.lineWidth = 3;
-          c.strokeStyle = "rgba(255,255,255,0.45)";
+          c.strokeStyle = isLightS4 ? "#181b1f" : "rgba(255,255,255,0.45)";
           c.stroke();
 
-          c.fillStyle = "#ffffff";
+          c.fillStyle = isLightS4 ? "#181b1f" : "#ffffff";
           c.font = "900 36px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
           c.textAlign = "center";
           c.textBaseline = "middle";
@@ -2847,7 +3095,7 @@
         c.fill();
         c.shadowColor = "transparent";
 
-        c.fillStyle = "#ffffff";
+        c.fillStyle = th.s4CtaText || "#ffffff";
         c.font = "900 46px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
         c.textAlign = "center";
         c.textBaseline = "middle";
@@ -2864,12 +3112,12 @@
         c.textAlign = "center";
         c.fillText("「モヤほどく」で検索もOK", W / 2, 1450);
 
-        c.fillStyle = "#ffffff";
+        c.fillStyle = th.s4UrlText || "#ffffff";
         c.font = "800 34px 'Inter', sans-serif";
         c.fillText(state.url || "moyahodoku.com", W / 2, 1496, W - 300);
         c.restore();
 
-        drawProgressBar(c, t, true);
+        drawProgressBar(c, t, !isLightS4);
       }
 
       function renderFrame(targetCtx, t) {
