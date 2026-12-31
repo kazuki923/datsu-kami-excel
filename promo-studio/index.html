@@ -59,6 +59,34 @@
       color: #7ee8d6;
     }
 
+    .studio-nav {
+      background: #0f4b52;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .studio-nav a {
+      text-decoration: none;
+      color: #d6f3ef;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      white-space: nowrap;
+    }
+
+    .studio-nav a.active {
+      background: #ffffff;
+      color: var(--teal-deep);
+      border-color: #ffffff;
+    }
+
     .hero {
       background: linear-gradient(135deg, var(--teal-bright) 0%, var(--mint) 100%);
       color: #ffffff;
@@ -644,6 +672,11 @@
   <div class="topbar">
     🔒 <strong>運営者専用・非公開ツール</strong>（検索非表示・既存公開ページへの影響なし）
   </div>
+
+  <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
+    <a href="./" class="active">🎬 15秒 動画メーカー</a>
+    <a href="./book/">📖 10枚ショート本＆マグネット一言</a>
+  </nav>
 
   <header class="hero">
     <div class="hero-badge">モヤほどく 公式プロモーション用</div>
