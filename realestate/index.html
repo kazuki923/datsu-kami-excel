@@ -559,6 +559,15 @@
             <p class="mt-2 text-[10.5px] text-[#586b7e]">※保守的＝確認工数等を見込んだ50%換算目安</p>
           </div>
 
+          <!-- 結果直下：③解決策（PR）への近道バー -->
+          <button type="button" id="quickPrJumpBtn" class="no-print w-full mb-4 flex items-center justify-between gap-2 bg-[#fef4ee] hover:bg-[#fde9dd] border border-[#f2c8b4] hover:border-[#c8643c] rounded-2xl px-4 py-3 text-left transition-colors cursor-pointer">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 bg-[#c8643c] text-white text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">PR</span>
+              <span class="text-xs sm:text-sm font-black text-[#14202d] leading-snug">この金額を減らす選択肢一覧</span>
+            </span>
+            <span class="shrink-0 text-xs sm:text-sm font-black text-[#c8643c] whitespace-nowrap">見る →</span>
+          </button>
+
           <!-- 縦2段フル幅（変な改行が出ないゆったり設計） -->
           <div class="space-y-2.5 mb-6">
             <div class="bg-[#f4fbfa] border border-[#bcd8d5] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
@@ -2084,6 +2093,8 @@
         document.getElementById("backToStep1Btn").addEventListener("click", () => goToMainStep(1, { qIndex: 0, scroll: true }));
         document.getElementById("backToStep1Link").addEventListener("click", () => goToMainStep(1, { qIndex: 0, scroll: true }));
         document.getElementById("goToStep3Btn").addEventListener("click", () => goToMainStep(3, { tab: "pr", scroll: true }));
+      const quickPrJumpBtn = document.getElementById("quickPrJumpBtn");
+      if (quickPrJumpBtn) quickPrJumpBtn.addEventListener("click", () => goToMainStep(3, { tab: "pr", scroll: true }));
 
         // ステップ③ 下線タブ＆下部導線
         document.querySelectorAll("[data-step3-tab]").forEach(btn => {

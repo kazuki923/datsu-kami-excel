@@ -593,6 +593,15 @@
             <p id="tenYearNote" class="mt-2.5 text-xs font-extrabold text-[#475a6d] num-tabular"></p>
           </div>
 
+          <!-- 結果直下：③解決策（PR）への近道バー -->
+          <button type="button" id="quickPrJumpBtn" class="no-print w-full mb-4 flex items-center justify-between gap-2 bg-[#fef4ee] hover:bg-[#fde9dd] border border-[#f2c8b4] hover:border-[#c8643c] rounded-2xl px-4 py-3 text-left transition-colors cursor-pointer">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 bg-[#c8643c] text-white text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">PR</span>
+              <span class="text-xs sm:text-sm font-black text-[#14202d] leading-snug">請求書の紙発送を減らす対策</span>
+            </span>
+            <span class="shrink-0 text-xs sm:text-sm font-black text-[#c8643c] whitespace-nowrap">見る →</span>
+          </button>
+
           <!-- 診断リスク分析 -->
           <div class="mb-5">
             <h2 class="text-sm sm:text-base font-black text-[#14202d] mb-2.5">診断ポイント・リスク分析</h2>
@@ -1343,6 +1352,8 @@
       document.getElementById('backToStep1Btn').addEventListener('click', () => goToMainStep(1, { qIndex: 0, scroll: true }));
       document.getElementById('backToStep1Link').addEventListener('click', () => goToMainStep(1, { qIndex: 0, scroll: true }));
       document.getElementById('goToStep3Btn').addEventListener('click', () => goToMainStep(3, { tab: 'pr', scroll: true }));
+      const quickPrJumpBtn = document.getElementById('quickPrJumpBtn');
+      if (quickPrJumpBtn) quickPrJumpBtn.addEventListener('click', () => goToMainStep(3, { tab: 'pr', scroll: true }));
 
       document.querySelectorAll('[data-step3-tab]').forEach((btn) => {
         btn.addEventListener('click', () => setStep3Tab(btn.getAttribute('data-step3-tab')));

@@ -517,6 +517,15 @@
             </div>
           </div>
 
+          <!-- 結果直下：③解決策（PR）への近道バー -->
+          <button type="button" id="quickPrJumpBtn" class="no-print w-full  flex items-center justify-between gap-2 bg-[#fef4ee] hover:bg-[#fde9dd] border border-[#f2c8b4] hover:border-[#c8643c] rounded-2xl px-4 py-3 text-left transition-colors cursor-pointer">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 bg-[#c8643c] text-white text-[10px] font-black px-2 py-0.5 rounded whitespace-nowrap">PR</span>
+              <span class="text-xs sm:text-sm font-black text-[#14202d] leading-snug">外注・ツールの具体的な選択肢</span>
+            </span>
+            <span class="shrink-0 text-xs sm:text-sm font-black text-[#c8643c] whitespace-nowrap">見る →</span>
+          </button>
+
           <!-- 両面の判断ポイント（中立表示） -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
             <div class="bg-[#fafefd] border border-[#d3e9e6] rounded-2xl p-4 space-y-1.5">
@@ -542,12 +551,12 @@
           </p>
 
           <!-- 次へボタン -->
-          <div class="no-print flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button type="button" id="backToStep1Btn" class="border border-[#bcd8d5] bg-white hover:bg-[#f4fbfa] text-[#2f4257] text-xs sm:text-sm font-black px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap">
-              ← 条件を調整する
+          <div class="no-print flex gap-2.5 sm:gap-3 pt-1">
+            <button type="button" id="backToStep1Btn" class="w-[34%] py-4 rounded-2xl bg-white border-2 border-[#bcd8d5] text-xs sm:text-base font-black text-[#475a6d] cursor-pointer whitespace-nowrap">
+              ← 条件を直す
             </button>
-            <button type="button" id="goToStep3Btn" class="bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-xs sm:text-sm font-black px-6 py-3.5 rounded-2xl shadow-md cursor-pointer whitespace-nowrap">
-              具体的な選択肢・共有へ →
+            <button type="button" id="goToStep3Btn" class="flex-1 py-4 px-2 rounded-2xl bg-gradient-to-r from-[#c8643c] to-[#f97316] hover:from-[#b05430] hover:to-[#c8643c] text-white text-[13px] sm:text-lg font-black shadow-lg cursor-pointer whitespace-nowrap">
+              次へ：解決策（PR）・共有へ →
             </button>
           </div>
         </section>
@@ -1008,7 +1017,9 @@
         else setMainStep(2);
       });
       el("backToStep1Btn").addEventListener("click", () => setMainStep(1));
-      el("goToStep3Btn").addEventListener("click", () => setMainStep(3));
+      el("goToStep3Btn").addEventListener("click", () => { setMainStep(3); setStep3Tab("pr"); });
+      const quickPrJumpBtn = el("quickPrJumpBtn");
+      if (quickPrJumpBtn) quickPrJumpBtn.addEventListener("click", () => { setMainStep(3); setStep3Tab("pr"); });
 
       el("copyShareBtn").addEventListener("click", () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
