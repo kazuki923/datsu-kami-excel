@@ -199,6 +199,8 @@
       width: 100%;
       height: 100%;
       display: block;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .scrubber-row {
@@ -3211,7 +3213,8 @@
         const params = new URLSearchParams({
           utm_source: source,
           utm_medium: "social",
-          utm_campaign: `video_${slug}`
+          utm_campaign: `video_${slug}`,
+          v: "3"
         });
         return `${cleanBase}?${params.toString()}`;
       }
@@ -3570,13 +3573,30 @@
         return "④案内";
       }
 
-      function renderFrameToDataUrl(t) {
+      function renderFrameToCanvas(t) {
         const tmp = document.createElement("canvas");
         tmp.width = W;
         tmp.height = H;
         const tmpCtx = tmp.getContext("2d");
         renderFrame(tmpCtx, clamp(t, 0, DURATION));
-        return tmp.toDataURL("image/png");
+        return tmp;
+      }
+
+      function renderFrameToDataUrl(t) {
+        return renderFrameToCanvas(t).toDataURL("image/png");
+      }
+
+      function renderFrameToBlob(t) {
+        const tmp = renderFrameToCanvas(t);
+        return new Promise((resolve) => {
+          tmp.toBlob((blob) => {
+            if (blob) {
+              resolve(blob);
+              return;
+            }
+            resolve(dataUrlToBlob(tmp.toDataURL("image/png")));
+          }, "image/png");
+        });
       }
 
       function triggerDirectPngDownload(dataUrl, filename) {
@@ -3639,22 +3659,37 @@
         pngSaveModal.setAttribute("aria-hidden", "true");
       }
 
-      exportPngBtn.addEventListener("click", () => {
+      exportPngBtn.addEventListener("click", async () => {
         if (isExporting) return;
         stopPlay();
         // いま表示中の場面をそのまま保持して書き出し（勝手に9.2sへ戻さない）
         const sceneLabel = getSceneNameByTime(currentTime);
-        if (isMobileOrIOS()) {
-          openPngSaveModal();
-          statusNote.textContent = `「${sceneLabel}（${currentTime.toFixed(1)}s）」の保存シートを開きました。ボタンまたは長押しで「写真」へ保存できます。`;
-          return;
-        }
         const secStr = currentTime.toFixed(1).replace(".", "_");
         const filename = `moyahodoku-${state.id || "promo"}-${secStr}s.png`;
-        const dataUrl = renderFrameToDataUrl(currentTime);
-        triggerDirectPngDownload(dataUrl, filename);
-        statusNote.textContent = `いま表示中の「${sceneLabel}（${currentTime.toFixed(1)}s）」をPNG保存しました！`;
-        showToast(`${sceneLabel}のPNGを保存しました！`);
+        exportPngBtn.disabled = true;
+        try {
+          const blob = await renderFrameToBlob(currentTime);
+          const file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "モヤほどく 投稿用画像"
+              });
+              statusNote.textContent = `「${sceneLabel}（${currentTime.toFixed(1)}s）」の共有シートを開きました。「画像を保存」で写真アプリへ保存できます。`;
+              showToast("共有メニューを開きました！");
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+          const dataUrl = renderFrameToDataUrl(currentTime);
+          triggerDirectPngDownload(dataUrl, filename);
+          statusNote.textContent = `いま表示中の「${sceneLabel}（${currentTime.toFixed(1)}s）」をPNG保存しました！`;
+          showToast(`${sceneLabel}のPNGを保存しました！`);
+        } finally {
+          exportPngBtn.disabled = false;
+        }
       });
 
       if (pngModeSingle) pngModeSingle.addEventListener("click", () => setPngModalMode("single"));

@@ -255,12 +255,16 @@
       background: #f7f5ef;
       box-shadow: 0 12px 28px rgba(11, 59, 64, 0.18);
       border: 2px solid #c9e3e0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     #mainCanvas {
       width: 100%;
       height: 100%;
       display: block;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .nav-bar {
@@ -1051,8 +1055,8 @@
 
           <div class="action-stack">
             <button type="button" id="btnDownloadOne" class="btn btn-teal">📷 いま表示中の1枚をPNG保存</button>
-            <button type="button" id="btnDownloadAll" class="btn btn-primary">📦 全10枚を連続PNG保存（PC向け）</button>
-            <button type="button" id="btnIphoneGallery" class="btn btn-soft">📱 iPhone用：全10枚を長押し保存</button>
+            <button type="button" id="btnDownloadAll" class="btn btn-primary">📦 全10枚をまとめてPNG保存</button>
+            <button type="button" id="btnIphoneGallery" class="btn btn-soft">📱 長押し保存用ギャラリーを開く</button>
           </div>
 
           <div id="statusNote" class="status-note">
@@ -2954,7 +2958,8 @@
         const params = new URLSearchParams({
           utm_source: source,
           utm_medium: "social",
-          utm_campaign: campaign
+          utm_campaign: campaign,
+          v: "3"
         });
         return `${cleanBase}?${params.toString()}`;
       }
@@ -3112,17 +3117,80 @@
         document.getElementById("btnViewGrid").classList.toggle("active", isGrid);
       }
 
-      function downloadSlide(idx) {
-        const tmp = document.createElement("canvas");
-        tmp.width = W; tmp.height = H;
-        drawSlide(tmp.getContext("2d"), idx);
-        const a = document.createElement("a");
+      function buildSlideFilename(idx) {
         const slug = (book.id || "shortbook").replace(/[^a-zA-Z0-9_-]/g, "");
-        a.download = `moyahodoku_${slug}_${String(idx + 1).padStart(2, "0")}.png`;
+        return `moyahodoku_${slug}_${String(idx + 1).padStart(2, "0")}.png`;
+      }
+
+      function renderSlideToCanvas(idx) {
+        const tmp = document.createElement("canvas");
+        tmp.width = W;
+        tmp.height = H;
+        drawSlide(tmp.getContext("2d"), idx);
+        return tmp;
+      }
+
+      function canvasToPngBlob(canvasEl) {
+        return new Promise((resolve) => {
+          canvasEl.toBlob((blob) => {
+            if (blob) {
+              resolve(blob);
+              return;
+            }
+            const dataUrl = canvasEl.toDataURL("image/png");
+            const parts = dataUrl.split(",");
+            const bin = atob(parts[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve(new Blob([arr], { type: "image/png" }));
+          }, "image/png");
+        });
+      }
+
+      function downloadSlide(idx) {
+        const tmp = renderSlideToCanvas(idx);
+        const a = document.createElement("a");
+        a.download = buildSlideFilename(idx);
         a.href = tmp.toDataURL("image/png");
         a.click();
         savedFlags.add(idx);
         renderDots();
+      }
+
+      async function saveSlides(indices, shareTitle, onProgress) {
+        const files = [];
+        for (let i = 0; i < indices.length; i++) {
+          const idx = indices[i];
+          if (onProgress) onProgress(i, indices.length);
+          const tmp = renderSlideToCanvas(idx);
+          const blob = await canvasToPngBlob(tmp);
+          files.push(new File([blob], buildSlideFilename(idx), { type: "image/png" }));
+        }
+
+        if (navigator.canShare && navigator.canShare({ files })) {
+          try {
+            await navigator.share({
+              files,
+              title: shareTitle
+            });
+            indices.forEach((idx) => savedFlags.add(idx));
+            renderDots();
+            return "shared";
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              return "aborted";
+            }
+          }
+        }
+
+        for (let i = 0; i < indices.length; i++) {
+          if (onProgress) onProgress(i, indices.length);
+          downloadSlide(indices[i]);
+          if (indices.length > 1 && i < indices.length - 1) {
+            await new Promise((r) => setTimeout(r, 420));
+          }
+        }
+        return "downloaded";
       }
 
       // ===== 全30ページプルダウン構築＆実測値自動連動 =====
@@ -3464,23 +3532,51 @@ ${theme ? `\n【今回のテーマ・切り口】\n${theme}\n` : ""}
         if (e.key === "ArrowLeft") btnPrev.click();
       });
 
-      document.getElementById("btnDownloadOne").addEventListener("click", () => {
-        downloadSlide(current);
-        statusNote.textContent = `${String(current + 1).padStart(2, "0")}枚目をPNG（1080×1350）で保存しました。`;
-        showToast(`${String(current + 1).padStart(2, "0")}枚目を保存しました！`);
+      document.getElementById("btnDownloadOne").addEventListener("click", async () => {
+        const btn = document.getElementById("btnDownloadOne");
+        btn.disabled = true;
+        try {
+          const slideLabel = String(current + 1).padStart(2, "0");
+          const result = await saveSlides([current], `モヤほどく ショート本（${slideLabel}枚目）`);
+          if (result === "aborted") return;
+          if (result === "shared") {
+            statusNote.textContent = `${slideLabel}枚目の共有シートを開きました。「画像を保存」で写真アプリへ保存できます。`;
+            showToast("共有メニューを開きました！");
+          } else {
+            statusNote.textContent = `${slideLabel}枚目をPNG（1080×1350）で保存しました。`;
+            showToast(`${slideLabel}枚目を保存しました！`);
+          }
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       document.getElementById("btnDownloadAll").addEventListener("click", async () => {
         const btn = document.getElementById("btnDownloadAll");
         btn.disabled = true;
-        for (let i = 0; i < 10; i++) {
-          statusNote.textContent = `書き出し中…（${i + 1} / 10枚目）`;
-          downloadSlide(i);
-          await new Promise((r) => setTimeout(r, 420));
+        try {
+          const indices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+          const result = await saveSlides(
+            indices,
+            "モヤほどく ショート本（全10枚）",
+            (i, total) => {
+              statusNote.textContent = `書き出し中…（${i + 1} / ${total}枚目）`;
+            }
+          );
+          if (result === "aborted") {
+            statusNote.textContent = "1080×1350px（4:5縦長）の高画質PNG。X（無料会員も10枚一括OK）・Instagram・Threads・TikTokフォトすべてに10枚まとめてそのまま投稿できます。";
+            return;
+          }
+          if (result === "shared") {
+            statusNote.textContent = "全10枚の共有シートを開きました。「10枚の画像を保存」で写真アプリへ一括保存できます。";
+            showToast("全10枚の共有メニューを開きました！");
+          } else {
+            statusNote.textContent = "全10枚のPNG保存が完了しました！X・Instagram・Threads・TikTokフォトへそのまま10枚まとめて投稿できます。";
+            showToast("全10枚を保存しました！");
+          }
+        } finally {
+          btn.disabled = false;
         }
-        btn.disabled = false;
-        statusNote.textContent = "全10枚のPNG保存が完了しました！X・Instagram・Threads・TikTokフォトへそのまま10枚まとめて投稿できます。";
-        showToast("全10枚を保存しました！");
       });
 
       const saveModal = document.getElementById("saveModal");
