@@ -1080,7 +1080,7 @@
       function buildCatalogText() {
         if (state.mode === "page") {
           const p = getSelectedPage();
-          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}&v=3`;
+          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}&v=4`;
           return [
             `【今回集中して宣伝するページ】`,
             `- ページ名：${p.name}`,
@@ -1092,7 +1092,7 @@
         const priorityPages = PAGES.slice(0, 10);
         const lines = ["【moyahodoku.com の主要収益ページ＆最新実測数字（令和8年度最新基準）】"];
         priorityPages.forEach((p, idx) => {
-          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}&v=3`;
+          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}&v=4`;
           lines.push(`${idx + 1}. ${p.name}｜${p.stat}｜URL: ${url}｜${p.pr}`);
         });
         lines.push("※その他、飲食・製造・介護・不動産の業種別30秒診断、価格転嫁（年粗利-142万円）、現場が反発しないDXの伝え方、IT導入補助金の落とし穴、資金繰り対策ガイド（高単価PRあり）も公開済み。");
