@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>モヤほどく Gemini宣伝作戦メーカー（非公開ツール）</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0a7f89;
+      --teal-dark: #0b3b40;
+      --teal-soft: #e6f6f5;
+      --bg: #f4fbfa;
+      --card: #ffffff;
+      --line: #cce6e4;
+      --ink: #142228;
+      --muted: #50666d;
+      --orange: #e8742f;
+      --orange-dark: #cf5d1c;
+      --orange-soft: #fff2e8;
+      --ok: #137a52;
+      --ok-bg: #e7f8ef;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .topbar {
+      background: var(--teal-dark);
+      color: #d6f3ef;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .studio-nav {
+      background: #0f4b52;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .studio-nav a {
+      text-decoration: none;
+      color: #d6f3ef;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .studio-nav a:hover { background: rgba(255,255,255,0.12); }
+    .studio-nav a.active {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border-color: #ffffff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0e9aa7 0%, #3cc9b0 100%);
+      color: #ffffff;
+      padding: 22px 16px 26px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(11, 59, 64, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      font-size: clamp(21px, 5vw, 30px);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 640px;
+      font-size: 13.5px;
+      color: #f0fffe;
+      font-weight: 500;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(10, 127, 137, 0.06);
+      min-width: 0;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .step-num {
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .step-title {
+      margin: 0;
+      font-family: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1.35;
+    }
+    .step-sub {
+      margin: -4px 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (min-width: 640px) {
+      .choice-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .choice-grid.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .choice-btn {
+      appearance: none;
+      width: 100%;
+      min-width: 0;
+      text-align: left;
+      background: #fafefe;
+      border: 1.5px solid #cde4e2;
+      border-radius: 12px;
+      padding: 11px 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .choice-btn:hover {
+      border-color: var(--teal);
+      background: #f0faf9;
+    }
+    .choice-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(10, 127, 137, 0.18);
+    }
+    .choice-btn.mood-active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(232, 116, 47, 0.18);
+    }
+    .choice-main {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+    .choice-btn.mood-active .choice-main {
+      color: #9e3d0a;
+    }
+    .choice-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .quick-chip {
+      appearance: none;
+      background: #eef8f7;
+      border: 1px solid #bfe0dd;
+      color: var(--teal-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.14s;
+    }
+    .quick-chip:hover { background: #daf0ee; }
+
+    .field-block {
+      margin-top: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select, .prompt-area {
+      width: 100%;
+      min-width: 0;
+      border: 1.5px solid #c5e2df;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fbfefe;
+      line-height: 1.55;
+    }
+    .field-input:focus, .field-select:focus, .prompt-area:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(10, 127, 137, 0.14);
+    }
+    .field-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .sub-panel {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f3fbfa;
+      border: 1.5px dashed #9fd4cf;
+      border-radius: 12px;
+    }
+    .sub-panel[hidden] { display: none; }
+
+    .page-preview-pill {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--teal-dark);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+
+    .toggle-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fffaf5;
+      border: 1.5px solid #f2d5bf;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .toggle-item.teal-opt {
+      background: #f4fbfa;
+      border-color: #c8e3e0;
+    }
+    .toggle-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--orange);
+      flex-shrink: 0;
+    }
+    .toggle-item.teal-opt input {
+      accent-color: var(--teal);
+    }
+    .toggle-text {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .toggle-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 560px) {
+      .action-row {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }
+    }
+
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 900;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(232, 116, 47, 0.28);
+      transition: background 0.14s, transform 0.08s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: var(--orange-dark); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-secondary {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid var(--teal);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--teal);
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s;
+    }
+    .btn-secondary:hover { background: var(--teal-soft); }
+
+    .copy-feedback {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid #a8dfc3;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .copy-feedback.show { display: block; }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .prompt-meta-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .prompt-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #eef7f6;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .prompt-area {
+      min-height: 280px;
+      font-size: 13px;
+      line-height: 1.6;
+      background: #f8fcfb;
+      color: #17272d;
+      resize: vertical;
+    }
+
+    .mini-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-ghost {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #c5dedc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-ghost:hover { background: #eef7f6; color: var(--ink); }
+
+    .howto-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .howto-list li { margin-bottom: 6px; }
+    .howto-list li:last-child { margin-bottom: 0; }
+
+    .tool-links {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 560px) {
+      .tool-links {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .tool-link-card {
+      display: block;
+      text-decoration: none;
+      background: #f4fbfa;
+      border: 1.5px solid #c6e2df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--teal-dark);
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .tool-link-card:hover {
+      background: #e6f6f5;
+      border-color: var(--teal);
+    }
+    .tool-link-title {
+      font-size: 13px;
+      font-weight: 900;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .tool-link-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+    }
+
+    @media (max-width: 420px) {
+      .studio-nav { gap: 5px; padding: 7px 8px; }
+      .studio-nav a { font-size: 11.5px; padding: 6px 9px; }
+      .card { padding: 15px 13px; }
+      .choice-btn { padding: 10px 9px; }
+      .choice-main { font-size: 12.5px; }
+      .choice-desc { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    🔒 運営者専用（検索非表示・GA4分離）｜モヤほどく SNS宣伝スタジオ
+  </div>
+
+  <nav class="studio-nav" aria-label="非公開プロモーションツール切替">
+    <a href="./" class="active">🧠 Gemini作戦</a>
+    <a href="../">🎬 15秒動画</a>
+    <a href="../book/">📖 10枚本＆一言</a>
+    <a href="../analytics/">📊 週次チェック</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">非公開ツール v1.0｜X流入＆マネタイズ重視</span>
+      <h1>🧠 Gemini宣伝作戦メーカー</h1>
+      <p>今の気持ちと相談内容を選ぶだけ。X投稿・画像・映像・10枚ストーリーまで、サイト流入と収益化を意識した作戦をGeminiに丸投げできます。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- STEP 1: 今の気持ち -->
+    <section class="card" aria-labelledby="step1Title">
+      <div class="step-head">
+        <span class="step-num">STEP 1</span>
+        <h2 id="step1Title" class="step-title">今の気持ち・コンディションを選ぶ</h2>
+      </div>
+      <p class="step-sub">今の気分に合う「ムリのない進め方」でGeminiが答えてくれます。</p>
+
+      <div class="choice-grid cols-3" id="moodGrid">
+        <button type="button" class="choice-btn" data-mood="motivated">
+          <span class="choice-main">🔥 やる気あり</span>
+          <span class="choice-desc">10枚本や15秒動画もしっかり作れそう</span>
+        </button>
+        <button type="button" class="choice-btn" data-mood="tired">
+          <span class="choice-main">😮‍💨 疲れ気味・時間なし</span>
+          <span class="choice-desc">5分で終わる軽め投稿で結果を出したい</span>
+        </button>
+        <button type="button" class="choice-btn" data-mood="lost">
+          <span class="choice-main">🤔 何を出すか迷子</span>
+          <span class="choice-desc">一番ラクで伸びそうな1手だけ決めて</span>
+        </button>
+        <button type="button" class="choice-btn" data-mood="anxious">
+          <span class="choice-main">📉 反応が薄くて不安</span>
+          <span class="choice-desc">励まし＋クリックを増やす現実的な改善策を</span>
+        </button>
+        <button type="button" class="choice-btn" data-mood="idea">
+          <span class="choice-main">💡 モヤモヤ・思いつき</span>
+          <span class="choice-desc">下のメモを整理して投稿案にしてほしい</span>
+        </button>
+        <button type="button" class="choice-btn" data-mood="steady">
+          <span class="choice-main">🌿 ふつう・淡々と</span>
+          <span class="choice-desc">いつものペースでコツコツ収益ページへ送りたい</span>
+        </button>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label" for="memoInput">💬 今の気持ち・最近の反応・気になること（空欄でもOK）</label>
+        <textarea id="memoInput" class="field-input" placeholder="例：今日は10分しか時間がないけど1本出したい／昨日の投稿は表示20回でクリック0だった／事務員採用vs外注を推してみたい など"></textarea>
+        <div class="pill-row" aria-label="よくある一言をワンタップ追加">
+          <button type="button" class="quick-chip" data-chip="今日は5〜10分しか時間がないけど、ちゃんとサイトに飛ぶ1本を出したい。">+ 5〜10分で出したい</button>
+          <button type="button" class="quick-chip" data-chip="Xの表示回数やリンククリックが伸び悩んでいて、どう変えればいいか知りたい。">+ クリックを増やしたい</button>
+          <button type="button" class="quick-chip" data-chip="宣伝っぽく見られたくないけど、収益ページへ自然に誘導したい。">+ 売り込み感ゼロで集客</button>
+          <button type="button" class="quick-chip" data-chip="同じような投稿になってマンネリ気味なので、切り口を変えたい。">+ マンネリ打破</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: 相談モード・相手・制作物 -->
+    <section class="card" aria-labelledby="step2Title">
+      <div class="step-head">
+        <span class="step-num">STEP 2</span>
+        <h2 id="step2Title" class="step-title">相談モードと作りたいものを選ぶ</h2>
+      </div>
+      <p class="step-sub">迷ったら初期設定（おまかせ）のままでOKです。</p>
+
+      <label class="field-label">📌 どんな作戦を聞きたい？</label>
+      <div class="choice-grid" id="modeGrid">
+        <button type="button" class="choice-btn" data-mode="today">
+          <span class="choice-main">🎯 今日の1本を企画</span>
+          <span class="choice-desc">X投稿＋画像/映像/10枚案まで1本に絞って提案</span>
+        </button>
+        <button type="button" class="choice-btn" data-mode="week">
+          <span class="choice-main">📅 1週間分を企画</span>
+          <span class="choice-desc">平日軽め・週末しっかりの7日プランを作成</span>
+        </button>
+        <button type="button" class="choice-btn" data-mode="page">
+          <span class="choice-main">🔗 特定ページを宣伝</span>
+          <span class="choice-desc">選んだページの最新数字で複数切り口を提案</span>
+        </button>
+        <button type="button" class="choice-btn" data-mode="review">
+          <span class="choice-main">📊 反応から改善相談</span>
+          <span class="choice-desc">伸びない原因の整理と次の勝ちパターンを提案</span>
+        </button>
+      </div>
+
+      <div id="pageSelectPanel" class="sub-panel" hidden>
+        <label class="field-label" for="pageSelect">🔗 宣伝したいページを選ぶ（最新実測値つき）</label>
+        <select id="pageSelect" class="field-select"></select>
+        <div id="pagePreview" class="page-preview-pill"></div>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label">🎯 今回届けたい相手</label>
+        <div class="choice-grid cols-3" id="targetGrid">
+          <button type="button" class="choice-btn" data-target="auto">
+            <span class="choice-main">✨ おまかせ</span>
+            <span class="choice-desc">一番クリックされやすい層を優先</span>
+          </button>
+          <button type="button" class="choice-btn" data-target="boss">
+            <span class="choice-main">👔 中小企業の社長</span>
+            <span class="choice-desc">決裁権あり・収益化に直結</span>
+          </button>
+          <button type="button" class="choice-btn" data-target="staff">
+            <span class="choice-main">💻 現場の事務・経理</span>
+            <span class="choice-desc">共感・保存・リポストが伸びやすい</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label">🎨 ほしい制作物（画像・映像・10枚ストーリー）</label>
+        <div class="choice-grid" id="formatGrid">
+          <button type="button" class="choice-btn" data-format="auto">
+            <span class="choice-main">✨ 全部おまかせ提案</span>
+            <span class="choice-desc">今の気持ちに一番合う形式＋画像/映像案まで</span>
+          </button>
+          <button type="button" class="choice-btn" data-format="image">
+            <span class="choice-main">🖼️ X投稿＋1枚画像</span>
+            <span class="choice-desc">すぐ作れてタイムラインで目を引く形</span>
+          </button>
+          <button type="button" class="choice-btn" data-format="book">
+            <span class="choice-main">📖 10枚ストーリー</span>
+            <span class="choice-desc">保存・リプ欄URLクリックが最も強い形</span>
+          </button>
+          <button type="button" class="choice-btn" data-format="video">
+            <span class="choice-main">🎬 15秒動画＋冒頭映像</span>
+            <span class="choice-desc">YouTubeショート・TikTok・X動画向け</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <input type="checkbox" id="optMonetize" checked />
+          <span class="toggle-text">
+            💰 マネタイズ最優先モード（常にON推奨）
+            <span class="toggle-sub">PR（収益枠）が整っているページを優先し、「うちはいくら？」とリプ欄URLを押したくなる設計を徹底します。</span>
+          </span>
+        </label>
+        <label class="toggle-item teal-opt">
+          <input type="checkbox" id="optBookJson" />
+          <span class="toggle-text">
+            📖 「10枚ショート本ツール」へそのまま貼れるデータも出してもらう
+            <span class="toggle-sub">10枚ストーリーを作る日にONにすると、Geminiの返答をツールに貼るだけで10枚画像が一発完成します。</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 3: 完成プロンプト出力 -->
+    <section class="card" aria-labelledby="step3Title">
+      <div class="step-head">
+        <span class="step-num">STEP 3</span>
+        <h2 id="step3Title" class="step-title">Geminiへ貼るプロンプトをコピー</h2>
+      </div>
+      <p class="step-sub">ボタンを押してコピーし、Geminiのチャット欄にそのまま貼り付けて送信してください。</p>
+
+      <div class="action-row">
+        <button type="button" id="copyBtn" class="btn-primary">📋 このプロンプトをコピーする</button>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary">🤖 Geminiを開く ↗</a>
+      </div>
+
+      <div id="copyFeedback" class="copy-feedback" role="status" aria-live="polite">
+        ✅ コピーしました！そのままGeminiに貼り付けて送信してください。
+      </div>
+
+      <div class="prompt-meta">
+        <span class="prompt-meta-label">自動生成されたプロンプト（自由に書き換えもOK）</span>
+        <span id="promptCount" class="prompt-count">0文字</span>
+      </div>
+      <textarea id="promptOutput" class="prompt-area" spellcheck="false" aria-label="Geminiへ送るプロンプト"></textarea>
+
+      <div class="mini-footer-bar">
+        <button type="button" id="rebuildBtn" class="btn-ghost">🔄 選択内容で再生成</button>
+        <button type="button" id="resetBtn" class="btn-ghost">🗑️ 入力を初期状態に戻す</button>
+      </div>
+    </section>
+
+    <!-- 使い方＆他ツール連携 -->
+    <section class="card" aria-labelledby="howtoTitle">
+      <div class="step-head">
+        <span class="step-num">GUIDE</span>
+        <h2 id="howtoTitle" class="step-title">迷ったときの3ステップ</h2>
+      </div>
+      <ol class="howto-list">
+        <li><strong>今の気持ちを選ぶ</strong>（疲れている日は正直に「疲れ気味」を選ぶと、5分で終わる軽め案にしてくれます）。</li>
+        <li><strong>プロンプトをコピーしてGeminiに送る</strong>（X投稿文・画像や映像の指示文・10枚構成まで一気に出ます）。</li>
+        <li><strong>気に入った案を下のツールで仕上げて投稿</strong>（本投稿はURLなし・リプ欄にURLを貼るのがクリック率を高める鉄則です）。</li>
+      </ol>
+
+      <div class="tool-links">
+        <a href="../book/" class="tool-link-card">
+          <span class="tool-link-title">📖 10枚ショート本＆一言</span>
+          <span class="tool-link-desc">10枚画像の一発作成・iPhone保存</span>
+        </a>
+        <a href="../" class="tool-link-card">
+          <span class="tool-link-title">🎬 15秒 宣伝動画メーカー</span>
+          <span class="tool-link-desc">全8色着せ替え・動画＆画像保存</span>
+        </a>
+        <a href="../analytics/" class="tool-link-card">
+          <span class="tool-link-title">📊 週次チェックツール</span>
+          <span class="tool-link-desc">GA4とXの数字を記録して振り返り</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "mh_promo_plan_state_v1";
+
+      const MOODS = {
+        motivated: {
+          label: "🔥 やる気あり（10枚ストーリーや15秒動画もしっかり作れそう）",
+          guidance: "運営者は今やる気があり、少し手の込んだ制作（10枚ストーリーや15秒動画＋冒頭映像）にも挑戦できる状態です。保存・拡散・URLクリックの爆発力を狙える勝負案を提案してください。"
+        },
+        tired: {
+          label: "😮‍💨 正直ちょっと疲れ気味・時間がない（5分で終わる軽め案がいい）",
+          guidance: "運営者は今ちょっと疲れていて時間も限られています。最初に労いの言葉を添え、10枚本や動画のような重い作業は無理に勧めず、『5分以内で投稿できて、それでもリプ欄URLが押されやすい軽めのX投稿（一言 or 1枚画像）』を最優先で提案してください。"
+        },
+        lost: {
+          label: "🤔 何を出せばいいか迷子・手が止まっている",
+          guidance: "運営者は今『何を出せばいいか分からず手が止まっている』状態です。選択肢を広げすぎず、迷わず動けるように『今日やるべき一番ラクで効果的な1本』をスパッと1つに絞って背中を押してください。"
+        },
+        anxious: {
+          label: "📉 反応が薄くて少し焦る・不安になっている",
+          guidance: "運営者は今、SNSの反応が薄くて少し不安や焦りを感じています。最初に安心できる視点（立ち上げ初期は普通であること・初投稿でCTR40%が出た実績など）を温かく伝えたうえで、数字を改善するための現実的で小さな改善アクションを提案してください。"
+        },
+        idea: {
+          label: "💡 モヤモヤ・思いつきを聞いてほしい",
+          guidance: "運営者が下のメモに書いたモヤモヤや思いつきを受け止め、それを『Xで共感されて、自然にmoyahodoku.comの診断へ飛ぶ切り口』へ言語化・構造化して提案してください。"
+        },
+        steady: {
+          label: "🌿 ふつう・いつものペースで淡々と続けたい",
+          guidance: "運営者は落ち着いた状態です。無理なく継続でき、かつサイト流入と収益化を着実に積み上げられるバランスの良い作戦を提案してください。"
+        }
+      };
+
+      const MODES = {
+        today: {
+          label: "今日の1本をおまかせ企画",
+          instruction: "今日すぐ投稿できる『一番おすすめの本命1本』を決めて、X投稿文・使うべき形式・画像/映像の具体案・10枚構成案まで一気に出してください。"
+        },
+        week: {
+          label: "1週間（7日分）をまとめて企画",
+          instruction: "月〜日の7日間のX運用プランを作ってください（平日2〜3日は軽い一言や1枚画像、週1〜2回は10枚ストーリーや15秒動画など強弱をつける）。そのうえで、まず『明日出す1本目』の完全な投稿文・画像/映像プロンプトまで仕上げてください。"
+        },
+        page: {
+          label: "特定のページを集中宣伝したい",
+          instruction: "指定した1ページへXから多くの人を集めるため、切り口の違う投稿案を3パターン（共感系／数字インパクト系／現場の本音系）出し、そのうち最有力1本について画像・映像・10枚ストーリー案まで詳しく作ってください。"
+        },
+        review: {
+          label: "最近の反応をもとに改善相談",
+          instruction: "下のメモにある反応・悩みを踏まえ、①なぜ今伸び悩んでいるかの仮説（3点以内）、②Xからサイトへのクリック率を上げる具体改善策、③改善を取り入れた『次に出すべきリベンジ1本』の完全案（投稿文・画像/映像案）を出してください。"
+        }
+      };
+
+      const TARGETS = {
+        auto: "おまかせ（今回のテーマで最もクリックされやすい相手をあなたが選定）",
+        boss: "中小企業の社長・役員・決裁者（人件費・固定費・資金繰り・採用コストに悩み、PRサービスの導入決裁ができる層）",
+        staff: "中小企業の現場の事務員・経理・総務スタッフ（紙・FAX・Excel転記に毎日疲れており、共感・保存・リポストが伸びやすい層）"
+      };
+
+      const FORMATS = {
+        auto: "おまかせ（今の気持ちとテーマに最も合う形式を、一言／1枚画像／15秒動画／10枚ストーリーから選び、理由も書く）",
+        image: "X投稿＋1枚画像（タイムラインでパッと目を止めさせ、リプ欄URLへ誘導する形）",
+        book: "10枚ストーリー／カルーセル（Xは無料会員でも10枚一括投稿OK。1〜9枚目は読み物、10枚目のみ静かな付録にしてリプ欄URLへ誘導）",
+        video: "15秒縦型ショート動画＋冒頭2〜3秒のGemini映像（X動画・YouTubeショート・TikTok・リールへ横展開）"
+      };
+
+      // 全ページの最新実測値（e2b0270 + d8525fa 準拠）＋ PR収益枠メモ
+      const PAGES = [
+        {
+          id: "invoice",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "請求書の紙発送ロス診断",
+          path: "/analog-bleed-check/",
+          utm: "plan_invoice",
+          stat: "月50通・1通5分で年間 約18.4万円目安（人件費10万＋紙郵送8.4万／3年約55.2万円）",
+          pr: "PR4件完備（クラウド請求書・事務代行・ファクタリング等）。X初投稿でCTR 40%実績あり。"
+        },
+        {
+          id: "hiring",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "事務員採用 vs ツール・外注コスト比較",
+          path: "/hiring-vs-dx/",
+          utm: "plan_hiring",
+          stat: "パート1名採用（社会保険+16.537%込）3年計約690万円 vs ツール・外注約185万円＝3年間で約505万円差",
+          pr: "PR4件完備（クラウド給与・事務代行等）。社長の関心とクリック率が非常に高い本命テーマ。"
+        },
+        {
+          id: "inshi",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "電子契約の印紙代・郵送代 節約計算機",
+          path: "/inshi/",
+          utm: "plan_inshi",
+          stat: "月8通の紙契約（年51.4万円）→電子契約で年間 約38.4万円減・3年約115万円減＋年28時間短縮目安",
+          pr: "PR4件完備（電子契約・スキャニング・事務代行等）。現金支出の差が明確で訴求しやすい。"
+        },
+        {
+          id: "guide_fax",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "FAX 30秒ミニ計算機＆対策ガイド",
+          path: "/guide/fax-dx/",
+          utm: "plan_fax",
+          stat: "月300枚・4分/枚（実質時給2,945円＋紙トナー5円）で年間 約72.5万円目安（3年約217.4万円）",
+          pr: "PR4件完備（クラウドFAX・スキャニング・事務代行・無料クラウド共有）。共感が非常に強い。"
+        },
+        {
+          id: "overtime",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "残業1.5倍・隠れコスト計算機",
+          path: "/overtime/",
+          utm: "plan_overtime",
+          stat: "3名×月70h残業で月60h超の上乗せ年約18.2万円増（残業総額は法定福利費込で年約656.8万円目安）",
+          pr: "PR完備（勤怠打刻〜給与計算クラウド・給与代行）。社長にも経理にも刺さる。"
+        },
+        {
+          id: "guide_zero",
+          group: "🔥 収益＆クリック最優先（PR充実・実績あり）",
+          name: "0円DXの始め方ガイド",
+          path: "/guide/zero-yen-dx/",
+          utm: "plan_zero_dx",
+          stat: "3名×1日1.5時間の手作業ロス＝年間 約81.9万円目安（まず0円・無料体験から減らす手順）",
+          pr: "PR4件完備（無料ドライブ・弥生会計Next無料体験1,200円・青色/白色申告）。無料体験CVが発生しやすい。"
+        },
+        {
+          id: "accounting",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "一般企業・経理専用 30秒診断",
+          path: "/accounting/",
+          utm: "plan_accounting",
+          stat: "経理3名×1日1.5h＋月末24h（時給2,527円・削減30%）＝年間 約120.7万円目安（3年約362.2万円）",
+          pr: "PR充実（請求書・給与・会計・事務代行・スキャニング）。対象人口が最も広い。"
+        },
+        {
+          id: "construction",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "建設業専用 30秒診断",
+          path: "/construction/",
+          utm: "plan_construction",
+          stat: "3名×1日2h＋月末20h（時給2,450円・削減30%）＝年間 約143.9万円目安（3年約431.7万円）",
+          pr: "PR4件完備（電子契約・スキャニング・クラウド請求書・事務/安全書類代行）。"
+        },
+        {
+          id: "logistics",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "運送・物流専用 30秒診断",
+          path: "/logistics/",
+          utm: "plan_logistics",
+          stat: "配車・事務3名×1日2h＋月末20h（時給2,527円）＝年間 約148.4万円目安（3年約445.3万円）",
+          pr: "PR充実（クラウドFAX・クラウド請求書・事務代行・物流倉庫比較等）。"
+        },
+        {
+          id: "retail",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "飲食・小売専用 30秒診断",
+          path: "/retail/",
+          utm: "plan_retail",
+          stat: "店長・スタッフ2名×1日1h＋月末16h（時給1,650円）＝年間 約38.8万円目安（3年約116.5万円）",
+          pr: "PR充実（飲食店POSレジ・決済代行・事務代行等）。"
+        },
+        {
+          id: "manufacturing",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "製造・町工場専用 30秒診断",
+          path: "/manufacturing/",
+          utm: "plan_manufacturing",
+          stat: "3名×1日1.5h＋月末24h（時給2,527円）＝年間 約120.7万円目安（3年約362.2万円）",
+          pr: "PR4件完備（電子契約・スキャニング・事務代行・倉庫比較）。"
+        },
+        {
+          id: "care",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "介護・医療専用 30秒診断",
+          path: "/care/",
+          utm: "plan_care",
+          stat: "4名×1日1h＋月末20h（時給2,050円）＝年間 約86.0万円目安（3年約258.0万円）",
+          pr: "PR4件完備（事務代行・スキャニング・クラウドFAX・電子契約）。"
+        },
+        {
+          id: "realestate",
+          group: "🏢 業種別30秒診断（全7業種・全PR完備）",
+          name: "不動産管理専用 30秒診断",
+          path: "/realestate/",
+          utm: "plan_realestate",
+          stat: "3名×1日1.5h＋月末24h（時給2,527円）＝年間 約120.7万円目安（3年約362.2万円）",
+          pr: "PR4件完備（電子契約・クラウドFAX・スキャニング・事務代行）。"
+        },
+        {
+          id: "tenka",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "価格転嫁・利益防衛シミュレーター",
+          path: "/tenka/",
+          utm: "plan_tenka",
+          stat: "年商3,500万・原価+12%・転嫁率55%で年間粗利 -142万円目安（3年約426万円目減り）",
+          pr: "PR完備（請求書カード払い・資金繰り系）。物価高ネタで社長の共感が強い。"
+        },
+        {
+          id: "guide_staff",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "現場が反発しないDXの伝え方ガイド",
+          path: "/guide/staff-dx/",
+          utm: "plan_staff_dx",
+          stat: "すれ違い放置ロス年間 約81.9万円目安。NG発言→言い換え表＆コピペ文面4種を無料公開中",
+          pr: "PR3件完備（オンライン事務代行・スキャニング・クラウドFAX）。保存・リポストされやすい。"
+        },
+        {
+          id: "guide_subsidy",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "IT導入補助金・助成金の落とし穴ガイド",
+          path: "/guide/subsidy/",
+          utm: "plan_subsidy",
+          stat: "後払い・採択前契約NG・維持費など4つの落とし穴を中立解説（3年固定費視点）",
+          pr: "PR3件完備（電子契約・法人クラウド会計・開発比較）。注意喚起系で伸びやすい。"
+        },
+        {
+          id: "guide_cashflow",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "入金待ち・資金繰り対策ガイド",
+          path: "/guide/cashflow/",
+          utm: "plan_cashflow",
+          stat: "黒字でも現金が細る構造＋公的融資・カード後払い・ファクタリングの中立比較",
+          pr: "高単価PR4件完備（請求書カード払い＋ファクタリング3件）。収益単価が高い専用ページ。"
+        },
+        {
+          id: "guide_invoice",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "請求書電子化・メール化ガイド",
+          path: "/guide/invoice-dx/",
+          utm: "plan_guide_invoice",
+          stat: "紙請求書月50通＝年間 約18.4万円目安。取引先向け丁寧なお願いメール文例つき",
+          pr: "PR充実（クラウド請求書・会計・請求書カード払い）。"
+        },
+        {
+          id: "top",
+          group: "💡 経営・共感系（拡散＆高単価PR向け）",
+          name: "トップ汎用 30秒チェッカー（全業種）",
+          path: "/",
+          utm: "plan_top",
+          stat: "3名×1日1.5時間（削減30%・時給2,527円・年240日）＝年間 約81.9万円目安（3年約245.6万円）",
+          pr: "お悩み別8カード＆7業種1タップ導線あり。幅広い層を拾う入口ページ。"
+        }
+      ];
+
+      const state = {
+        mood: "lost",
+        mode: "today",
+        target: "auto",
+        format: "auto",
+        pageId: "invoice",
+        memo: "",
+        monetize: true,
+        bookJson: false
+      };
+
+      const moodGrid = document.getElementById("moodGrid");
+      const modeGrid = document.getElementById("modeGrid");
+      const targetGrid = document.getElementById("targetGrid");
+      const formatGrid = document.getElementById("formatGrid");
+      const pageSelectPanel = document.getElementById("pageSelectPanel");
+      const pageSelect = document.getElementById("pageSelect");
+      const pagePreview = document.getElementById("pagePreview");
+      const memoInput = document.getElementById("memoInput");
+      const optMonetize = document.getElementById("optMonetize");
+      const optBookJson = document.getElementById("optBookJson");
+      const promptOutput = document.getElementById("promptOutput");
+      const promptCount = document.getElementById("promptCount");
+      const copyBtn = document.getElementById("copyBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+      const rebuildBtn = document.getElementById("rebuildBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      function populatePages() {
+        const groups = new Map();
+        PAGES.forEach((p) => {
+          if (!groups.has(p.group)) groups.set(p.group, []);
+          groups.get(p.group).push(p);
+        });
+        pageSelect.innerHTML = "";
+        groups.forEach((items, groupName) => {
+          const og = document.createElement("optgroup");
+          og.label = groupName;
+          items.forEach((p) => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = `${p.name}（${p.path}）`;
+            og.appendChild(opt);
+          });
+          pageSelect.appendChild(og);
+        });
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === "object") {
+            if (MOODS[saved.mood]) state.mood = saved.mood;
+            if (MODES[saved.mode]) state.mode = saved.mode;
+            if (TARGETS[saved.target]) state.target = saved.target;
+            if (FORMATS[saved.format]) state.format = saved.format;
+            if (PAGES.some((p) => p.id === saved.pageId)) state.pageId = saved.pageId;
+            if (typeof saved.memo === "string") state.memo = saved.memo;
+            if (typeof saved.monetize === "boolean") state.monetize = saved.monetize;
+            if (typeof saved.bookJson === "boolean") state.bookJson = saved.bookJson;
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getSelectedPage() {
+        return PAGES.find((p) => p.id === state.pageId) || PAGES[0];
+      }
+
+      function updatePagePreview() {
+        const p = getSelectedPage();
+        pagePreview.innerHTML =
+          `<strong>最新数字：</strong>${p.stat}<br><strong>収益枠メモ：</strong>${p.pr}`;
+      }
+
+      function syncUI() {
+        moodGrid.querySelectorAll("[data-mood]").forEach((btn) => {
+          btn.classList.toggle("mood-active", btn.dataset.mood === state.mood);
+        });
+        modeGrid.querySelectorAll("[data-mode]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === state.mode);
+        });
+        targetGrid.querySelectorAll("[data-target]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.target === state.target);
+        });
+        formatGrid.querySelectorAll("[data-format]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.format === state.format);
+        });
+        pageSelectPanel.hidden = state.mode !== "page";
+        pageSelect.value = state.pageId;
+        updatePagePreview();
+        memoInput.value = state.memo;
+        optMonetize.checked = state.monetize;
+        optBookJson.checked = state.bookJson;
+      }
+
+      function buildCatalogText() {
+        if (state.mode === "page") {
+          const p = getSelectedPage();
+          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}`;
+          return [
+            `【今回集中して宣伝するページ】`,
+            `- ページ名：${p.name}`,
+            `- Xリプ欄に貼るURL（UTM付き）：${url}`,
+            `- サイトの最新実測数字：${p.stat}`,
+            `- PR収益枠の状況：${p.pr}`
+          ].join("\n");
+        }
+        const priorityPages = PAGES.slice(0, 10);
+        const lines = ["【moyahodoku.com の主要収益ページ＆最新実測数字（令和8年度最新基準）】"];
+        priorityPages.forEach((p, idx) => {
+          const url = `https://moyahodoku.com${p.path}?utm_source=x&utm_medium=social&utm_campaign=${p.utm}`;
+          lines.push(`${idx + 1}. ${p.name}｜${p.stat}｜URL: ${url}｜${p.pr}`);
+        });
+        lines.push("※その他、飲食・製造・介護・不動産の業種別30秒診断、価格転嫁（年粗利-142万円）、現場が反発しないDXの伝え方、IT導入補助金の落とし穴、資金繰り対策ガイド（高単価PRあり）も公開済み。");
+        return lines.join("\n");
+      }
+
+      function buildPrompt() {
+        const mood = MOODS[state.mood];
+        const mode = MODES[state.mode];
+        const target = TARGETS[state.target];
+        const format = FORMATS[state.format];
+        const memoText = state.memo.trim()
+          ? state.memo.trim()
+          : "（特記事項なし。今の気持ちと最近の傾向を踏まえて一番良い案を提案してください）";
+
+        const monetizeRule = state.monetize
+          ? [
+              "【最優先ゴール：マネタイズ＆Xからのサイト流入最大化】",
+              "- 目的は『いいね稼ぎ』ではなく、1人でも多くXから moyahodoku.com の収益ページ（PR設置済み）へ来てもらい、30秒診断→解決策（PR）まで自然に見てもらうこと。",
+              "- ただし売り込み感を出すとスルーされるため、『うちはいくら損してるんだろう？』『これ、うちの会社のことだ…』と自分ごと化して、思わずリプ欄のURLを押したくなる設計（好奇心ギャップ・共感→数字）を徹底すること。",
+              "- PR無料体験・相談につながりやすい収益優先ページを積極的に選ぶこと。"
+            ].join("\n")
+          : "【ゴール】まずはフォロワーとの信頼づくりと自然なサイト流入を両立させること。";
+
+        const bookJsonRule = state.bookJson
+          ? [
+              "",
+              "【追加出力：10枚ショート本ツール用JSON】",
+              "10枚ストーリー案の最後に、運営者の非公開ツール（/promo-studio/book/）へそのまま貼って自動画像化できるよう、見出し・本文・数字カードを含むJSON形式でも1セット出力してください。"
+            ].join("\n")
+          : "";
+
+        const prompt = [
+          "あなたは中小企業向けの無料業務改善診断サイト「モヤほどく（moyahodoku.com）」の専属SNSマーケターであり、運営者の頼れる伴走パートナーです。",
+          "運営者は非エンジニアで、主にiPhoneからスキマ時間でSNS運用をしています。専門用語は使わず、分かりやすく具体的に答えてください。",
+          "",
+          "====================================",
+          "■ 1. 運営者の「今の気持ち」と相談内容",
+          "====================================",
+          `- 今の気持ち・コンディション：${mood.label}`,
+          `- 対応方針：${mood.guidance}`,
+          `- 運営者からのひとことメモ：${memoText}`,
+          `- 今回の相談モード：${mode.label}`,
+          `- 依頼内容：${mode.instruction}`,
+          `- 届けたい相手：${target}`,
+          `- ほしい制作物：${format}`,
+          "",
+          "====================================",
+          "■ 2. マネタイズ＆X運用の絶対ルール（厳守）",
+          "====================================",
+          monetizeRule,
+          "- 【X本投稿の文字数】必ず全角115文字以内（厳守・140文字上限対策）。URLは本投稿に絶対入れない。",
+          "- 【URLの置き方】URLは必ずリプ欄（返信1通目）に置く（初投稿でCTR 40%を実証済み）。",
+          "- 【カルーセル仕様】Xは無料アカウントでも10枚一括投稿が可能。",
+          "- 【誇大表現NG】『必ず元が取れる』『絶対に現金が浮く』は禁止。『公的統計ベースのモデル試算』『年間◯◯万円相当の時間価値（目安）』など中立・誠実な表現を守る。",
+          "- 【数字の厳守】数字は必ず下記リストの最新実測値をそのまま使い、勝手な数字を作らない。",
+          "- 【運営者が持つ無料ツール】",
+          "  1) 15秒動画メーカー（全8色：青緑モダン／紙レポート風／夜のダーク風／注意オレンジ／さくらピンク／手帳ベージュ／社長ネイビー／現場イエロー）",
+          "  2) 10枚ショート本ツール（全8色・10枚一括画像化）",
+          "  3) Geminiの画像生成・動画生成（画面内に文字・ロゴを入れない『文字なし』指示で作成可能）",
+          "",
+          "====================================",
+          "■ 3. サイトの最新実測数字・URL一覧",
+          "====================================",
+          buildCatalogText(),
+          "",
+          "====================================",
+          "■ 4. あなたに答えてほしい出力形式（すべて日本語・スマホで読みやすく）",
+          "====================================",
+          "① 【🤝 今の気持ちへのひとこと＆作戦方針】",
+          "   運営者の今の気持ちに2〜3行で寄り添い、今日のエネルギー量でムリなく結果を出せる方針を伝える。",
+          "② 【💰 サイト流入・マネタイズの狙い】",
+          "   どのページへ飛ばすか、なぜこの投稿だとリプ欄URLが押されやすいか、どんな悩みの人がPRまで見たくなるかを明記。",
+          "③ 【📝 そのままコピペできるX投稿文】",
+          "   ・本投稿（全角115文字以内・URLなし・1行目で指が止まるフック）",
+          "   ・リプ欄（UTM付きURL＋思わずタップしたくなる1〜2行）",
+          "④ 【🎨 最適な形式＆おすすめ配色】",
+          "   一言／1枚画像／15秒動画／10枚ストーリーのうちベストな形式と理由、全8色からおすすめ1色を指定。",
+          "⑤ 【🖼️ 画像・映像の具体案＆Gemini生成プロンプト】",
+          "   ・どんな画像／映像を使うとタイムラインで止まるか",
+          "   ・そのままGeminiに貼って作れる『1枚画像用プロンプト（文字・ロゴ一切なし指定）』",
+          "   ・そのままGeminiに貼って作れる『15秒動画の冒頭2〜3秒映像プロンプト（縦長9:16・文字・ロゴ一切なし指定）』",
+          "⑥ 【📖 10枚ストーリー（カルーセル）構成案】",
+          "   1枚目（表紙フック）〜9枚目（構造解説・数字・解決のヒント）〜10枚目（静かな付録：無料診断への案内）までの各スライドの要点。",
+          "⑦ 【⚡ 今日の最小アクション（5分で終わる順番）】",
+          "   迷わず動けるように、やることを3ステップ以内で短くまとめる。" + bookJsonRule
+        ].join("\n");
+
+        promptOutput.value = prompt;
+        promptCount.textContent = `${prompt.length.toLocaleString()}文字`;
+      }
+
+      function showCopied() {
+        copyFeedback.classList.add("show");
+        copyBtn.textContent = "✅ コピーしました！（Geminiに貼るだけ）";
+        setTimeout(() => {
+          copyFeedback.classList.remove("show");
+          copyBtn.textContent = "📋 このプロンプトをコピーする";
+        }, 2800);
+      }
+
+      async function copyPrompt() {
+        const text = promptOutput.value;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showCopied();
+            return;
+          }
+        } catch (e) {}
+        promptOutput.focus();
+        promptOutput.select();
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } catch (e) {
+          alert("長押しして全文をコピーしてください。");
+        }
+      }
+
+      // Event listeners
+      moodGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mood]");
+        if (!btn) return;
+        state.mood = btn.dataset.mood;
+        saveState();
+        syncUI();
+        buildPrompt();
+      });
+
+      modeGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mode]");
+        if (!btn) return;
+        state.mode = btn.dataset.mode;
+        saveState();
+        syncUI();
+        buildPrompt();
+      });
+
+      targetGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-target]");
+        if (!btn) return;
+        state.target = btn.dataset.target;
+        saveState();
+        syncUI();
+        buildPrompt();
+      });
+
+      formatGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-format]");
+        if (!btn) return;
+        state.format = btn.dataset.format;
+        saveState();
+        syncUI();
+        buildPrompt();
+      });
+
+      pageSelect.addEventListener("change", () => {
+        state.pageId = pageSelect.value;
+        saveState();
+        updatePagePreview();
+        buildPrompt();
+      });
+
+      memoInput.addEventListener("input", () => {
+        state.memo = memoInput.value;
+        saveState();
+        buildPrompt();
+      });
+
+      document.querySelectorAll("[data-chip]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const add = chip.dataset.chip;
+          state.memo = state.memo.trim() ? `${state.memo.trim()}\n${add}` : add;
+          memoInput.value = state.memo;
+          saveState();
+          buildPrompt();
+        });
+      });
+
+      optMonetize.addEventListener("change", () => {
+        state.monetize = optMonetize.checked;
+        saveState();
+        buildPrompt();
+      });
+
+      optBookJson.addEventListener("change", () => {
+        state.bookJson = optBookJson.checked;
+        saveState();
+        buildPrompt();
+      });
+
+      promptOutput.addEventListener("input", () => {
+        promptCount.textContent = `${promptOutput.value.length.toLocaleString()}文字`;
+      });
+
+      copyBtn.addEventListener("click", copyPrompt);
+      rebuildBtn.addEventListener("click", buildPrompt);
+      resetBtn.addEventListener("click", () => {
+        state.mood = "lost";
+        state.mode = "today";
+        state.target = "auto";
+        state.format = "auto";
+        state.pageId = "invoice";
+        state.memo = "";
+        state.monetize = true;
+        state.bookJson = false;
+        saveState();
+        syncUI();
+        buildPrompt();
+      });
+
+      populatePages();
+      loadState();
+      syncUI();
+      buildPrompt();
+    })();
+  </script>
+</body>
+</html>
