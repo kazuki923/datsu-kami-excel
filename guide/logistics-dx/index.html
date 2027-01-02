@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>運送・物流の紙・FAX削減とツール選び｜モヤほどく</title>
-  <meta name="description" content="荷主からのFAX依頼書・手書き点呼・Excel配車表・運賃請求書に追われる運送・物流事業者向けに、規模別の直し方3タイプと費用相場、現場で定着しない失敗パターンの防ぎ方を分かりやすくまとめました。" />
+  <title>FAX配車と手書き点呼を減らす方法と費用相場｜モヤほどく</title>
+  <meta name="description" content="FAX配車の転記、手書き点呼、紙の運行日報。運送・物流の事務作業を減らす方法と、配車・勤怠ツールの費用相場、現場に定着させる進め方を整理しました。" />
   <link rel="canonical" href="https://moyahodoku.com/guide/logistics-dx/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -14,78 +14,93 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="運送・物流の紙・FAX削減とツール選び｜モヤほどく" />
-  <meta property="og:description" content="FAX配車・手書き点呼・運賃請求の負担を減らす運送・物流向けの3つの直し方と費用相場、現場定着のコツを整理。" />
+  <meta property="og:title" content="FAX配車と手書き点呼を減らす方法と費用相場｜モヤほどく" />
+  <meta property="og:description" content="FAX配車の転記、手書き点呼、紙の運行日報。運送・物流の事務作業を減らす方法と、配車・勤怠ツールの費用相場、現場に定着させる進め方を整理しました。" />
   <meta property="og:url" content="https://moyahodoku.com/guide/logistics-dx/" />
   <meta property="og:site_name" content="モヤほどく" />
   <meta property="og:image" content="https://moyahodoku.com/assets/ogp/logistics.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="運送・物流の紙・FAX削減とツール選び｜モヤほどく" />
-  <meta name="twitter:description" content="FAX配車・手書き点呼・運賃請求の負担を減らす運送・物流向けの直し方3タイプと費用相場。" />
+  <meta name="twitter:title" content="FAX配車と手書き点呼を減らす方法と費用相場｜モヤほどく" />
+  <meta name="twitter:description" content="FAX配車の転記、手書き点呼、紙の運行日報。運送・物流の事務作業を減らす方法と、配車・勤怠ツールの費用相場、現場に定着させる進め方を整理しました。" />
   <meta name="twitter:image" content="https://moyahodoku.com/assets/ogp/logistics.png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "運送・物流の紙・FAX削減とツール選び｜配車表・点呼・運賃請求の直し方",
-        "description": "FAX配車依頼・手書き点呼・紙の乗務日報・Excel運賃請求に追われる中小運送・物流事業者向けに、規模別の直し方3タイプと費用相場、現場で失敗しない進め方を解説。",
-        "url": "https://moyahodoku.com/guide/logistics-dx/",
-        "inLanguage": "ja",
-        "datePublished": "2026-12-30",
-        "dateModified": "2026-12-30",
-        "author": {
-          "@type": "Organization",
-          "name": "モヤほどく 運営事務局",
-          "url": "https://moyahodoku.com/about"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "モヤほどく 運営事務局",
-          "url": "https://moyahodoku.com/about"
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "運送・物流の紙・FAX削減とツール選び｜配車表・点呼・運賃請求の直し方",
+      "description": "FAX配車の転記、手書き点呼、紙の運行日報。運送・物流の事務作業を減らす方法と、配車・勤怠ツールの費用相場、現場に定着させる進め方を整理しました。",
+      "url": "https://moyahodoku.com/guide/logistics-dx/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Organization",
+        "name": "モヤほどく 運営事務局",
+        "url": "https://moyahodoku.com/about"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
-          { "@type": "ListItem", "position": 2, "name": "稟議・DX解説ガイド", "item": "https://moyahodoku.com/guide/" },
-          { "@type": "ListItem", "position": 3, "name": "運送・物流の紙・FAX削減とツール選び", "item": "https://moyahodoku.com/guide/logistics-dx/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "荷主がFAX発注を変えられない場合でも効率化できますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。荷主側の運用を変えなくても、自社側だけクラウドFAXを導入すれば、届くFAX依頼書をそのままPDFとしてスマホやPCで確認・保存できます。事務所のFAX機の前で紙を仕分ける手間や、配車担当が帰社しないと確認できない負担を減らせます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "ベテランドライバーが多く、スマホでの日報・点呼入力が続かないか心配です。",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "ドライバー全員に複雑な入力を求めると挫折しやすくなります。まずは配車側・事務側のFAX受信や運賃請求書作成など「事務所内だけで完結する作業」から先にデジタル化し、現場側は写真送付やボタン選択だけの簡単な運用から試すのが現実的です。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "軽貨物や車両数台の小規模事業者でもツール導入のメリットはありますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "車両数が少ない場合は高額な運行管理システムは不要です。まずは無料プランのあるクラウド請求書やクラウドFAXなど月額数千円以下の単機能ツールから試し、月末の運賃請求や夜間事務を減らすのが堅実です。"
-            }
-          }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "モヤほどく 運営事務局",
+        "url": "https://moyahodoku.com/about"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://moyahodoku.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "稟議・DX解説ガイド",
+          "item": "https://moyahodoku.com/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "運送・物流の紙・FAX削減とツール選び",
+          "item": "https://moyahodoku.com/guide/logistics-dx/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "荷主がFAX発注を変えられない場合でも効率化できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。荷主側の運用を変えなくても、自社側だけクラウドFAXを導入すれば、届くFAX依頼書をそのままPDFとしてスマホやPCで確認・保存できます。事務所のFAX機の前で紙を仕分ける手間や、配車担当が帰社しないと確認できない負担を減らせます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ベテランドライバーが多く、スマホでの日報・点呼入力が続かないか心配です。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ドライバー全員に複雑な入力を求めると挫折しやすくなります。まずは配車側・事務側のFAX受信や運賃請求書作成など「事務所内だけで完結する作業」から先にデジタル化し、現場側は写真送付やボタン選択だけの簡単な運用から試すのが現実的です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "軽貨物や車両数台の小規模事業者でもツール導入のメリットはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "車両数が少ない場合は高額な運行管理システムは不要です。まずは無料プランのあるクラウド請求書やクラウドFAXなど月額数千円以下の単機能ツールから試し、月末の運賃請求や夜間事務を減らすのが堅実です。"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
@@ -248,7 +263,13 @@
         <p class="mt-2.5 text-xs sm:text-sm text-[#4a5a6b] leading-relaxed">小規模な場合は高額な運行管理システムは不要です。まずは<a href="../zero-yen-dx/" class="text-[#0a7f89] font-bold underline">0円DXの始め方</a>や、無料プランのあるクラウド請求書・クラウドFAXから試すのが堅実です。</p>
       </details>
     </section>
-  </main>
+  
+      <!-- モデルケースへの文脈リンク -->
+      <div class="no-print mt-3 bg-white border border-[#d3e9e6] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-[#475a6d]">同業種の改善前・改善後の実例を見る</span>
+        <a href="../../cases/#case-03" class="font-black text-[#0a7f89] hover:underline">似た会社のモデルケースを見る（運送・物流、車両10台規模）→</a>
+      </div>
+    </main>
 
   <footer class="bg-[#0b3b40] text-[#cbd5e1] text-xs py-6 px-4 mt-8">
     <div class="max-w-4xl mx-auto space-y-3 text-center">

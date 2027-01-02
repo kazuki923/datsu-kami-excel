@@ -160,7 +160,7 @@
 
       <!-- CASE 1: 建設・工務店 -->
       <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc" open>
+        <details id="case-01" class="mh-acc case-acc" open>
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -204,7 +204,7 @@
 
       <!-- CASE 2: 製造・町工場 -->
       <article data-cat="factory" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-02" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -248,7 +248,7 @@
 
       <!-- CASE 3: 運送・物流 -->
       <article data-cat="field" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-03" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -292,7 +292,7 @@
 
       <!-- CASE 4: 介護・店舗 -->
       <article data-cat="service" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-04" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -339,7 +339,7 @@
 
       <!-- CASE 5: 経理・事務 -->
       <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-05" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -383,7 +383,7 @@
 
       <!-- CASE 6: 不動産管理 -->
       <article data-cat="office" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-06" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -427,7 +427,7 @@
 
       <!-- CASE 7: 5人以下・一人親方／家族経営 -->
       <article data-cat="small" class="case-card bg-[#ffffff] border border-[#d3e9e6] rounded-3xl shadow-sm overflow-hidden">
-        <details class="mh-acc case-acc">
+        <details id="case-07" class="mh-acc case-acc">
           <summary class="flex items-start justify-between gap-3 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#f6fcfb] transition-colors">
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -654,12 +654,27 @@
       if (jumpFailuresBtn) {
         jumpFailuresBtn.addEventListener('click', openFailures);
       }
-      if (window.location.hash === '#failures') {
-        openFailures();
+      function handleCaseHash() {
+        const h = window.location.hash;
+        if (!h) return;
+        if (h === '#failures') {
+          openFailures();
+          return;
+        }
+        if (/^#case-0[1-7]$/.test(h)) {
+          const target = document.querySelector(h);
+          if (target) {
+            const card = target.closest('.case-card');
+            if (card) card.classList.remove('hidden');
+            target.open = true;
+            setTimeout(function () {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        }
       }
-      window.addEventListener('hashchange', function () {
-        if (window.location.hash === '#failures') openFailures();
-      });
+      handleCaseHash();
+      window.addEventListener('hashchange', handleCaseHash);
 
       // 右下の「絞り込みへ」追従ボタン
       const floatingBtn = document.getElementById('floatingTopBtn');
