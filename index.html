@@ -27,31 +27,31 @@
 
   <!-- AI検索・クローラー向け構造化データ（SoftwareApplication） -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "モヤほどく（moyahodoku.com）30秒実務コスト試算チェッカー",
-    "url": "https://moyahodoku.com/",
-    "inLanguage": "ja",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "JPY"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "モヤほどく 運営事務局",
-      "url": "https://moyahodoku.com/about"
-    },
-    "featureList": [
-      "公的統計（賃金構造基本統計調査・毎月勤労統計調査等）に基づく時間単価（1,482円・2,027円・2,527円・2,945円）と年間稼働日数240日での試算",
-      "実務上の削減率モデル（30%・40%・50%）および3シナリオ（保守的50%換算・標準・楽観125%）による年間時間価値コストと3年間累積の算出",
-      "経営者・現場双方の視点メモとすれ違いをほどく共有メモのワンタップコピー"
-    ],
-    "description": "特定製品に依存せず、公的統計（賃金構造基本統計調査・毎月勤労統計調査・民間給与実態統計調査等）に基づく時間単価・稼働日数目安と実務上の削減率モデルを用いて、紙・Excel事務処理の年間時間価値コストを30秒で試算するブラウザ完結型シミュレーター。"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "モヤほどく（moyahodoku.com）30秒実務コスト試算チェッカー",
+  "url": "https://moyahodoku.com/",
+  "inLanguage": "ja",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "モヤほどく 運営事務局",
+    "url": "https://moyahodoku.com/about"
+  },
+  "featureList": [
+    "公的統計（賃金構造基本統計調査・毎月勤労統計調査等）に基づく時間単価（1,482円・2,027円・2,527円・2,945円）と年間稼働日数240日での試算",
+    "実務上の削減率モデル（30%・40%・50%）および3シナリオ（保守的50%換算・標準・楽観125%）による年間時間価値コストと3年間累積の算出",
+    "経営者・現場双方の視点メモとすれ違いをほどく共有メモのワンタップコピー"
+  ],
+  "description": "FAX・請求書・Excel転記など「なんとなく大変」な事務作業の年間コストを、公的統計をもとに30秒で試算。無料・登録不要・入力は保存しません。"
+}
   </script>
 
   <!-- AI検索・クローラー向け構造化データ（FAQPage） -->
@@ -1033,6 +1033,28 @@
 
         </section>
       </div>
+
+      <!-- 解説ガイド・事例集・FAQ 入口 -->
+      <section class="no-print mt-5 bg-white border border-[#d3e9e6] rounded-3xl p-4 sm:p-5 shadow-sm" aria-label="解説ガイド・事例・よくある質問">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm sm:text-base font-black text-[#14202d]">あわせて読みたい解説・事例・FAQ</h2>
+          <span class="text-[11px] font-bold text-[#0a7f89]">登録不要・無料</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="/guide/" class="block bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#d3e9e6] hover:border-[#0a7f89] rounded-2xl p-3.5 transition-colors">
+            <div class="text-xs font-black text-[#0a7f89] mb-1">解説ガイド一覧（14本）→</div>
+            <p class="text-[11px] text-[#475a6d] leading-relaxed">請求書・FAX・補助金・現場への伝え方・業種別の直し方と費用相場。</p>
+          </a>
+          <a href="/cases/" class="block bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#d3e9e6] hover:border-[#0a7f89] rounded-2xl p-3.5 transition-colors">
+            <div class="text-xs font-black text-[#0a7f89] mb-1">改善モデルケース集 →</div>
+            <p class="text-[11px] text-[#475a6d] leading-relaxed">業種別の改善前・改善後の数字と、失敗しやすいパターン3選。</p>
+          </a>
+          <a href="/faq" class="block bg-[#f4fbfa] hover:bg-[#e8f7f5] border border-[#d3e9e6] hover:border-[#0a7f89] rounded-2xl p-3.5 transition-colors">
+            <div class="text-xs font-black text-[#0a7f89] mb-1">よくある質問（FAQ）→</div>
+            <p class="text-[11px] text-[#475a6d] leading-relaxed">計算の根拠、スマホからのA4印刷方法、入力データの扱いなど。</p>
+          </a>
+        </div>
+      </section>
 
     </main>
 

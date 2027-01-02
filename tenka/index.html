@@ -25,73 +25,83 @@
   <meta name="twitter:image" content="https://moyahodoku.com/assets/ogp/tenka.png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "価格転嫁・利益防衛シミュレーター",
-        "url": "https://moyahodoku.com/tenka/",
-        "inLanguage": "ja",
-        "dateModified": "2026-12-29",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "モヤほどく 運営事務局",
-          "url": "https://moyahodoku.com/about"
-        },
-        "description": "年間売上高・コスト上昇率・粗利率（限界利益率目安）・現状の価格転嫁率から、未転嫁による年間利益減少額と必要値上げ率（下限・上限）を30秒で試算するブラウザ完結型シミュレーター。",
-        "featureList": [
-          "登録不要・完全無料・ブラウザ完結（外部送信なし）",
-          "利益額を守る下限値上げ率と粗利率を維持する上限値上げ率を同時算出",
-          "値上げしても利益が減らない「許容できる注文減ライン」を表示",
-          "取引先交渉・社長向け・現場向けの3種類の共有メモを自動生成"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "価格転嫁・利益防衛シミュレーター",
+      "url": "https://moyahodoku.com/tenka/",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-29",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "値上げ率の「下限」と「上限」はどう違いますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "下限は「値上げ前の利益額（円）をそのまま守るための最低限の値上げ率」、上限は「値上げ前と同じ粗利率（%）も維持するための値上げ率」です。まずは下限ラインを目安に交渉し、余力があれば上限に近づけるのが現実的です。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "注文減の許容ラインとは何ですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "値上げによって一部の取引や注文数が減ったとしても、値上げ前と同じ粗利額を確保できる減少率の限界ラインです。たとえば許容ラインが10%なら、注文が5%減っても手元に残る利益は値上げ前より増えます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "入力した売上や粗利率のデータは外部に保存されますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "いいえ。計算はすべてお使いのスマホやPCのブラウザ内だけで完結しており、入力した数値がサーバーへ送信・保存されることはありません。"
-            }
+      "publisher": {
+        "@type": "Organization",
+        "name": "モヤほどく 運営事務局",
+        "url": "https://moyahodoku.com/about"
+      },
+      "description": "売上・コスト上昇率・粗利率から、利益を守る最低限の値上げ率と、注文が減っても大丈夫なラインを30秒で試算。無料・登録不要、入力は保存しません。",
+      "featureList": [
+        "登録不要・完全無料・ブラウザ完結（外部送信なし）",
+        "利益額を守る下限値上げ率と粗利率を維持する上限値上げ率を同時算出",
+        "値上げしても利益が減らない「許容できる注文減ライン」を表示",
+        "取引先交渉・社長向け・現場向けの3種類の共有メモを自動生成"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "値上げ率の「下限」と「上限」はどう違いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "下限は「値上げ前の利益額（円）をそのまま守るための最低限の値上げ率」、上限は「値上げ前と同じ粗利率（%）も維持するための値上げ率」です。まずは下限ラインを目安に交渉し、余力があれば上限に近づけるのが現実的です。"
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
-          { "@type": "ListItem", "position": 2, "name": "価格転嫁・利益防衛シミュレーター", "item": "https://moyahodoku.com/tenka/" }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "注文減の許容ラインとは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "値上げによって一部の取引や注文数が減ったとしても、値上げ前と同じ粗利額を確保できる減少率の限界ラインです。たとえば許容ラインが10%なら、注文が5%減っても手元に残る利益は値上げ前より増えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入力した売上や粗利率のデータは外部に保存されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。計算はすべてお使いのスマホやPCのブラウザ内だけで完結しており、入力した数値がサーバーへ送信・保存されることはありません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://moyahodoku.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "価格転嫁・利益防衛シミュレーター",
+          "item": "https://moyahodoku.com/tenka/"
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
@@ -726,6 +736,16 @@
                   <p class="mt-2.5 text-[11px] text-[#586b7e] font-medium leading-snug">※お持ちのクレジットカードを利用する請求書決済代行サービスです。手数料・利用条件・審査要件は公式サイトでご確認ください。</p>
                 </div>
               </div>
+            </div>
+
+            <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="min-w-0">
+                <div class="text-sm font-black text-[#14202d]">公的融資・カード払い・ファクタリングを中立に比較</div>
+                <p class="text-xs text-[#475a6d] mt-0.5">それぞれの手数料・注意点・向いているケースを解説ガイドで整理しています。</p>
+              </div>
+              <a href="../guide/cashflow/" class="bg-white hover:bg-[#f4fbfa] border border-[#0a7f89] text-[#0a7f89] text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">
+                資金繰り対策ガイドを見る →
+              </a>
             </div>
 
             <button type="button" id="openFaqBtn" class="w-full bg-[#f4fbfa] hover:bg-[#eaf7f5] border border-[#d3e9e6] rounded-2xl px-4 py-3 flex items-center justify-between text-xs font-extrabold text-[#2a3b4e] cursor-pointer text-left">

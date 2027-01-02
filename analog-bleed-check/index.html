@@ -25,74 +25,84 @@
   <meta name="twitter:image" content="https://moyahodoku.com/assets/ogp/invoice.png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "請求書の宛名書き・紙発送「見えないロス」診断",
-        "url": "https://moyahodoku.com/analog-bleed-check/",
-        "inLanguage": "ja",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "モヤほどく 運営事務局",
-          "url": "https://moyahodoku.com/about"
-        },
-        "description": "請求書の宛名書き・印刷・三つ折り・封入・郵送にかかる年間時間価値と郵送実費を30秒で可視化するブラウザ完結型シミュレーター。"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "請求書の宛名書き・紙発送「見えないロス」診断",
+      "url": "https://moyahodoku.com/analog-bleed-check/",
+      "inLanguage": "ja",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
-          { "@type": "ListItem", "position": 2, "name": "請求書・宛名書きロス診断", "item": "https://moyahodoku.com/analog-bleed-check/" }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "モヤほどく 運営事務局",
+        "url": "https://moyahodoku.com/about"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で年間約18.4万円相当の見えないロスになります。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "郵送実費（1通あたり130〜140円）の根拠は何ですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円（25g以下は84円から26円値上げ）となりました。これに封筒・印刷用紙・糊やラベル代等の資材目安（20〜30円）を加えた金額を実費目安としています。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から調整できるよう設計しています。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "中小企業で紙の請求書はどれくらい残っていますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。"
-            }
+      "description": "月50枚・1通5分の手作業なら切手・封筒代込みで年間約18.4万円相当。あなたの会社の枚数と時間で、紙請求書の発送コストを30秒で試算できます。無料・登録不要。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://moyahodoku.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "請求書・宛名書きロス診断",
+          "item": "https://moyahodoku.com/analog-bleed-check/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "月50枚の紙請求書を手書き宛名で郵送すると、年間いくらかかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1通あたり5分の手作業（宛名書き・印刷・折り・封入・切手貼り等）と時給2,000円で試算すると、年間50時間（人件費換算10万円）に加え、切手代110円と封筒・用紙代等の実費約30円（年間8.4万円）がかかり、合計で年間約18.4万円相当の見えないロスになります。"
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "郵送実費（1通あたり130〜140円）の根拠は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2024年10月1日の日本郵便の料金改定により、請求書郵送に使う第一種定形郵便物（50g以下）が一律110円（25g以下は84円から26円値上げ）となりました。これに封筒・印刷用紙・糊やラベル代等の資材目安（20〜30円）を加えた金額を実費目安としています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "担当者の想定時給（1,200〜4,000円）の公的根拠は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "厚生労働省「令和7年賃金構造基本統計調査の概況」（2026年3月公表）における短時間労働者の時給1,518円や、小企業（10〜99人）の一般労働者賃金月額305,600円（全企業平均340,600円）などを参考に、初期値2,000円から調整できるよう設計しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中小企業で紙の請求書はどれくらい残っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "民間調査（Sansan株式会社、2024年9月発表）では従業員100名以下企業の79.1％が主に紙で請求書を発行しており、日本商工会議所の調査（2025年9月公表）でも中小企業の73.4％がインボイス制度等で事務負担の増加、45.8％がコスト増加を回答しています。"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />

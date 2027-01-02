@@ -27,55 +27,55 @@
 
   <!-- 構造化データ（JSON-LD：WebApplication / FAQPage） -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター",
-        "url": "https://moyahodoku.com/accounting/",
-        "inLanguage": "ja",
-        "dateModified": "2026-12-25",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "All",
-        "description": "紙・PDF請求書の処理、Excel経費精算、給与・勤怠の二重入力、電帳法対応の保管作業で毎年いくら時間価値を損失しているか30秒で試算。ひとり社長・士業事務所・中堅企業など20業態プリセット対応。",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "会計ソフトは入っているのに、なぜ経理の手作業が減らないのですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "会計ソフト自体は導入していても、前工程の「紙・PDF請求書の受領」「Excelでの経費精算」「勤怠データのCSV手加工」「ネットバンキングの振込入力」が手作業のままだと、二重入力や確認工数が減らず月末の残業が残り続けます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "電子帳簿保存法（電帳法）やインボイス制度への対応も影響しますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。PDF請求書の保存要件やインボイス登録番号・税率区分チェックを手作業やExcel台帳で行うと、1件あたりの確認時間が大幅に増えます。請求書受領クラウドやワークフローの導入で負荷を抑えられます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "経理担当が1〜2名の会社でもツール導入と外注のどちらが良いですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "年間時間価値の標準試算が50〜100万円程度なら既製クラウドSaaS（月数千円〜）で自動化するのが低コストです。人手自体が不足している場合は、定型記帳・請求処理をオンライン経理代行へ切り出す選択肢も有効です。"
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "一般企業・経理の請求書・経費・電帳法コスト削減シミュレーター",
+      "url": "https://moyahodoku.com/accounting/",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-25",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "description": "紙・PDF請求書の処理、Excel経費精算、電帳法対応の保管作業。経理・総務の手作業が年間いくらの時間価値か、公的統計をもとに試算。無料・登録不要。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "会計ソフトは入っているのに、なぜ経理の手作業が減らないのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会計ソフト自体は導入していても、前工程の「紙・PDF請求書の受領」「Excelでの経費精算」「勤怠データのCSV手加工」「ネットバンキングの振込入力」が手作業のままだと、二重入力や確認工数が減らず月末の残業が残り続けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電子帳簿保存法（電帳法）やインボイス制度への対応も影響しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。PDF請求書の保存要件やインボイス登録番号・税率区分チェックを手作業やExcel台帳で行うと、1件あたりの確認時間が大幅に増えます。請求書受領クラウドやワークフローの導入で負荷を抑えられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "経理担当が1〜2名の会社でもツール導入と外注のどちらが良いですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "年間時間価値の標準試算が50〜100万円程度なら既製クラウドSaaS（月数千円〜）で自動化するのが低コストです。人手自体が不足している場合は、定型記帳・請求処理をオンライン経理代行へ切り出す選択肢も有効です。"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />

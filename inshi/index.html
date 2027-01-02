@@ -25,69 +25,79 @@
   <meta name="twitter:image" content="https://moyahodoku.com/assets/ogp/inshi.png" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "電子契約の印紙代・郵送代 節約計算機",
-        "url": "https://moyahodoku.com/inshi/",
-        "inLanguage": "ja",
-        "dateModified": "2026-12-30",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "All",
-        "description": "紙の契約書にかかる収入印紙税（建設請負の軽減税率や継続基本契約4,000円等に対応）と郵送実費・製本押印の手作業コストを、印紙税0円の電子契約と1年間・3年間で比較できる無料シミュレーター。",
-        "featureList": [
-          "登録不要・完全無料・ブラウザ完結（外部送信なし）",
-          "紙契約の印紙税（建設請負の軽減税率・7号基本契約4,000円・非課税契約）と電子契約（印紙税0円）を自動比較",
-          "現金支出（印紙代＋郵送実費）と手作業の時間価値を分けて表示",
-          "電子契約が向く契約・紙を残すべきケースの両面アドバイス表示",
-          "試算結果つきURL共有・LINE共有・A4印刷対応"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "JPY"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://moyahodoku.com/" },
-          { "@type": "ListItem", "position": 2, "name": "電子契約の印紙代・郵送代 節約計算機", "item": "https://moyahodoku.com/inshi/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "なぜ電子契約だと収入印紙（印紙税）が0円になるのですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "印紙税法では『紙の課税文書を作成・交付すること』が課税対象とされており、PDFファイル等へ電子署名を施して電磁的記録として取り交わす電子契約は、課税文書の作成に該当しない（非課税）と国税庁の見解でも示されているためです。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "電子契約で締結したあと、控えとして紙に印刷した場合は印紙が必要ですか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "社内確認用に印刷して保管するだけ（写し）であれば原則として印紙は不要です。ただし、印刷した紙に改めて署名・押印して相手方へ原本として交付した場合は紙の契約書作成とみなされ、印紙税がかかる点にご注意ください。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "建設工事の請負契約書や不動産の賃貸契約書も電子契約にできますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。建設業法・改正宅建業法のいずれにおいても、相手方の承諾を得て所定の要件を満たす電子契約システムを使えば、建設工事請負契約書や賃貸借契約書・重要事項説明書も電子契約で締結できます。"
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "電子契約の印紙代・郵送代 節約計算機",
+      "url": "https://moyahodoku.com/inshi/",
+      "inLanguage": "ja",
+      "dateModified": "2026-12-30",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "description": "収入印紙・往復郵送・製本押印の手間まで含めた紙契約の年間コストと、電子契約の費用を比較。建設請負の軽減税率にも対応。無料・登録不要。",
+      "featureList": [
+        "登録不要・完全無料・ブラウザ完結（外部送信なし）",
+        "紙契約の印紙税（建設請負の軽減税率・7号基本契約4,000円・非課税契約）と電子契約（印紙税0円）を自動比較",
+        "現金支出（印紙代＋郵送実費）と手作業の時間価値を分けて表示",
+        "電子契約が向く契約・紙を残すべきケースの両面アドバイス表示",
+        "試算結果つきURL共有・LINE共有・A4印刷対応"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://moyahodoku.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "電子契約の印紙代・郵送代 節約計算機",
+          "item": "https://moyahodoku.com/inshi/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "なぜ電子契約だと収入印紙（印紙税）が0円になるのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "印紙税法では『紙の課税文書を作成・交付すること』が課税対象とされており、PDFファイル等へ電子署名を施して電磁的記録として取り交わす電子契約は、課税文書の作成に該当しない（非課税）と国税庁の見解でも示されているためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "電子契約で締結したあと、控えとして紙に印刷した場合は印紙が必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "社内確認用に印刷して保管するだけ（写し）であれば原則として印紙は不要です。ただし、印刷した紙に改めて署名・押印して相手方へ原本として交付した場合は紙の契約書作成とみなされ、印紙税がかかる点にご注意ください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "建設工事の請負契約書や不動産の賃貸契約書も電子契約にできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。建設業法・改正宅建業法のいずれにおいても、相手方の承諾を得て所定の要件を満たす電子契約システムを使えば、建設工事請負契約書や賃貸借契約書・重要事項説明書も電子契約で締結できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <link rel="stylesheet" href="/assets/tailwind.min.css" />
@@ -292,7 +302,7 @@
               </div>
             </div>
             <div class="text-[11px] sm:text-xs font-bold text-[#4a5a6b] bg-[#f4fbfa] border border-[#d3e9e6] rounded-full px-3 py-1 num-tabular">
-              紙の年間現金支出：<strong id="liveCashAnnual" class="text-[#c8643c] font-black">—</strong>
+              紙の年間現金支出：<strong id="liveCashAnnual" class="text-[#c8643c] font-black">約51.4万円</strong>
             </div>
           </div>
 
@@ -455,9 +465,9 @@
           <div class="text-center space-y-1">
             <div class="inline-block bg-[#e8f7f5] text-[#0a7f89] text-xs font-black px-3 py-1 rounded-full">電子契約は印紙税 0円</div>
             <h2 class="text-lg sm:text-2xl font-black text-[#14202d]">
-              現金支出の年間差額目安：<span id="cashDiffAnnual" class="text-[#c8643c] num-tabular whitespace-nowrap">—</span>
+              現金支出の年間差額目安：<span id="cashDiffAnnual" class="text-[#c8643c] num-tabular whitespace-nowrap">約38.4万円 減</span>
             </h2>
-            <p id="cashDiffSub" class="text-xs sm:text-sm text-[#4a5a6b] font-bold"></p>
+            <p id="cashDiffSub" class="text-xs sm:text-sm text-[#4a5a6b] font-bold">印紙代と郵送代だけで、電子契約の月額を上回る 約38.4万円/年 の現金差額目安です</p>
           </div>
 
           <!-- 現金支出（印紙＋郵送 vs 電子契約費用） -->
@@ -465,20 +475,20 @@
             <div class="bg-[#fdf3ec] border border-[#e6cbb5] rounded-2xl p-4 sm:p-5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="bg-[#c8643c] text-white text-[11px] font-black px-2.5 py-0.5 rounded whitespace-nowrap">紙の契約書（年間実費）</span>
-                <span id="paperStampBadge" class="text-[11px] font-bold text-[#9c5132] whitespace-nowrap">—</span>
+                <span id="paperStampBadge" class="text-[11px] font-bold text-[#9c5132] whitespace-nowrap">印紙 5,000円/通</span>
               </div>
               <div>
                 <div class="text-xs font-bold text-[#586b7e]">収入印紙 ＋ 印刷・往復郵送代 / 年</div>
-                <div id="paperCashAnnual" class="text-2xl sm:text-3xl font-black text-[#c8643c] num-tabular whitespace-nowrap">—</div>
+                <div id="paperCashAnnual" class="text-2xl sm:text-3xl font-black text-[#c8643c] num-tabular whitespace-nowrap">約51.4万円</div>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#e6cbb5]/70 text-xs">
                 <div>
                   <div class="text-[11px] text-[#586b7e]">うち収入印紙代 / 年</div>
-                  <div id="paperStampAnnual" class="font-black text-[#14202d] num-tabular whitespace-nowrap">—</div>
+                  <div id="paperStampAnnual" class="font-black text-[#14202d] num-tabular whitespace-nowrap">約48.0万円</div>
                 </div>
                 <div>
                   <div class="text-[11px] text-[#586b7e]">うち郵送・紙代 / 年</div>
-                  <div id="paperPostAnnual" class="font-black text-[#14202d] num-tabular whitespace-nowrap">—</div>
+                  <div id="paperPostAnnual" class="font-black text-[#14202d] num-tabular whitespace-nowrap">約3.4万円</div>
                 </div>
               </div>
             </div>
@@ -490,7 +500,7 @@
               </div>
               <div>
                 <div class="text-xs font-bold text-[#586b7e]">月額基本料 ＋ 送信料 / 年</div>
-                <div id="ecCashAnnual" class="text-2xl sm:text-3xl font-black text-[#0a7f89] num-tabular whitespace-nowrap">—</div>
+                <div id="ecCashAnnual" class="text-2xl sm:text-3xl font-black text-[#0a7f89] num-tabular whitespace-nowrap">約13.0万円</div>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#cfe5e2] text-xs">
                 <div>
@@ -499,7 +509,7 @@
                 </div>
                 <div>
                   <div class="text-[11px] text-[#586b7e]">3年間の現金差額</div>
-                  <div id="cashDiff3Year" class="font-black text-[#14202d] num-tabular whitespace-nowrap">—</div>
+                  <div id="cashDiff3Year" class="font-black text-[#14202d] num-tabular whitespace-nowrap">-約115万円</div>
                 </div>
               </div>
             </div>
@@ -509,9 +519,9 @@
           <div class="bg-[#fafefd] border border-[#d3e9e6] rounded-2xl p-4 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-black text-[#14202d]">＋ 製本・押印・発送・保管の削減時間目安</span>
-              <span id="savedHoursAnnual" class="text-sm sm:text-base font-black text-[#0a7f89] num-tabular whitespace-nowrap">—</span>
+              <span id="savedHoursAnnual" class="text-sm sm:text-base font-black text-[#0a7f89] num-tabular whitespace-nowrap">年間 約28時間</span>
             </div>
-            <p id="savedTimeValueText" class="text-xs text-[#4a5a6b] leading-relaxed"></p>
+            <p id="savedTimeValueText" class="text-xs text-[#4a5a6b] leading-relaxed">製本・押印・発送・保管の削減時間（約70%短縮モデル）を時間価値に換算すると、年間 約3.3万円（控えめ50%）〜 約6.6万円（標準）の目安になります。</p>
           </div>
 
           <!-- 結果直下：③解決策（PR）への近道バー -->
@@ -576,6 +586,15 @@
               <p class="text-xs sm:text-sm text-[#4a5a6b] mt-1">印紙代・郵送代の削減から、過去の紙契約書の電子化までまとめて比較できます。</p>
             </div>
             <div id="prCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            <div class="bg-[#eaf7f5] border border-[#bcd8d5] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-black text-[#14202d]">請求書や契約書類の電子化手順・費用相場を見る</div>
+                <p class="text-xs text-[#475a6d] mt-0.5">紙を希望する取引先を残したまま電子化を進める方法や相場をまとめています。</p>
+              </div>
+              <a href="../guide/invoice-dx/" class="bg-white hover:bg-[#f4fbfa] border border-[#0a7f89] text-[#0a7f89] text-xs font-black px-4 py-2.5 rounded-xl whitespace-nowrap">
+                電子化の進め方ガイドを見る →
+              </a>
+            </div>
           </div>
 
           <!-- タブ2：社内相談・共有 -->
