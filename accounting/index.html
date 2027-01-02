@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>経理・請求書・電帳法コスト削減試算｜モヤほどく</title>
-  <meta name="description" content="紙・PDF請求書の処理、Excel経費精算、給与・勤怠の二重入力、電帳法対応の保管作業で毎年いくら時間価値を損失しているか30秒で試算。ひとり社長・士業事務所・中堅企業など20業態プリセット対応。" />
+  <title>経理の二重入力と月末残業、年間いくら？30秒試算｜モヤほどく</title>
+  <meta name="description" content="紙・PDF請求書の処理、Excel経費精算、電帳法対応の保管作業。経理・総務の手作業が年間いくらの時間価値か、公的統計をもとに試算。無料・登録不要。" />
   <link rel="canonical" href="https://moyahodoku.com/accounting/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -15,14 +15,14 @@
   <!-- OGP / Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
-  <meta property="og:title" content="経理・請求書・電帳法コスト削減試算｜モヤほどく" />
-  <meta property="og:description" content="紙請求書やExcel経費精算・給与集計の二重入力コストを30秒で試算。20業態プリセット・A4稟議印刷・LINE共有対応。" />
+  <meta property="og:title" content="経理の二重入力と月末残業、年間いくら？30秒試算｜モヤほどく" />
+  <meta property="og:description" content="紙・PDF請求書の処理、Excel経費精算、電帳法対応の保管作業。経理・総務の手作業が年間いくらの時間価値か、公的統計をもとに試算。無料・登録不要。" />
   <meta property="og:url" content="https://moyahodoku.com/accounting/" />
   <meta property="og:site_name" content="モヤほどく" />
   <meta property="og:image" content="https://moyahodoku.com/assets/ogp/accounting.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="経理・請求書・電帳法コスト削減試算｜モヤほどく" />
-  <meta name="twitter:description" content="紙請求書やExcel経費精算・給与集計の二重入力コストを30秒で試算。20業態プリセット・A4稟議印刷・LINE共有対応。" />
+  <meta name="twitter:title" content="経理の二重入力と月末残業、年間いくら？30秒試算｜モヤほどく" />
+  <meta name="twitter:description" content="紙・PDF請求書の処理、Excel経費精算、電帳法対応の保管作業。経理・総務の手作業が年間いくらの時間価値か、公的統計をもとに試算。無料・登録不要。" />
   <meta name="twitter:image" content="https://moyahodoku.com/assets/ogp/accounting.png" />
 
   <!-- 構造化データ（JSON-LD：WebApplication / FAQPage） -->
@@ -351,7 +351,7 @@
           <div class="flex items-center justify-between gap-2 mb-3">
             <span id="wizStepCounter" class="text-xs font-black text-[#0a7f89] whitespace-nowrap">質問 1 / 5</span>
             <span class="inline-flex items-center bg-[#fef4ee] border border-[#f2c8b4] text-[#b44e27] text-xs font-black px-3 py-1 rounded-full num-tabular whitespace-nowrap">
-              今の仮試算：年間 約<span id="liveAnnualLoss">0.0</span>万円
+              今の仮試算：年間 約<span id="liveAnnualLoss">120.7</span>万円
             </span>
           </div>
           <div id="wizDots" class="flex gap-1.5 mb-3.5"></div>
@@ -521,7 +521,7 @@
             <div id="annualLossMain" class="text-[13px] sm:text-base font-extrabold text-[#1e2f41] leading-snug">
               <div><span class="inline-block">紙とExcel運用で削減余地のある</span><span class="inline-block">年間コスト目安</span></div>
               <div class="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-2">
-                <span class="num-tabular whitespace-nowrap text-[30px] sm:text-[54px] leading-none font-black text-[#c8643c] tracking-tight">年間 約0.0万円</span>
+                <span class="num-tabular whitespace-nowrap text-[30px] sm:text-[54px] leading-none font-black text-[#c8643c] tracking-tight">年間 約120.7万円</span>
                 <span class="num-tabular whitespace-nowrap text-[15px] sm:text-2xl font-black text-[#14202d] mt-1">（0時間分）</span>
               </div>
             </div>
@@ -538,22 +538,22 @@
             </div>
 
             <div class="mt-4 bg-[#0a7f89] text-white rounded-2xl py-3 px-3 text-[13px] sm:text-base font-black max-w-xl mx-auto">
-              3年間累積：<span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-lg sm:text-2xl text-[#f6e3c5] underline decoration-2 mx-1">約0.0万円</span><span class="inline-block">の改善余地</span>
+              3年間累積：<span id="threeYearLossHighlight" class="num-tabular whitespace-nowrap text-lg sm:text-2xl text-[#f6e3c5] underline decoration-2 mx-1">約362.2万円</span><span class="inline-block">の改善余地</span>
             </div>
 
             <!-- 3シナリオ表示（保守的・標準・楽観） -->
             <div class="mt-4 grid grid-cols-3 gap-1.5 sm:gap-3 max-w-xl mx-auto text-center">
               <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-2.5 px-1">
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">保守的(50%)</div>
-                <div id="scenarioConservative" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
+                <div id="scenarioConservative" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約60.4万円</div>
               </div>
               <div class="bg-[#f2e8dc] border border-[#d9c3ac] rounded-xl py-2.5 px-1">
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#c8643c] whitespace-nowrap">標準(試算値)</div>
-                <div id="scenarioStandard" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#c8643c] mt-0.5">約0.0万円</div>
+                <div id="scenarioStandard" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#c8643c] mt-0.5">約120.7万円</div>
               </div>
               <div class="bg-[#ffffff] border border-[#bcd8d5] rounded-xl py-2.5 px-1">
                 <div class="text-[10.5px] sm:text-xs font-bold text-[#475a6d] whitespace-nowrap">楽観(125%)</div>
-                <div id="scenarioOptimistic" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約0.0万円</div>
+                <div id="scenarioOptimistic" class="num-tabular whitespace-nowrap text-[11.5px] sm:text-base font-black text-[#14202d] mt-0.5">約150.9万円</div>
               </div>
             </div>
             <p class="mt-2 text-[10.5px] text-[#586b7e]">※保守的＝確認工数等を見込んだ50%換算目安</p>
@@ -637,7 +637,7 @@
           <div id="step3TabPr">
             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
               <h2 class="text-base sm:text-xl font-black text-[#14202d]">
-                年間 <span id="prHeadingLoss" class="text-[#c8643c] num-tabular">約0.0万円</span> を減らす対策<span id="prHeadingSuffix">（PR）</span>
+                年間 <span id="prHeadingLoss" class="text-[#c8643c] num-tabular">約120.7万円</span> を減らす対策<span id="prHeadingSuffix">（PR）</span>
               </h2>
               <div id="prFilterChips" class="no-print flex items-center gap-1.5 text-xs"></div>
             </div>
@@ -693,7 +693,7 @@
           <!-- タブ2：社内相談・共有 -->
           <div id="step3TabShare" class="no-print hidden">
             <h2 class="text-base sm:text-xl font-black text-[#14202d] mb-2">
-              試算結果（年間 <span id="shareHeadingLoss" class="text-[#c8643c] num-tabular">約0.0万円</span>）を社内で共有する
+              試算結果（年間 <span id="shareHeadingLoss" class="text-[#c8643c] num-tabular">約120.7万円</span>）を社内で共有する
             </h2>
             <p class="text-xs sm:text-sm text-[#475a6d] mb-5">
               このまま社長・経理へ送れる文章・A4の稟議レポートを用意しています。
